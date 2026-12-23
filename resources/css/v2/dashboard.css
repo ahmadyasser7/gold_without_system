@@ -1,0 +1,5 @@
+/* لوحة التحكم V2: كل المظهر من CSS غيارك (ghyarak.css: cmp-ctl / cmp-g / p56u). هنا فقط حلقة التركيز لبطاقات الأقسام
+   (في غيارك الأقسام روابط؛ عندنا البطاقة محطة تنقّل واحدة بالكيبورد) وصف المفضلة. */
+.gk-root .cmp-g__sc:focus-visible{outline:2px solid var(--sec,var(--c-brand));outline-offset:2px}
+.gk-root .cmp-g__sc{cursor:pointer}
+.gk-root a.p56u-fav{text-decoration:none;color:inherit}

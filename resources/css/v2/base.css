@@ -1,0 +1,20 @@
+/* أساس واجهة V2 المشترك (خط غيارك: IBM Plex Sans Arabic، مستضاف محليًا عبر @fontsource بلا CDN).
+   كل صفحات V2 تستهلك هذه المتغيرات — غيّر القيمة هنا فتتغير الواجهة كلها. يُحمَّل من v2/layouts/app و v2/layouts/guest. */
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+
+:root {
+    --v2-font: "IBM Plex Sans Arabic", "Cairo", Tahoma, "Segoe UI", sans-serif;
+    --v2-font-num: var(--v2-font);      /* الأرقام بنفس الخط (بدون mono) */
+    --v2-fs-body: 12px;                 /* نص الجداول والخلايا والمحتوى (مقاس غيارك الفعلي، انظر docs/design-proposals/TYPE-SCALE.md) */
+    --v2-fs-ui: 12px;                   /* شريط علوي، أزرار، قوائم */
+    --v2-fs-small: 11px;                /* تلميحات وعناوين فرعية */
+    --v2-fw-body: 400;
+    --v2-fw-strong: 600;
+    --v2-scale: .92;                    /* مقياس 100% في غيارك = zoom:.92 (انظر TYPE-SCALE.md). المقاسات أدناه قبل التصغير */
+    --v2-row-h: 23px;                   /* ارتفاع صف الجدول */
+}
+body.v2b { font-family: var(--v2-font); font-size: var(--v2-fs-body); font-weight: var(--v2-fw-body); }
+.v2-num { font-family: var(--v2-font-num); font-variant-numeric: tabular-nums; }

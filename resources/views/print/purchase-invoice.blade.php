@@ -1,0 +1,1 @@
+@include('print.partials.reference-document', ['printHeading' => 'فاتورة شراء', 'partyNameLabel' => 'اسم المورد / العميل', 'partyCodeLabel' => 'رمز الطرف', 'weightSpecColumn' => true, 'notesAsDescription' => true])

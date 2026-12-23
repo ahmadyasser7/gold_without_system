@@ -1,0 +1,126 @@
+<?php
+
+use App\Models\Employee;
+use App\Models\Workspace;
+use App\Services\PagePermissionService;
+use App\Support\CurrentEmployee;
+use App\Support\CurrentWorkspace;
+
+if (! function_exists('current_employee')) {
+    /**
+     * الموظف المطابق للحساب المسجّل دخوله داخل الـworkspace الحالية — بديل عن
+     * Auth::user()/Auth::id() بكل كود التطبيق (اللي صار Auth::user() فيه يرجّع
+     * Account مركزي، مو Employee). راجع warm-honking-pelican.md.
+     */
+    function current_employee(): ?Employee
+    {
+        return CurrentEmployee::get();
+    }
+}
+
+if (! function_exists('current_workspace')) {
+    function current_workspace(): ?Workspace
+    {
+        return CurrentWorkspace::get();
+    }
+}
+
+if (! function_exists('current_workspace_is_weight')) {
+    function current_workspace_is_weight(): bool
+    {
+        return current_workspace()?->isWeightKind() ?? false;
+    }
+}
+
+if (! function_exists('current_workspace_is_no_stock')) {
+    function current_workspace_is_no_stock(): bool
+    {
+        return current_workspace()?->isNoStockKind() ?? false;
+    }
+}
+
+if (! function_exists('workspace_display_name')) {
+    function workspace_display_name(): string
+    {
+        $workspace = current_workspace();
+
+        if (! $workspace) {
+            return current_employee()?->name ?? auth()->user()->name;
+        }
+
+        return $workspace->isMain() ? 'الحساب ' . $workspace->name : $workspace->name;
+    }
+}
+
+if (! function_exists('current_employee_can_route')) {
+    function current_employee_can_route(?string $routeName): bool
+    {
+        return app(PagePermissionService::class)->canAccessRoute(current_employee(), $routeName);
+    }
+}
+
+if (! function_exists('greeting_name')) {
+    /**
+     * اسم التحية في الرئيسية: الموظف العادي يُحيَّا باسمه، أما المدير فباسم المنشأة كما كان.
+     */
+    function greeting_name(): string
+    {
+        $employee = current_employee();
+
+        if ($employee && ! $employee->is_admin && filled($employee->name)) {
+            return $employee->name;
+        }
+
+        return workspace_display_name();
+    }
+}
+
+if (! function_exists('greeting_text')) {
+    /**
+     * نص التحية في الرئيسية لكل المساحات: عبارة عامة بلا اسم الموظف ولا المنشأة (قرار المالك 2026-12-11).
+     */
+    function greeting_text(): string
+    {
+        return 'أهلًا بك في النظام';
+    }
+}
+
+if (! function_exists('can_create_workspaces')) {
+    /**
+     * هل المستخدم الحالي مدير نظام يحق له إنشاء مساحة عمل؟ (مالك لمساحة، أو مدير داخل مساحته، أو حساب جديد).
+     */
+    function can_create_workspaces(): bool
+    {
+        $account = auth()->user();
+
+        if (! $account) {
+            return false;
+        }
+
+        if (current_employee()?->is_admin) {
+            return true;
+        }
+
+        return method_exists($account, 'canCreateWorkspaces') ? $account->canCreateWorkspaces() : false;
+    }
+}
+
+if (! function_exists('hide_sell_price')) {
+    /**
+     * صفحات وتقارير المخزون تعرض «التكلفة» بدل «سعر البيع» في كل مساحات العمل عدا الرئيسية (قرار المستخدم 2026-11-12).
+     */
+    function hide_sell_price(): bool
+    {
+        return ! (current_workspace()?->isMain() ?? false);
+    }
+}
+
+if (! function_exists('ui_v2')) {
+    /**
+     * هذا المشروع بالتصميم الجديد (V2) فقط — لا يوجد تصميم قديم للتبديل إليه. تبقى الدالة لأن كثيرًا من الكنترولرات والعروض تستدعيها.
+     */
+    function ui_v2(): bool
+    {
+        return true;
+    }
+}

@@ -1,0 +1,348 @@
+@import 'tailwindcss';
+@import './date-picker.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Cairo', 'Tajawal', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-brand: #7F1D2D;
+    --color-brand-dark: #5B1520;
+    --color-brand-accent: #A8B0BB;
+    --color-brand-surface: #F7F8FA;
+    --color-brand-ink: #1F2937;
+    --color-brand-success: #16856B;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-brand-surface);
+    color: var(--color-brand-ink);
+}
+
+/* بريفلايت Tailwind يصفّر margin على كل العناصر، وهذا يكسر توسيط dialog الافتراضي
+   (dialog:modal { margin:auto } من متصفح) ويخليه يلتصق بزاوية الصفحة في صفحات RTL */
+dialog:modal {
+    margin: auto;
+}
+
+.app-toast {
+    animation: toast-enter .42s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.app-toast.is-leaving {
+    animation: toast-leave .25s ease-in both;
+}
+
+.app-toast-progress {
+    animation: toast-progress var(--toast-duration, 5000ms) linear forwards;
+}
+
+.app-toast.is-paused .app-toast-progress {
+    animation-play-state: paused;
+}
+
+@keyframes ai-shimmer {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes toast-enter {
+    from {
+        opacity: 0;
+        transform: translate3d(28px, 14px, 0) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes toast-leave {
+    from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate3d(24px, 8px, 0) scale(.97);
+    }
+}
+
+@keyframes toast-progress {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-toast,
+    .app-toast.is-leaving,
+    .app-toast-progress {
+        animation-duration: 1ms;
+    }
+}
+
+.customer-dialog {
+    opacity: 0;
+    transform: translateY(14px) scale(.985);
+    transition:
+        opacity .2s ease,
+        transform .2s ease,
+        overlay .2s ease allow-discrete,
+        display .2s ease allow-discrete;
+}
+
+.customer-dialog[open] {
+    opacity: 1;
+    /* لازم "none" بالضبط بحالة الاستقرار (بعد انتهاء الانتقال)، مو translateY(0) scale(1) —
+       أي قيمة transform غير "none" (حتى لو محايدة فعليًا) تُنشئ containing block جديد لعناصر
+       position:fixed الأحفاد، بما فيها قوائم <x-search-select> المنسدلة (popover) داخل المودال.
+       هذا كان يكسر حساب موضعها (getBoundingClientRect بإحداثيات viewport لكن توضع الفعلي يصير
+       نسبةً لصندوق الـdialog المُحوَّل)، فتظهر القائمة بمكان عشوائي بدل تحت الحقل مباشرة. */
+    transform: none;
+}
+
+.customer-dialog::backdrop {
+    background: rgb(15 23 42 / 58%);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    transition:
+        opacity .2s ease,
+        overlay .2s ease allow-discrete,
+        display .2s ease allow-discrete;
+}
+
+.customer-dialog[open]::backdrop {
+    opacity: 1;
+}
+
+@starting-style {
+    .customer-dialog[open] {
+        opacity: 0;
+        transform: translateY(14px) scale(.985);
+    }
+
+    .customer-dialog[open]::backdrop {
+        opacity: 0;
+    }
+}
+
+/* position: fixed عمدًا (مو absolute) — top/right|left تُحسب وتُضبط بـJS (bindDropdowns())
+   وقت الفتح بناءً على موضع الزر الفعلي بالـviewport. لازم fixed تحديدًا عشان القائمة تفلت من
+   قصّ overflow-x-auto لصف التنقل (#mainNav): fixed تحدّد containing block من الـviewport
+   مباشرة (طالما ما فيه سلف transform/filter)، متجاوزة أي سلف overflow بينها وبين الجذر —
+   لو بقيت absolute (containing block = أقرب سلف position:relative، هنا .tb-dropdown نفسه
+   جوّا #mainNav) كانت تُقصّ بنفس مشكلة أي محتوى ثاني يفيض عن صندوق overflow-x-auto. */
+.tb-dd-menu {
+    position: fixed;
+    z-index: 20;
+}
+
+/* جسر غير مرئي يمنع إغلاق القائمة المنسدلة أثناء تحريك الفأرة نحوها */
+.tb-dd-menu::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    right: 0;
+    left: 0;
+    height: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tb-dropdown:hover > .tb-dd-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+.tb-dropdown.open > .tb-dd-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.tb-dropdown.open > [data-dd-toggle] .tb-nav-arrow {
+    transform: rotate(180deg);
+}
+
+/* لوحة تنقّل الجوال/التابلت — كلاس مستقل عمدًا عن .tb-dropdown/.tb-dd-menu، تجنّبًا لتعارض
+   منطق "أغلق كل .tb-dropdown.open" بـapp.js. display:none!important
+   من 1280px فما فوق يضمن اختفاءها نهائيًا حتى لو تركت مفتوحة (.open) وكبّر المستخدم نافذة المتصفح
+   بدون تحديث الصفحة — زر الفتح نفسه أصلًا xl:hidden، لكن هذا يمنع أي حالة حافة (edge case). */
+.mobile-nav-panel {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+}
+
+.mobile-nav-panel.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+@media (min-width: 1280px) {
+    .mobile-nav-panel {
+        display: none !important;
+    }
+}
+
+/* شريط تقدّم التنقّل (#page-progress بـlayouts/app.blade.php) — مدته الطويلة (3.5s) مُبرمَجة
+   inline بـapp.js لأنها تتغيّر ديناميكيًا بين حالتي البدء/الاكتمال؛ هذي القاعدة فقط تحترم
+   تفضيل تقليل الحركة بإلغاء أي ترانزيشن، فيظهر الشريط مباشرة بدون حركة تدريجية. */
+@media (prefers-reduced-motion: reduce) {
+    #page-progress {
+        transition: none !important;
+    }
+}
+
+/* صف التنقل الثاني (#mainNav) — بدل ما يُقصّ أي قسم صمتًا لو ما كفى العرض، يصير قابل للتمرير
+   أفقيًا (overflow-x-auto) كحل أخير فقط. قبل الوصول لذلك، bindMainNavFit() بـapp.js تقيس
+   overflow الصف الفعلي وتطبّق إحدى درجات .nav-compact-1/2/3 أدناه (تصغير الخط والحشوة تدريجيًا
+   بدون قصّ النص بـ… — النص يبقى كامل ومقروء) كلما زاد عدد الأقسام أو كبّر المستخدم العرض
+   (zoom in)؛ لو ما زال العرض غير كافٍ حتى بعد أصغر درجة، يتكفّل overflow-x-auto بالتمرير.
+   شريط التمرير يُترك ظاهر عمدًا (لا نخفيه) — هو المؤشر البصري الوحيد للمستخدم إن فيه أقسام
+   إضافية خارج حدود الشاشة الحالية، بس مصمّم رفيع وبهوية الموقع (فضي/كحلي) بدل الشكل الرمادي
+   الافتراضي للمتصفح.
+   Firefox: scrollbar-width/scrollbar-color. Chrome/Edge/Safari: ::-webkit-scrollbar*. */
+#mainNav {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-brand-accent) transparent;
+    padding-bottom: 6px;
+}
+
+#mainNav.nav-compact-1 { font-size: 12.5px; }
+#mainNav.nav-compact-1 .tb-nav-item { padding-inline: .5625rem; gap: .3125rem; }
+#mainNav.nav-compact-1 .tb-nav-item i[data-lucide] { width: 15px; height: 15px; }
+
+#mainNav.nav-compact-2 { font-size: 11.5px; }
+#mainNav.nav-compact-2 .tb-nav-item { padding-inline: .4375rem; gap: .25rem; }
+#mainNav.nav-compact-2 .tb-nav-item i[data-lucide] { width: 14px; height: 14px; }
+
+#mainNav.nav-compact-3 { font-size: 10.5px; }
+#mainNav.nav-compact-3 .tb-nav-item { padding-inline: .3125rem; gap: .1875rem; }
+#mainNav.nav-compact-3 .tb-nav-item i[data-lucide] { width: 13px; height: 13px; }
+
+#mainNav::-webkit-scrollbar {
+    height: 5px;
+}
+
+#mainNav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#mainNav::-webkit-scrollbar-thumb {
+    background: var(--color-brand-accent);
+    border-radius: 999px;
+}
+
+#mainNav::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brand);
+}
+
+.tb-nav-item.is-active {
+    background: var(--color-brand);
+    color: var(--color-brand-accent);
+}
+
+.tb-dd-link.is-active {
+    background: var(--color-brand);
+    color: var(--color-brand-accent);
+}
+
+/* جولة التعريف بالميزات (Onboarding Tour) — مرحلة صفر: البنية التحتية العامة فقط
+   (resources/views/components/onboarding-tour.blade.php + resources/js/onboarding.js).
+   النبضة حول الزر العائم: 3 تكرارات فقط (مُقيَّدة بـanimation-iteration-count) ثم تخمد ذاتيًا. */
+@keyframes onboarding-fab-pulse {
+    0% {
+        transform: scale(1);
+        opacity: .9;
+    }
+
+    70% {
+        transform: scale(1.55);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1.55);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #onboardingTourBtn span {
+        animation: none !important;
+    }
+}
+
+/* عنصر واحد متحرك لعمل تأثير الـ spotlight — box-shadow مركّب يعتم كل الشاشة عدا فتحة الهدف.
+   pointer-events:none عمدًا: منع التفاعل الفعلي يتم عبر طبقات onboarding-capture-bar المنفصلة
+   (تحيط بالهدف بدون تغطية فتحته)، لا عبر هذا العنصر. */
+.onboarding-spotlight {
+    position: fixed;
+    z-index: 1400;
+    pointer-events: none;
+    box-shadow: 0 0 0 6000px rgba(15, 23, 42, .72), 0 0 0 3px rgba(168, 176, 187, .9), 0 0 28px 4px rgba(168, 176, 187, .5);
+    transition: all .3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .onboarding-spotlight {
+        transition: none;
+    }
+}
+
+/* الأضلاع الأربعة المحيطة بفتحة الـspotlight — تلتقط أي تفاعل مع بقية الصفحة أثناء الجولة
+   دون تغطية الهدف نفسه (تُحسب مواضعها/أبعادها بـJS حول مستطيل الهدف الفعلي كل إعادة تموضع). */
+.onboarding-capture-bar {
+    position: fixed;
+    z-index: 1399;
+    background: transparent;
+    pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .onboarding-sheet {
+        transition: none !important;
+    }
+}
+
+@media print {
+    .overflow-x-auto {
+        overflow: visible !important;
+    }
+
+    .overflow-x-auto > table {
+        zoom: 1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        table-layout: auto;
+    }
+
+    .overflow-x-auto > table th,
+    .overflow-x-auto > table td {
+        padding-inline: 6px !important;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+}
