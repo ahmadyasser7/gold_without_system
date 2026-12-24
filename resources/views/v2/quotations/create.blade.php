@@ -277,25 +277,27 @@ function addItem(x, silent) {
 }
 function pick(i) { var x = results[i]; if (!x) return; if (addItem(x)) { q.value = ''; closeList(); render(); focusPrice(L.length - 1); } }
 function focusPrice(i) { var e = document.querySelector('#tbLines tr[data-i="' + i + '"] [data-f="pr"]'); if (e) { e.focus(); try { e.select(); } catch (_) {} } }
+var actTouched = false;
 function searchEnter() {
   var s = q.value.trim();
+  if (!s && !actTouched) { closeList(); return false; } // Enter بلا كتابة ولا سهم: لا اختيار تلقائي؛ ينتقل للتالي
   if (dd.hidden || !results.length) {
     if (s) { fetchItems(s, false, function (r) { r = r || []; var ex = r.filter(function (x) { return [x.item_code, x.extra_number, x.model_number].indexOf(s) > -1; })[0] || (r.length === 1 ? r[0] : null); if (ex) { if (addItem(ex)) { q.value = ''; render(); focusPrice(L.length - 1); } } else { results = r; act = r.length ? 0 : -1; drawList(); } }); return true; }
     return false;
   }
   pick(act >= 0 ? act : 0); return true;
 }
-q.addEventListener('input', function () { act = -1; runSearch(false); });
-q.addEventListener('focus', function () { if (q.value) runSearch(false); });
+q.addEventListener('input', function () { act = -1; actTouched = false; runSearch(false); });
+q.addEventListener('focus', function () { actTouched = false; if (q.value) runSearch(false); });
 q.addEventListener('blur', function () { setTimeout(closeList, 150); });
 dd.addEventListener('mousedown', function (e) { var b = e.target.closest('[data-k]'); if (b) { e.preventDefault(); pick(+b.dataset.k); } });
-function moveAct(d) { if (!results.length) return; act = Math.max(0, Math.min(results.length - 1, (act < 0 ? 0 : act) + d)); drawList(); var on = dd.querySelector('.is-on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest' }); }
+function moveAct(d) { if (!results.length) return; actTouched = true; act = Math.max(0, Math.min(results.length - 1, (act < 0 ? 0 : act) + d)); drawList(); var on = dd.querySelector('.is-on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest' }); }
 
 $('tbLines').addEventListener('input', function (e) {
   var t = e.target, tr = t.closest('tr'); if (!tr || t.dataset.f !== 'pr') return;
-  var l = L[tr.dataset.i]; l.pr = parseFloat(String(t.value).replace(/,/g, '')) || 0; l.bad = false;
-  var pos = t.selectionStart, i = tr.dataset.i; render();
-  var n = document.querySelector('tr[data-i="' + i + '"] [data-f="pr"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (_) {} }
+  var l = L[tr.dataset.i]; l.pr = parseFloat(String(t.value).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/٫/g, '.').replace(/,/g, '')) || 0; l.bad = false;
+  var raw = t.value, pos = t.selectionStart, i = tr.dataset.i; render();
+  var n = document.querySelector('tr[data-i="' + i + '"] [data-f="pr"]'); if (n) { n.focus(); if (n.value !== raw && parseFloat(n.value) === (parseFloat(String(raw).replace(/,/g, '')) || 0)) n.value = raw; try { n.setSelectionRange(pos, pos); } catch (_) {} }
 });
 $('tbLines').addEventListener('click', function (e) { var b = e.target.closest('[data-del]'); if (b) { L.splice(+b.dataset.del, 1); render(); } });
 $('d-tax').addEventListener('change', render);

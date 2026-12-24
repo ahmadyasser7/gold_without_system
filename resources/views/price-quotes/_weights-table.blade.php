@@ -24,7 +24,7 @@
                                 <span class="text-xs text-slate-400">—</span>
                             @endif
                         </td>
-                        <td class="px-2 py-3 sm:px-3 font-bold tabular-nums text-[#7F1D2D]" data-weight-value>0.00</td>
+                        <td class="px-2 py-3 sm:px-3 font-bold tabular-nums text-[#14532D]" data-weight-value>0.00</td>
                     </tr>
                 @endforeach
             </tbody>

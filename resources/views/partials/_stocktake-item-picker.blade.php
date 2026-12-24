@@ -19,7 +19,7 @@
         <div class="space-y-5 lg:col-span-1">
             <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
                 <h2 class="mb-4 flex items-center gap-2 text-sm font-bold text-slate-800">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="warehouse" class="h-4 w-4"></i></span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#14532D]/[0.08] text-[#14532D]"><i data-lucide="warehouse" class="h-4 w-4"></i></span>
                     بيانات الجرد
                 </h2>
 
@@ -54,10 +54,10 @@
                 </div>
                 <div class="mt-2 flex items-center justify-between text-sm">
                     <span class="text-slate-500">إجمالي المبلغ</span>
-                    <span class="font-extrabold text-[#7F1D2D]" data-selected-total>0.00</span>
+                    <span class="font-extrabold text-[#14532D]" data-selected-total>0.00</span>
                 </div>
                 <button type="submit" data-submit-btn disabled
-                    class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:bg-[#681825] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none">
+                    class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#14532D] px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(20,83,45,.18)] transition hover:bg-[#0F4427] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none">
                     <i data-lucide="clipboard-check" class="h-4 w-4"></i>
                     بدء الجرد
                 </button>
@@ -68,7 +68,7 @@
         <section class="relative overflow-visible rounded-2xl border border-slate-200/80 bg-white shadow-sm lg:col-span-2">
             <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
                 <h2 class="flex items-center gap-2 text-sm font-bold text-slate-800">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="gem" class="h-4 w-4"></i></span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#14532D]/[0.08] text-[#14532D]"><i data-lucide="gem" class="h-4 w-4"></i></span>
                     قطع الجرد
                 </h2>
                 <span class="hidden items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600" data-available-badge>
@@ -216,7 +216,7 @@
         if (index >= buttons.length) index = 0;
         highlightedIndex = index;
         buttons.forEach(function (btn, i) {
-            btn.classList.toggle('bg-[#7F1D2D]/[0.055]', i === highlightedIndex);
+            btn.classList.toggle('bg-[#14532D]/[0.055]', i === highlightedIndex);
         });
         buttons[highlightedIndex].scrollIntoView({ block: 'nearest' });
     }
@@ -251,7 +251,7 @@
         list.forEach(function (item) {
             var opt = document.createElement('button');
             opt.type = 'button';
-            opt.className = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-right transition hover:bg-[#7F1D2D]/[0.055]';
+            opt.className = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-right transition hover:bg-[#14532D]/[0.055]';
             var thumb = item.image
                 ? '<img src="' + item.image + '" class="h-10 w-10 shrink-0 rounded-lg border border-slate-200 object-cover">'
                 : '<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-300"><i data-lucide="gem" class="h-4 w-4"></i></span>';

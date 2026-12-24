@@ -32,6 +32,7 @@ class DocumentEditFeatures
         'item_cost_editable' => [self::FAMILY_DISPLAY, 'item_cost_editable', true, 'السماح بتعديل «التكلفة» من شاشة تعديل القطعة (بدون قيد محاسبي)'],
         'name_equals_code' => [self::FAMILY_DISPLAY, 'name_equals_code', false, 'اسم القطعة = رقمها: إخفاء حقل «اسم القطعة» واعتماد رقم القطعة اسمًا لها'],
         'hide_existing_lines_on_edit' => [self::FAMILY_DISPLAY, 'hide_existing_lines', false, 'تعديل سند العرض/فاتورة الشراء: إخفاء القطع المسجّلة سابقًا وإظهار مربع قطعة جديدة فقط (القطع السابقة تبقى محفوظة في السند)'],
+        'hide_manufacturing_fee' => [self::FAMILY_DISPLAY, 'hide_manufacturing_fee', false, 'إخفاء حقل «المصنعية» في فاتورة البيع بالتصميم الجديد (يُخفى افتراضيًا في مساحة «وزن بدون مخزون»)'],
     ];
 
     /**
@@ -104,6 +105,8 @@ class DocumentEditFeatures
     public static function all(): array
     {
         $result = array_map(fn (array $def) => $def[2], self::FEATURES);
+        // الافتراضي حسب نوع المساحة: «وزن بدون مخزون» تُخفي المصنعية افتراضيًا.
+        $result['hide_manufacturing_fee'] = function_exists('current_workspace_is_no_stock') && current_workspace_is_no_stock();
 
         foreach (self::stored() as $key => $value) {
             if (array_key_exists($key, $result)) {

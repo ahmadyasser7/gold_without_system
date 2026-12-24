@@ -1,5 +1,5 @@
 <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
-    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D] print:hidden"><i data-lucide="book-open" class="h-4 w-4"></i></span>
+    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#14532D]/[0.07] text-[#14532D] print:hidden"><i data-lucide="book-open" class="h-4 w-4"></i></span>
     <div>
         <h2 class="font-bold text-slate-800">{{ $ledger['account']->code }} — {{ $ledger['account']->name_ar }}</h2>
         <p class="mt-0.5 text-xs text-slate-400">{{ $ledger['rows']->count() }} حركة خلال الفترة</p>

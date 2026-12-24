@@ -4,7 +4,7 @@
 @endphp
 <div class="border-t border-slate-100" id="workspace-access-section">
     <div class="flex items-center gap-3 border-b border-slate-100 bg-slate-50/60 px-5 py-4">
-        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.08] text-[#7F1D2D]">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#14532D]/[0.08] text-[#14532D]">
             <i data-lucide="building-2" class="h-4 w-4"></i>
         </span>
         <div class="min-w-0">
@@ -72,7 +72,7 @@
                                 <label class="flex items-center gap-2.5 text-sm font-semibold text-slate-700">
                                     <input type="hidden" name="workspace_access[{{ $wid }}][active]" value="0">
                                     <input type="checkbox" name="workspace_access[{{ $wid }}][active]" value="1" {{ $activeValue ? 'checked' : '' }}
-                                        class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+                                        class="h-4 w-4 rounded border-slate-300 text-[#14532D] focus:ring-[#A8B0BB]">
                                     نشط في هذه المساحة
                                 </label>
                             </div>
@@ -113,7 +113,7 @@
                                     <span class="text-sm font-semibold text-slate-700">التأمينات الاجتماعية (GOSI)</span>
                                     <input type="hidden" name="{{ $pn('gosi_enabled') }}" value="0">
                                     <input type="checkbox" name="{{ $pn('gosi_enabled') }}" value="1" data-ws-pay-toggle="gosi"
-                                        class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]" {{ $gosiOn ? 'checked' : '' }}>
+                                        class="h-4 w-4 rounded border-slate-300 text-[#14532D] focus:ring-[#A8B0BB]" {{ $gosiOn ? 'checked' : '' }}>
                                 </label>
                                 <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 {{ $gosiOn ? '' : 'hidden' }}" data-ws-pay-fields="gosi">
                                     <div>
@@ -138,7 +138,7 @@
                                     <span class="text-sm font-semibold text-slate-700">تأمين طبي</span>
                                     <input type="hidden" name="{{ $pn('medical_insurance_enabled') }}" value="0">
                                     <input type="checkbox" name="{{ $pn('medical_insurance_enabled') }}" value="1" data-ws-pay-toggle="medical"
-                                        class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]" {{ $medOn ? 'checked' : '' }}>
+                                        class="h-4 w-4 rounded border-slate-300 text-[#14532D] focus:ring-[#A8B0BB]" {{ $medOn ? 'checked' : '' }}>
                                 </label>
                                 <div class="mt-3 {{ $medOn ? '' : 'hidden' }}" data-ws-pay-fields="medical">
                                     <label class="mb-1.5 block text-xs font-semibold text-slate-600">التكلفة الشهرية</label>
@@ -216,7 +216,7 @@
                 box.appendChild(el('p', 'mb-2 text-xs font-bold text-slate-700', 'يستطيع في هذه المساحة (' + role.pages_count + ' صفحة):'));
                 role.summary.forEach(function (g) {
                     var wrap = el('div', 'mb-2');
-                    wrap.appendChild(el('p', 'text-[11px] font-bold text-[#7F1D2D]', g.group));
+                    wrap.appendChild(el('p', 'text-[11px] font-bold text-[#14532D]', g.group));
                     g.pages.forEach(function (p) {
                         var line = el('p', 'text-xs text-slate-600');
                         line.appendChild(el('span', 'font-semibold text-slate-700', p.label));

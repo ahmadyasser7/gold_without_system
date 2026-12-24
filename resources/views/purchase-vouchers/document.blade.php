@@ -30,7 +30,7 @@
         <div class="mx-auto flex max-w-[900px] items-center justify-between gap-3 px-4 py-3">
             <p class="truncate text-sm font-bold text-slate-700">سند شراء <span dir="ltr" class="font-mono">{{ $voucher->voucher_no }}</span></p>
             <button type="button" onclick="window.print()"
-                class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#7F1D2D] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#681825]">
+                class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#14532D] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#0F4427]">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
                 طباعة
             </button>

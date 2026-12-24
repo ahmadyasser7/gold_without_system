@@ -3,9 +3,9 @@
     $importErrors = $errors->any() && ! old('_form') && ! old('_edit_payment_voucher_id');
 @endphp
 <dialog id="excelImportModal" class="customer-dialog m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl">
-    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4">
+    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#14532D]/[0.055] to-white px-5 py-4">
         <div class="flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#14532D] text-[#A8B0BB] shadow-sm">
                 <i data-lucide="file-spreadsheet" class="h-5 w-5"></i>
             </span>
             <div>
@@ -30,12 +30,12 @@
                 </div>
             @endif
 
-            <a href="{{ route('accounting.payment-vouchers.import.template') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#7F1D2D] hover:underline">
+            <a href="{{ route('accounting.payment-vouchers.import.template') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#14532D] hover:underline">
                 <i data-lucide="download" class="h-3.5 w-3.5"></i>
                 تحميل قالب فارغ بالأعمدة الصحيحة
             </a>
 
-            <label class="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/70 px-4 py-6 text-center text-xs font-semibold text-slate-500 transition hover:border-[#A8B0BB] hover:text-[#7F1D2D]">
+            <label class="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/70 px-4 py-6 text-center text-xs font-semibold text-slate-500 transition hover:border-[#A8B0BB] hover:text-[#14532D]">
                 <i data-lucide="cloud-upload" class="h-6 w-6"></i>
                 <span data-excel-file-label>اضغط لاختيار ملف الإكسل</span>
                 <input type="file" name="excel_file" accept=".xlsx,.xls" required class="hidden" data-excel-file-input>
@@ -43,7 +43,7 @@
 
             <p class="text-[11px] leading-5 text-slate-400">"الصندوق" و"الحساب المقابل" لازم يطابقوا اسم/كود موجود بالنظام بالضبط. تقدر تراجع كل صف وتستثني الأخطاء قبل التأكيد النهائي.</p>
 
-            <button type="submit" data-import-submit class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(127,29,45,.23)] transition hover:-translate-y-0.5">
+            <button type="submit" data-import-submit class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#14532D] to-[#0B3D21] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(20,83,45,.23)] transition hover:-translate-y-0.5">
                 <i data-lucide="upload" class="h-4 w-4"></i>
                 رفع ومعاينة السندات
             </button>
@@ -51,7 +51,7 @@
 
         <div data-import-loading class="pointer-events-none absolute inset-0 hidden items-center justify-center rounded-b-2xl bg-white/85 opacity-0 backdrop-blur-[1px] transition-opacity duration-200">
             <div class="flex flex-col items-center gap-3">
-                <span class="h-9 w-9 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#7F1D2D]"></span>
+                <span class="h-9 w-9 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#14532D]"></span>
                 <span class="text-xs font-bold text-slate-500">جارِ رفع الملف ومعالجته...</span>
             </div>
         </div>

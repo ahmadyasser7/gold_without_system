@@ -11,7 +11,7 @@
 
 <article class="pv-document text-slate-800">
     {{-- الرأس: الشركة + عنوان المستند --}}
-    <header class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#7F1D2D] pb-4">
+    <header class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#14532D] pb-4">
         <div class="flex items-center gap-3">
             @if ($setting->company_logo)
                 <img src="{{ \Illuminate\Support\Facades\Storage::url($setting->company_logo) }}" alt="{{ $companyName }}" class="h-14 w-14 rounded-lg object-contain">
@@ -27,7 +27,7 @@
             </div>
         </div>
         <div class="text-left">
-            <p class="text-xl font-extrabold text-[#7F1D2D]">سند شراء</p>
+            <p class="text-xl font-extrabold text-[#14532D]">سند شراء</p>
             <p class="mt-1 font-mono text-sm font-bold text-slate-700" dir="ltr">{{ $voucher->voucher_no }}</p>
             <p class="mt-0.5 text-xs text-slate-500">{{ $voucher->voucher_date->format('Y/m/d') }}</p>
         </div>
@@ -35,7 +35,7 @@
 
     {{-- بيانات العميل --}}
     <section class="mt-5">
-        <h2 class="mb-2 text-sm font-extrabold text-[#7F1D2D]">بيانات العميل</h2>
+        <h2 class="mb-2 text-sm font-extrabold text-[#14532D]">بيانات العميل</h2>
         <dl class="grid grid-cols-2 gap-x-4 gap-y-3 rounded-xl border border-slate-200 p-4 sm:grid-cols-4">
             <div>
                 <dt class="text-[11px] font-medium text-slate-500">الاسم</dt>
@@ -86,7 +86,7 @@
         $money = fn ($v) => number_format((float) $v, 2).' '.($setting->currency ?: 'ر.س');
     @endphp
     <section class="mt-5">
-        <h2 class="mb-2 text-sm font-extrabold text-[#7F1D2D]">القطع ({{ $voucher->items->count() }})</h2>
+        <h2 class="mb-2 text-sm font-extrabold text-[#14532D]">القطع ({{ $voucher->items->count() }})</h2>
         <div class="space-y-3">
             @foreach ($voucher->items as $item)
                 @php
@@ -107,7 +107,7 @@
                 <div class="pv-avoid-break rounded-xl border border-slate-200 p-3">
                     <div class="mb-2 flex flex-wrap items-start justify-between gap-2">
                         <p class="flex items-start gap-2 text-sm font-bold">
-                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#7F1D2D] text-[11px] font-extrabold text-white">{{ $loop->iteration }}</span>
+                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#14532D] text-[11px] font-extrabold text-white">{{ $loop->iteration }}</span>
                             <span class="pt-0.5">{{ $item->displayName() }}</span>
                         </p>
                         <p class="text-sm font-extrabold text-slate-800 tabular-nums">{{ $money($item->cost) }}</p>
@@ -150,15 +150,15 @@
                 </div>
             @endforeach
         </div>
-        <div class="mt-3 flex items-center justify-between rounded-xl bg-[#7F1D2D]/[0.05] px-4 py-3">
+        <div class="mt-3 flex items-center justify-between rounded-xl bg-[#14532D]/[0.05] px-4 py-3">
             <span class="text-sm font-bold text-slate-700">إجمالي المبلغ المدفوع للعميل</span>
-            <span class="text-base font-extrabold text-[#7F1D2D] tabular-nums">{{ $money($voucher->items->sum('cost')) }}</span>
+            <span class="text-base font-extrabold text-[#14532D] tabular-nums">{{ $money($voucher->items->sum('cost')) }}</span>
         </div>
     </section>
 
     {{-- صور الهوية --}}
     <section class="pv-avoid-break mt-5">
-        <h2 class="mb-2 flex items-center gap-2 text-sm font-extrabold text-[#7F1D2D]">
+        <h2 class="mb-2 flex items-center gap-2 text-sm font-extrabold text-[#14532D]">
             صورة هوية العميل
             @unless ($showId)
                 <span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700 ring-1 ring-amber-100">
@@ -193,7 +193,7 @@
 
     @if ($voucher->notes)
         <section class="pv-avoid-break mt-5">
-            <h2 class="mb-2 text-sm font-extrabold text-[#7F1D2D]">ملاحظات</h2>
+            <h2 class="mb-2 text-sm font-extrabold text-[#14532D]">ملاحظات</h2>
             <p class="whitespace-pre-line rounded-xl border border-slate-200 p-3 text-sm leading-7">{{ $voucher->notes }}</p>
         </section>
     @endif

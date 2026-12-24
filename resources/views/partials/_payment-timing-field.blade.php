@@ -12,11 +12,11 @@
     <label class="mb-1.5 block text-xs font-semibold text-slate-600">توقيت التسديد</label>
     <div class="inline-flex w-full rounded-xl border border-slate-200 bg-slate-50 p-1" data-payment-timing-group="{{ $timingFieldKey }}">
         <button type="button" data-payment-timing-btn="deferred" @disabled($locked)
-            class="payment-timing-btn flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $initialTiming === 'deferred' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
+            class="payment-timing-btn flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $initialTiming === 'deferred' ? 'bg-[#14532D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
             <i data-lucide="calendar-clock" class="h-3.5 w-3.5"></i> آجل
         </button>
         <button type="button" data-payment-timing-btn="immediate" @disabled($locked)
-            class="payment-timing-btn flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $initialTiming === 'immediate' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
+            class="payment-timing-btn flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $initialTiming === 'immediate' ? 'bg-[#14532D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
             <i data-lucide="banknote" class="h-3.5 w-3.5"></i> فوري
         </button>
     </div>
@@ -43,7 +43,7 @@
             if (hint) hint.textContent = hints[value];
             group.querySelectorAll('[data-payment-timing-btn]').forEach(function (b) {
                 var active = b === btn;
-                b.classList.toggle('bg-[#7F1D2D]', active);
+                b.classList.toggle('bg-[#14532D]', active);
                 b.classList.toggle('text-[#CDD3DA]', active);
                 b.classList.toggle('shadow-sm', active);
                 b.classList.toggle('text-slate-500', !active);

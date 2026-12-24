@@ -16,12 +16,12 @@
 </head>
 <body class="antialiased">
     <div class="no-print flex justify-center py-3">
-        <button onclick="window.print()" class="rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white">طباعة</button>
+        <button onclick="window.print()" class="rounded-xl bg-[#14532D] px-5 py-2.5 text-sm font-bold text-white">طباعة</button>
     </div>
     <div class="print-page text-sm leading-8">
-        <div class="mb-6 flex items-center justify-between border-b-2 border-[#7F1D2D] pb-4">
+        <div class="mb-6 flex items-center justify-between border-b-2 border-[#14532D] pb-4">
             <div>
-                <p class="text-lg font-extrabold text-[#7F1D2D]">{{ current_workspace()?->name }}</p>
+                <p class="text-lg font-extrabold text-[#14532D]">{{ current_workspace()?->name }}</p>
             </div>
             <div class="text-left">
                 <p class="font-mono text-sm text-slate-600">{{ $letter->letter_no }}</p>

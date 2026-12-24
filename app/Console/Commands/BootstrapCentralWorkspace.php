@@ -8,18 +8,18 @@ use App\Models\Workspace;
 use Illuminate\Console\Command;
 
 /**
- * تحويل قاعدة البيانات الحالية (الشركة الحالية) لأول workspace بالنظام المركزي الجديد —
+ * تحويل قاعدة البيانات الحالية (شركة الأفق) لأول workspace بالنظام المركزي الجديد —
  * يُشغَّل مرة واحدة فقط بعد ترحيل جداول central. راجع warm-honking-pelican.md.
  */
 class BootstrapCentralWorkspace extends Command
 {
-    protected $signature = 'app:bootstrap-central-workspace {--name=}';
+    protected $signature = 'app:bootstrap-central-workspace {--name=شركة الأفق}';
 
     protected $description = 'ينشئ أول workspace من قاعدة البيانات الحالية، وحساب مركزي (Account) لكل موظف حالي';
 
     public function handle(): int
     {
-        $name = (string) ($this->option('name') ?: config('app.name'));
+        $name = (string) $this->option('name');
 
         // إنشاء الـworkspace نفسه لمرة واحدة فقط (أول workspace بالنظام)، لكن ربط
         // الموظفين الجدد يبقى قابل لإعادة التشغيل بأمان (idempotent) حتى لو موجودة أصلًا.

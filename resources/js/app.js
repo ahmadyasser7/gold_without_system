@@ -380,9 +380,9 @@ function bindConfirmDialog() {
             okLabel: 'حذف',
         },
         warning: {
-            iconWrapClass: 'mb-4 flex h-12 w-12 items-center justify-center rounded-xl ring-1 bg-[#7F1D2D]/[0.08] text-[#7F1D2D] ring-[#7F1D2D]/10',
+            iconWrapClass: 'mb-4 flex h-12 w-12 items-center justify-center rounded-xl ring-1 bg-[#14532D]/[0.08] text-[#14532D] ring-[#14532D]/10',
             icon: 'circle-alert',
-            okClass: 'rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5',
+            okClass: 'rounded-xl bg-gradient-to-l from-[#14532D] to-[#0B3D21] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(20,83,45,.18)] transition hover:-translate-y-0.5',
             okLabel: 'تأكيد',
         },
     };
@@ -456,7 +456,7 @@ function bindReportTabs() {
         function activate(key) {
             buttons.forEach(function (btn) {
                 var active = btn.dataset.reportTab === key;
-                btn.classList.toggle('bg-[#7F1D2D]', active);
+                btn.classList.toggle('bg-[#14532D]', active);
                 btn.classList.toggle('text-white', active);
                 btn.classList.toggle('shadow-sm', active);
                 btn.classList.toggle('text-slate-600', !active);
@@ -578,7 +578,7 @@ function bindSearchSelects() {
             list.forEach(function (option) {
                 var btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-right text-sm text-slate-700 transition hover:bg-[#7F1D2D]/[0.055]';
+                btn.className = 'flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-right text-sm text-slate-700 transition hover:bg-[#14532D]/[0.055]';
                 var labelSpan = document.createElement('span');
                 labelSpan.className = 'truncate font-semibold';
                 labelSpan.textContent = option.label;
@@ -807,7 +807,7 @@ function bindQuickItemSearch() {
 
         tabButtons.forEach(function (btn) {
             var active = btn.dataset.qsTab === key;
-            btn.classList.toggle('bg-[#7F1D2D]', active);
+            btn.classList.toggle('bg-[#14532D]', active);
             btn.classList.toggle('text-white', active);
             btn.classList.toggle('shadow-sm', active);
             btn.classList.toggle('text-slate-600', !active);

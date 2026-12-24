@@ -103,6 +103,8 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    // مضيف النوافذ لواجهة V2: الشريط + iframe لكل نافذة (resources/js/v2/shell.js). لمستخدم V1 يرجع للوحة التحكم.
+    Route::get('/windows', fn () => ui_v2() ? view('v2.windows') : redirect()->route('dashboard'))->name('windows');
     Route::get('/main/accounting/chart', [MainAccountingController::class, 'chart'])->name('main.accounting.chart');
     Route::get('/main/accounting/chart/print', [MainAccountingController::class, 'print'])->name('main.accounting.chart.print');
     Route::get('/main/reports', [MainReportsController::class, 'index'])->name('main.reports.index');

@@ -44,7 +44,7 @@
                             <span class="mt-0.5 block text-[11px] font-semibold text-slate-400">{{ $row['note'] }}</span>
                         @endif
                     </td>
-                    <td class="px-5 py-3.5 font-semibold text-[#7F1D2D]">{{ $row['debit'] > 0 ? number_format($row['debit'], 2) : '—' }}</td>
+                    <td class="px-5 py-3.5 font-semibold text-[#14532D]">{{ $row['debit'] > 0 ? number_format($row['debit'], 2) : '—' }}</td>
                     <td class="px-5 py-3.5 font-semibold text-[#16856B]">{{ $row['credit'] > 0 ? number_format($row['credit'], 2) : '—' }}</td>
                     <td class="px-5 py-3.5 font-bold text-slate-800">{{ number_format($running, 2) }}</td>
                 </tr>
@@ -64,7 +64,7 @@
             <tfoot>
                 <tr class="border-t-2 border-slate-100 bg-slate-50/60">
                     <td class="px-5 py-3.5 font-bold text-slate-700" colspan="3">الإجمالي / الرصيد الختامي</td>
-                    <td class="px-5 py-3.5 font-bold text-[#7F1D2D]">{{ number_format($totalDebit, 2) }}</td>
+                    <td class="px-5 py-3.5 font-bold text-[#14532D]">{{ number_format($totalDebit, 2) }}</td>
                     <td class="px-5 py-3.5 font-bold text-[#16856B]">{{ number_format($totalCredit, 2) }}</td>
                     <td class="px-5 py-3.5 font-extrabold text-slate-900">{{ number_format($closingBalance, 2) }}</td>
                 </tr>

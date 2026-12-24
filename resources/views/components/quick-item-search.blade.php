@@ -11,7 +11,7 @@
     </div>
 
     <div class="flex items-center gap-1.5 overflow-x-auto border-b border-slate-100 px-3 py-2" data-qs-tabs>
-        <button type="button" data-qs-tab="items" class="qs-tab-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#7F1D2D] px-3 py-1.5 text-xs font-bold text-white shadow-sm transition">
+        <button type="button" data-qs-tab="items" class="qs-tab-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#14532D] px-3 py-1.5 text-xs font-bold text-white shadow-sm transition">
             <i data-lucide="gem" class="h-3.5 w-3.5"></i> قطع
         </button>
         <button type="button" data-qs-tab="customers" class="qs-tab-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50">
@@ -51,7 +51,7 @@
 </dialog>
 
 <template id="quickItemSearchRowTemplate">
-    <div class="quick-search-row group flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-[#7F1D2D]/[0.05]" data-quick-search-row>
+    <div class="quick-search-row group flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-[#14532D]/[0.05]" data-quick-search-row>
         <span class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100" data-row-image-wrap>
             <img data-row-image class="hidden h-full w-full object-cover">
             <i data-lucide="gem" data-row-placeholder class="h-4 w-4 text-slate-400"></i>
@@ -59,17 +59,17 @@
         <a href="#" data-row-link class="min-w-0 flex-1">
             <p class="truncate text-sm font-bold text-slate-800" data-row-name></p>
             <p class="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-400">
-                <span class="font-mono font-semibold text-[#7F1D2D]" data-row-code></span>
+                <span class="font-mono font-semibold text-[#14532D]" data-row-code></span>
                 <span data-row-meta></span>
             </p>
         </a>
         <div class="flex shrink-0 items-center gap-1 opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100">
             <button type="button" data-row-copy title="نسخ كود القطعة"
-                class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white hover:text-[#7F1D2D]">
+                class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white hover:text-[#14532D]">
                 <i data-lucide="copy" class="h-4 w-4"></i>
             </button>
             <a data-row-view title="عرض تفاصيل القطعة" href="#"
-                class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white hover:text-[#7F1D2D]">
+                class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white hover:text-[#14532D]">
                 <i data-lucide="eye" class="h-4 w-4"></i>
             </a>
         </div>
@@ -77,16 +77,16 @@
 </template>
 
 <template id="quickSearchThinRowTemplate">
-    <div class="quick-search-row group flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-[#7F1D2D]/[0.05]" data-quick-search-row>
+    <div class="quick-search-row group flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-[#14532D]/[0.05]" data-quick-search-row>
         <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-400" data-row-icon-wrap>
             <i data-lucide="gem" data-row-icon class="h-4 w-4"></i>
         </span>
         <a href="#" data-row-link class="min-w-0 flex-1">
             <p class="truncate text-sm font-bold text-slate-800" data-row-name></p>
-            <p class="mt-0.5 font-mono text-[11px] font-semibold text-[#7F1D2D]" data-row-code></p>
+            <p class="mt-0.5 font-mono text-[11px] font-semibold text-[#14532D]" data-row-code></p>
         </a>
         <a data-row-view title="فتح" href="#"
-            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 opacity-0 transition hover:bg-white hover:text-[#7F1D2D] group-hover:opacity-100 group-focus-within:opacity-100">
+            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 opacity-0 transition hover:bg-white hover:text-[#14532D] group-hover:opacity-100 group-focus-within:opacity-100">
             <i data-lucide="arrow-left" class="h-4 w-4"></i>
         </a>
     </div>

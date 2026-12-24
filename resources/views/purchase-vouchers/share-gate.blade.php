@@ -32,7 +32,7 @@
 
         <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <div class="mb-5 flex flex-col items-center text-center">
-                <span class="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                <span class="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#14532D]/[0.07] text-[#14532D]">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 </span>
                 <h1 class="text-base font-extrabold text-slate-800">هذا المستند محمي برمز</h1>
@@ -57,7 +57,7 @@
                     class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-center font-mono text-2xl tracking-[0.4em] text-slate-800 outline-none transition focus:border-[#A8B0BB] focus:bg-white focus:ring-4 focus:ring-[#A8B0BB]/10 disabled:opacity-50"
                     placeholder="••••••">
                 <button type="submit" @disabled($locked)
-                    class="mt-4 w-full rounded-xl bg-[#7F1D2D] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15 disabled:opacity-50">
+                    class="mt-4 w-full rounded-xl bg-[#14532D] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0F4427] focus:outline-none focus:ring-4 focus:ring-[#14532D]/15 disabled:opacity-50">
                     عرض المستند
                 </button>
             </form>

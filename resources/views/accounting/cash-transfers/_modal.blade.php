@@ -6,9 +6,9 @@
         @csrf
         <input type="hidden" name="_form" value="cash_transfer">
 
-        <div class="flex shrink-0 items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4 sm:px-6">
+        <div class="flex shrink-0 items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#14532D]/[0.055] to-white px-5 py-4 sm:px-6">
             <div class="flex items-center gap-3">
-                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#14532D] text-[#A8B0BB] shadow-sm">
                     <i data-lucide="arrow-left-right" class="h-5 w-5"></i>
                 </span>
                 <div>
@@ -68,7 +68,7 @@
                 إلغاء
             </button>
             <button type="submit"
-                class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(127,29,45,.24)] focus:outline-none focus:ring-4 focus:ring-[#A8B0BB]/20">
+                class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#14532D] to-[#0B3D21] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(20,83,45,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(20,83,45,.24)] focus:outline-none focus:ring-4 focus:ring-[#A8B0BB]/20">
                 <i data-lucide="check" class="h-4 w-4"></i>
                 حفظ كمسودة
             </button>

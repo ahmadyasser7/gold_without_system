@@ -28,16 +28,16 @@
             <label class="mb-1.5 block text-xs font-semibold text-slate-600">نوع الطرف المصدر @if($required)<span class="text-red-500">*</span>@endif</label>
             <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1" data-party-type-group>
                 <button type="button" data-party-type-btn="customer" @disabled($locked)
-                    class="party-type-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $initialType === 'customer' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
+                    class="party-type-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $initialType === 'customer' ? 'bg-[#14532D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
                     <i data-lucide="user" class="h-3.5 w-3.5"></i> عميل
                 </button>
                 <button type="button" data-party-type-btn="supplier" @disabled($locked)
-                    class="party-type-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $initialType === 'supplier' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
+                    class="party-type-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $initialType === 'supplier' ? 'bg-[#14532D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
                     <i data-lucide="truck" class="h-3.5 w-3.5"></i> مورد
                 </button>
                 @if ($allowCashCustomer)
                     <button type="button" data-party-type-btn="cash_customer" @disabled($locked)
-                        class="party-type-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $initialType === 'cash_customer' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
+                        class="party-type-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $initialType === 'cash_customer' ? 'bg-[#14532D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
                         <i data-lucide="banknote" class="h-3.5 w-3.5"></i> عميل نقدي
                     </button>
                 @endif
@@ -56,7 +56,7 @@
             @if ($showQuickAdd && ! $locked)
                 <button type="button" data-open-quick-add-party="{{ $fieldKey }}" data-quick-add-trigger
                     title="إضافة {{ $activeLabel }} جديد"
-                    class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#7F1D2D]/[0.08] text-[#7F1D2D] transition hover:bg-[#7F1D2D] hover:text-white">
+                    class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#14532D]/[0.08] text-[#14532D] transition hover:bg-[#14532D] hover:text-white">
                     <i data-lucide="plus" class="h-3.5 w-3.5"></i>
                 </button>
             @endif
@@ -142,7 +142,7 @@
         if (index >= buttons.length) index = 0;
         highlightedIndex = index;
         buttons.forEach(function (btn, i) {
-            btn.classList.toggle('bg-[#7F1D2D]/[0.055]', i === highlightedIndex);
+            btn.classList.toggle('bg-[#14532D]/[0.055]', i === highlightedIndex);
         });
         buttons[highlightedIndex].scrollIntoView({ block: 'nearest' });
     }
@@ -181,9 +181,9 @@
         list.forEach(function (party) {
             var opt = document.createElement('button');
             opt.type = 'button';
-            opt.className = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-right transition hover:bg-[#7F1D2D]/[0.055]';
+            opt.className = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-right transition hover:bg-[#14532D]/[0.055]';
             opt.innerHTML =
-                '<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D] text-xs font-extrabold text-[#A8B0BB]">' + party.name.charAt(0) + '</span>' +
+                '<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#14532D] text-xs font-extrabold text-[#A8B0BB]">' + party.name.charAt(0) + '</span>' +
                 '<span class="min-w-0 flex-1"><span class="block truncate text-sm font-bold text-slate-700">' + party.name + '</span>' +
                 '<span class="mt-0.5 block text-[10px] text-slate-400">ID: ' + party.id + '  •  رقم: ' + party.number + '</span></span>';
             opt.addEventListener('mousedown', function (e) {
@@ -250,7 +250,7 @@
                 typeHidden.value = type;
                 root.querySelectorAll('[data-party-type-btn]').forEach(function (b) {
                     var active = b.dataset.partyTypeBtn === type;
-                    b.classList.toggle('bg-[#7F1D2D]', active);
+                    b.classList.toggle('bg-[#14532D]', active);
                     b.classList.toggle('text-[#CDD3DA]', active);
                     b.classList.toggle('shadow-sm', active);
                     b.classList.toggle('text-slate-500', !active);

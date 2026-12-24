@@ -1,4 +1,4 @@
-/* منتقي التواريخ — كل المحدِّدات بالبادئة dp-، والألوان من متغيرات --dp-* (هوية النظام: #7F1D2D و#A8B0BB). النظام فاتح حصرًا. */
+/* منتقي التواريخ — كل المحدِّدات بالبادئة dp-، والألوان من متغيرات --dp-* (هوية النظام: #14532D و#A8B0BB). النظام فاتح حصرًا. */
 :root {
   --dp-surface: #FFFFFF;
   --dp-ink: #1F2937;
@@ -6,11 +6,11 @@
   --dp-faint: #94A3B8;
   --dp-line: #E2E8F0;
   --dp-line-strong: #CBD5E1;
-  --dp-brand: #7F1D2D;
-  --dp-brand-hover: #681825;
+  --dp-brand: #14532D;
+  --dp-brand-hover: #0F4427;
   --dp-brand-ink: #FFFFFF;
   --dp-brand-soft: #E6F0E9;
-  --dp-brand-ring: rgba(127,29,45, .12);
+  --dp-brand-ring: rgba(20, 83, 45, .12);
   --dp-silver: #A8B0BB;
   --dp-silver-ring: rgba(168, 176, 187, .24);
   --dp-field-bg: rgba(248, 250, 252, .7);

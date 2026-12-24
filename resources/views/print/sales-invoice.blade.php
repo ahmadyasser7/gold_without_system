@@ -161,7 +161,7 @@
             ->unique('id')
             ->sortBy(fn ($definition) => sprintf('%010d|%s', (int) ($definition->sort_order ?? 999999), (string) $definition->name))
             ->values();
-        $salesColumns = \App\Support\PrintColumnRegistry::salesLayoutColumns($config, $variantColumns, $invoiceItems->contains(fn ($item) => filled($item->karat)));
+        $salesColumns = \App\Support\PrintColumnRegistry::salesLayoutColumns($config, $variantColumns, $invoiceItems->contains(fn ($item) => filled($item->karat)) || ($noStock && $document->lines->contains(fn ($l) => $l->line_type === 'weight_pool' && filled($l->category?->karat))));
         $columnCount = count($salesColumns);
         $salesColumnLabel = static fn (array $col) => (empty($config['_columns_customized']) && $col['key'] === 'item_code' && ! current_workspace_is_weight()) ? 'رقم القطعة' : $col['label'];
     @endphp
@@ -332,7 +332,7 @@
                                     'description' => $isWeightLine ? (filled($line->description) ? $line->description : ($line->category?->name ?: 'ذهب بالوزن')) : ($item?->name ?: ($item?->category?->name ?: 'قطعة مجوهرات')),
                                     'stones_weight' => (float) ($line->stones_weight_g ?? 0) > 0 ? $formatWeight($line->stones_weight_g) : '—',
                                     'weight' => $isWeightLine ? $formatWeight($line->weight_g) : (filled($item?->weight_g) ? $formatWeight($item->weight_g) : '—'),
-                                    'karat' => $isWeightLine ? '' : ($item?->karat ?: '—'),
+                                    'karat' => $isWeightLine ? ($noStock ? ($line->category?->karat ?: '—') : '') : ($item?->karat ?: '—'),
                                     'variant' => (function () use ($isWeightLine, $item, $col) { $v = $isWeightLine ? null : collect($item?->variantValues ?? [])->firstWhere('variant_definition_id', $col['definition']->id); return $v && filled($v->value) ? $v->value : '—'; })(),
                                     'customer_code' => $customerCode,
                                     'category' => $isWeightLine ? ($line->category?->name ?: '—') : ($item?->category?->name ?: '—'),

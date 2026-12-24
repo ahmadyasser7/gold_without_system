@@ -15,6 +15,7 @@ class Workspace extends Model
         'slug',
         'type',
         'sub_kind',
+        'ui_v2',
         'is_active',
         'archived_at',
         'purge_after',
@@ -24,6 +25,7 @@ class Workspace extends Model
     {
         return [
             'is_active' => 'boolean',
+            'ui_v2' => 'boolean',
             'archived_at' => 'datetime',
             'purge_after' => 'datetime',
         ];

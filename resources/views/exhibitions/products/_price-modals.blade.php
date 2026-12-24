@@ -6,15 +6,15 @@
     <form id="priceEditForm" method="POST" class="flex max-h-[calc(100vh-3rem)] flex-col">
         @csrf
 
-        <div class="flex shrink-0 items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4">
+        <div class="flex shrink-0 items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#14532D]/[0.055] to-white px-5 py-4">
             <div class="flex items-center gap-3">
-                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#14532D] text-[#A8B0BB] shadow-sm">
                     <i data-lucide="pencil" class="h-5 w-5"></i>
                 </span>
                 <div>
                     <h2 class="text-base font-extrabold text-slate-800">تعديل سعر القطعة</h2>
                     <p class="mt-0.5 text-xs text-slate-400">
-                        <span data-price-edit-code class="font-mono font-bold text-[#7F1D2D]"></span>
+                        <span data-price-edit-code class="font-mono font-bold text-[#14532D]"></span>
                         <span data-price-edit-name></span>
                     </p>
                 </div>
@@ -62,7 +62,7 @@
             <button type="button" data-close-price-edit-modal class="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
                 إلغاء
             </button>
-            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5">
+            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#14532D] to-[#0B3D21] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(20,83,45,.18)] transition hover:-translate-y-0.5">
                 <i data-lucide="check" class="h-4 w-4"></i>
                 حفظ السعر
             </button>
@@ -74,15 +74,15 @@
      exhibitions.products._price-log-list) عشان يعكس آخر حالة فعلية للسجل والتراجع دائمًا. --}}
 <dialog id="priceLogModal" class="customer-dialog m-auto w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl">
     <div class="flex max-h-[calc(100vh-3rem)] flex-col">
-        <div class="flex shrink-0 items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4">
+        <div class="flex shrink-0 items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#14532D]/[0.055] to-white px-5 py-4">
             <div class="flex items-center gap-3">
-                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#14532D] text-[#A8B0BB] shadow-sm">
                     <i data-lucide="history" class="h-5 w-5"></i>
                 </span>
                 <div>
                     <h2 class="text-base font-extrabold text-slate-800">سجل تعديلات السعر</h2>
                     <p class="mt-0.5 text-xs text-slate-400">
-                        <span data-price-log-code class="font-mono font-bold text-[#7F1D2D]"></span>
+                        <span data-price-log-code class="font-mono font-bold text-[#14532D]"></span>
                         <span data-price-log-name></span>
                     </p>
                 </div>

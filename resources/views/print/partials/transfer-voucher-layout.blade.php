@@ -28,7 +28,7 @@
         $marginRight = (float) ($config['margin_right'] ?? 12);
         $marginBottom = (float) ($config['margin_bottom'] ?? 12);
         $marginLeft = (float) ($config['margin_left'] ?? 12);
-        $primary = $config['primary_color'] ?? '#7F1D2D';
+        $primary = $config['primary_color'] ?? '#14532D';
         $secondary = $config['secondary_color'] ?? '#A8B0BB';
         $ink = $config['text_color'] ?? '#1F2937';
 
@@ -200,7 +200,7 @@
                     هذي نسخة مجمَّدة وقت الاعتماد، غير قابلة للتعديل.
                 </span>
             @else
-                <button type="button" class="chip" id="approveBtn" style="background:#681825;color:#fff;border-color:#681825;">اعتماد وطباعة</button>
+                <button type="button" class="chip" id="approveBtn" style="background:#0F4427;color:#fff;border-color:#0F4427;">اعتماد وطباعة</button>
                 <b class="tag">الترويسة:</b>
                 <div class="grp" role="group" aria-label="إظهار وإخفاء أسطر الترويسة">
                     @foreach ($hdrLabels as $key => $label)

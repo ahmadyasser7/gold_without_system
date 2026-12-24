@@ -38,7 +38,7 @@
 <div class="line-card mb-4 overflow-hidden rounded-2xl border bg-white shadow-sm {{ $importErrors ? 'border-red-300 ring-2 ring-red-100' : 'border-slate-200' }}" data-li="{{ $li }}" data-page="{{ $page ?? 0 }}" @if(isset($page) && $page > 0) style="display:none" @endif>
     <div class="line-card-header flex cursor-pointer items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/70 px-4 py-3" data-toggle-line-card>
         <div class="flex min-w-0 items-center gap-3">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D] text-xs font-extrabold text-[#A8B0BB]">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#14532D] text-xs font-extrabold text-[#A8B0BB]">
                 <span class="line-index">{{ is_numeric($li) ? $li + 1 : '' }}</span>
             </span>
             <span class="line-summary-chip truncate text-sm font-bold text-slate-600">{{ $line && ($line->name || $line->cost) ? ($line->name ?: ($line->category->name ?? 'قطعة')).' — '.number_format($line->cost, 2).' ر.س' : 'قطعة جديدة' }}</span>
@@ -98,10 +98,10 @@
 
         <div class="line-type-toggle mb-4 flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50/70 p-1.5">
             <input type="hidden" name="lines[{{ $li }}][line_type]" value="{{ $lineType }}" class="line-type-input">
-            <button type="button" class="line-type-btn flex-1 rounded-lg px-3 py-2 text-xs font-bold transition {{ $lineType === 'serialized' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-white' }}" data-line-type="serialized">
+            <button type="button" class="line-type-btn flex-1 rounded-lg px-3 py-2 text-xs font-bold transition {{ $lineType === 'serialized' ? 'bg-[#14532D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-white' }}" data-line-type="serialized">
                 <i data-lucide="gem" class="-mt-0.5 me-1 inline h-3.5 w-3.5"></i> قطعة مفردة
             </button>
-            <button type="button" class="line-type-btn flex-1 rounded-lg px-3 py-2 text-xs font-bold transition {{ $lineType === 'weight_pool' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-white' }}" data-line-type="weight_pool">
+            <button type="button" class="line-type-btn flex-1 rounded-lg px-3 py-2 text-xs font-bold transition {{ $lineType === 'weight_pool' ? 'bg-[#14532D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-white' }}" data-line-type="weight_pool">
                 <i data-lucide="scale" class="-mt-0.5 me-1 inline h-3.5 w-3.5"></i> ذهب بالوزن
             </button>
         </div>
@@ -113,7 +113,7 @@
             {{-- معلومات القطعة --}}
             <section class="@container rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5" aria-labelledby="line-{{ $li }}-details-title">
                 <div class="mb-4 flex items-start gap-3 border-b border-slate-200/80 pb-4">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#7F1D2D] shadow-sm ring-1 ring-slate-200/70">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#14532D] shadow-sm ring-1 ring-slate-200/70">
                         <i data-lucide="gem" class="h-4 w-4"></i>
                     </span>
                     <div>
@@ -181,7 +181,7 @@
             {{-- المتغيرات الديناميكية --}}
             <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" aria-labelledby="line-{{ $li }}-variants-title">
                 <div class="mb-4 flex items-start gap-3 border-b border-slate-200/80 pb-4">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#14532D]/[0.07] text-[#14532D]">
                         <i data-lucide="sliders-horizontal" class="h-4 w-4"></i>
                     </span>
                     <div>
@@ -222,7 +222,7 @@
                         </tbody>
                     </table>
                 </div>
-                <button type="button" class="add-variant-btn mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-3 py-2.5 text-xs font-bold text-slate-600 transition hover:border-[#A8B0BB] hover:bg-[#A8B0BB]/[0.035] hover:text-[#7F1D2D]">
+                <button type="button" class="add-variant-btn mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-3 py-2.5 text-xs font-bold text-slate-600 transition hover:border-[#A8B0BB] hover:bg-[#A8B0BB]/[0.035] hover:text-[#14532D]">
                     <i data-lucide="plus" class="h-3.5 w-3.5"></i> إضافة متغير جديد
                 </button>
                 <template class="variant-row-template">
@@ -243,7 +243,7 @@
             {{-- صور المنتج --}}
             <section class="@container rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" aria-labelledby="line-{{ $li }}-images-title">
                 <div class="mb-4 flex items-start gap-3 border-b border-slate-200/80 pb-4">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="images" class="h-4 w-4"></i></span>
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#14532D]/[0.07] text-[#14532D]"><i data-lucide="images" class="h-4 w-4"></i></span>
                     <div>
                         <h3 id="line-{{ $li }}-images-title" class="text-sm font-extrabold text-slate-800">صور المنتج</h3>
                         <p class="mt-0.5 text-[11px] leading-5 text-slate-500">أضف صورًا واضحة للقطعة؛ يمكنك تحديد أكثر من صورة دفعة واحدة.</p>
@@ -282,7 +282,7 @@
                     </div>
                     {{-- منطقة الرفع بعرض القسم كامل لتبقى الأيقونة والنص في منتصفه --}}
                     <label class="line-images-drop group flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/70 px-4 py-5 text-center transition hover:border-[#A8B0BB] hover:bg-[#A8B0BB]/[0.035]">
-                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-slate-400 shadow-sm transition group-hover:text-[#7F1D2D]"><i data-lucide="image-plus" class="h-4 w-4"></i></span>
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-slate-400 shadow-sm transition group-hover:text-[#14532D]"><i data-lucide="image-plus" class="h-4 w-4"></i></span>
                         <span class="block text-xs font-bold text-slate-600">اسحب صور المنتج هنا أو اضغط للاختيار</span>
                         <span class="block text-[10px] text-slate-400">يمكنك اختيار عدة صور في المرة الواحدة</span>
                         <input type="file" name="lines[{{ $li }}][images][]" multiple accept="image/*" class="hidden line-images-input">
@@ -293,7 +293,7 @@
             {{-- التكلفة والتسعير --}}
             <section class="@container rounded-2xl border border-[#A8B0BB]/30 bg-gradient-to-bl from-[#A8B0BB]/[0.07] to-white p-4 sm:p-5" aria-labelledby="line-{{ $li }}-pricing-title">
                 <div class="mb-4 flex items-start gap-3 border-b border-[#A8B0BB]/20 pb-4">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#14532D] text-[#A8B0BB] shadow-sm">
                         <i data-lucide="wallet-cards" class="h-4 w-4"></i>
                     </span>
                     <div>
@@ -333,7 +333,7 @@
                     <div class="rounded-xl border border-[#A8B0BB]/30 bg-white p-3 shadow-sm">
                         <div class="mb-2 flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
-                                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#A8B0BB]/10 text-[#7F1D2D]"><i data-lucide="coins" class="h-3.5 w-3.5"></i></span>
+                                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#A8B0BB]/10 text-[#14532D]"><i data-lucide="coins" class="h-3.5 w-3.5"></i></span>
                                 <label class="block text-xs font-bold text-slate-700">سعر البيع</label>
                             </div>
                             <span class="rounded-md bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-400">اختياري</span>
@@ -349,10 +349,10 @@
                             </div>
                         @endunless
                     </div>
-                    <div class="rounded-xl border border-[#7F1D2D]/15 bg-white p-3 shadow-sm">
+                    <div class="rounded-xl border border-[#14532D]/15 bg-white p-3 shadow-sm">
                         <div class="mb-2 flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
-                                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="credit-card" class="h-3.5 w-3.5"></i></span>
+                                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#14532D]/[0.07] text-[#14532D]"><i data-lucide="credit-card" class="h-3.5 w-3.5"></i></span>
                                 <label class="block text-xs font-bold text-slate-700">سعر الكرت</label>
                             </div>
                             <span class="rounded-md bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-400">اختياري</span>
@@ -362,7 +362,7 @@
                             <i data-lucide="triangle-alert" class="inline h-3 w-3 align-[-1px]"></i> أقل من التكلفة الإجمالية
                         </p>
                         @unless ($lockedReason)
-                            <div class="mt-3 border-t border-[#7F1D2D]/10 pt-3">
+                            <div class="mt-3 border-t border-[#14532D]/10 pt-3">
                                 <span class="mb-2 block text-[10px] font-bold text-slate-400">حاسبة سريعة</span>
                                 @include('purchases._price-mini-calc', ['target' => 'card_price'])
                             </div>
@@ -375,7 +375,7 @@
             <div class="mt-4 rounded-xl border border-[#A8B0BB]/35 bg-white/80 p-4">
                 <div class="mb-3 flex items-start justify-between gap-3">
                     <div class="flex items-start gap-2">
-                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D] text-[#A8B0BB]"><i data-lucide="percent" class="h-3.5 w-3.5"></i></span>
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#14532D] text-[#A8B0BB]"><i data-lucide="percent" class="h-3.5 w-3.5"></i></span>
                         <div>
                             <p class="text-xs font-extrabold text-slate-700">تقسيم الربح</p>
                             <p class="mt-0.5 text-[11px] leading-5 text-slate-500">اختياري — تُحسب النسبة من الربح الفعلي بعد البيع (صافي سعر البيع قبل الضريبة ناقص تكلفة القطعة)، وتُضاف لسند صرف مالك القطعة.</p>
@@ -386,7 +386,7 @@
                              الحالية بدل صفر ثابت — وإلا صفّر validated() النسبة فرُفض التعديل برسالة مضللة. --}}
                         <input type="hidden" name="lines[{{ $li }}][profit_share_enabled]" value="{{ $profitShareLocked && $profitShareEnabled ? 1 : 0 }}">
                         <input type="checkbox" name="lines[{{ $li }}][profit_share_enabled]" value="1" class="profit-share-toggle peer sr-only" @checked($profitShareEnabled) @disabled($profitShareLocked)>
-                        <span class="relative h-5 w-9 rounded-full bg-slate-300 transition peer-checked:bg-[#7F1D2D] after:absolute after:start-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition-all peer-checked:after:translate-x-4 rtl:peer-checked:after:-translate-x-4"></span>
+                        <span class="relative h-5 w-9 rounded-full bg-slate-300 transition peer-checked:bg-[#14532D] after:absolute after:start-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition-all peer-checked:after:translate-x-4 rtl:peer-checked:after:-translate-x-4"></span>
                         <span class="profit-share-status text-[11px] font-bold {{ $profitShareEnabled ? 'text-[#16856B]' : 'text-slate-500' }}">{{ $profitShareEnabled ? 'مفعّل' : 'غير مفعّل' }}</span>
                     </label>
                 </div>
@@ -433,7 +433,7 @@
                     <div>
                         <div class="mb-1.5 flex items-center justify-between gap-2">
                             <span class="block text-xs font-semibold text-slate-600">تصنيف الذهب <span class="text-red-500">*</span></span>
-                            <button type="button" class="open-weight-category-quick-add inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#7F1D2D]/[0.08] text-[#7F1D2D] transition hover:bg-[#7F1D2D] hover:text-white" title="إضافة تصنيف ذهب بالوزن جديد">
+                            <button type="button" class="open-weight-category-quick-add inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#14532D]/[0.08] text-[#14532D] transition hover:bg-[#14532D] hover:text-white" title="إضافة تصنيف ذهب بالوزن جديد">
                                 <i data-lucide="plus" class="h-3.5 w-3.5"></i>
                             </button>
                         </div>

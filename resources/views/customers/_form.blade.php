@@ -123,7 +123,7 @@
         </a>
     @endif
     <button type="submit"
-        class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(127,29,45,.24)] focus:outline-none focus:ring-4 focus:ring-[#A8B0BB]/20">
+        class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#14532D] to-[#0B3D21] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(20,83,45,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(20,83,45,.24)] focus:outline-none focus:ring-4 focus:ring-[#A8B0BB]/20">
         <i data-lucide="check" class="h-4 w-4"></i>
         {{ $isModal ? "حفظ {$partyName}" : 'حفظ التعديلات' }}
     </button>

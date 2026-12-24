@@ -9,13 +9,13 @@
         @page { size: A4; margin: 12mm; }
         * { box-sizing: border-box; }
         body { font-family: 'Cairo', sans-serif; color: #1F2937; font-size: 12px; margin: 0; padding: 16px; }
-        h1 { font-size: 20px; margin: 0 0 2px; color: #7F1D2D; }
+        h1 { font-size: 20px; margin: 0 0 2px; color: #14532D; }
         .sub { color: #6B7280; margin-bottom: 14px; }
         .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
         .card { border: 1px solid #D1D5DB; border-radius: 8px; padding: 8px 10px; }
         .card small { display: block; color: #6B7280; font-size: 10.5px; }
         .card b { font-size: 15px; }
-        h2 { font-size: 13px; margin: 14px 0 4px; border-bottom: 2px solid #7F1D2D; padding-bottom: 3px; }
+        h2 { font-size: 13px; margin: 14px 0 4px; border-bottom: 2px solid #14532D; padding-bottom: 3px; }
         table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
         th, td { border: 1px solid #D1D5DB; padding: 4px 7px; text-align: right; }
         th { background: #F3F4F6; font-size: 11px; }

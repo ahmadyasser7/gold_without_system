@@ -13,9 +13,9 @@
             <input type="hidden" name="return_to_exhibition_id" value="{{ $returnToExhibitionId }}">
         @endisset
 
-        <div class="flex shrink-0 items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4 sm:px-6">
+        <div class="flex shrink-0 items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#14532D]/[0.055] to-white px-5 py-4 sm:px-6">
             <div class="flex items-center gap-3">
-                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#14532D] text-[#A8B0BB] shadow-sm">
                     <i data-lucide="arrow-up-from-line" class="h-5 w-5"></i>
                 </span>
                 <div>
@@ -76,7 +76,7 @@
                             <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700"><i data-lucide="gem" class="h-4 w-4"></i></span>
                             <span id="pv-due-badge" class="text-sm font-bold text-amber-900"></span>
                         </span>
-                        <span class="shrink-0 rounded-lg bg-[#7F1D2D] px-3 py-1.5 text-xs font-extrabold text-white">اختيار القطع للسداد</span>
+                        <span class="shrink-0 rounded-lg bg-[#14532D] px-3 py-1.5 text-xs font-extrabold text-white">اختيار القطع للسداد</span>
                     </button>
                     <div id="pv-due-selected" class="mt-2 hidden space-y-1.5" data-testid="pv-due-selected"></div>
                     <p id="pv-due-warn" class="mt-2 hidden rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold leading-6 text-amber-800" data-testid="pv-due-warn"></p>
@@ -157,7 +157,7 @@
                 إلغاء
             </button>
             <button type="submit"
-                class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(127,29,45,.24)] focus:outline-none focus:ring-4 focus:ring-[#A8B0BB]/20">
+                class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#14532D] to-[#0B3D21] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(20,83,45,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(20,83,45,.24)] focus:outline-none focus:ring-4 focus:ring-[#A8B0BB]/20">
                 <i data-lucide="check" class="h-4 w-4"></i>
                 حفظ كمسودة
             </button>
@@ -222,7 +222,7 @@
 <dialog id="pvDueModal"
     class="customer-dialog m-auto w-[calc(100%-2rem)] max-w-3xl overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl" data-testid="pv-due-modal">
     <div class="flex max-h-[calc(100vh-2rem)] flex-col">
-        <div class="flex shrink-0 items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4">
+        <div class="flex shrink-0 items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#14532D]/[0.055] to-white px-5 py-4">
             <div>
                 <h2 class="text-base font-extrabold text-slate-800">القطع المستحقة الدفع</h2>
                 <p id="pv-due-modal-party" class="mt-0.5 text-xs text-slate-500"></p>
@@ -235,18 +235,18 @@
 
         <div class="min-h-0 flex-1 overflow-y-auto px-4 py-3 sm:px-5">
             <label class="mb-2 flex items-center gap-2 text-xs font-bold text-slate-600">
-                <input type="checkbox" id="pv-due-all" class="h-4 w-4 rounded border-slate-300 accent-[#7F1D2D]">
+                <input type="checkbox" id="pv-due-all" class="h-4 w-4 rounded border-slate-300 accent-[#14532D]">
                 تحديد الكل بالمتبقي كاملًا
             </label>
             <div id="pv-due-list" class="space-y-2" data-testid="pv-due-list"></div>
         </div>
 
         <div class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-white px-4 py-3 sm:px-5">
-            <p class="text-sm font-bold text-slate-700">المجموع المختار: <span id="pv-due-modal-sum" class="tabular-nums text-[#7F1D2D]">0.00</span> ر.س</p>
+            <p class="text-sm font-bold text-slate-700">المجموع المختار: <span id="pv-due-modal-sum" class="tabular-nums text-[#14532D]">0.00</span> ر.س</p>
             <div class="flex items-center gap-2">
                 <button type="button" data-pv-due-close class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">إلغاء</button>
                 <button type="button" id="pv-due-apply" data-testid="pv-due-apply"
-                    class="inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#681825]">
+                    class="inline-flex items-center gap-2 rounded-xl bg-[#14532D] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#0F4427]">
                     <i data-lucide="check" class="h-4 w-4"></i> إضافة للسند
                 </button>
             </div>
@@ -417,7 +417,7 @@
                 var cur = selected.find(function (s) { return String(s.item_id) === String(i.item_id); });
                 var row = el('div', 'flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5');
                 row.dataset.testid = 'pv-due-row';
-                var cb = el('input', 'h-4 w-4 shrink-0 rounded border-slate-300 accent-[#7F1D2D]');
+                var cb = el('input', 'h-4 w-4 shrink-0 rounded border-slate-300 accent-[#14532D]');
                 cb.type = 'checkbox'; cb.checked = !!cur; cb.dataset.itemId = i.item_id;
                 var info = el('div', 'min-w-0 flex-1 basis-48');
                 info.appendChild(el('p', 'truncate text-sm font-bold text-slate-800', i.code + (i.name ? ' — ' + i.name : '')));

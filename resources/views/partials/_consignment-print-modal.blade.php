@@ -3,9 +3,9 @@
     المُعطيات المتوقعة: $filters, $customers
 --}}
 <dialog id="consignmentPrintModal" class="customer-dialog m-auto w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl">
-    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4">
+    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#14532D]/[0.055] to-white px-5 py-4">
         <div class="flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#14532D] text-[#A8B0BB] shadow-sm">
                 <i data-lucide="printer" class="h-5 w-5"></i>
             </span>
             <div>
@@ -34,7 +34,7 @@
                 <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 px-3.5 py-2.5 transition has-[:checked]:border-[#A8B0BB] has-[:checked]:bg-[#A8B0BB]/[0.06]">
                     <input type="radio" name="mode" value="{{ $option['value'] }}" data-print-mode-radio
                         {{ $option['value'] === 'items' ? 'checked' : '' }}
-                        class="mt-0.5 h-4 w-4 shrink-0 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+                        class="mt-0.5 h-4 w-4 shrink-0 text-[#14532D] focus:ring-[#A8B0BB]">
                     <span class="flex items-start gap-2.5">
                         <i data-lucide="{{ $option['icon'] }}" class="mt-0.5 h-4 w-4 shrink-0 text-slate-400"></i>
                         <span>
@@ -60,12 +60,12 @@
 
         <div class="flex gap-2">
             <button type="submit" formaction="{{ route('reports.consignment.print') }}" formtarget="_blank"
-                class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(127,29,45,.23)] transition hover:-translate-y-0.5">
+                class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#14532D] to-[#0B3D21] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(20,83,45,.23)] transition hover:-translate-y-0.5">
                 <i data-lucide="printer" class="h-4 w-4"></i>
                 طباعة
             </button>
             <button type="submit" formaction="{{ route('reports.consignment.export') }}"
-                class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#A8B0BB] px-5 py-2.5 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
+                class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#A8B0BB] px-5 py-2.5 text-sm font-extrabold text-[#0B3D21] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
                 <i data-lucide="file-spreadsheet" class="h-4 w-4"></i>
                 تصدير Excel
             </button>

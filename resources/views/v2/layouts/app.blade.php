@@ -12,6 +12,11 @@
     $v2Notes = $v2Notes ?? collect();
     $v2Palette = $v2Palette ?? [];
     $alertTotal = (int) $v2Alerts->sum('count');
+    // نوافذ V2 (مثل غيارك): المضيف (v2.windows) يحمل الشريط ويعرض كل صفحة بـ iframe؛ الصفحة داخل iframe بلا شريط (المتصفح يرسل Sec-Fetch-Dest: iframe فنوفّر رسم الشريط وبياناته من الخادم)
+    $useWindows = (bool) config('ui.v2_windows');
+    $isHost = $__env->hasSection('v2_host');
+    $framed = $useWindows && ! $isHost && request()->header('Sec-Fetch-Dest') === 'iframe';
+    $toHost = $useWindows && ! $isHost && request()->isMethod('GET') && ! request()->ajax() && ! $__env->hasSection('v2_no_host');
 @endphp
 {{-- غلاف واجهة V2 (لوحة التحكم الجديدة): يُحمَّل تلقائيًا بدل layouts.app لمستخدمي V2 عبر App\Support\V2ViewFinder.
      يحافظ على كل ما تعتمد عليه الصفحات القديمة: @yield('content'/'title')، @stack('onboarding-steps') داخل <x-onboarding-tour>،
@@ -23,12 +28,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'لوحة التحكم') — {{ config('app.name') }}</title>
-    <script>try{var z=parseInt(localStorage.getItem('v2.zoom'),10);if(z>=70&&z<=150&&z!==100)document.documentElement.style.zoom=z/100;var cb=parseInt(localStorage.getItem('v2.boost'),10);if(cb===1||cb===2)document.documentElement.dataset.colorBoost=cb}catch(e){}</script>
+    @if ($toHost)
+    {{-- صفحة فُتحت وحدها (رابط مباشر/تبويب متصفح جديد): تُسلَّم للمضيف ليعرضها بنافذة؛ داخل iframe تبقى كما هي. ?nohost=1 يعطّل ذلك لهذه الجلسة (للاختبار الآلي). --}}
+    <script>try{if(/[?&]nohost=1/.test(location.search))sessionStorage.setItem('v2.nohost','1');if(window.top===window){if(!sessionStorage.getItem('v2.nohost')){document.documentElement.style.display='none';location.replace('{{ route('windows', [], false) }}?open='+encodeURIComponent(location.pathname+location.search))}}else{document.documentElement.classList.add('v2-framed')}}catch(e){}</script>
+    @elseif ($framed)
+    <script>document.documentElement.classList.add('v2-framed')</script>
+    @endif
+    <script>try{var z=parseInt(localStorage.getItem('v2.zoom'),10);var cb=parseInt(localStorage.getItem('v2.boost'),10);if(cb===1||cb===2)document.documentElement.dataset.colorBoost=cb;@if ($isHost)window.__v2Zoom=z;@else if(z>=70&&z<=150&&z!==100)document.documentElement.style.zoom=z/100;@endif}catch(e){}</script>
     @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/css/v2/base.css', 'resources/css/v2/ghyarak-host.css', 'resources/css/v2/shell.css', 'resources/js/v2/shell.js'])
     @stack('head')
 </head>
-<body class="v2b min-h-screen font-sans text-[#1F2937] antialiased print:bg-white"
-    data-v2-ws="{{ session('current_workspace_id') }}" data-v2-home="{{ route('dashboard') }}">
+<body class="v2b @if ($isHost) v2-host @endif min-h-screen font-sans text-[#1F2937] antialiased print:bg-white"
+    data-v2-ws="{{ session('current_workspace_id') }}" data-v2-home="{{ route('dashboard') }}"@if ($isHost) data-v2-host="1"@endif>
 
     {{-- شريط تقدّم التنقّل بين الصفحات — منطقه في resources/js/app.js (bindPageProgress) --}}
     <div id="page-progress" class="fixed inset-x-0 top-0 z-[1000] h-[3px] origin-right scale-x-0 bg-gradient-to-l from-[#A8B0BB] to-[#E8EBEF] opacity-0 print:hidden"></div>
@@ -37,6 +48,7 @@
     <x-onboarding-tour />
 
     <div class="v2-top print:hidden">
+        @unless ($framed)
         {{-- المضيف: نفس markup مضيف غيارك (cmp-top/cmp-win) — CSS من resources/css/v2/ghyarak-host.css بنطاق .gk-root.
              div.pv2 الداخلي مطلوب لأن القواعد المُصرَّفة تأتي بنمطين (.gk-root.pv2 x و .gk-root .pv2 x). zoom المضيف = 1 --}}
         <div class="gk-root cmp-host-doc pv2 cmp-d cmp-win" id="v2Host" data-text-scale="100"><div class="pv2">
@@ -167,6 +179,7 @@
          </div>
         </div>
         </div>
+        @endunless
 
         @unless ($__env->hasSection('v2_bare'))
         <div class="v2">

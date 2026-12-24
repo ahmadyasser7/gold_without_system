@@ -5,25 +5,50 @@
    - Ctrl+Enter يضغط/يفتح العنصر المركَّز
    - hook: opts.enter(e, el) يرجع true إذا عالج الحدث بنفسه (مثل إضافة سطر عند آخر حقل) */
 (function () {
-  var FIELDS = '[data-sel-btn]:not([disabled]),input:not([type="hidden"]):not([type="button"]):not([type="submit"]):not([disabled]):not([readonly]), select:not([disabled]):not([data-sel-native]), textarea:not([disabled]):not([readonly]), [data-nav-stop]:not([disabled])';
+  var FIELDS = '[data-sel-btn]:not([disabled]),input:not([type="hidden"]):not([type="button"]):not([type="submit"]):not([disabled]):not([readonly]), select:not([disabled]):not([data-sel-native]), textarea:not([disabled]):not([readonly]), [data-nav-stop]:not([disabled]), button[aria-pressed]:not([disabled])';
   var TEXT = ['text', 'search', 'tel', 'url', 'email', 'number', 'password'];
   var DIRS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
   var visible = function (n) { return n.getClientRects().length > 0 && getComputedStyle(n).visibility !== 'hidden'; };
   var focusField = function (t) { if (!t) return; t.focus(); if (t instanceof HTMLInputElement && TEXT.indexOf(t.type) > -1) { try { t.select(); } catch (_) {} } };
   var box = function (n) { var r = n.getBoundingClientRect(); return { n: n, l: r.left, r: r.right, t: r.top, b: r.bottom, x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 }; };
 
+  var active = null;
+
+  /* بداية الصفحة (لا عنصر مركَّز): Enter يذهب لأول حقل أو زر في الصفحة (Shift+Enter لآخر نقطة) — يعمل بصفحات GkNav.init وبباقي الصفحات */
+  function focusFirst(shift) {
+    if (document.querySelector('dialog[open], [role=dialog]:not([hidden])')) return false;
+    var list;
+    if (active) {
+      if (active.modal()) return false;
+      var fs = active.fields(), all = active.stops();
+      list = shift ? all : (fs.length ? fs : all);
+    } else {
+      var root = document.querySelector('#page, .cmp-sub, main, form') || document.body;
+      var ok = function (n) { return n.tabIndex >= 0 && visible(n) && !n.closest('[role=dialog], [data-nav-skip], details:not([open])'); };
+      var fl = [].slice.call(root.querySelectorAll(FIELDS)).filter(ok);
+      var bl = [].slice.call(document.querySelectorAll('button:not([disabled]), a[href]')).filter(function (n) { return ok(n) && !n.closest('nav, header, .cmp-top'); });
+      list = shift ? fl.concat(bl) : (fl.length ? fl : bl);
+    }
+    if (!list || !list.length) return false;
+    focusField(shift ? list[list.length - 1] : list[0]);
+    return true;
+  }
+
   function init(opts) {
     var root = typeof opts.root === 'string' ? document.querySelector(opts.root) : opts.root;
     if (!root) return;
     var modal = opts.modal || function () { return false; };
-    var head = function () { return opts.stops ? [].slice.call(document.querySelectorAll(opts.stops)).filter(function (n) { return visible(n) && n.tabIndex >= 0; }) : []; };
+    // أزرار شريط الصفحة (حفظ/إلغاء/طباعة…) جزء من التنقّل افتراضيًا مع الحقول، ما لم تحدّد الصفحة stops خاصة.
+    var stopsSel = opts.stops || '#cmp-bar-tools a, #cmp-bar-tools button';
+    var head = function () { return stopsSel ? [].slice.call(document.querySelectorAll(stopsSel)).filter(function (n) { return visible(n) && n.tabIndex >= 0 && !n.disabled && n.getAttribute('aria-disabled') !== 'true'; }) : []; };
     var fields = function () {
       return [].slice.call(root.querySelectorAll(FIELDS)).filter(function (n) {
         return n.tabIndex >= 0 && visible(n) && !n.closest('[role=dialog], [data-nav-skip]') && !n.closest('details:not([open])');
       });
     };
     var stops = function () { return head().concat(fields()); };
-    var inRoot = function (el) { return root.contains(el) || (opts.stops && el.matches(opts.stops)); };
+    active = { fields: fields, stops: stops, modal: modal };
+    var inRoot = function (el) { return root.contains(el) || (stopsSel && el.matches(stopsSel)); };
 
     function nextStop(el, step) {
       var list = stops(), at = list.indexOf(el);
@@ -91,5 +116,10 @@
       focusField(fieldAt(el, dir));
     }, true);
   }
-  window.GkNav = { init: init, focusField: focusField };
+  window.addEventListener('keydown', function (e) {
+    if (active || e.key !== 'Enter' || e.isComposing || e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented) return;
+    if (e.target !== document.body && e.target !== document.documentElement) return;
+    if (focusFirst(e.shiftKey)) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  window.GkNav = { init: init, focusField: focusField, focusFirst: focusFirst };
 })();

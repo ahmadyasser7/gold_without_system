@@ -43,7 +43,7 @@
             justify-content: space-between;
             gap: 14px;
             padding: 16px 24px;
-            background: linear-gradient(to left, #7F1D2D, #082F1A);
+            background: linear-gradient(to left, #14532D, #082F1A);
             color: #fff;
             box-shadow: 0 4px 16px rgba(67,9,16,.18);
         }

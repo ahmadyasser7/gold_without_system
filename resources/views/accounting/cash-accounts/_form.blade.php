@@ -83,7 +83,7 @@
 
 <div class="mt-6 flex items-center gap-3">
     <button type="submit" class="rounded-lg px-4 py-2 text-sm font-semibold text-[#A8B0BB] hover:opacity-90"
-        style="background: linear-gradient(135deg, #7F1D2D, #5B1520);">
+        style="background: linear-gradient(135deg, #14532D, #0B3D21);">
         حفظ
     </button>
     <a href="{{ route('accounting.cash-accounts.index') }}" class="text-sm text-slate-500 hover:text-slate-700">إلغاء</a>

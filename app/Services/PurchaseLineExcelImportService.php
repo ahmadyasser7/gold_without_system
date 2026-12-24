@@ -223,7 +223,7 @@ class PurchaseLineExcelImportService
 
         $headerStyle = $sheet->getStyle([1, 1, count($headers), 1]);
         $headerStyle->getFont()->setBold(true)->getColor()->setARGB('FFFFFFFF');
-        $headerStyle->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setARGB('FF7F1D2D');
+        $headerStyle->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setARGB('FF14532D');
         $headerStyle->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER)->setVertical(Alignment::VERTICAL_CENTER);
         $sheet->getRowDimension(1)->setRowHeight(24);
         $sheet->freezePane('A2');
@@ -325,7 +325,7 @@ class PurchaseLineExcelImportService
         $sheet->setCellValue([3, 1], 'الشرح');
         $headerStyle = $sheet->getStyle([1, 1, 3, 1]);
         $headerStyle->getFont()->setBold(true)->getColor()->setARGB('FFFFFFFF');
-        $headerStyle->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setARGB('FF7F1D2D');
+        $headerStyle->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setARGB('FF14532D');
 
         $row = 2;
         foreach ($fixedHeaders as $header) {

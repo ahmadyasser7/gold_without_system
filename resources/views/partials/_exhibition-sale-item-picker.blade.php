@@ -83,7 +83,7 @@
             if (index >= buttons.length) index = 0;
             highlightedIndex = index;
             buttons.forEach(function (btn, i) {
-                btn.classList.toggle('bg-[#7F1D2D]/[0.055]', i === highlightedIndex);
+                btn.classList.toggle('bg-[#14532D]/[0.055]', i === highlightedIndex);
             });
             buttons[highlightedIndex].scrollIntoView({ block: 'nearest' });
         }
@@ -106,7 +106,7 @@
                 if (addedItems[item.id]) return;
                 var opt = document.createElement('button');
                 opt.type = 'button';
-                opt.className = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-right transition hover:bg-[#7F1D2D]/[0.055]';
+                opt.className = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-right transition hover:bg-[#14532D]/[0.055]';
                 var thumb = item.image
                     ? '<img src="' + item.image + '" class="h-10 w-10 shrink-0 rounded-lg border border-slate-200 object-cover">'
                     : '<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-300"><i data-lucide="gem" class="h-4 w-4"></i></span>';
@@ -162,7 +162,7 @@
                 '<td class="px-3 py-3">' +
                     '<input type="number" step="0.01" name="lines[][unit_price]" value="' + (parseFloat(item.sell_price) || 0).toFixed(2) + '" data-unit-price class="w-28 rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-bold text-slate-700 outline-none transition focus:border-[#A8B0BB]">' +
                 '</td>' +
-                '<td class="px-3 py-3 text-xs font-extrabold text-[#7F1D2D]" data-line-total>' + formatNumber(item.sell_price) + '</td>';
+                '<td class="px-3 py-3 text-xs font-extrabold text-[#14532D]" data-line-total>' + formatNumber(item.sell_price) + '</td>';
 
             itemsBox.appendChild(tr);
 

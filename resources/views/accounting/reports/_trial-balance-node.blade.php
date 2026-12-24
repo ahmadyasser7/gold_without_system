@@ -39,10 +39,10 @@
             <span class="w-28 text-left {{ $account->is_group ? 'font-extrabold text-slate-800' : 'text-slate-700' }}">{{ $balance['debit'] > 0 ? number_format($balance['debit'], 2) : '—' }}</span>
             <span class="w-28 text-left {{ $account->is_group ? 'font-extrabold text-slate-800' : 'text-slate-700' }}">{{ $balance['credit'] > 0 ? number_format($balance['credit'], 2) : '—' }}</span>
             @if ($splitClosing)
-                <span class="w-28 text-left font-extrabold {{ $account->is_group ? 'text-[#7F1D2D]' : 'text-slate-800' }}">{{ $net > 0 ? number_format($net, 2) : '—' }}</span>
-                <span class="w-28 text-left font-extrabold {{ $account->is_group ? 'text-[#7F1D2D]' : 'text-slate-800' }}">{{ $net < 0 ? number_format(-$net, 2) : '—' }}</span>
+                <span class="w-28 text-left font-extrabold {{ $account->is_group ? 'text-[#14532D]' : 'text-slate-800' }}">{{ $net > 0 ? number_format($net, 2) : '—' }}</span>
+                <span class="w-28 text-left font-extrabold {{ $account->is_group ? 'text-[#14532D]' : 'text-slate-800' }}">{{ $net < 0 ? number_format(-$net, 2) : '—' }}</span>
             @else
-                <span class="w-32 text-left font-extrabold {{ $account->is_group ? 'text-[#7F1D2D]' : 'text-slate-800' }}">{{ number_format($balance['closing_balance'], 2) }}</span>
+                <span class="w-32 text-left font-extrabold {{ $account->is_group ? 'text-[#14532D]' : 'text-slate-800' }}">{{ number_format($balance['closing_balance'], 2) }}</span>
             @endif
         </div>
     </div>

@@ -34,7 +34,7 @@
             @endif
         </div>
         <div class="flex shrink-0 items-center gap-1">
-            <button type="button" class="edit-account-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]"
+            <button type="button" class="edit-account-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-[#A8B0BB]/10 hover:text-[#14532D]"
                 title="تعديل الحساب"
                 data-id="{{ $account->id }}" data-name="{{ $account->name_ar }}"
                 data-active="{{ $account->is_active ? '1' : '0' }}" data-manual="{{ $account->allow_manual_entries ? '1' : '0' }}"

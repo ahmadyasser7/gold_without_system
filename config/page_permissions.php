@@ -6,6 +6,8 @@ return [
 
     'always_allowed_routes' => [
         'dashboard',
+        // مضيف النوافذ (V2): هيكل فارغ بلا بيانات، وكل نافذة بداخله تُفحص صلاحيتها بنفسها عند تحميلها
+        'windows',
         'logout',
         'releases',
         'subscription.index',

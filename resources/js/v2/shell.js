@@ -238,6 +238,15 @@
         var fw = t.frame && t.frame.contentWindow;
         try { if (fw && !t.loading) fw.focus(); } catch (e) { /* no-op */ }
     }
+    /* Enter في المضيف دون عنصر مركَّز (الإطار لم يأخذ التركيز بعد): أعطِ التركيز للنافذة المعروضة ووجّهه لأول حقل/زر فيها */
+    window.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' || e.isComposing || e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented) return;
+        if (e.target !== document.body && e.target !== document.documentElement) return;
+        if (document.querySelector('dialog[open], [role=dialog]:not([hidden])')) return;
+        var t = current(), fw = t && t.frame && !t.frame.hidden && !t.loading && t.frame.contentWindow;
+        if (!fw) return;
+        try { fw.focus(); if (fw.GkNav && fw.GkNav.focusFirst && fw.GkNav.focusFirst(e.shiftKey)) { e.preventDefault(); e.stopPropagation(); } } catch (err) { /* صفحة من أصل آخر */ }
+    }, true);
     /* تنقّل داخل النافذة المعروضة (رابط بالشريط/لوحة البحث/Alt+…): الإطار نفسه يتغيّر، والنوافذ الأخرى لا تتأثر */
     function goActive(url) {
         var t = current();

@@ -6,7 +6,7 @@
 <div class="space-y-6">
     <div>
         <div class="mb-3 flex items-center gap-2">
-            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#14532D]/[0.07] text-[#14532D]">
                 <i data-lucide="gem" class="h-3.5 w-3.5"></i>
             </span>
             <h3 class="text-sm font-bold text-slate-800">البيانات الأساسية</h3>
@@ -77,7 +77,7 @@
 
     <div>
         <div class="mb-3 flex items-center gap-2">
-            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#14532D]/[0.07] text-[#14532D]">
                 <i data-lucide="wallet" class="h-3.5 w-3.5"></i>
             </span>
             <h3 class="text-sm font-bold text-slate-800">التكلفة والتسعير</h3>
@@ -107,7 +107,7 @@
             @endif
             <div class="rounded-2xl border border-[#A8B0BB]/30 bg-gradient-to-bl from-[#A8B0BB]/[0.07] to-white p-4">
                 <div class="mb-2 flex items-center gap-2">
-                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="coins" class="h-3.5 w-3.5"></i></span>
+                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#14532D]/[0.07] text-[#14532D]"><i data-lucide="coins" class="h-3.5 w-3.5"></i></span>
                     <label class="block text-xs font-bold text-slate-700">سعر البيع</label>
                 </div>
                 <input type="number" step="0.01" lang="en" dir="ltr" inputmode="decimal" name="sell_price" value="{{ old('sell_price', $item->sell_price ?? '') }}" required class="{{ $field }} item-sell-price text-left tabular-nums" data-price-target="sell_price" placeholder="0.00">
@@ -116,16 +116,16 @@
                     @include('purchases._price-mini-calc', ['target' => 'sell_price'])
                 </div>
             </div>
-            <div class="rounded-2xl border border-[#7F1D2D]/15 bg-gradient-to-bl from-[#7F1D2D]/[0.045] to-white p-4">
+            <div class="rounded-2xl border border-[#14532D]/15 bg-gradient-to-bl from-[#14532D]/[0.045] to-white p-4">
                 <div class="mb-2 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
-                        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="credit-card" class="h-3.5 w-3.5"></i></span>
+                        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#14532D]/[0.07] text-[#14532D]"><i data-lucide="credit-card" class="h-3.5 w-3.5"></i></span>
                         <label class="block text-xs font-bold text-slate-700">سعر الكرت</label>
                     </div>
                     <span class="rounded-md bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-400">اختياري</span>
                 </div>
                 <input type="number" step="0.01" lang="en" dir="ltr" inputmode="decimal" name="card_price" value="{{ old('card_price', $item->card_price ?? '') }}" class="{{ $field }} item-card-price text-left tabular-nums" data-price-target="card_price" placeholder="0.00">
-                <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#7F1D2D]/10 pt-3">
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#14532D]/10 pt-3">
                     <span class="text-[11px] font-bold text-slate-500">حاسبة سريعة</span>
                     @include('purchases._price-mini-calc', ['target' => 'card_price'])
                 </div>
@@ -134,15 +134,15 @@
         @if (isset($item))
             <p class="mt-3 rounded-xl bg-slate-50 px-4 py-3 text-xs text-slate-500">
                 التكلفة الكلية (محسوبة): <span class="font-bold text-slate-700">{{ number_format($item->total_cost, 2) }}</span> —
-                الربح الإجمالي: <span class="font-bold text-[#7F1D2D]">{{ number_format($item->sell_price - $item->cost, 2) }}</span> —
-                الربح الفعلي: <span class="font-bold text-[#7F1D2D]">{{ number_format($item->sell_price - $item->total_cost, 2) }}</span>
+                الربح الإجمالي: <span class="font-bold text-[#14532D]">{{ number_format($item->sell_price - $item->cost, 2) }}</span> —
+                الربح الفعلي: <span class="font-bold text-[#14532D]">{{ number_format($item->sell_price - $item->total_cost, 2) }}</span>
             </p>
         @endif
     </div>
 
     <div>
         <div class="mb-3 flex items-center gap-2">
-            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#14532D]/[0.07] text-[#14532D]">
                 <i data-lucide="diamond" class="h-3.5 w-3.5"></i>
             </span>
             <h3 class="text-sm font-bold text-slate-800">المتغيرات الديناميكية</h3>
@@ -175,7 +175,7 @@
                 </tbody>
             </table>
         </div>
-        <button type="button" id="add-variant" class="mt-2.5 rounded-lg border border-dashed border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-[#A8B0BB] hover:text-[#7F1D2D]">
+        <button type="button" id="add-variant" class="mt-2.5 rounded-lg border border-dashed border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-[#A8B0BB] hover:text-[#14532D]">
             + إضافة متغير
         </button>
 
@@ -196,7 +196,7 @@
 
     <div>
         <div class="mb-3 flex items-center gap-2">
-            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#14532D]/[0.07] text-[#14532D]">
                 <i data-lucide="image" class="h-3.5 w-3.5"></i>
             </span>
             <h3 class="text-sm font-bold text-slate-800">الصور</h3>
@@ -216,7 +216,7 @@
                     </button>
                     @if ($hasSeveralImages)
                         {{-- «invisible» لا «hidden» عمدًا: تبديل display بين hidden وflex يتعارض بين أصناف Tailwind --}}
-                        <span data-main-chip class="pointer-events-none absolute inset-x-1 bottom-1 rounded-md bg-[#7F1D2D] py-0.5 text-center text-[10px] font-bold leading-4 text-white {{ $img->id === $mainImageId ? '' : 'invisible' }}">
+                        <span data-main-chip class="pointer-events-none absolute inset-x-1 bottom-1 rounded-md bg-[#14532D] py-0.5 text-center text-[10px] font-bold leading-4 text-white {{ $img->id === $mainImageId ? '' : 'invisible' }}">
                             <i data-lucide="star" class="inline-block h-3 w-3 fill-current align-[-2px]"></i> رئيسية
                         </span>
                         <button type="button" data-set-main-image="{{ $img->id }}" title="تعيين كصورة رئيسية" aria-label="تعيين كصورة رئيسية"
@@ -232,18 +232,18 @@
                 </div>
             @endforeach
             <label title="إضافة صورة"
-                class="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/50 text-slate-400 transition hover:border-[#7F1D2D] hover:text-[#7F1D2D] focus-within:border-[#7F1D2D] focus-within:text-[#7F1D2D]">
+                class="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/50 text-slate-400 transition hover:border-[#14532D] hover:text-[#14532D] focus-within:border-[#14532D] focus-within:text-[#14532D]">
                 <i data-lucide="image-plus" class="h-5 w-5"></i>
                 <span class="text-[11px] font-semibold">إضافة صورة</span>
                 <input type="file" name="images[]" multiple accept="image/*" class="sr-only" data-item-image-input>
             </label>
         </div>
         <div class="mt-3 hidden flex-wrap gap-3" data-image-previews></div>
-        <p class="mt-2 hidden text-xs font-semibold text-[#7F1D2D]" data-image-hint>الصور الجديدة لا تُحفظ إلا بعد الضغط على «حفظ» أسفل الصفحة.</p>
+        <p class="mt-2 hidden text-xs font-semibold text-[#14532D]" data-image-hint>الصور الجديدة لا تُحفظ إلا بعد الضغط على «حفظ» أسفل الصفحة.</p>
         @if ($hasSeveralImages)
             <input type="hidden" name="main_image_id" value="{{ $mainImageId }}" data-main-image-input>
             <p class="mt-2 text-xs text-slate-500">الصورة المعلَّمة «رئيسية» هي التي تظهر في القوائم والمستندات، والبقية فرعية. للتغيير اضغط ★ على الصورة المطلوبة.</p>
-            <p class="mt-1 hidden text-xs font-semibold text-[#7F1D2D]" data-main-hint>الصورة الرئيسية الجديدة لا تُحفظ إلا بعد الضغط على «حفظ» أسفل الصفحة.</p>
+            <p class="mt-1 hidden text-xs font-semibold text-[#14532D]" data-main-hint>الصورة الرئيسية الجديدة لا تُحفظ إلا بعد الضغط على «حفظ» أسفل الصفحة.</p>
         @endif
         @if (isset($item) && $item->images->count())
             <dialog data-item-image-viewer class="w-full max-w-3xl rounded-2xl border-0 bg-transparent p-0 backdrop:bg-black/70">
@@ -341,7 +341,7 @@
                         var img = document.createElement('img');
                         img.src = url;
                         img.alt = '';
-                        img.className = 'h-full w-full rounded-xl border-2 border-dashed border-[#7F1D2D]/40 object-cover';
+                        img.className = 'h-full w-full rounded-xl border-2 border-dashed border-[#14532D]/40 object-cover';
                         var rm = document.createElement('button');
                         rm.type = 'button';
                         rm.title = 'إزالة من القائمة';
@@ -371,22 +371,22 @@
 
     <div>
         <div class="mb-3 flex items-center gap-2">
-            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#14532D]/[0.07] text-[#14532D]">
                 <i data-lucide="layout-grid" class="h-3.5 w-3.5"></i>
             </span>
             <h3 class="text-sm font-bold text-slate-800">إعدادات المتجر الإلكتروني</h3>
         </div>
         <div class="flex flex-wrap gap-6">
             <label class="flex items-center gap-2 text-sm font-semibold text-slate-600">
-                <input type="checkbox" name="show_in_store" value="1" class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]" {{ old('show_in_store', $item->show_in_store ?? false) ? 'checked' : '' }}>
+                <input type="checkbox" name="show_in_store" value="1" class="h-4 w-4 rounded border-slate-300 text-[#14532D] focus:ring-[#A8B0BB]" {{ old('show_in_store', $item->show_in_store ?? false) ? 'checked' : '' }}>
                 تظهر بالمتجر
             </label>
             <label class="flex items-center gap-2 text-sm font-semibold text-slate-600">
-                <input type="checkbox" name="is_featured" value="1" class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]" {{ old('is_featured', $item->is_featured ?? false) ? 'checked' : '' }}>
+                <input type="checkbox" name="is_featured" value="1" class="h-4 w-4 rounded border-slate-300 text-[#14532D] focus:ring-[#A8B0BB]" {{ old('is_featured', $item->is_featured ?? false) ? 'checked' : '' }}>
                 مميزة
             </label>
             <label class="flex items-center gap-2 text-sm font-semibold text-slate-600">
-                <input type="checkbox" name="is_private" value="1" class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]" {{ old('is_private', $item->is_private ?? false) ? 'checked' : '' }}>
+                <input type="checkbox" name="is_private" value="1" class="h-4 w-4 rounded border-slate-300 text-[#14532D] focus:ring-[#A8B0BB]" {{ old('is_private', $item->is_private ?? false) ? 'checked' : '' }}>
                 خاصة (تحتاج كود دخول)
             </label>
         </div>
@@ -400,7 +400,7 @@
 
 <div class="mt-6 flex items-center gap-2">
     <button type="submit"
-        class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+        class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#14532D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#0F4427] focus:outline-none focus:ring-4 focus:ring-[#14532D]/15">
         حفظ
     </button>
     <a href="{{ route('items.index') }}"
@@ -417,7 +417,7 @@
         function setActiveToggle(group, activeBtn) {
             group.querySelectorAll('button').forEach(function (btn) {
                 var active = btn === activeBtn;
-                btn.classList.toggle('bg-[#7F1D2D]', active);
+                btn.classList.toggle('bg-[#14532D]', active);
                 btn.classList.toggle('text-[#CDD3DA]', active);
             });
         }

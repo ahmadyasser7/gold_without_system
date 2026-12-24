@@ -182,6 +182,12 @@ class SettingController extends Controller
 
         $features = DocumentEditFeatures::all();
         $featureDefs = DocumentEditFeatures::FEATURES;
+        // «إخفاء المصنعية» خاص بفاتورة البيع الجديدة: يُخفى في التصميم القديم، ويُعرض افتراضيه حسب نوع المساحة.
+        if (! ui_v2()) {
+            unset($featureDefs['hide_manufacturing_fee']);
+        } else {
+            $featureDefs['hide_manufacturing_fee'][2] = current_workspace_is_no_stock();
+        }
         $variantDefinitions = \App\Models\ProductVariantDefinition::where('is_active', true)->orderBy('sort_order')->get();
         $pinnedVariantIds = DocumentEditFeatures::pinnedVariantIds();
         $inventoryWarehouses = \App\Models\Warehouse::where('type', 'inventory')->orderBy('name')->get(['id', 'name']);

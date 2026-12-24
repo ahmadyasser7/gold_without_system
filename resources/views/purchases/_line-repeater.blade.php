@@ -17,14 +17,14 @@
 
 <div class="flex flex-wrap items-center justify-between gap-3">
     <h3 class="flex items-center gap-2 text-sm font-bold text-slate-700">
-        <i data-lucide="list" class="h-4 w-4 text-[#7F1D2D]"></i>
+        <i data-lucide="list" class="h-4 w-4 text-[#14532D]"></i>
         القطع
     </h3>
     <div class="flex flex-wrap gap-2">
         <button type="button" data-collapse-all-lines class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50">طي الكل</button>
         <button type="button" data-expand-all-lines class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50">فتح الكل</button>
         <button type="button" id="apply-pricing-all-btn" title="يأخذ إعدادات حاسبة السعر من أول قطعة ويطبّقها على كل القطع" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50">تطبيق نفس التسعير على الكل</button>
-        <button type="button" id="add-line-btn" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-4 py-2 text-xs font-extrabold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5">
+        <button type="button" id="add-line-btn" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-l from-[#14532D] to-[#0B3D21] px-4 py-2 text-xs font-extrabold text-[#E8EBEF] shadow-[0_8px_20px_rgba(20,83,45,.18)] transition hover:-translate-y-0.5">
             <i data-lucide="plus" class="h-3.5 w-3.5"></i> إضافة قطعة
         </button>
     </div>
@@ -184,7 +184,7 @@
     function setActiveToggle(group, activeBtn) {
         group.querySelectorAll('button').forEach(function (btn) {
             var active = btn === activeBtn;
-            btn.classList.toggle('bg-[#7F1D2D]', active);
+            btn.classList.toggle('bg-[#14532D]', active);
             btn.classList.toggle('text-[#CDD3DA]', active);
         });
     }
@@ -360,7 +360,7 @@
     function setLineTypePanels(card, mode) {
         card.querySelectorAll('.line-type-btn').forEach(function (btn) {
             var active = btn.dataset.lineType === mode;
-            btn.classList.toggle('bg-[#7F1D2D]', active);
+            btn.classList.toggle('bg-[#14532D]', active);
             btn.classList.toggle('text-[#CDD3DA]', active);
             btn.classList.toggle('shadow-sm', active);
             btn.classList.toggle('text-slate-500', !active);
@@ -713,15 +713,15 @@
 {{-- شريط عائم: «إضافة قطعة» + «حفظ كمسودة» مع خانة «ترحيل»؛ يظهر حين يخرج الزر الثابت من الشاشة (بعد النزول) ويختفي عند رجوعه،
      فلا يصعد المستخدم لكل قطعة ولا ليحفظ. الحفظ والترحيل يمرّان من زر الملخص وخانته نفسيهما (نفس التحقق والتحميل). --}}
 <div id="floating-actions" style="display:none" class="fixed bottom-6 left-6 z-40 flex flex-wrap items-center gap-2">
-    <button type="button" id="add-line-fab" aria-label="إضافة قطعة" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-3 text-sm font-extrabold text-[#E8EBEF] shadow-[0_12px_28px_rgba(127,29,45,.38)] transition hover:-translate-y-0.5">
+    <button type="button" id="add-line-fab" aria-label="إضافة قطعة" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-[#14532D] to-[#0B3D21] px-5 py-3 text-sm font-extrabold text-[#E8EBEF] shadow-[0_12px_28px_rgba(20,83,45,.38)] transition hover:-translate-y-0.5">
         <i data-lucide="plus" class="h-4 w-4"></i> إضافة قطعة
     </button>
     <div id="save-fab-group" style="display:none" class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-[0_12px_28px_rgba(15,23,42,.18)]">
         <label id="save-fab-post" style="display:none" class="flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold text-slate-700">
-            <input type="checkbox" id="save-fab-post-chk" class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+            <input type="checkbox" id="save-fab-post-chk" class="h-4 w-4 rounded border-slate-300 text-[#14532D] focus:ring-[#A8B0BB]">
             ترحيل
         </label>
-        <button type="button" id="save-fab" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] transition hover:opacity-95">
+        <button type="button" id="save-fab" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-[#14532D] to-[#0B3D21] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] transition hover:opacity-95">
             <i data-lucide="save" class="h-4 w-4"></i> <span id="save-fab-text">حفظ</span>
         </button>
     </div>

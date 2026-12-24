@@ -14,9 +14,9 @@
 @endphp
 
 <dialog id="{{ $modalId }}" class="customer-dialog m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl">
-    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4">
+    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#14532D]/[0.055] to-white px-5 py-4">
         <div class="flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#14532D] text-[#A8B0BB] shadow-sm">
                 <i data-lucide="file-spreadsheet" class="h-5 w-5"></i>
             </span>
             <div>
@@ -43,7 +43,7 @@
                 @foreach ($sections as $section)
                     <label class="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
                         <input type="checkbox" name="sections[]" value="{{ $section['key'] }}" checked
-                            class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+                            class="h-4 w-4 rounded border-slate-300 text-[#14532D] focus:ring-[#A8B0BB]">
                         <i data-lucide="{{ $section['icon'] }}" class="h-4 w-4 text-slate-400"></i>
                         {{ $section['label'] }}
                     </label>
@@ -59,7 +59,7 @@
                         <label class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-white {{ ! empty($col['required']) ? 'opacity-60' : '' }}">
                             <input type="checkbox" name="columns[]" value="{{ $col['key'] }}" checked
                                 {{ ! empty($col['required']) ? 'disabled' : '' }}
-                                class="h-3.5 w-3.5 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+                                class="h-3.5 w-3.5 rounded border-slate-300 text-[#14532D] focus:ring-[#A8B0BB]">
                             {{ $col['label'] }}
                         </label>
                         @if (! empty($col['required']))
@@ -71,7 +71,7 @@
             </details>
         @endif
 
-        <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(127,29,45,.23)] transition hover:-translate-y-0.5">
+        <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#14532D] to-[#0B3D21] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(20,83,45,.23)] transition hover:-translate-y-0.5">
             <i data-lucide="file-spreadsheet" class="h-4 w-4"></i>
             تصدير الملف
         </button>
