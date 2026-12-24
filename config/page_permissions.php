@@ -100,6 +100,7 @@ return [
         'main_shops' => ['label' => 'المحلات والأفرع المؤجَّرة', 'group' => 'reports', 'prefixes' => ['main.shops.']],
         'reports_offer_vouchers' => ['label' => 'تقرير سندات العرض', 'group' => 'reports', 'prefixes' => ['reports.offer-vouchers']],
         'reports_walk_in_patterns' => ['label' => 'أنماط الزبائن النقديين المتكررة', 'group' => 'reports', 'prefixes' => ['reports.walk-in-patterns']],
+        'reports_zatca' => ['label' => 'تقرير حالات زاتكا', 'group' => 'reports', 'prefixes' => ['reports.zatca']],
         'reports_daily_activity' => ['label' => 'تقرير اليوم', 'group' => 'reports', 'prefixes' => ['reports.daily-activity']],
 
         'settings_general' => ['label' => 'الإعدادات العامة', 'group' => 'settings', 'prefixes' => ['settings.general']],
@@ -113,6 +114,7 @@ return [
         'settings_printers' => ['label' => 'الطابعات', 'group' => 'settings', 'prefixes' => ['settings.printers.']],
         'settings_card_designs' => ['label' => 'تصميم كروت القطع', 'group' => 'settings', 'prefixes' => ['settings.card-designs.']],
         'settings_backups' => ['label' => 'النسخ الاحتياطي', 'group' => 'settings', 'prefixes' => ['settings.backups']],
+        'settings_zatca' => ['label' => 'الربط مع زاتكا', 'group' => 'settings', 'prefixes' => ['settings.zatca']],
         'settings_instructions' => ['label' => 'تعليمات النظام', 'group' => 'settings', 'prefixes' => ['settings.instructions']],
     ],
 
@@ -164,6 +166,12 @@ return [
         'category-model-image' => 'edit',
         'lock' => 'post',
         'regenerate-share' => 'edit',
+        // زاتكا: الربط وإعادة الضبط والتبديل تعديل، وإعادة الإرسال ترحيل (دون هذا يسقط على «عرض»).
+        'quick-onboard' => 'edit',
+        'toggle' => 'edit',
+        'reset' => 'edit',
+        'retry' => 'post',
+        'bulk-retry' => 'post',
     ],
 
     'default_action' => 'view',

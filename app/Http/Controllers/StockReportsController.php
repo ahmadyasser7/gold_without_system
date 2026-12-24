@@ -19,6 +19,7 @@ class StockReportsController extends Controller
 
     public function balances(Request $request)
     {
+        abort_unless(ui_v2(), 404); // لا نسخة قديمة لهذه الصفحة
         $warehouses = app(EmployeeScopeService::class)->warehouses();
         $f = ['warehouse_id' => $request->query('warehouse_id'), 'category_id' => $request->query('category_id')];
 
@@ -36,6 +37,7 @@ class StockReportsController extends Controller
 
     public function movements(Request $request)
     {
+        abort_unless(ui_v2(), 404); // لا نسخة قديمة لهذه الصفحة
         $f = [
             'from' => $request->query('from', now()->subDays(30)->toDateString()), 'to' => $request->query('to', now()->toDateString()),
             'type' => $request->query('type'), 'warehouse_id' => $request->query('warehouse_id'), 'q' => trim((string) $request->query('q', '')),
@@ -63,6 +65,7 @@ class StockReportsController extends Controller
 
     public function turnover(Request $request)
     {
+        abort_unless(ui_v2(), 404); // لا نسخة قديمة لهذه الصفحة
         $f = ['from' => $request->query('from', now()->subDays(90)->toDateString()), 'to' => $request->query('to', now()->toDateString())];
         $ids = $this->allowedWarehouseIds();
 

@@ -812,6 +812,15 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::get('/settings/ai-image-generation', [SettingController::class, 'aiImageGeneration'])->name('settings.ai-image-generation');
     Route::put('/settings/ai-image-generation/keys', [SettingController::class, 'updateAiImageKeys'])->name('settings.ai-image-generation.keys');
     Route::post('/settings/ai-image-generation/categories/{category}/model-image', [SettingController::class, 'updateCategoryModelImage'])->name('settings.ai-image-generation.category-model-image');
+    // الربط مع زاتكا (المرحلة الثانية): كل مساحة عمل جهاز EGS مستقل
+    Route::get('/settings/zatca', [\App\Http\Controllers\ZatcaSettingsController::class, 'show'])->name('settings.zatca');
+    Route::put('/settings/zatca', [\App\Http\Controllers\ZatcaSettingsController::class, 'update'])->name('settings.zatca.update');
+    Route::post('/settings/zatca/quick-onboard', [\App\Http\Controllers\ZatcaSettingsController::class, 'quickOnboard'])->name('settings.zatca.quick-onboard');
+    Route::post('/settings/zatca/toggle', [\App\Http\Controllers\ZatcaSettingsController::class, 'toggle'])->name('settings.zatca.toggle');
+    Route::post('/settings/zatca/reset', [\App\Http\Controllers\ZatcaSettingsController::class, 'reset'])->name('settings.zatca.reset');
+    Route::get('/reports/zatca', [\App\Http\Controllers\ZatcaReportController::class, 'index'])->name('reports.zatca');
+    Route::post('/reports/zatca/retry', [\App\Http\Controllers\ZatcaReportController::class, 'retry'])->name('reports.zatca.retry');
+    Route::post('/reports/zatca/bulk-retry', [\App\Http\Controllers\ZatcaReportController::class, 'bulkRetry'])->name('reports.zatca.bulk-retry');
     Route::get('/settings/features', [SettingController::class, 'features'])->name('settings.features');
     Route::put('/settings/features', [SettingController::class, 'updateFeatures'])->name('settings.features.update');
     Route::get('/settings/numbering', [SettingController::class, 'numbering'])->name('settings.numbering');

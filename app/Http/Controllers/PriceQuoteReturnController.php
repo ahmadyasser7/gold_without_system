@@ -191,6 +191,7 @@ class PriceQuoteReturnController extends Controller
     /** تعديل مرتجع نشط (إضافة/حذف سطر أو تغيير وزن): نفس صفحة الإنشاء مملوءة بأوزانه؛ العرض ثابت. */
     public function edit(PriceQuoteReturn $priceQuoteReturn, PriceQuoteService $service)
     {
+        abort_unless(ui_v2(), 404); // صفحة التعديل بواجهة V2 فقط
         abort_if($priceQuoteReturn->status !== 'active', 422, 'لا يمكن تعديل مرتجع ملغى.');
         $priceQuoteReturn->load('lines');
         $quote = PriceQuote::with(['customer', 'lines.category'])->findOrFail($priceQuoteReturn->price_quote_id);

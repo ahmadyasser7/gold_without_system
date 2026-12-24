@@ -28,7 +28,7 @@
     $selectedCashAccountId = old('cash_account_id', $selectedCashAccountId ?? $sourceCashAccountId);
 @endphp
 
-<form method="POST" action="{{ $storeUrl }}" data-return-picker data-items-url="{{ $itemsUrl }}" data-document-label="{{ $documentLabel }}" data-source-invoice-id="{{ $sourceInvoice?->id }}" data-initial-items="{{ json_encode($initialItems) }}" data-old-line-ids="{{ json_encode($oldLineIds) }}" data-old-reasons="{{ json_encode($oldReasons) }}" data-first-error="{{ $firstErrorKey }}">
+<form method="POST" action="{{ $storeUrl }}" data-return-picker data-voucher-mode="{{ ($voucherMode ?? false) ? 1 : 0 }}" data-items-url="{{ $itemsUrl }}" data-document-label="{{ $documentLabel }}" data-source-invoice-id="{{ $sourceInvoice?->id }}" data-initial-items="{{ json_encode($initialItems) }}" data-old-line-ids="{{ json_encode($oldLineIds) }}" data-old-reasons="{{ json_encode($oldReasons) }}" data-first-error="{{ $firstErrorKey }}">
     @csrf
     @if ($method !== 'POST')
         @method($method)
@@ -170,6 +170,36 @@
             </div>
 
             <div class="hidden" data-picker-wrap>
+                @if ($voucherMode ?? false)
+                    <div class="space-y-3 border-b border-slate-100 p-4" data-voucher-block>
+                        <div>
+                            <label class="mb-1.5 block text-xs font-semibold text-slate-600">اختر {{ $documentLabel }} لعرض قطعه</label>
+                            <select data-voucher-select class="{{ $field }}"></select>
+                        </div>
+                        <div class="hidden overflow-hidden rounded-xl border border-slate-200" data-voucher-list-wrap>
+                            <div class="max-h-72 overflow-y-auto">
+                                <table class="w-full text-sm">
+                                    <thead class="sticky top-0 bg-slate-50 text-right text-xs font-bold text-slate-500">
+                                        <tr>
+                                            <th class="w-10 px-4 py-2.5"><input type="checkbox" data-voucher-check-all class="h-4 w-4 rounded border-slate-300"></th>
+                                            <th class="px-3 py-2.5">القطعة</th>
+                                            <th class="px-3 py-2.5">العيار / الوزن</th>
+                                            <th class="px-3 py-2.5">{{ $costLabel }}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-voucher-list class="divide-y divide-slate-100"></tbody>
+                                </table>
+                            </div>
+                            <div class="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/60 px-4 py-3">
+                                <span class="text-xs font-semibold text-slate-500">المحدد: <b data-voucher-checked-count>0</b></span>
+                                <button type="button" data-voucher-add disabled class="inline-flex items-center gap-2 rounded-xl bg-[#14532D] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0F4427] disabled:cursor-not-allowed disabled:opacity-50">
+                                    <i data-lucide="plus" class="h-4 w-4"></i> إضافة إلى سند المرتجع
+                                </button>
+                            </div>
+                        </div>
+                        <p class="hidden text-xs text-slate-400" data-voucher-empty>لا توجد قطع متبقية للإرجاع في هذا السند.</p>
+                    </div>
+                @endif
                 <div class="border-b border-slate-100 p-4">
                     <label class="mb-1.5 block text-xs font-semibold text-slate-600">أضف قطعة</label>
                     <div class="relative">
@@ -271,6 +301,7 @@
     if (settlementType) settlementType.addEventListener('change', updateSettlementFields);
     updateSettlementFields();
 
+    var voucherMode = form.dataset.voucherMode === '1';
     var itemSearchInput = form.querySelector('[data-item-search]');
     var itemDropdown = form.querySelector('[data-item-dropdown]');
     var itemResultsBox = form.querySelector('[data-item-results]');
@@ -362,7 +393,7 @@
         return currentPool.filter(function (item) {
             if (addedItems[item.line_id]) return false;
             var firstAdded = Object.values(addedItems)[0];
-            if (firstAdded && Number(firstAdded.invoice_id) !== Number(item.invoice_id)) return false;
+            if (!voucherMode && firstAdded && Number(firstAdded.invoice_id) !== Number(item.invoice_id)) return false;
             return normalize(item.item_code).indexOf(q) !== -1
                 || normalize(item.extra_number).indexOf(q) !== -1
                 || normalize(item.model_number).indexOf(q) !== -1
@@ -417,7 +448,7 @@
     function addItem(item) {
         if (addedItems[item.line_id]) return;
         var firstAdded = Object.values(addedItems)[0];
-        if (firstAdded && Number(firstAdded.invoice_id) !== Number(item.invoice_id)) return;
+        if (!voucherMode && firstAdded && Number(firstAdded.invoice_id) !== Number(item.invoice_id)) return;
         addedItems[item.line_id] = item;
 
         var emptyRow = itemsBox.querySelector('[data-empty-row]');
@@ -454,6 +485,7 @@
         tr.querySelector('[data-remove-item]').addEventListener('click', function () {
             delete addedItems[item.line_id];
             tr.remove();
+            if (voucherMode) renderVoucherSelect();
             if (!itemsBox.querySelector('tr')) {
                 itemsBox.innerHTML = '<tr data-empty-row><td colspan="6" class="px-5 py-10 text-center text-xs text-slate-400">لم تتم إضافة أي قطعة بعد — استخدم مربع البحث أعلاه.</td></tr>';
             }
@@ -502,6 +534,83 @@
     document.addEventListener('click', function (e) {
         if (!itemDropdown.contains(e.target) && e.target !== itemSearchInput) setDropdownOpen(false);
     });
+
+    // وضع «السند ثم القطع»: اختيار سند → علامات صح → إضافة للجدول السفلي → سند آخر لنفس الطرف.
+    var voucherSelect = form.querySelector('[data-voucher-select]');
+    var voucherListWrap = form.querySelector('[data-voucher-list-wrap]');
+    var voucherList = form.querySelector('[data-voucher-list]');
+    var voucherCheckAll = form.querySelector('[data-voucher-check-all]');
+    var voucherAddBtn = form.querySelector('[data-voucher-add]');
+    var voucherCheckedCount = form.querySelector('[data-voucher-checked-count]');
+    var voucherEmpty = form.querySelector('[data-voucher-empty]');
+
+    function voucherGroups() {
+        var groups = {};
+        var order = [];
+        currentPool.forEach(function (item) {
+            if (addedItems[item.line_id]) return;
+            var key = String(item.invoice_id);
+            if (!groups[key]) { groups[key] = { id: key, no: item.invoice_no, items: [] }; order.push(key); }
+            groups[key].items.push(item);
+        });
+        return order.map(function (k) { return groups[k]; });
+    }
+
+    function renderVoucherSelect() {
+        if (!voucherMode || !voucherSelect) return;
+        var previous = voucherSelect.value;
+        var groups = voucherGroups();
+        voucherSelect.innerHTML = '<option value="">اختر ' + escapeHtml(documentLabel) + '...</option>' + groups.map(function (g) {
+            return '<option value="' + escapeHtml(g.id) + '">' + escapeHtml(g.no) + ' — ' + g.items.length + ' قطعة</option>';
+        }).join('');
+        if (previous && groups.some(function (g) { return g.id === previous; })) voucherSelect.value = previous;
+        renderVoucherList();
+    }
+
+    function updateVoucherChecked() {
+        var boxes = voucherList.querySelectorAll('input[type="checkbox"]');
+        var checked = voucherList.querySelectorAll('input[type="checkbox"]:checked').length;
+        voucherCheckedCount.textContent = checked;
+        voucherAddBtn.disabled = checked === 0;
+        voucherCheckAll.checked = boxes.length > 0 && checked === boxes.length;
+    }
+
+    function renderVoucherList() {
+        voucherList.innerHTML = '';
+        voucherCheckAll.checked = false;
+        var id = voucherSelect.value;
+        var group = voucherGroups().filter(function (g) { return g.id === id; })[0];
+        voucherListWrap.classList.toggle('hidden', !group);
+        voucherEmpty.classList.toggle('hidden', !(id && !group));
+        if (!group) { updateVoucherChecked(); return; }
+        group.items.forEach(function (item) {
+            var bits = [];
+            if (item.karat) bits.push(item.karat + ' عيار');
+            if (item.weight_g) bits.push(item.weight_g + ' جم');
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+                '<td class="px-4 py-2.5"><input type="checkbox" value="' + item.line_id + '" class="h-4 w-4 rounded border-slate-300"></td>' +
+                '<td class="px-3 py-2.5"><p class="text-sm font-bold text-slate-700">' + escapeHtml(item.name || '—') + '</p><p class="font-mono text-[11px] text-slate-400">' + escapeHtml(item.item_code) + '</p></td>' +
+                '<td class="px-3 py-2.5 text-xs text-slate-600">' + (bits.length ? escapeHtml(bits.join(' / ')) : '—') + '</td>' +
+                '<td class="px-3 py-2.5 text-xs font-bold text-slate-700">' + formatNumber(item.cost) + '</td>';
+            tr.querySelector('input').addEventListener('change', updateVoucherChecked);
+            voucherList.appendChild(tr);
+        });
+        updateVoucherChecked();
+    }
+
+    if (voucherMode && voucherSelect) {
+        voucherSelect.addEventListener('change', renderVoucherList);
+        voucherCheckAll.addEventListener('change', function () {
+            voucherList.querySelectorAll('input[type="checkbox"]').forEach(function (c) { c.checked = voucherCheckAll.checked; });
+            updateVoucherChecked();
+        });
+        voucherAddBtn.addEventListener('click', function () {
+            var ids = Array.prototype.map.call(voucherList.querySelectorAll('input[type="checkbox"]:checked'), function (c) { return Number(c.value); });
+            currentPool.filter(function (item) { return ids.indexOf(Number(item.line_id)) !== -1; }).forEach(addItem);
+            renderVoucherSelect();
+        });
+    }
 
     function loadItems() {
         var partyId = partyIdInput.value;
@@ -554,6 +663,7 @@
                 availableBadge.classList.toggle('hidden', !currentPool.length);
                 availableBadge.classList.toggle('inline-flex', !!currentPool.length);
                 availableCountEl.textContent = currentPool.length;
+                renderVoucherSelect();
 
                 if (hasPendingInitial) {
                     initialItemsApplied = true;
@@ -567,6 +677,7 @@
                     });
                 }
 
+                renderVoucherSelect();
                 if (window.lucide) window.lucide.createIcons();
                 if (firstError) focusFirstError();
                 else itemSearchInput.focus();

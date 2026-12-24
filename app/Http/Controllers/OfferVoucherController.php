@@ -347,7 +347,7 @@ class OfferVoucherController extends Controller
             ->values()
             ->all();
 
-        return view('offer-vouchers.edit', array_merge(
+        return view('offer-vouchers.edit', $this->withClientLines(array_merge(
             [
                 'voucher' => $offerVoucher,
                 'existingLines' => $offerVoucher->lines,
@@ -359,7 +359,7 @@ class OfferVoucherController extends Controller
                 'headerLockNote' => $this->headerLockNote($headerLocks),
             ],
             $this->formData(),
-        ));
+        )));
     }
 
     /** نص واحد يشرح أي مستند لاحق جمّد هوية الطرف — يطابق رسائل الخدمة. */
@@ -423,12 +423,12 @@ class OfferVoucherController extends Controller
             $offerVoucher->lines()->whereIn('id', $oldLineIds)->delete();
         });
 
-        $response = redirect()->route('offer-vouchers.index')->with('status', 'تم تحديث سند العرض.');
+        $response = redirect()->route('offer-vouchers.show', $offerVoucher)->with('status', 'تم تحديث سند العرض.');
         if ($warnings) {
             $response->with('warning', implode(' ', $warnings));
         }
 
-        return $response;
+        return $this->storeResponse($request, $response);
     }
 
     /**
@@ -456,8 +456,8 @@ class OfferVoucherController extends Controller
             throw $e;
         }
 
-        return redirect()->route('offer-vouchers.show', $offerVoucher)
-            ->with('status', 'تم تصحيح سند العرض المُرحّل '.$offerVoucher->voucher_no.' وإعادة بناء قيده وأثره على المخزون.');
+        return $this->storeResponse($request, redirect()->route('offer-vouchers.show', $offerVoucher)
+            ->with('status', 'تم تصحيح سند العرض المُرحّل '.$offerVoucher->voucher_no.' وإعادة بناء قيده وأثره على المخزون.'));
     }
 
     /**
@@ -668,7 +668,9 @@ class OfferVoucherController extends Controller
     private function withClientLines(array $data): array
     {
         $data['initialLines'] = isset($data['existingLines'])
-            ? collect($data['existingLines'])->map(fn ($line) => $this->lineToClient($line))->values()->all()
+            ? collect($data['existingLines'])->map(fn ($line) => $this->lineToClient($line) + (! empty($data['withLineIds']) && ! empty($line->id)
+                ? ['id' => $line->id, 'lock' => (($data['lockedLineReasons'] ?? [])[$line->id] ?? null), 'psLock' => in_array($line->id, $data['lockedProfitShareLines'] ?? [], true)]
+                : []))->values()->all()
             : [];
 
         return $data;
@@ -701,7 +703,7 @@ class OfferVoucherController extends Controller
                 'd' => (string) (is_array($v) ? ($v['variant_definition_id'] ?? '') : ($v->variant_definition_id ?? '')),
                 'v' => (string) (is_array($v) ? ($v['value'] ?? '') : ($v->value ?? '')),
             ])->values()->all(),
-            'imgs' => [],
+            'imgs' => collect($line->images ?? [])->map(fn ($img) => ['id' => $img->id, 'src' => Storage::url($img->path)])->values()->all(),
             'pend' => $line->_pending_image_path ?? null,
             'pendSrc' => ! empty($line->_pending_image_path) ? Storage::url($line->_pending_image_path) : null,
             'vimgs' => [],

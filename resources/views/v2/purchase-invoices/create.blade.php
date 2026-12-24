@@ -2,7 +2,7 @@
      على v2.layouts.gk. تُرسل إلى نفس purchase-invoices.store بنفس أسماء الحقول القديمة (lines[i][...]). تُحمَّل تلقائيًا بدل purchase-invoices.create لمستخدمي V2. --}}
 @extends('v2.layouts.gk')
 
-@section('title', 'فاتورة شراء جديدة')
+@section('title', isset($invoice) ? (($withLineIds ?? false) ? 'تصحيح فاتورة شراء مُرحّلة' : 'تعديل فاتورة شراء') : 'فاتورة شراء جديدة')
 
 @php
     use App\Support\DocumentEditFeatures;
@@ -49,6 +49,7 @@
         'initial' => $initialLines ?? [],
         'unmatched' => $importUnmatchedColumns ?? [],
         'kind' => $kindKey,
+        'fix' => ($withLineIds ?? false) ? ['lockParty' => (bool) ($lockParty ?? false), 'lockSettle' => (bool) ($lockSettlement ?? false), 'lockCat' => (bool) ($lockExistingCategory ?? false)] : null,
         'timing' => $oldTiming,
         'party' => $selectedParty,
         'hasVoucher' => (bool) $voucher,
@@ -112,15 +113,15 @@
         <div class="cmp-bar__tools" id="cmp-bar-tools">
             <div class="cbt cbt--page">
                 <i data-ic="chev-left" data-s="14" data-w="2" data-c="cbt__chev"></i>
-                <div class="ui-page-header__titles"><h1 class="ui-page-header__title"><span>فاتورة شراء جديدة</span> <span class="ui-chip ui-chip--wait"><span class="ui-chip__dot" aria-hidden="true"></span>مسودة</span></h1></div>
+                <div class="ui-page-header__titles"><h1 class="ui-page-header__title"><span>{{ isset($invoice) ? (($withLineIds ?? false) ? "تصحيح فاتورة شراء مُرحّلة " : "تعديل فاتورة شراء ").$invoice->invoice_no : "فاتورة شراء جديدة" }}</span> <span class="ui-chip ui-chip--wait"><span class="ui-chip__dot" aria-hidden="true"></span>{{ ($withLineIds ?? false) ? "مُرحّل" : "مسودة" }}</span></h1></div>
                 <span class="cbt__sp"></span>
                 <div class="ui-page-header__actions cbt__acts">
-                    <a href="{{ route('purchase-invoices.index') }}" class="ui-btn ui-btn--plain ui-btn--sm fsa-act" id="bCancel"><i data-ic="x" data-s="15" data-w="2"></i>إلغاء <kbd class="p3-kbd" dir="ltr">Esc</kbd></a>
-                    @if (current_employee_can_route('purchase-invoices.print'))
+                    <a href="{{ isset($invoice) ? route('purchase-invoices.show', $invoice) : route('purchase-invoices.index') }}" class="ui-btn ui-btn--plain ui-btn--sm fsa-act" id="bCancel"><i data-ic="x" data-s="15" data-w="2"></i>إلغاء <kbd class="p3-kbd" dir="ltr">Esc</kbd></a>
+                    @if (! isset($invoice) && current_employee_can_route('purchase-invoices.print'))
                     <button class="ui-btn ui-btn--soft ui-btn--sm fsa-act" type="button" id="bPrint" title="حفظ وطباعة (Ctrl+P)"><i data-ic="print" data-s="15" data-w="1.8"></i>حفظ وطباعة <kbd class="p3-kbd" dir="ltr">Ctrl+P</kbd></button>
                     @endif
-                    <button class="ui-btn ui-btn--primary ui-btn--sm fsa-act" type="button" id="bSave" title="حفظ المسودة (Ctrl+S)"><i data-ic="doc" data-s="15" data-w="1.8"></i>حفظ <kbd class="p3-kbd" dir="ltr">Ctrl+S</kbd></button>
-                    @if ($canPost)
+                    <button class="ui-btn ui-btn--primary ui-btn--sm fsa-act" type="button" id="bSave" title="حفظ المسودة (Ctrl+S)"><i data-ic="doc" data-s="15" data-w="1.8"></i>{{ ($withLineIds ?? false) ? 'حفظ التصحيح' : 'حفظ' }} <kbd class="p3-kbd" dir="ltr">Ctrl+S</kbd></button>
+                    @if ($canPost && ! isset($invoice))
                     <button class="ui-btn ui-btn--soft ui-btn--sm fsa-act" type="button" id="bPost" disabled title="حفظ وترحيل (F9)"><i data-ic="check" data-s="15" data-w="2"></i>حفظ وترحيل <kbd class="p3-kbd" dir="ltr">F9</kbd></button>
                     @endif
                 </div>
@@ -157,8 +158,9 @@
         <div class="erp-banner" role="status" style="margin-bottom:4px;border-color:#9bd3c2;background:#effaf6;color:#0f5c47"><i data-ic="info" data-s="18"></i><p style="margin:0">فاتورة من سند الشراء <b dir="ltr" style="color:inherit">{{ $voucher->voucher_no }}</b> — الطرف والقطع وصورها معبّأة مسبقًا. راجعها ثم احفظ. <a href="{{ route('purchase-vouchers.show', $voucher) }}" data-nav-stop>عرض السند</a></p></div>
     @endif
 
-    <form class="p3-doc p3e p3e-fs" id="frm" method="POST" action="{{ route('purchase-invoices.store') }}" enctype="multipart/form-data" novalidate>
+    <form class="p3-doc p3e p3e-fs" id="frm" method="POST" action="{{ isset($invoice) ? route('purchase-invoices.update', $invoice) : route('purchase-invoices.store') }}" enctype="multipart/form-data" novalidate>
         @csrf
+        @isset($invoice) @method('PUT') @endisset
         <div id="hid"></div>
         <input type="hidden" name="party_type" id="h-ptype" value="{{ $oldType }}">
         <input type="hidden" name="payment_timing" id="h-timing" value="{{ $oldTiming }}">
@@ -200,6 +202,15 @@
                 <p class="cmp-sub__hint fsa-m-w" style="margin:0;align-self:end">العميل النقدي يُسدَّد له فورًا من الصندوق؛ الآجل غير متاح.</p>
             </div>
         </section>
+
+        @if ($withLineIds ?? false)
+        <section class="ui-card fsa-card" aria-label="تصحيح مستند مُرحّل" style="border-color:#fde68a;background:#fffbeb">
+            <p style="margin:0 0 6px;color:#92400e;font-size:13px"><b>هذا المستند مُرحّل.</b> حفظ التعديل يعيد بناء القيد المحاسبي وأثر المخزون في مكانهما بلا إلغاء ترحيل وبلا تغيير الرقم. القطع التي تحرّكت بعد الترحيل تظهر مقفلة؛ لإخراجها استخدم المرتجع.</p>
+            @if (!empty($headerLockNote))<p style="margin:0 0 6px;color:#92400e;font-size:12px">{{ $headerLockNote }}</p>@endif
+            <div class="ui-field"><label for="d-reason" class="ui-field__label">سبب التصحيح * <small class="dv-dim">(10 أحرف على الأقل — يُحفظ بسجل العمليات)</small></label>
+                <div class="ui-field__control"><textarea id="d-reason" name="correction_reason" class="ui-input" rows="2" minlength="10" required style="height:auto;padding:6px 8px" placeholder="اكتب سببًا واضحًا للتصحيح">{{ old('correction_reason') }}</textarea></div></div>
+        </section>
+        @endif
 
         <section class="ui-card fsa-items" aria-label="القطع">
             <div class="fsa-tools p1c-tools">

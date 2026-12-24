@@ -32,13 +32,11 @@ class NavigationRegistry
                 self::item('purchase_invoices', 'فواتير الشراء', 'shopping-cart', 'purchase-invoices.index', ['purchase-invoices.*']),
                 self::item('purchase_returns', 'مرتجعات الشراء', 'undo-2', 'purchase-returns.index', ['purchase-returns.*']),
                 self::item('purchase_vouchers', 'سندات الشراء', 'file-signature', 'purchase-vouchers.index', ['purchase-vouchers.*']),
+                self::item('offer_vouchers', 'سندات العرض', 'gift', 'offer-vouchers.index', ['offer-vouchers.*']),
+                self::item('offer_returns', 'مرتجعات سندات العرض', 'undo-2', 'offer-returns.index', ['offer-returns.*']),
                 self::item('unpaid_items', 'قطع مستحقة الدفع', 'hand-coins', 'unpaid-items.index', ['unpaid-items.*']),
                 self::item('customer_payouts', 'سندات صرف العملاء', 'banknote', 'customer-payouts.index', ['customer-payouts.*']),
                 self::item('variant_prices', 'أسعار المتغيرات', 'coins', 'variant-prices.index', ['variant-prices.*']),
-            ]),
-            'offers' => self::group('العروض', 'gift', null, [], [
-                self::item('offer_vouchers', 'سندات العرض', 'gift', 'offer-vouchers.index', ['offer-vouchers.*']),
-                self::item('offer_returns', 'مرتجعات العرض', 'undo-2', 'offer-returns.index', ['offer-returns.*']),
             ]),
             'sales' => self::group('المبيعات', 'receipt', null, [], [
                 self::item('sales_invoices', 'فواتير البيع', 'receipt', 'sales-invoices.index', ['sales-invoices.*']),
@@ -72,6 +70,9 @@ class NavigationRegistry
                 self::item('sales_profit_report', 'تقرير المبيعات والأرباح', 'trending-up', 'reports.sales-profit', ['reports.sales-profit'], [], 'pieces'),
                 self::item('inventory_report', 'تقرير المخزون', 'boxes', 'reports.inventory', ['reports.inventory'], [], 'pieces'),
                 self::item('offer_vouchers_report', 'تقرير سندات العرض', 'gift', 'reports.offer-vouchers', ['reports.offer-vouchers'], [], 'pieces'),
+                self::item('stock_balances_report', 'أرصدة المخزون', 'boxes', 'reports.stock-balances', ['reports.stock-balances'], [], 'pieces'),
+                self::item('item_movements_report', 'حركة القطع', 'history', 'reports.item-movements', ['reports.item-movements'], [], 'pieces'),
+                self::item('stock_turnover_report', 'دوران المخزون', 'trending-up', 'reports.stock-turnover', ['reports.stock-turnover'], [], 'pieces'),
                 self::item('daily_closing', 'الإقفال الشهري', 'lock', 'reports.daily-closing.index', ['reports.daily-closing.*']),
                 self::item('aging_report', 'تقرير أعمار الديون', 'hourglass', 'reports.aging', ['reports.aging']),
                 self::item('exhibitions_report', 'تقرير المعارض', 'building-2', 'reports.exhibitions', ['reports.exhibitions']),
@@ -181,6 +182,11 @@ class NavigationRegistry
                 }
 
                 if (NoStockWorkspace::blocks($item['route'])) {
+                    $item['visible'] = false;
+                }
+
+                // صفحات لا نسخة قديمة لها (تُعرض بعروض V2 فقط): تُخفى من تنقّل مساحات التصميم القديم.
+                if (in_array($item['key'], ['stock_balances_report', 'item_movements_report', 'stock_turnover_report'], true) && ! ui_v2()) {
                     $item['visible'] = false;
                 }
 

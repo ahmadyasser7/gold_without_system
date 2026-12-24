@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', config('app.name'))</title>
+    {{-- نافذة V2 (iframe) انتهت جلستها فرجعت لصفحة دخول/اختيار شركة: تُفتح بالصفحة الكاملة لا داخل الإطار --}}
+    <script>try{if(window.top!==window)window.top.location.replace(location.href)}catch(e){}</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>

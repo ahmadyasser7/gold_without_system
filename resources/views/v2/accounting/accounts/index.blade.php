@@ -35,7 +35,7 @@
 .gk-root .ac-seg{display:inline-flex}.gk-root .ac-seg button{border:1px solid var(--c-line);margin-inline-start:-1px;background:#fff;padding:3px 12px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--c-muted)}.gk-root .ac-seg button.on{background:#0b7285;color:#fff;border-color:#0b7285}.gk-root .ac-seg b{margin-inline-start:4px}
 .gk-root .ac-card{margin:8px 10px 0;background:#fff;border:1px solid var(--c-line);flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
 .gk-root .ac-card table{width:100%;border-collapse:collapse}.gk-root .ac-card th,.gk-root .ac-card td{white-space:nowrap}.gk-root .ac-card td.w,.gk-root .ac-card th.w{width:100%;white-space:normal}
-.gk-root .ac-card tr.cur td{background:#d9e8ff!important}.gk-root .ac-card tr.g td{background:#f1f6f8;font-weight:600}.gk-root .ac-card tr.g1 td{background:#e7f0f3;font-weight:700}
+.gk-root .ac-card tr.cur td{background:#d9e8ff!important}.gk-root .ac-card tr.g td{background:#f4f8f7;font-weight:400}.gk-root .ac-card tr.g1 td{background:#e8f1ef;font-weight:700}
 .gk-root .ac-card tbody tr{cursor:default}.gk-root .ac-code{font-family:'IBM Plex Mono',monospace;font-weight:600;color:#0b7285}
 .gk-root .ac-tg{display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid #c9d2e0;border-radius:3px;background:#fff;font-size:11px;cursor:pointer;margin-inline-end:6px;line-height:1}
 .gk-root .ac-card td{height:27px}.gk-root a.lst-b.lst-dis,.gk-root button.lst-b.lst-dis{opacity:.45;pointer-events:none}

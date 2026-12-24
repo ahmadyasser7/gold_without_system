@@ -13,7 +13,7 @@ class SalesInvoiceLine extends Model
     protected $fillable = [
         'sales_invoice_id', 'jewelry_item_id', 'item_condition', 'qty',
         'unit_price', 'line_total', 'line_tax', 'tax_mode',
-        'line_type', 'product_category_id', 'warehouse_id', 'description', 'weight_g',
+        'line_type', 'product_category_id', 'warehouse_id', 'description', 'weight_g', 'stones_weight_g',
         'gold_price_per_gram', 'manufacturing_fee', 'cogs_locked', 'price_quote_line_id',
     ];
 
@@ -24,6 +24,7 @@ class SalesInvoiceLine extends Model
             'line_total' => 'decimal:2',
             'line_tax' => 'decimal:2',
             'weight_g' => 'decimal:3',
+            'stones_weight_g' => 'decimal:3',
             'gold_price_per_gram' => 'decimal:2',
             'manufacturing_fee' => 'decimal:2',
             'cogs_locked' => 'decimal:2',

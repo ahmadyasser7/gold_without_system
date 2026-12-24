@@ -52,7 +52,7 @@
             <div>
                 <div class="mb-1.5 flex items-center justify-between gap-2">
                     <label class="block text-xs font-semibold text-slate-600">تصنيف الذهب</label>
-                    <button type="button" data-wp-quick-add-category class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#7F1D2D]/[0.08] text-[#7F1D2D] transition hover:bg-[#7F1D2D] hover:text-white" title="إضافة تصنيف ذهب بالوزن جديد">
+                    <button type="button" data-wp-quick-add-category class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#14532D]/[0.08] text-[#14532D] transition hover:bg-[#14532D] hover:text-white" title="إضافة تصنيف ذهب بالوزن جديد">
                         <i data-lucide="plus" class="h-3.5 w-3.5"></i>
                     </button>
                 </div>
@@ -83,6 +83,12 @@
                 <label class="mb-1.5 block text-xs font-semibold text-slate-600">الوزن (جرام)</label>
                 <input type="number" step="0.001" min="0.001" lang="en" dir="ltr" inputmode="decimal" data-wp-weight class="{{ $field }} text-left tabular-nums" placeholder="0.000">
             </div>
+            @if ($noStock)
+                <div>
+                    <label class="mb-1.5 block text-xs font-semibold text-slate-600">وزن الفصوص (جرام)</label>
+                    <input type="number" step="0.001" min="0" lang="en" dir="ltr" inputmode="decimal" data-wp-stones class="{{ $field }} text-left tabular-nums" placeholder="0.000">
+                </div>
+            @endif
             @if ($simple)
                 <div>
                     <label class="mb-1.5 block text-xs font-semibold text-slate-600">سعر البيع (ر.س)</label>
@@ -113,7 +119,7 @@
             </div>
         @endif
         <div class="mt-3 flex flex-wrap items-center gap-2">
-            <button type="button" data-wp-add class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-4 py-2 text-xs font-extrabold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5">
+            <button type="button" data-wp-add class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-l from-[#14532D] to-[#0B3D21] px-4 py-2 text-xs font-extrabold text-[#E8EBEF] shadow-[0_8px_20px_rgba(20,83,45,.18)] transition hover:-translate-y-0.5">
                 <i data-lucide="plus" class="h-3.5 w-3.5"></i> <span data-wp-add-label>إضافة سطر ذهب بالوزن</span>
             </button>
             <button type="button" data-wp-cancel-edit class="hidden inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50">
@@ -131,14 +137,15 @@
                     <th class="px-3 py-3" @if ($noStock) hidden @endif>المستودع</th>
                     <th class="px-3 py-3">البيان</th>
                     <th class="px-3 py-3">الوزن</th>
-                    <th class="px-3 py-3">سعر الجرام</th>
-                    <th class="px-3 py-3">المصنعية</th>
-                    <th class="px-3 py-3">الإجمالي</th>
+                    <th class="px-3 py-3" @if (! $noStock) hidden @endif>وزن الفصوص</th>
+                    <th class="px-3 py-3" @if ($noStock) hidden @endif>سعر الجرام</th>
+                    <th class="px-3 py-3" @if ($noStock) hidden @endif>المصنعية</th>
+                    <th class="px-3 py-3">{{ $noStock ? 'سعر البيع' : 'الإجمالي' }}</th>
                 </tr>
             </thead>
             <tbody data-wp-rows class="divide-y divide-slate-100">
                 <tr data-wp-empty-row>
-                    <td colspan="8" class="px-5 py-8 text-center text-xs text-slate-400">لم تُضف أي أسطر ذهب بالوزن بعد.</td>
+                    <td colspan="9" class="px-5 py-8 text-center text-xs text-slate-400">لم تُضف أي أسطر ذهب بالوزن بعد.</td>
                 </tr>
             </tbody>
         </table>
@@ -175,6 +182,7 @@
         var warehouseSelect = root.querySelector('[data-wp-warehouse]');
         var descInput = root.querySelector('[data-wp-desc]');
         var weightInput = root.querySelector('[data-wp-weight]');
+        var stonesInput = root.querySelector('[data-wp-stones]');
         var saleInput = root.querySelector('[data-wp-sale]');
         // بالنموذج المبسّط لا حقل ظاهر لسعر الجرام: نحتفظ بسعر جرام اليوم (أو اليدوي) في كائن بديل
         var priceInput = simple ? { value: '' } : root.querySelector('[data-wp-price]');
@@ -261,7 +269,7 @@
             var gold = round2(w * rate);
             var fee = round2(sale - gold);
             var feePos = Math.max(0, fee);
-            calcText.textContent = isBullionCategory(categoryById[categorySelect.value])
+            calcText.textContent = root.dataset.noStock === '1' ? '' : isBullionCategory(categoryById[categorySelect.value])
                 ? 'قيمة الذهب ' + formatNumber(gold, 2)
                 : 'قيمة الذهب ' + formatNumber(gold, 2) + ' + مصنعية ' + formatNumber(feePos, 2)
                     + ' (' + formatNumber(feePos / w, 2) + ' ر.س للجرام)';
@@ -271,7 +279,7 @@
             } else {
                 warnEl.classList.add('hidden');
             }
-            calcBox.classList.remove('hidden');
+            calcBox.classList.toggle('hidden', root.dataset.noStock === '1' && fee >= 0);
         }
 
         function escapeHtml(s) {
@@ -378,6 +386,7 @@
             if (descInput) descInput.value = '';
             autoDesc = '';
             weightInput.value = '';
+            if (stonesInput) stonesInput.value = '';
             if (simple) { saleInput.value = ''; refreshCalc(); } else { priceInput.value = ''; feeInput.value = '0'; }
             updateBalanceHint();
         }
@@ -402,6 +411,7 @@
             warehouseSelect.value = d.warehouse_id;
             if (descInput) descInput.value = d.description || '';
             weightInput.value = d.weight_g;
+            if (stonesInput) stonesInput.value = d.stones_weight_g || '';
             priceInput.value = d.gold_price_per_gram;
             if (simple) {
                 // سعر جرام السطر المحفوظ يبقى هو المعتمد عند تعديل السطر (تغيير التصنيف يعيد جلب سعر اليوم)
@@ -429,6 +439,7 @@
             var warehouse = warehouseById[data.warehouse_id];
             var description = (data.description || '').toString();
             var weightG = parseFloat(data.weight_g) || 0;
+            var stonesG = parseFloat(data.stones_weight_g) || 0;
             var pricePerGram = parseFloat(data.gold_price_per_gram) || 0;
             var fee = parseFloat(data.manufacturing_fee) || 0;
             var salePrice = null;
@@ -442,7 +453,7 @@
             var key = data.key || ('wp-' + (counter++));
             rowData[key] = {
                 category_id: data.category_id, warehouse_id: data.warehouse_id, description: description,
-                weight_g: weightG, gold_price_per_gram: pricePerGram, manufacturing_fee: fee, sale_price: salePrice,
+                weight_g: weightG, stones_weight_g: stonesG, gold_price_per_gram: pricePerGram, manufacturing_fee: fee, sale_price: salePrice,
                 price_quote_line_id: data.price_quote_line_id || null,
             };
 
@@ -467,13 +478,14 @@
                     '<input type="hidden" name="lines[' + key + '][warehouse_id]" value="' + data.warehouse_id + '">' +
                     '<input type="hidden" name="lines[' + key + '][description]" value="' + escapeAttr(description) + '">' +
                     '<input type="hidden" name="lines[' + key + '][weight_g]" value="' + weightG + '">' +
+                    (stonesG > 0 ? '<input type="hidden" name="lines[' + key + '][stones_weight_g]" value="' + stonesG + '">' : '') +
                     '<input type="hidden" name="lines[' + key + '][gold_price_per_gram]" value="' + pricePerGram + '">' +
                     '<input type="hidden" name="lines[' + key + '][manufacturing_fee]" value="' + fee + '">' +
                     '<input type="hidden" data-unit-price name="lines[' + key + '][unit_price]" value="' + total + '">' +
                     (simple ? '<input type="hidden" name="lines[' + key + '][sale_price]" value="' + total + '">' : '') +
                     (data.price_quote_line_id ? '<input type="hidden" name="lines[' + key + '][price_quote_line_id]" value="' + data.price_quote_line_id + '">' : '') +
                     '<div class="flex items-center gap-1">' +
-                        '<button type="button" data-wp-edit class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D] transition hover:bg-[#7F1D2D] hover:text-white" title="تعديل السطر"><i data-lucide="pencil" class="h-4 w-4"></i></button>' +
+                        '<button type="button" data-wp-edit class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#14532D]/[0.08] text-[#14532D] transition hover:bg-[#14532D] hover:text-white" title="تعديل السطر"><i data-lucide="pencil" class="h-4 w-4"></i></button>' +
                         '<button type="button" data-wp-remove class="flex h-7 w-7 items-center justify-center rounded-lg bg-red-50 text-red-500 transition hover:bg-red-100 hover:text-red-600" title="إزالة"><i data-lucide="x" class="h-4 w-4"></i></button>' +
                     '</div>' +
                 '</td>' +
@@ -481,9 +493,10 @@
                 '<td class="px-3 py-3 text-xs text-slate-600"' + (root.dataset.noStock === '1' ? ' hidden' : '') + '>' + (warehouse ? warehouse.name : '—') + '</td>' +
                 '<td class="px-3 py-3 text-xs text-slate-600" data-wp-cell-desc>' + (description ? escapeHtml(description) : '—') + '</td>' +
                 '<td class="px-3 py-3 text-xs text-slate-600" data-wp-cell-weight>' + formatNumber(weightG, 3) + ' جم</td>' +
-                '<td class="px-3 py-3 text-xs text-slate-600' + hiddenCls + '" data-wp-cell-price>' + formatNumber(pricePerGram, 2) + '</td>' +
-                '<td class="px-3 py-3 text-xs text-slate-600" data-wp-cell-fee>' + (isBullionCategory(category) ? '—' : formatNumber(fee, 2)) + '</td>' +
-                '<td class="px-3 py-3 text-xs font-extrabold text-[#7F1D2D]" data-wp-cell-total>' + formatNumber(total, 2) + taxNote + '</td>';
+                '<td class="px-3 py-3 text-xs text-slate-600"' + (root.dataset.noStock === '1' ? '' : ' hidden') + '>' + (stonesG > 0 ? formatNumber(stonesG, 3) + ' جم' : '—') + '</td>' +
+                '<td class="px-3 py-3 text-xs text-slate-600' + hiddenCls + '"' + (root.dataset.noStock === '1' ? ' hidden' : '') + ' data-wp-cell-price>' + formatNumber(pricePerGram, 2) + '</td>' +
+                '<td class="px-3 py-3 text-xs text-slate-600"' + (root.dataset.noStock === '1' ? ' hidden' : '') + ' data-wp-cell-fee>' + (isBullionCategory(category) ? '—' : formatNumber(fee, 2)) + '</td>' +
+                '<td class="px-3 py-3 text-xs font-extrabold text-[#14532D]" data-wp-cell-total>' + formatNumber(total, 2) + taxNote + '</td>';
 
             if (replaceTr && replaceTr.parentNode) {
                 replaceTr.parentNode.replaceChild(tr, replaceTr);
@@ -500,7 +513,7 @@
                 delete rowData[key];
                 tr.remove();
                 if (!rowsBox.querySelector('tr')) {
-                    rowsBox.innerHTML = '<tr data-wp-empty-row><td colspan="8" class="px-5 py-8 text-center text-xs text-slate-400">لم تُضف أي أسطر ذهب بالوزن بعد.</td></tr>';
+                    rowsBox.innerHTML = '<tr data-wp-empty-row><td colspan="9" class="px-5 py-8 text-center text-xs text-slate-400">لم تُضف أي أسطر ذهب بالوزن بعد.</td></tr>';
                 }
                 notifyChanged();
             });
@@ -528,6 +541,7 @@
                 warehouse_id: warehouseId,
                 description: descInput ? descInput.value.trim() : '',
                 weight_g: weightG,
+                stones_weight_g: stonesInput ? (parseFloat(stonesInput.value) || 0) : 0,
                 gold_price_per_gram: pricePerGram,
                 manufacturing_fee: parseFloat(feeInput.value) || 0,
             };
@@ -544,6 +558,7 @@
 
             if (descInput) descInput.value = '';
             weightInput.value = '';
+            if (stonesInput) stonesInput.value = '';
             if (simple) {
                 saleInput.value = '';
                 applySuggestedPrice(); // سعر جرام اليوم يعود فورًا للسطر التالي (نفس العيار بلا تبديل تصنيف)

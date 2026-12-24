@@ -4,18 +4,23 @@
      تُحمَّل تلقائيًا بدل sales-returns.create لمستخدمي V2 عبر V2ViewFinder. --}}
 @extends('v2.layouts.gk')
 
-@section('title', 'مرتجع بيع جديد')
+@section('title', isset($salesReturn) ? 'تعديل مرتجع بيع' : 'مرتجع بيع جديد')
 
 @php
+    $editing = isset($salesReturn);
     $canPost = current_employee_can_route('sales-returns.post');
-    $canPrint = current_employee_can_route('sales-returns.print');
+    $canPrint = ! $editing && current_employee_can_route('sales-returns.print');
     $dateVal = now()->format('Y/m/d');
     $cfg = [
         'canPost' => $canPost,
+        'edit' => $editing ? [
+            'date' => $salesReturn->return_date?->format('Y/m/d'), 'st' => $salesReturn->settlement_type, 'acct' => $salesReturn->cash_account_id, 'notes' => (string) $salesReturn->notes,
+            'sel' => collect($initialItems ?? [])->pluck('line_id')->values(), 'wv' => collect($initialWeightLines ?? [])->mapWithKeys(fn ($w) => [$w['line_id'] => $w['weight_g_returned']]),
+        ] : null,
         'source' => $sourceInvoice ? ['id' => $sourceInvoice->id, 'no' => $sourceInvoice->invoice_no, 'name' => $sourceInvoice->partyName(), 'date' => optional($sourceInvoice->created_at)->format('Y/m/d')] : null,
         'url' => [
             'invoices' => route('sales-returns.invoice-options'), 'items' => route('sales-returns.returnable-items'),
-            'preview' => $canPost ? route('sales-returns.entry-preview') : null, 'store' => route('sales-returns.store'), 'index' => route('sales-returns.index'),
+            'preview' => $canPost ? route('sales-returns.entry-preview') : null, 'store' => $editing ? route('sales-returns.update', $salesReturn) : route('sales-returns.store'), 'index' => route('sales-returns.index'),
         ],
     ];
 @endphp
@@ -61,15 +66,15 @@
         <div class="cmp-bar__tools" id="cmp-bar-tools">
             <div class="cbt cbt--page">
                 <i data-ic="chev-left" data-s="14" data-w="2" data-c="cbt__chev"></i>
-                <div class="ui-page-header__titles"><h1 class="ui-page-header__title"><span>مرتجع بيع جديد</span> <span class="ui-chip ui-chip--wait"><span class="ui-chip__dot" aria-hidden="true"></span>مسودة</span></h1></div>
+                <div class="ui-page-header__titles"><h1 class="ui-page-header__title"><span>{{ $editing ? "تعديل مرتجع بيع ".$salesReturn->return_no : "مرتجع بيع جديد" }}</span> <span class="ui-chip ui-chip--wait"><span class="ui-chip__dot" aria-hidden="true"></span>مسودة</span></h1></div>
                 <span class="cbt__sp"></span>
                 <div class="ui-page-header__actions cbt__acts">
-                    <a href="{{ route('sales-returns.index') }}" class="ui-btn ui-btn--plain ui-btn--sm fsa-act" id="bCancel"><i data-ic="x" data-s="15" data-w="2"></i>إلغاء <kbd class="p3-kbd" dir="ltr">Esc</kbd></a>
+                    <a href="{{ $editing ? route('sales-returns.show', $salesReturn) : route('sales-returns.index') }}" class="ui-btn ui-btn--plain ui-btn--sm fsa-act" id="bCancel"><i data-ic="x" data-s="15" data-w="2"></i>إلغاء <kbd class="p3-kbd" dir="ltr">Esc</kbd></a>
                     @if ($canPrint)
                     <button class="ui-btn ui-btn--soft ui-btn--sm fsa-act" type="button" id="bPrint" title="حفظ وطباعة (Ctrl+P)"><i data-ic="print" data-s="15" data-w="1.8"></i>حفظ وطباعة <kbd class="p3-kbd" dir="ltr">Ctrl+P</kbd></button>
                     @endif
                     <button class="ui-btn ui-btn--primary ui-btn--sm fsa-act" type="button" id="bSave" title="حفظ المسودة (Ctrl+S)"><i data-ic="doc" data-s="15" data-w="1.8"></i>حفظ <kbd class="p3-kbd" dir="ltr">Ctrl+S</kbd></button>
-                    @if ($canPost)
+                    @if ($canPost && ! $editing)
                     <button class="ui-btn ui-btn--soft ui-btn--sm fsa-act" type="button" id="bPost" disabled title="حفظ وترحيل (F9)"><i data-ic="check" data-s="15" data-w="2"></i>حفظ وترحيل <kbd class="p3-kbd" dir="ltr">F9</kbd></button>
                     @endif
                 </div>
@@ -216,6 +221,7 @@ function pick(id) {
       if (my !== loading) return;
       inv = (d.invoices || [])[0]; if (!inv) { banner('تعذّر تحميل الفاتورة.'); return; }
       items = d.items || []; wts = d.weight_lines || []; sel = {}; rs = {}; wv = {}; wr = {};
+      if (CFG.edit) { CFG.edit.sel.forEach(function (id) { sel[id] = true; }); Object.keys(CFG.edit.wv).forEach(function (id) { wv[id] = CFG.edit.wv[id]; }); }
       q.value = inv.invoice_no + ' — ' + inv.party;
       var info = '<span>العميل: <b>' + esc(inv.party) + '</b></span><span>تاريخ الفاتورة: <b class="mono">' + esc(inv.date) + '</b></span><span>إجمالي الفاتورة: <b class="mono">' + f(inv.total) + '</b></span><span>الدفع: <b>' + esc(inv.pay) + '</b></span>';
       if (inv.reservation) info += '<span>حجز مرتبط: <b class="mono">' + esc(inv.reservation.no) + '</b> · عربون <b class="mono">' + f(inv.reservation.deposit) + '</b></span>';
@@ -310,6 +316,7 @@ function showServerErrors(errs) {
 function buildFD() {
   var fd = new FormData();
   fd.append('source_invoice_id', inv.id);
+  if (CFG.edit) fd.append('_method', 'PUT');
   fd.append('return_date', String($('d-date').value).replace(/\//g, '-'));
   fd.append('settlement_type', st);
   if (needAcct()) fd.append('cash_account_id', $('d-acct').value);
@@ -410,8 +417,9 @@ GkNav.init({
 });
 
 /* ===== تهيئة ===== */
-setSt('cash_refund');
-syncReopen();
+setSt(CFG.edit ? CFG.edit.st : 'cash_refund');
+if (CFG.edit) { $('d-date').value = CFG.edit.date || $('d-date').value; $('d-note').value = CFG.edit.notes || ''; if (CFG.edit.acct) $('d-acct').value = CFG.edit.acct; q.readOnly = true; }
+if (!CFG.edit) syncReopen();
 if (CFG.source) { q.value = CFG.source.no + ' — ' + CFG.source.name; pick(CFG.source.id); }
 else q.focus();
 });

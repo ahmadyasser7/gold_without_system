@@ -50,13 +50,13 @@
   @csrf
   @if ($edit)@method('PUT')@endif
   <input type="hidden" name="_v2_form" value="1">
-  <div class="pf-tabs" id="tabs" role="tablist">
-    @foreach ($tabs as $k => $l)<button type="button" role="tab" data-t="{{ $k }}" class="{{ $loop->first ? 'on' : '' }}">{{ $l }}<i hidden></i></button>@endforeach
+  <div class="pf-tabs" id="tabs" role="tablist" aria-label="أقسام النموذج">
+    @foreach ($tabs as $k => $l)<button type="button" role="tab" id="tb-{{ $k }}" aria-controls="tp-{{ $k }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}" tabindex="{{ $loop->first ? 0 : -1 }}" data-t="{{ $k }}" class="{{ $loop->first ? 'on' : '' }}">{{ $l }}<i hidden></i></button>@endforeach
   </div>
   <div class="pf-card" id="card">
     <div class="pf-errs" id="errs" hidden></div>
 
-    <section data-p="id">
+    <section data-p="id" id="tp-id" role="tabpanel" aria-labelledby="tb-id">
       <div class="pf-g">
         {!! $f('name', 'اسم '.$N, true) !!}
         {!! $f('phone', 'رقم الجوال'.($isC ? '' : ' (اختياري)'), $isC, '05XXXXXXXX', '', 'ltr') !!}
@@ -67,11 +67,11 @@
       <fieldset class="pf-fs"><legend>العنوان الوطني (اختياري)</legend><div class="pf-g">
         {!! $f('building_no', 'رقم المبنى', false, '1234') !!}{!! $f('street', 'اسم الشارع') !!}{!! $f('district', 'الحي') !!}{!! $f('city', 'المدينة') !!}
         {!! $f('postal_code', 'الرمز البريدي', false, '12345') !!}{!! $f('additional_no', 'الرقم الإضافي', false, '6789') !!}{!! $f('short_address', 'العنوان المختصر', false, 'RRRD2929') !!}{!! $f('country', 'الدولة') !!}
+        {!! $f('address', 'العنوان (نص حر — اختياري)', false, '', '', 'full') !!}
       </div></fieldset>
-      <div class="pf-g" style="margin-top:10px">{!! $f('address', 'العنوان (نص حر — اختياري)', false, '', '', 'full') !!}</div>
     </section>
 
-    <section data-p="cr" hidden>
+    <section data-p="cr" id="tp-cr" role="tabpanel" aria-labelledby="tb-cr" hidden>
       @if ($isC)
       <div class="pf-g">
         <div class="pf-f" data-f="parent_customer_id"><label for="f-parent_customer_id">العميل الرئيسي</label>
@@ -91,7 +91,7 @@
       @endif
     </section>
 
-    <section data-p="bal" hidden>
+    <section data-p="bal" id="tp-bal" role="tabpanel" aria-labelledby="tb-bal" hidden>
       <div class="pf-g">
         @unless ($edit)
           {!! $f('opening_balance', 'الرصيد الافتتاحي (ر.س)', false, '0.00', $isC ? 'ما يدين به العميل للشركة في البداية (السالب = رصيد له). يُنشأ كمسودة في «الأرصدة الافتتاحية» ولا يُرحَّل تلقائيًا.' : 'ما تدين به الشركة للمورد في البداية (السالب = رصيد عليه). يُنشأ كمسودة في «الأرصدة الافتتاحية» ولا يُرحَّل تلقائيًا.', 'ltr') !!}
@@ -104,7 +104,7 @@
     </section>
 
     @if ($isC)
-    <section data-p="kyc" hidden>
+    <section data-p="kyc" id="tp-kyc" role="tabpanel" aria-labelledby="tb-kyc" hidden>
       <div class="pf-g">
         <div class="pf-f" data-f="identity_type"><label for="f-identity_type">نوع الهوية</label><select id="f-identity_type" name="identity_type"><option value="">—</option>@foreach (\App\Support\IdentityTypes::labels() as $k => $l)<option value="{{ $k }}"@selected($v('identity_type') === $k)>{{ $l }}</option>@endforeach</select><div class="em" hidden></div></div>
         {!! $f('identity_number', 'رقم الهوية', false, '', '', 'ltr') !!}
@@ -130,6 +130,8 @@
   <span><kbd dir="ltr">Ctrl+S</kbd> حفظ</span>
   @unless ($edit)<span><kbd dir="ltr">Ctrl+Enter</kbd> حفظ وإنشاء جديد</span>@endunless
   <span><kbd dir="ltr">Alt+1…</kbd> التبويبات</span>
+  <span><kbd dir="ltr">Alt+←/→</kbd> التبويب السابق/التالي</span>
+  <span><kbd dir="ltr">↑</kbd> من أول صف: صف التبويبات</span>
   <span><kbd dir="ltr">Esc</kbd> إلغاء</span>
 @endsection
 
@@ -143,7 +145,7 @@ document.addEventListener('DOMContentLoaded', function () {
   @if (session('error')) GkUi.toast(@json(session('error')), 3200); @endif
 
   function tab(k) {
-    $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.t === k); });
+    $$('#tabs button').forEach(function (b) { var on = b.dataset.t === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
     $$('#card section').forEach(function (s) { s.hidden = s.dataset.p !== k; });
   }
   $('#tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) tab(b.dataset.t); });
@@ -201,10 +203,55 @@ document.addEventListener('DOMContentLoaded', function () {
     var mod = e.ctrlKey || e.metaKey;
     if (mod && e.code === 'KeyS') { e.preventDefault(); save(''); return; }
     if (mod && e.key === 'Enter' && $('#bNew')) { e.preventDefault(); save('new'); return; }
+    var tb = $('#tabs button.on'), ti = keys.indexOf(tb.dataset.t), tn = keys.length, tgo = function (j) { e.preventDefault(); tab(keys[j]); $('#tabs [data-t="' + keys[j] + '"]').focus(); };
+    if ((e.altKey && !mod && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) || (mod && !e.altKey && (e.key === 'PageUp' || e.key === 'PageDown'))) { tgo(e.key === 'ArrowLeft' || e.key === 'PageDown' ? (ti + 1) % tn : (ti - 1 + tn) % tn); return; }
+    if (e.target && e.target.matches && e.target.matches('#tabs button') && (e.key === 'Home' || e.key === 'End')) { tgo(e.key === 'Home' ? 0 : tn - 1); return; }
     if (e.altKey && !mod && /^Digit[1-4]$/.test(e.code) && keys[+e.code.slice(5) - 1]) { e.preventDefault(); tab(keys[+e.code.slice(5) - 1]); return; }
     if (e.key === 'Escape') { var t = e.target; if (t && t.matches && t.matches('select')) return; location.href = BACK; }
   });
-  var first = $('#f-name'); if (first && !first.value) first.focus();
+  /* تنقّل الكيبورد المشترك (GkNav كغيارك): Enter = Tab، الأسهم بالموضع. آخر حقل بالتبويب ← التبويب التالي، وآخر حقل بآخر تبويب ← زر الحفظ */
+  function secFields() { var s = $$('#card section').filter(function (x) { return !x.hidden; })[0]; return s ? $$('input:not([type=hidden]):not([type=checkbox]):not(:disabled), select:not(:disabled), textarea:not(:disabled)', s) : []; }
+  /* تشخيص اختياري: ?kdebug=1 (يُحفظ بالمتصفح؛ ?kdebug=0 يُلغيه) يعرض آخر keydown بالشريط السفلي */
+  try { var kq = /[?&]kdebug=(\d)/.exec(location.search) || /[?&]kdebug=(\d)/.exec(document.referrer); if (kq) localStorage.setItem('v2.kdebug', kq[1]); } catch (er) {}
+  var KDBG = false; try { KDBG = localStorage.getItem('v2.kdebug') === '1'; } catch (er) {}
+  if (KDBG) {
+    var kd = document.createElement('span'); kd.id = 'kdbg'; kd.dir = 'ltr'; kd.style.cssText = 'font:11px/1.4 monospace;background:#fff8d6;border:1px solid #e0c55a;padding:1px 6px;margin-inline-end:8px'; kd.textContent = 'kdebug: اضغط مفتاحًا'; $('.pf-bot').insertBefore(kd, $('.pf-bot').firstChild);
+    window.addEventListener('keydown', function (e) { var t = e.target; kd.textContent = 'key=' + e.key + ' code=' + e.code + ' kc=' + e.keyCode + ' target=' + (t && (t.id || t.tagName)) + (t && t.getAttribute ? ' role=' + t.getAttribute('role') : ''); }, true);
+  }
+  /* مفاتيح التبويبات مضمونة: مستمع window بمرحلة capture يُسجَّل قبل GkNav وغيره، ويتحقق من key وcode وkeyCode معًا */
+  window.addEventListener('keydown', function (e) {
+    var el = document.activeElement;
+    if (e.isComposing || e.altKey || e.metaKey || e.ctrlKey || !el || !el.matches || !el.matches('#tabs button')) return;
+    var k = e.key, c = e.code, n = e.keyCode || e.which, is = function (names, code) { return names.indexOf(k) > -1 || names.indexOf(c) > -1 || n === code; };
+    var L = is(['ArrowLeft', 'Left'], 37), R = is(['ArrowRight', 'Right'], 39), D = is(['ArrowDown', 'Down'], 40), U = is(['ArrowUp', 'Up'], 38), H = is(['Home'], 36), E = is(['End'], 35), N = is(['Enter', 'NumpadEnter'], 13);
+    if (!(L || R || D || U || H || E || N)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var i = keys.indexOf(el.dataset.t), len = keys.length, go = function (j) { tab(keys[j]); $('#tabs [data-t="' + keys[j] + '"]').focus(); };
+    if (L) go((i + 1) % len); else if (R) go((i - 1 + len) % len); else if (H) go(0); else if (E) go(len - 1);
+    else if ((N || D) && !e.shiftKey) { tab(el.dataset.t); var f1 = secFields()[0]; if (f1) GkNav.focusField(f1); }
+  }, true);
+  if (window.GkNav) GkNav.init({
+    arrow: function (e, el, dir) {
+      if (dir === 'up' && el.matches('input:not([type=checkbox]), [data-f] input') && !el.matches('#tabs button')) { var r = el.getBoundingClientRect(); if (!secFields().some(function (x) { return x !== el && x.getBoundingClientRect().bottom <= r.top + 4; })) { e.preventDefault(); $('#tabs button.on').focus(); return true; } return false; }
+      if (!el.matches('#tabs button')) return false;
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return true;
+      e.preventDefault(); var i = keys.indexOf(el.dataset.t), n = keys.length, j = (e.key === 'ArrowLeft') ? (i + 1) % n : (i - 1 + n) % n;
+      tab(keys[j]); $('#tabs [data-t="' + keys[j] + '"]').focus(); return true;
+    },
+    root: '#pform', stops: '#bar a, #bar button', modal: function () { return !!(window.GkUi && GkUi.dialogOpen()); },
+    enter: function (e, el) {
+      if (el.matches('#tabs button')) { tab(el.dataset.t); el.focus(); return true; }
+      if (e.shiftKey) return false;
+      var fl = secFields(); if (!fl.length || fl[fl.length - 1] !== el) return false;
+      var i = keys.indexOf($('#tabs button.on').dataset.t);
+      if (i < keys.length - 1) { tab(keys[i + 1]); var nf = secFields()[0]; if (nf) GkNav.focusField(nf); } else { var sv = $('#bSave'); if (sv) sv.focus(); }
+      return true;
+    }
+  });
+  var first = $('#f-name');
+  function focusFirst() { if (first && (document.activeElement === document.body || !document.activeElement) && !(window.GkUi && GkUi.dialogOpen())) first.focus(); }
+  if (first && !first.value) first.focus();
+  window.addEventListener('focus', focusFirst);
 });
 </script>
 @endpush

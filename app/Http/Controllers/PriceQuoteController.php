@@ -112,6 +112,7 @@ class PriceQuoteController extends Controller
             'lines.*.id' => ['nullable', 'integer'],
             'lines.*.product_category_id' => ['required', 'integer', TenantRule::exists('product_categories')],
             'lines.*.weight_g' => ['required', 'numeric', 'min:0.001'],
+            'lines.*.stones_weight_g' => ['nullable', 'numeric', 'min:0'],
             'lines.*.sale_price' => ['required', 'numeric', 'min:0.01'],
             'lines.*.gold_price_per_gram' => ['nullable', 'numeric', 'min:0'],
             'lines.*.description' => ['nullable', 'string', 'max:255'],
@@ -150,6 +151,7 @@ class PriceQuoteController extends Controller
                 'product_category_id' => $category->id,
                 'description' => filled($line['description'] ?? null) ? trim($line['description']) : null,
                 'weight_g' => $weight,
+                'stones_weight_g' => filled($line['stones_weight_g'] ?? null) && (float) $line['stones_weight_g'] > 0 ? round((float) $line['stones_weight_g'], 3) : null,
                 'gold_price_per_gram' => $rate,
                 'manufacturing_fee' => max(0.0, round($price - round($weight * $rate, 2), 2)),
                 'price' => $price,
@@ -217,6 +219,7 @@ class PriceQuoteController extends Controller
     /** تعديل عرض سعر قائم: نفس صفحة الإنشاء مملوءة؛ الأسطر المستهلكة (مباعة/مرتجعة) لا يقل وزنها عن المستهلك ولا يتغير تصنيفها ولا تُحذف. */
     public function edit(PriceQuote $priceQuote, PriceQuoteService $service)
     {
+        abort_unless(ui_v2(), 404); // صفحة التعديل بواجهة V2 فقط
         $priceQuote->load(['customer', 'lines.category']);
         $progress = $service->progress($priceQuote)['lines'];
         $referenced = $this->referencedLineIds($priceQuote);
@@ -481,6 +484,7 @@ class PriceQuoteController extends Controller
                 'product_category_id' => $row['line']->product_category_id,
                 'description' => $row['line']->description,
                 'weight_g' => $row['weight'],
+                'stones_weight_g' => (float) $row['line']->weight_g > 0 && (float) $row['line']->stones_weight_g > 0 ? round((float) $row['line']->stones_weight_g * $row['weight'] / (float) $row['line']->weight_g, 3) : null,
                 'gold_price_per_gram' => (float) $row['line']->gold_price_per_gram,
                 'sale_price' => $row['line']->priceForWeight($row['weight']),
             ], $service->selectWeights($priceQuote, $validated['weights']));
@@ -625,6 +629,7 @@ class PriceQuoteController extends Controller
                 'line_type' => 'weight_pool',
                 'description' => $line->description,
                 'weight_g' => $line->weight_g,
+                'stones_weight_g' => $line->stones_weight_g,
                 'line_total' => $line->price,
                 'unit_price' => $line->price,
                 'qty' => 1,
@@ -638,7 +643,7 @@ class PriceQuoteController extends Controller
         $setting = Setting::current();
         $isQuote = true;
         $qrDataUri = ($config['show_qr_code'] ?? true)
-            ? PrintTemplateController::generateQrDataUri($priceQuote->quote_no, $priceQuote->partyName(), (float) $priceQuote->total)
+            ? PrintTemplateController::generateQrPayloadDataUri(\App\Support\PriceQuotePhaseOneQr::payload($priceQuote))
             : null;
 
         return view('print.sales-invoice', compact('document', 'config', 'setting', 'qrDataUri', 'isQuote'));

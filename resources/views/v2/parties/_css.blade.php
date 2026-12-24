@@ -3,7 +3,10 @@
 /* تعويض تكبير/تصغير المتصفح الداخلي (html{zoom}): ارتفاع الغلاف 100dvh بدون قسمته على الزوم فيترك فراغًا تحت الصفحة عند <100% ويفيض عند >100%.
    --v2-zoom يُحدَّث من السكربت أدناه (ومراقب لتغيّر الزوم لحظيًا). التصحيح محصور بصفحات الأطراف حتى يُعمَّم في الغلاف المشترك. */
 html{--v2-zoom:1}
-.gk-root.cmp-win{height:calc(100dvh / var(--cmp-scale,1) / var(--v2-zoom,1))!important}
+/* نافذة داخل iframe المضيف: لا شريط علوي داخلها فلا يُطرح 36px من الارتفاع (يبقى فقط شريط الحالة ~20px) وإلا ظهر فراغ ~56px أسفل الصفحة */
+html.v2-framed .gk-root .pv2 .cmp-shell{height:calc((100dvh / var(--v2-zoom,1) - 20.5px) / var(--cmp-scale,.92))}
+body.v2b.min-h-screen{min-height:calc(100dvh / var(--v2-zoom,1))!important}
+.v2-main:has(.gk-root)>.gk-root.cmp-framed{min-height:calc((100dvh / var(--v2-zoom,1) - 36px - 22px) / var(--v2-scale,1))!important}
 </style>
 <script>(function(){var d=document.documentElement;function s(){var z=String(parseFloat(d.style.zoom)||1);if(d.style.getPropertyValue('--v2-zoom')!==z)d.style.setProperty('--v2-zoom',z)}s();new MutationObserver(s).observe(d,{attributes:true,attributeFilter:['style']})})();</script>
 <style>
@@ -14,7 +17,7 @@ html{--v2-zoom:1}
 .gk-root .lst-body>.lst-card{flex:1;min-height:0;max-height:none;display:flex;flex-direction:column}
 .gk-root .lst-body .lst-scroll{flex:1;min-height:0}
 .gk-root [hidden]{display:none!important}
-.gk-root .pv2 .cmp-shell{display:flex!important;flex-direction:column;height:calc((100vh - 56px) / var(--cmp-scale,.92));min-height:0}
+.gk-root .pv2 .cmp-shell{display:flex!important;flex-direction:column;height:calc((100dvh / var(--v2-zoom,1) - 56px) / var(--cmp-scale,.92));min-height:0}
 .gk-root .pv2 .cmp-shell .cmp-shell__main{flex:1;min-height:0;display:flex;flex-direction:column}
 .gk-root .cmp-sub.lst-page{flex:1;display:flex;flex-direction:column;min-height:0}
 .gk-root .lst-scroll{user-select:none;-webkit-user-select:none}
@@ -154,28 +157,33 @@ html{--v2-zoom:1}
 .gk-root .cp-over{background:#fdecee;color:#c4293a;border-radius:3px;padding:0 6px;font-size:11px;margin-inline-start:6px}
 .gk-root .pf{flex:1 1 0!important;height:100%;min-height:0;display:flex;flex-direction:column;background:#f0f0f0;padding:0 10px}
 .gk-root .pf-tabs{display:flex;gap:2px;padding-top:8px}
-.gk-root .pf-tabs button{border:1px solid var(--c-line);border-bottom:0;background:#f6f8fb;padding:6px 16px;font:inherit;font-size:12.5px;color:var(--c-muted);cursor:pointer;border-radius:4px 4px 0 0;position:relative}
-.gk-root .pf-tabs button.on{background:#fff;color:#0b7285;font-weight:600;border-color:#0b7285 #0b7285 #fff}
+.gk-root .pf-tabs{align-items:flex-end;border-bottom:1px solid #0b7285}
+.gk-root .pf-tabs button{display:inline-flex;align-items:center;height:30px;margin-bottom:-1px;border:1px solid var(--c-line);border-bottom:1px solid #0b7285;background:#f6f8fb;padding:0 16px;font:inherit;font-size:12.5px;color:var(--c-muted);cursor:pointer;border-radius:3px 3px 0 0;position:relative}
+.gk-root .pf-tabs button:hover:not(.on){background:#e6f4f7;color:#095c6b;border-color:#9fcdd6}
+.gk-root .pf-tabs button.on{height:32px;background:#0b7285;color:#fff;font-weight:700;border-color:#0b7285}
+.gk-root .pf-tabs button:focus{outline:none}
+.gk-root .pf-tabs button:focus-visible{outline:2px solid #16233b;outline-offset:2px;z-index:2}
 .gk-root .pf-tabs i{display:inline-block;background:#c4293a;color:#fff;border-radius:8px;font-style:normal;font-size:10px;padding:0 5px;margin-inline-start:6px}
-.gk-root .pf-card{flex:1;min-height:0;overflow:auto;background:#fff;border:1px solid #0b7285;padding:14px 12px}
-.gk-root .pf-g{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.gk-root .pf-card{flex:1;min-height:0;overflow:auto;background:#fff;border:1px solid #0b7285;border-top:0;padding:10px 12px}
+.gk-root .pf-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;align-items:start}
+@media(max-width:900px){.gk-root .pf-g{grid-template-columns:1fr 1fr}.gk-root .pf-fs .pf-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gk-root .pf-g .full{grid-column:1/-1}
 .gk-root .pf-f label{display:block;font-size:12.5px;margin-bottom:3px;font-weight:500}
 .gk-root .pf-f label b{color:#c4293a}
 .gk-root .pf-f input,.gk-root .pf-f select,.gk-root .pf-f textarea{width:100%;box-sizing:border-box;height:28px;border:1px solid #c9d2e0;border-radius:3px;padding:0 8px;font:inherit;font-size:12.5px;background:#fff}
-.gk-root .pf-f textarea{height:70px;padding:6px 8px}
+.gk-root .pf-f textarea{height:56px;padding:6px 8px;line-height:1.6;resize:none}
 .gk-root .pf-f input:disabled{background:#f3f5f9;color:#7a8699}
 .gk-root .pf-f small{display:block;color:var(--c-muted);font-size:11.5px;margin-top:3px}
 .gk-root .pf-f.err input,.gk-root .pf-f.err select{border-color:#c4293a;background:#fff8f8}
 .gk-root .pf-f .em{color:#c4293a;font-size:11.5px;margin-top:3px}
-.gk-root .pf-fs{border:1px solid var(--c-line);border-radius:3px;padding:8px 10px;margin-top:6px}
+.gk-root .pf-fs{border:1px solid var(--c-line);border-radius:3px;padding:4px 10px 8px;margin:8px 0 0;min-width:0}
 .gk-root .pf-fs legend{font-size:12px;padding:0 6px}
-.gk-root .pf-fs .pf-g{grid-template-columns:repeat(4,1fr)}
+.gk-root .pf-fs .pf-g{grid-template-columns:repeat(4,minmax(0,1fr))}
 .gk-root .pf-info{display:flex;gap:8px;background:#f4f7fa;border:1px solid var(--c-line);padding:8px 12px;font-size:12px;border-radius:3px;margin-top:10px}
 .gk-root .pf-info b{display:block;font-size:13px}
 .gk-root .pf-bot{display:flex;gap:8px;align-items:center;padding:4px 10px;min-height:26px;background:#eef1f5;border:1px solid var(--c-line);border-top:0;flex:none}
 .gk-root .pf-bot .acct{margin-inline-start:auto;font-size:11.5px;color:var(--c-muted);text-align:end}
-.gk-root .pf-bot .acct b{display:inline;margin-inline-start:8px;font-size:12px;color:var(--c-ink)}
+.gk-root .pf-bot .acct b{display:inline-block;margin-inline-start:10px;font-size:12px;color:var(--c-ink)}
 .gk-root .pf-errs{background:#fdecee;border:1px solid #f3c1c8;color:#9b1c2c;border-radius:3px;padding:7px 12px;font-size:12.5px;margin-bottom:10px}
 .gk-root .pf-chk{display:flex;gap:6px;align-items:center;font-size:12.5px}
 .gk-root .pf-chk input{width:auto;height:auto}

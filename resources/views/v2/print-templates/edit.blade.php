@@ -261,9 +261,9 @@
                 .'</div>',
                 'الملاحظات والتوقيع والختم والنصوص الختامية.') !!}
 
-            @if ($isReport && ! empty($availableColumns))
+            @if (($isReport || in_array($type, ['sales_invoice', 'price_quote'], true)) && ! empty($availableColumns))
 <div class="te-s" data-title="أعمدة {{ \App\Support\PrintDocumentTypes::label($type) }}" data-icon="layout">
-<p class="x-h">فعّل أو أخفِ الأعمدة، غيّر مسمياتها وعرضها ومحاذاتها، ورتّبها بالسحب أو بالأسهم.</p>
+<p class="x-h">فعّل أو أخفِ الأعمدة، غيّر مسمياتها وعرضها ومحاذاتها، ورتّبها بالسحب أو بالأسهم. @if (in_array($type, ['sales_invoice', 'price_quote'], true))«المتغيرات» يتوسع إلى عمود لكل متغير في القطع، و«وزن الفصوص» و«سعر الجرام» يفيدان مساحة الوزن بلا مخزون. عند حفظ الأعمدة هنا تُعتمد هذه القائمة بدل خياري إظهار الوزن والعيار.@endif</p>
 <div class="te-col" data-report-columns>
 @foreach (($config['report_columns'] ?? $availableColumns) as $index => $column)
 <div class="te-rc" data-column-row draggable="true">

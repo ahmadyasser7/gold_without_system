@@ -23,6 +23,7 @@ class SalesInvoice extends Model
         'payment_method', 'payment_type', 'payment_gateway_fee', 'payment_net_amount',
         'cash_account_id', 'card_type_id', 'card_label', 'payment_allocations',
         'zatca_uuid', 'zatca_icv', 'zatca_status', 'zatca_qr',
+        'zatca_invoice_hash', 'zatca_submitted_at', 'zatca_response', 'zatca_cleared_xml',
         'notes', 'created_by_employee_id', 'posted_at', 'journal_entry_id',
         'posted_by_employee_id', 'canceled_by_employee_id', 'canceled_at',
     ];
@@ -38,6 +39,7 @@ class SalesInvoice extends Model
             'payment_net_amount' => 'decimal:2',
             'payment_allocations' => 'array',
             'posted_at' => 'datetime',
+            'zatca_submitted_at' => 'datetime',
             'canceled_at' => 'datetime',
             'walk_in_has_tax_number' => 'boolean',
         ];
@@ -135,10 +137,10 @@ class SalesInvoice extends Model
 
     public static function nextNumber(): string
     {
-        $prefix = sprintf('%s-%d-', Setting::documentPrefix('sales_invoice', 'SI'), now()->year);
-        $max = static::where('invoice_no', 'like', $prefix.'%')->max('invoice_no');
-        $next = $max ? ((int) substr($max, strlen($prefix))) + 1 : 1;
+        $year = now()->year;
+        $prefix = sprintf('%s-%d-', Setting::documentPrefix('sales_invoice', 'SI'), $year);
 
-        return $prefix.sprintf('%06d', $next);
+        // التسلسل يكمل من آخر رقم في المساحة بأي بادئة: تغيير البادئة (مثل UWS-SI) لا يعيد العدّ من 000001.
+        return $prefix.sprintf('%06d', \App\Support\DocumentSequence::last(static::class, 'invoice_no', $year) + 1);
     }
 }

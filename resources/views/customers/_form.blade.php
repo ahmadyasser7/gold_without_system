@@ -59,6 +59,7 @@
         @error('tax_number') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
     </div>
 
+    @if ($isSupplierForm)
     <div class="sm:col-span-2">
         <label for="{{ $isModal ? 'new_' : '' }}customer_address" class="mb-1.5 block text-sm font-semibold text-slate-700">
             العنوان
@@ -68,6 +69,37 @@
             placeholder="المدينة، الحي، الشارع" class="{{ $fieldClass }} @error('address') {{ $errorClass }} @enderror">
         @error('address') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
     </div>
+
+    @else
+    @php
+        $addressParts = [
+            ['address_country', 'الدولة', 'السعودية', 'sm:col-span-1'],
+            ['address_city', 'المدينة', 'الرياض', 'sm:col-span-1'],
+            ['address_district', 'الحي', 'الملك فهد', 'sm:col-span-1'],
+            ['address_street', 'الشارع', 'شارع الملك فهد', 'sm:col-span-1'],
+            ['address_building_no', 'رقم المبنى', '1234', 'sm:col-span-1'],
+            ['address_additional_no', 'الرقم الإضافي', '5678', 'sm:col-span-1'],
+            ['address_postal_code', 'الرمز البريدي', '12345', 'sm:col-span-1'],
+        ];
+        $hasParts = collect(\App\Models\Customer::ADDRESS_PART_FIELDS)->contains(fn ($f) => filled($customer->{$f} ?? null));
+    @endphp
+    <div class="sm:col-span-2">
+        <p class="mb-1 text-sm font-semibold text-slate-700">العنوان</p>
+        @if (! empty($customer->address) && ! $hasParts)
+            <p class="mb-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">العنوان السابق: {{ $customer->address }} — أدخل العنوان المفصّل أدناه ليحلّ محله.</p>
+        @endif
+    </div>
+    @foreach ($addressParts as [$field, $label, $placeholder, $span])
+        <div class="{{ $span }}">
+            <label for="{{ $isModal ? 'new_' : '' }}customer_{{ $field }}" class="mb-1.5 block text-sm font-semibold text-slate-700">{{ $label }}</label>
+            <input id="{{ $isModal ? 'new_' : '' }}customer_{{ $field }}" type="text" name="{{ $field }}"
+                value="{{ old($field, $customer->{$field} ?? ($field === 'address_country' && empty($customer?->id) ? 'السعودية' : '')) }}"
+                @if (in_array($field, ['address_building_no', 'address_additional_no', 'address_postal_code'], true)) inputmode="numeric" @endif
+                placeholder="{{ $placeholder }}" class="{{ $fieldClass }} @error($field) {{ $errorClass }} @enderror">
+            @error($field) <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+        </div>
+    @endforeach
+    @endif
 
     <div class="sm:col-span-2">
         <label for="{{ $isModal ? 'new_' : '' }}customer_notes" class="mb-1.5 block text-sm font-semibold text-slate-700">ملاحظات</label>

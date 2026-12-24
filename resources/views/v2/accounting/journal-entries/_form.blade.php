@@ -19,8 +19,9 @@
 .gk-root .cmp-sub.jf-page,.gk-root #page{margin:0!important;border-radius:0!important;max-width:none!important;flex:1 1 0!important;min-height:0!important;background:#f0f0f0!important;display:flex!important;flex-direction:column;padding:10px 12px;gap:8px;overflow:auto}
 .gk-root .jf-card{background:#fff;border:1px solid var(--c-line);border-radius:6px}
 .gk-root .jf-head{display:grid;grid-template-columns:150px 1fr 170px;gap:10px;padding:10px 12px}
-.gk-root .jf-head label,.gk-root .jf-corr label{display:block;font-size:12px;margin-bottom:3px;color:#444}
-.gk-root .jf-in{width:100%;box-sizing:border-box;height:26px;border:1px solid #c9d2e0;border-radius:3px;padding:0 8px;font:inherit;font-size:13px;background:#fff}
+.gk-root .jf-head label,.gk-root .jf-corr label{display:block;font-size:12.5px;margin-bottom:3px;color:#000}
+.gk-root .jf-in{width:100%;box-sizing:border-box;height:22px;border:1px solid #aab2bf;border-radius:2px;padding:0 6px;font:inherit;font-size:13.5px;background:#fff}
+.gk-root .jf-head input[name=entry_date]{height:33px;border-radius:10px;font-weight:500;border-color:#e3e9f3}
 .gk-root .jf-in:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.15)}
 .gk-root .jf-in[disabled]{background:#f1f3f6;color:#888}
 .gk-root .jf-corr{padding:0 12px 10px}
@@ -30,10 +31,10 @@
 .gk-root table.jf-t{width:100%;border-collapse:collapse}
 .gk-root .jf-t th{height:29px;font-size:12px;font-weight:600;text-align:right;padding:0 8px;background:#e7f3f2;border-bottom:1px solid var(--c-line)}
 .gk-root .jf-t td{font-size:13px;padding:2px 6px;border-bottom:1px solid #eef1f5;vertical-align:middle}
-.gk-root .jf-t td .jf-in{height:24px}
+.gk-root .jf-t td .jf-in{height:21px;border:0;border-radius:0;font-size:13.5px}.gk-root .jf-t td .jf-in:focus{box-shadow:inset 0 0 0 1px #155eef}
 .gk-root .jf-t .n{width:34px;text-align:center;color:#888}
 .gk-root .jf-t .m{width:130px}.gk-root .jf-t .x{width:34px;text-align:center}
-.gk-root .jf-t .m input{text-align:left}
+.gk-root .jf-t .m input{text-align:left;font-weight:600}
 .gk-root .jf-x{border:0;background:none;color:#999;cursor:pointer;font-size:15px}.gk-root .jf-x:hover{color:#c4293a}
 .gk-root .jf-add{display:flex;gap:8px;padding:8px 12px}
 .gk-root .jf-foot{display:flex;align-items:center;gap:10px;padding:8px 12px}

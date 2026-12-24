@@ -53,14 +53,14 @@
 @section('gk_bar')
 <nav class="cmp-top cmp-nav" dir="rtl" style="--h:#5b3fc4" aria-label="التنقل">
   <div class="cmp-bar">
-    <a href="{{ route('items.index') }}" class="cmp-bar__sec" aria-label="المخزون"><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M21 8l-9-5-9 5v8l9 5 9-5z M3 8l9 5 9-5 M12 13v8"></path></svg><span>المخزون</span></a>
+    @if (! current_workspace_is_no_stock() && current_employee_can_route('items.index'))<a href="{{ route('items.index') }}" class="cmp-bar__sec" aria-label="المخزون"><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M21 8l-9-5-9 5v8l9 5 9-5z M3 8l9 5 9-5 M12 13v8"></path></svg><span>المخزون</span></a>@endif
     <i data-ic="chev-left" data-s="14" data-w="2" data-c="cmp-bar__sep"></i><a href="{{ route('warehouses.index') }}" class="cmp-bar__page" aria-current="page">المستودعات</a>
     <div class="cmp-bar__tools" id="cmp-bar-tools">
       <div class="cbt cbt--page">
         <div class="ui-page-header__titles"><h1 class="ui-page-header__title"><span class="sr-only">المستودعات</span> <span class="lst-count"><b class="mono">{{ $warehouses->count() }}</b>مستودع</span></h1></div>
         <span class="cbt__sp"></span>
         <div class="ui-page-header__actions cbt__acts" id="bar">
-          @if (current_employee_can_route('stocktakes.index'))<a class="ui-btn ui-btn--soft fsa-act lst-b" href="{{ route('stocktakes.index') }}" title="جرد المستودعات">الجرد</a>@endif
+          @if (! current_workspace_is_no_stock() && current_employee_can_route('stocktakes.index'))<a class="ui-btn ui-btn--soft fsa-act lst-b" href="{{ route('stocktakes.index') }}" title="جرد المستودعات">الجرد</a>@endif
           @if ($canUpdate)<button type="button" class="ui-btn ui-btn--soft fsa-act lst-b lst-dis" id="bEdit" title="تعديل المستودع المحدد">تعديل <kbd class="dv-k" dir="ltr">F3</kbd></button>@endif
           @if ($canDestroy)<button type="button" class="ui-btn ui-btn--soft fsa-act lst-b lst-dis" id="bDel" title="حذف المستودع المحدد">حذف <kbd class="dv-k" dir="ltr">Del</kbd></button>@endif
           @if ($canStore)<span class="dv-sep" aria-hidden="true"></span><button type="button" class="ui-btn ui-btn--primary fsa-act lst-b" id="bNew"><i data-ic="plus" data-s="18" data-w="2"></i>مستودع جديد <kbd class="dv-k" dir="ltr">Ins</kbd></button>@endif

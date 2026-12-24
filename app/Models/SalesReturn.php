@@ -15,6 +15,8 @@ class SalesReturn extends Model
         'return_no', 'sales_invoice_id', 'return_date', 'settlement_type', 'cash_account_id',
         'deposit_reopened', 'commission_reversed', 'status', 'notes',
         'created_by_employee_id', 'posted_at', 'journal_entry_id', 'payment_voucher_id',
+        'zatca_uuid', 'zatca_icv', 'zatca_status', 'zatca_qr',
+        'zatca_invoice_hash', 'zatca_submitted_at', 'zatca_response', 'zatca_cleared_xml',
         'posted_by_employee_id', 'canceled_by_employee_id', 'canceled_at',
     ];
 
@@ -25,6 +27,7 @@ class SalesReturn extends Model
             'deposit_reopened' => 'decimal:2',
             'commission_reversed' => 'decimal:2',
             'posted_at' => 'datetime',
+            'zatca_submitted_at' => 'datetime',
             'canceled_at' => 'datetime',
         ];
     }
@@ -160,10 +163,10 @@ class SalesReturn extends Model
 
     public static function nextNumber(): string
     {
-        $prefix = sprintf('%s-%d-', Setting::documentPrefix('sales_return', 'SR'), now()->year);
-        $max = static::where('return_no', 'like', $prefix.'%')->max('return_no');
-        $next = $max ? ((int) substr($max, strlen($prefix))) + 1 : 1;
+        $year = now()->year;
+        $prefix = sprintf('%s-%d-', Setting::documentPrefix('sales_return', 'SR'), $year);
 
-        return $prefix.sprintf('%06d', $next);
+        // يكمل من آخر تسلسل في المساحة بأي بادئة (راجع DocumentSequence).
+        return $prefix.sprintf('%06d', \App\Support\DocumentSequence::last(static::class, 'return_no', $year) + 1);
     }
 }

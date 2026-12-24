@@ -9,8 +9,10 @@
         $lbl = fn (string $key, string $default) => \App\Support\PrintLabels::get($config, $key, $default);
         $displayTitle = trim((string) ($config['document_title'] ?? '')) ?: ($isQuote ? 'عرض سعر' : 'فاتورة بيع مبسطة');
         // مساحات «وزن بدون مخزون»: ترويسة الشركة تُطبع بدل المساحة المطبوعة مسبقًا (الفروع الأخرى بلا تغيير).
-        $companyHeader = current_workspace_is_no_stock();
-        $buyerDocument = $companyHeader
+        // قالب «بدون ترويسة (ورق مطبوع)» يعطّل الخيار فتبقى مساحة فاضية فوق كبقية المساحات.
+        $noStock = current_workspace_is_no_stock();
+        $companyHeader = $noStock && filter_var($config['show_company_header'] ?? true, FILTER_VALIDATE_BOOLEAN);
+        $buyerDocument = $noStock
             ? ($document->customer
                 ? \App\Support\IdentityTypes::describe($document->customer->identity_type, $document->customer->identity_number)
                 : \App\Support\IdentityTypes::describe($document->walk_in_identity_type, $document->walk_in_identity_number))
@@ -159,11 +161,9 @@
             ->unique('id')
             ->sortBy(fn ($definition) => sprintf('%010d|%s', (int) ($definition->sort_order ?? 999999), (string) $definition->name))
             ->values();
-        $columnCount = 4 + ($showWeightColumn ? 1 : 0) + ($showKaratColumn ? 1 : 0) + $variantColumns->count();
-        // أعمدة المتغيرات ضيقة وعمود البيان يأخذ الباقي؛ وإن كثرت المتغيرات تضيق قليلًا مع بقاء حد أدنى للبيان
-        $fixedWidth = 13 + ($showWeightColumn ? 8 : 0) + ($showKaratColumn ? 6 : 0) + 9 + 11;
-        $variantWidth = $variantColumns->isEmpty() ? 0 : max(4.5, min(7, round((100 - $fixedWidth - 20) / $variantColumns->count(), 2)));
-        $descriptionWidth = round(100 - $fixedWidth - ($variantWidth * $variantColumns->count()), 2);
+        $salesColumns = \App\Support\PrintColumnRegistry::salesLayoutColumns($config, $variantColumns, $invoiceItems->contains(fn ($item) => filled($item->karat)));
+        $columnCount = count($salesColumns);
+        $salesColumnLabel = static fn (array $col) => (empty($config['_columns_customized']) && $col['key'] === 'item_code' && ! current_workspace_is_weight()) ? 'رقم القطعة' : $col['label'];
     @endphp
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family={{ $googleFontParam }}&display=swap" rel="stylesheet">
@@ -230,6 +230,8 @@
         .summary-grand-total { grid-column: 1; grid-row: 3; min-height: 8mm; font-size: 1.08em; }
         /* بدون عمولة: الإجماليات الثلاثة عمود واحد، والمبلغ كتابةً على اليمين يشغل الصفين العلويين */
         .invoice-summary.no-commission .summary-words { grid-row: 1 / 3; align-self: stretch; }
+        .invoice-summary.has-gross-weight.no-commission .summary-words { grid-row: 1; }
+        .summary-gross-weight { grid-column: 2 / 4; grid-row: 2; }
         .payment-details { grid-column: 2 / 4; grid-row: 3; align-self: stretch; display: flex; flex-wrap: wrap; align-items: center; gap: 1mm 4mm; direction: rtl; padding: 1mm 2mm; }
         .payment-title { font-weight: 800; white-space: nowrap; }
         .payment-line { display: inline-flex; align-items: center; gap: 1.5mm; white-space: nowrap; }
@@ -309,16 +311,12 @@
 
         <table class="items-table" aria-label="بيانات القطع">
             <colgroup>
-                <col style="width: 13%"><col style="width: {{ $descriptionWidth }}%">@if ($showWeightColumn)<col style="width: 8%">@endif
-                @if ($showKaratColumn)<col style="width: 6%">@endif
-                @foreach ($variantColumns as $definition)<col style="width: {{ $variantWidth }}%">@endforeach
-                <col style="width: 9%"><col style="width: 11%">
+                @foreach ($salesColumns as $col)<col style="width: {{ $col['width'] }}%">@endforeach
             </colgroup>
             <thead><tr>
-                <th>{{ current_workspace_is_weight() ? 'الصنف' : 'رقم القطعة' }}</th><th>البيان</th>@if ($showWeightColumn)<th>الوزن</th>@endif
-                @if ($showKaratColumn)<th>العيار</th>@endif
-                @foreach ($variantColumns as $definition)<th class="variant-head">{{ $definition->name }}@if ($normalizeUnit($definition->unit) !== '')<span class="unit-note">({{ $normalizeUnit($definition->unit) }})</span>@endif</th>@endforeach
-                <th>رمز العميل</th><th>القيمة</th>
+                @foreach ($salesColumns as $col)
+                    <th{!! $col['key'] === 'variant' ? ' class="variant-head"' : '' !!}>{{ $salesColumnLabel($col) }}@if ($col['key'] === 'variant' && $normalizeUnit($col['definition']->unit) !== '')<span class="unit-note">({{ $normalizeUnit($col['definition']->unit) }})</span>@endif</th>
+                @endforeach
             </tr></thead>
             <tbody>
                 @foreach ($document->lines as $line)
@@ -327,29 +325,58 @@
                         $isWeightLine = $line->line_type === 'weight_pool';
                     @endphp
                     <tr class="line-row">
-                        <td class="number-cell">{{ $isWeightLine ? ($line->category?->karat ?: 'وزن') : ($item?->item_code ?: '—') }}</td>
-                        <td class="description-cell">{{ $isWeightLine ? (filled($line->description) ? $line->description : ($line->category?->name ?: 'ذهب بالوزن')) : ($item?->name ?: ($item?->category?->name ?: 'قطعة مجوهرات')) }}</td>
-                        @if ($showWeightColumn)<td class="number-cell">{{ $isWeightLine ? $formatWeight($line->weight_g) : (filled($item?->weight_g) ? $formatWeight($item->weight_g) : '—') }}</td>@endif
-                        @if ($showKaratColumn)
-                            <td class="number-cell">{{ $isWeightLine ? '' : ($item?->karat ?: '—') }}</td>
-                        @endif
-                        @foreach ($variantColumns as $definition)
-                            @php $variantValue = $isWeightLine ? null : collect($item?->variantValues ?? [])->firstWhere('variant_definition_id', $definition->id); @endphp
-                            <td class="variant-cell">{{ $variantValue && filled($variantValue->value) ? $variantValue->value : '—' }}</td>
+                        @foreach ($salesColumns as $col)
+                            @php
+                                $cell = match ($col['key']) {
+                                    'item_code' => $isWeightLine ? ($line->category?->karat ?: 'وزن') : ($item?->item_code ?: '—'),
+                                    'description' => $isWeightLine ? (filled($line->description) ? $line->description : ($line->category?->name ?: 'ذهب بالوزن')) : ($item?->name ?: ($item?->category?->name ?: 'قطعة مجوهرات')),
+                                    'stones_weight' => (float) ($line->stones_weight_g ?? 0) > 0 ? $formatWeight($line->stones_weight_g) : '—',
+                                    'weight' => $isWeightLine ? $formatWeight($line->weight_g) : (filled($item?->weight_g) ? $formatWeight($item->weight_g) : '—'),
+                                    'karat' => $isWeightLine ? '' : ($item?->karat ?: '—'),
+                                    'variant' => (function () use ($isWeightLine, $item, $col) { $v = $isWeightLine ? null : collect($item?->variantValues ?? [])->firstWhere('variant_definition_id', $col['definition']->id); return $v && filled($v->value) ? $v->value : '—'; })(),
+                                    'customer_code' => $customerCode,
+                                    'category' => $isWeightLine ? ($line->category?->name ?: '—') : ($item?->category?->name ?: '—'),
+                                    'qty' => $isWeightLine ? '1' : '1',
+                                    'unit_price' => number_format((float) $line->unit_price, 2),
+                                    'gold_price' => ($noStock ?? false)
+                                        ? ((float) ($isWeightLine ? $line->weight_g : $item?->weight_g) > 0 ? number_format((float) $line->line_total / (float) ($isWeightLine ? $line->weight_g : $item?->weight_g), 2) : '—')
+                                        : (filled($line->gold_price_per_gram) ? number_format((float) $line->gold_price_per_gram, 2) : '—'),
+                                    'making_fee' => filled($line->manufacturing_fee) ? number_format((float) $line->manufacturing_fee, 2) : '—',
+                                    'line_tax' => number_format((float) $line->line_tax, 2),
+                                    default => number_format((float) $line->line_total, 2),
+                                };
+                                $cellClass = match ($col['key']) {
+                                    'description', 'category' => 'description-cell',
+                                    'variant' => 'variant-cell',
+                                    'customer_code', 'qty' => 'customer-code-cell',
+                                    'stones_weight' => 'number-cell',
+                                    'total', 'unit_price', 'gold_price', 'making_fee', 'line_tax' => 'money-cell',
+                                    default => 'number-cell',
+                                };
+                            @endphp
+                            <td class="{{ $cellClass }}"{!! ! empty($config['_columns_customized']) ? ' style="text-align: '.($col['align'] === 'left' ? 'left' : ($col['align'] === 'center' ? 'center' : 'right')).'"' : '' !!}>{{ $cell }}</td>
                         @endforeach
-                        <td class="customer-code-cell">{{ $customerCode }}</td>
-                        <td class="money-cell">{{ number_format((float) $line->line_total, 2) }}</td>
                     </tr>
                 @endforeach
                 <tr class="filler-row"><td>&nbsp;</td>@for ($i = 1; $i < $columnCount; $i++)<td></td>@endfor</tr>
             </tbody>
         </table>
 
-        <section class="invoice-summary{{ $showCommissionRows ? '' : ' no-commission' }}" aria-label="إجماليات الفاتورة">
+        @php
+            $showGrossWeight = $noStock && ! $showCommissionRows;
+            $grossWeight = $document->lines->sum(fn ($l) => (float) ($l->line_type === 'weight_pool' ? $l->weight_g : $l->jewelryItem?->weight_g));
+        @endphp
+        <section class="invoice-summary{{ $showCommissionRows ? '' : ' no-commission' }}{{ $showGrossWeight ? ' has-gross-weight' : '' }}" aria-label="إجماليات الفاتورة">
             <div class="summary-item summary-words">
                 <strong>{{ $lbl('total_words', $isQuote ? 'إجمالي العرض' : 'إجمالي الفاتورة') }}: فقط</strong>
                 <span>{{ \App\Support\NumberToArabicWords::amountInWords((float) $document->total, $currency === 'ر.س' ? 'ريال سعودي' : (string) $currency) }}</span>
             </div>
+            @if ($showGrossWeight)
+                <div class="summary-item summary-gross-weight">
+                    <strong>{{ $lbl('gross_weight', 'إجمالي الوزن القائم') }}:</strong>
+                    <span class="summary-value">{{ number_format($grossWeight, 3) }} جم</span>
+                </div>
+            @endif
             <div class="summary-item summary-before-tax">
                 <strong>{{ $lbl('before_tax', 'الإجمالي قبل الضريبة') }}</strong>
                 <span class="summary-value">{{ number_format((float) $document->subtotal, 2) }}</span>

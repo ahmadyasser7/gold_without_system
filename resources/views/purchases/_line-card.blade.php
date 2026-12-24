@@ -325,6 +325,11 @@
                         {{-- الحقل مخفي بإعداد «مميزات»: تبقى القيمة المحفوظة لتبقى الحسابات كما هي --}}
                         <input type="hidden" name="lines[{{ $li }}][additional_cost]" value="{{ $line->additional_cost ?? 0 }}" class="line-additional-cost">
                     @endif
+                    @if (request()->routeIs('purchase-vouchers.*') && current_workspace_is_no_stock())
+                        {{-- «وزن بدون مخزون»: سند الشراء توثيق بلا تسعير بيع؛ تبقى القيم المحفوظة --}}
+                        <input type="hidden" name="lines[{{ $li }}][sell_price]" value="{{ $line->sell_price ?? '' }}" class="line-sell-price">
+                        <input type="hidden" name="lines[{{ $li }}][card_price]" value="{{ $line->card_price ?? '' }}" class="line-card-price">
+                    @else
                     <div class="rounded-xl border border-[#A8B0BB]/30 bg-white p-3 shadow-sm">
                         <div class="mb-2 flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
@@ -363,6 +368,7 @@
                             </div>
                         @endunless
                     </div>
+                    @endif
                 </div>
 
         @if (request()->routeIs('offer-vouchers.*'))

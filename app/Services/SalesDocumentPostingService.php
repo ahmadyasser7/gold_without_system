@@ -197,7 +197,7 @@ class SalesDocumentPostingService
 
         $this->assertInvoicePostable($invoice);
 
-        return DB::transaction(function () use ($invoice) {
+        $posted = DB::transaction(function () use ($invoice) {
             // إعادة فحص الحالة تحت قفل صفّي: ضغطتان متزامنتان على "ترحيل" لا تُنفَّذان معًا
             if (! SalesInvoice::whereKey($invoice->id)->lockForUpdate()->where('status', 'draft')->exists()) {
                 throw ValidationException::withMessages(['status' => 'هذا المستند مُرحّل بالفعل.']);
@@ -289,6 +289,11 @@ class SalesDocumentPostingService
 
             return $invoice->fresh(['lines.jewelryItem']);
         });
+
+        // زاتكا: للمساحات المفعّلة فقط (لا أثر لغيرها)، بعد اكتمال المعاملة، ولا يكسر الترحيل أبدًا.
+        app(\App\Services\Zatca\ZatcaDispatcher::class)->documentPosted($posted);
+
+        return $posted;
     }
 
     /** حساب «يُنشأ عند الترحيل» في المعاينة: طرف (عميل) لا يملك حسابًا بشجرة الحسابات بعد، ينشئه الترحيل الفعلي. */
@@ -633,7 +638,7 @@ class SalesDocumentPostingService
             throw ValidationException::withMessages(['lines' => 'المرتجع يحتاج سطر واحد على الأقل.']);
         }
 
-        return DB::transaction(function () use ($return) {
+        $posted = DB::transaction(function () use ($return) {
             // إعادة فحص الحالة تحت قفل صفّي: ضغطتان متزامنتان على "ترحيل" لا تُنفَّذان معًا
             if (! SalesReturn::whereKey($return->id)->lockForUpdate()->where('status', 'draft')->exists()) {
                 throw ValidationException::withMessages(['status' => 'هذا المستند مُرحّل بالفعل.']);
@@ -712,6 +717,11 @@ class SalesDocumentPostingService
 
             return $return->fresh(['lines.jewelryItem']);
         });
+
+        // زاتكا: للمساحات المفعّلة فقط (لا أثر لغيرها)، بعد اكتمال المعاملة، ولا يكسر الترحيل أبدًا.
+        app(\App\Services\Zatca\ZatcaDispatcher::class)->documentPosted($posted);
+
+        return $posted;
     }
 
     /**

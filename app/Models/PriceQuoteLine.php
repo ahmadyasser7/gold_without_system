@@ -11,7 +11,7 @@ class PriceQuoteLine extends Model
     use BelongsToWorkspace;
 
     protected $fillable = [
-        'price_quote_id', 'product_category_id', 'description', 'weight_g',
+        'price_quote_id', 'product_category_id', 'description', 'weight_g', 'stones_weight_g',
         'gold_price_per_gram', 'manufacturing_fee', 'price', 'line_tax', 'tax_mode',
     ];
 
@@ -19,6 +19,7 @@ class PriceQuoteLine extends Model
     {
         return [
             'weight_g' => 'decimal:3',
+            'stones_weight_g' => 'decimal:3',
             'gold_price_per_gram' => 'decimal:2',
             'manufacturing_fee' => 'decimal:2',
             'price' => 'decimal:2',

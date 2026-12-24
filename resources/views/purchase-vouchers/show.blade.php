@@ -86,6 +86,7 @@
 
         {{-- المشاركة --}}
         <aside class="space-y-5 lg:sticky lg:top-[140px]">
+            @unless (current_workspace_is_no_stock())
             {{-- فاتورة الشراء --}}
             <section class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
                 <div class="mb-3 flex items-center gap-2">
@@ -120,6 +121,7 @@
                     @endif
                 @endif
             </section>
+            @endunless
 
             <section class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
                 <div class="mb-4 flex items-center gap-2">

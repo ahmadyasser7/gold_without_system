@@ -406,6 +406,13 @@ class CustomerController extends Controller
             'phone' => [$request->boolean('_v2_form') && $request->isMethod('post') ? 'required' : 'sometimes', 'required', 'string', 'max:30'],
             'email' => ['nullable', 'email', 'max:150'],
             'address' => ['nullable', 'string', 'max:255'],
+            'address_country' => ['nullable', 'string', 'max:100'],
+            'address_city' => ['nullable', 'string', 'max:100'],
+            'address_district' => ['nullable', 'string', 'max:100'],
+            'address_street' => ['nullable', 'string', 'max:150'],
+            'address_building_no' => ['nullable', 'string', 'max:20'],
+            'address_additional_no' => ['nullable', 'string', 'max:20'],
+            'address_postal_code' => ['nullable', 'string', 'max:20'],
             'commercial_register' => ['nullable', 'string', 'max:50'],
             'tax_number' => ['nullable', 'string', 'max:50'],
             'notes' => ['nullable', 'string', 'max:1000'],
@@ -439,6 +446,19 @@ class CustomerController extends Controller
         // (مثل فورم سجل المخاطر الصغير بصفحة العميل، اللي ما يحوي إلا is_pep وrisk_note)
         // يُدرجه Laravel بالنتيجة كـnull افتراضيًا — لو مررناه كما هو لـCustomer::update()
         // سيُصفّر باقي حقول العميل. نقتصر هنا على الحقول المُرسَلة فعليًا بالطلب فقط.
-        return collect($validated)->only($request->keys())->all();
+        $sent = collect($validated)->only($request->keys())->all();
+
+        // العنوان المفصّل: يُركَّب منه حقل address القديم (يقرأه الطباعة وزاتكا). إن أُرسلت الأجزاء فارغة كلها
+        // يبقى العنوان القديم كما هو ولا يُمسح.
+        if (array_intersect(Customer::ADDRESS_PART_FIELDS, array_keys($sent)) !== []) {
+            $composed = Customer::composeAddress($sent);
+            if ($composed !== '') {
+                $sent['address'] = $composed;
+            } else {
+                unset($sent['address']);
+            }
+        }
+
+        return $sent;
     }
 }

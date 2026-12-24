@@ -173,7 +173,7 @@
           @php $p = $progress['lines'][$line->id]; @endphp
           <tr tabindex="0" data-i="{{ $loop->index }}" class="{{ $loop->first ? 'sel' : '' }}">
             <td class="dv-ix mono">{{ $loop->iteration }}</td>
-            <td class="dv-nm">{{ $line->category?->name ?? '—' }} <span class="erp-sub">عيار {{ $line->category?->karat ?: '—' }}@if (filled($line->description)) · {{ $line->description }}@endif</span></td>
+            <td class="dv-nm">{{ $line->category?->name ?? '—' }} <span class="erp-sub">عيار {{ $line->category?->karat ?: '—' }}@if (filled($line->description)) · {{ $line->description }}@endif @if ((float) ($line->stones_weight_g ?? 0) > 0) · فصوص {{ $w3($line->stones_weight_g) }} جم@endif</span></td>
             <td class="n mono">{{ $fmt($line->gold_price_per_gram) }}</td>
             <td class="n mono">{{ $fmt($line->manufacturing_fee) }}</td>
             <td class="n mono dv-key">{{ $fmt($line->price) }}<div class="erp-sub">{{ $line->tax_mode === 'none' ? 'بدون ضريبة' : 'شامل الضريبة' }}</div></td>
@@ -189,7 +189,7 @@
         <tr class="tf"><td colspan="4">الإجمالي (الضريبة {{ $fmt($quote->tax) }})</td><td class="n mono">{{ $fmt($quote->total) }}</td><td class="n mono">{{ $w3($totals['quoted']) }}</td><td class="n mono">{{ $w3($totals['sold']) }}</td><td class="n mono">{{ $w3($totals['returned']) }}</td><td class="n mono">{{ $w3($totals['remaining']) }}</td>@if ($canConvert)<td></td>@endif</tr>
         </tbody>
       </table></div>
-      <div class="dv-gfoot"><span>{{ $quote->lines->count() }} سطر · الوزن المعروض {{ $w3($totals['quoted']) }} جم</span><span class="dv-gfoot__sp"></span><span class="dv-faint" id="gHint">{{ $canConvert ? 'أدخل الوزن الذي اشتراه العميل ثم «إنشاء فاتورة بيع» — يُحسب السعر بالتناسب من السعر المعروض' : 'للقراءة فقط' }}</span></div>
+      <div class="dv-gfoot"><span>{{ $quote->lines->count() }} سطر · إجمالي الوزن القائم {{ $w3($totals['quoted']) }} جم</span><span class="dv-gfoot__sp"></span><span class="dv-faint" id="gHint">{{ $canConvert ? 'أدخل الوزن الذي اشتراه العميل ثم «إنشاء فاتورة بيع» — يُحسب السعر بالتناسب من السعر المعروض' : 'للقراءة فقط' }}</span></div>
     </section>
 
     <aside class="dv-dock" aria-label="تفاصيل العرض" id="dock">

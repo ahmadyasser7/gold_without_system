@@ -180,6 +180,7 @@ class OfferReturnController extends Controller
 
                     return [
                         'line_id' => $line->id,
+                        'invoice_id' => $voucher->id,
                         'invoice_no' => $voucher->voucher_no,
                         'item_code' => $line->jewelryItem->item_code,
                         'extra_number' => $line->extra_number,

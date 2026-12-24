@@ -426,7 +426,7 @@ class PurchaseInvoiceController extends Controller
 
         $headerLocks = $isPosted ? $postingService->postedPurchaseInvoiceHeaderLocks($purchaseInvoice) : ['return' => null, 'voucher' => null];
 
-        return view('purchase-invoices.edit', array_merge(
+        return view('purchase-invoices.edit', $this->withClientLines(array_merge(
             [
                 'invoice' => $purchaseInvoice,
                 'existingLines' => $purchaseInvoice->lines,
@@ -438,7 +438,7 @@ class PurchaseInvoiceController extends Controller
                 'headerLockNote' => $this->headerLockNote($headerLocks),
             ],
             $this->formData(),
-        ));
+        )));
     }
 
     /** نص واحد يشرح أي مستند جمّد أي جزء من الرأس — يطابق رسائل الخدمة. */
@@ -505,7 +505,7 @@ class PurchaseInvoiceController extends Controller
             $purchaseInvoice->lines()->whereIn('id', $oldLineIds)->delete();
         });
 
-        return redirect()->route('purchase-invoices.index')->with('status', 'تم تحديث الفاتورة.');
+        return $this->storeResponse($request, redirect()->route('purchase-invoices.show', $purchaseInvoice)->with('status', 'تم تحديث الفاتورة.'));
     }
 
     /**
@@ -535,8 +535,8 @@ class PurchaseInvoiceController extends Controller
             throw $e;
         }
 
-        return redirect()->route('purchase-invoices.show', $purchaseInvoice)
-            ->with('status', 'تم تصحيح الفاتورة المُرحّلة '.$purchaseInvoice->invoice_no.' وإعادة بناء قيدها وأثرها على المخزون.');
+        return $this->storeResponse($request, redirect()->route('purchase-invoices.show', $purchaseInvoice)
+            ->with('status', 'تم تصحيح الفاتورة المُرحّلة '.$purchaseInvoice->invoice_no.' وإعادة بناء قيدها وأثرها على المخزون.'));
     }
 
     /**
@@ -771,7 +771,9 @@ class PurchaseInvoiceController extends Controller
     private function withClientLines(array $data): array
     {
         $data['initialLines'] = isset($data['existingLines'])
-            ? collect($data['existingLines'])->map(fn ($line) => $this->lineToClient($line))->values()->all()
+            ? collect($data['existingLines'])->map(fn ($line) => $this->lineToClient($line) + (! empty($data['withLineIds']) && ! empty($line->id)
+                ? ['id' => $line->id, 'lock' => (($data['lockedLineReasons'] ?? [])[$line->id] ?? null)]
+                : []))->values()->all()
             : [];
 
         return $data;
@@ -804,7 +806,7 @@ class PurchaseInvoiceController extends Controller
                 'd' => (string) (is_array($v) ? ($v['variant_definition_id'] ?? '') : ($v->variant_definition_id ?? '')),
                 'v' => (string) (is_array($v) ? ($v['value'] ?? '') : ($v->value ?? '')),
             ])->values()->all(),
-            'imgs' => [],
+            'imgs' => collect($line->images ?? [])->map(fn ($img) => ['id' => $img->id, 'src' => Storage::url($img->path)])->values()->all(),
             'pend' => $line->_pending_image_path ?? null,
             'pendSrc' => ! empty($line->_pending_image_path) ? Storage::url($line->_pending_image_path) : null,
             'vimgs' => collect($line->_voucher_images ?? [])->map(fn ($img) => [

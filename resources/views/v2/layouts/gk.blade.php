@@ -12,6 +12,7 @@
 
 @push('head')
     @vite(['resources/css/v2/ghyarak.css', 'resources/js/v2/gk.js'])
+    @include('v2.partials._list-fit')
 @endpush
 
 @section('content')

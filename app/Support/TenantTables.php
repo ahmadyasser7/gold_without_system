@@ -41,6 +41,6 @@ class TenantTables
         'customer_reservations', 'customer_reservation_refunds', 'customer_reservation_payments',
         'purchase_vouchers', 'purchase_voucher_items', 'purchase_voucher_images',
         'settings', 'print_templates', 'printers', 'activity_logs', 'ai_image_generations',
-        'sanctions_screening_results',
+        'sanctions_screening_results', 'workspace_zatca_settings',
     ];
 }

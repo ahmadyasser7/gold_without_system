@@ -193,7 +193,7 @@
             @if ($nf || $status !== '' || $search !== '')
               <div class="ui-state ui-state--empty"><span class="ui-state__icon">{!! $uiIcon('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm9 3-4.3-4.3', 28) !!}</span><p><b style="color:var(--c-ink)">لا توجد قطع مطابقة</b><br>غيّر شروط البحث أو <a class="lst-no" href="{{ route('items.index') }}">أعد تعيين التصفية</a>.</p></div>
             @else
-              <div class="ui-state ui-state--empty"><span class="ui-state__icon">{!! $uiIcon($boxPath, 28) !!}</span><p><b style="color:var(--c-ink)">لا توجد قطع في المخزون بعد</b><br>تدخل القطع المخزون تلقائيًا من <a class="lst-no" href="{{ route('purchase-invoices.index') }}">فاتورة شراء</a> أو <a class="lst-no" href="{{ route('offer-vouchers.index') }}">سند عرض</a> مُرحَّل.</p></div>
+              <div class="ui-state ui-state--empty"><span class="ui-state__icon">{!! $uiIcon($boxPath, 28) !!}</span><p><b style="color:var(--c-ink)">لا توجد قطع في المخزون بعد</b><br>تدخل القطع المخزون تلقائيًا من @if(current_employee_can_route('purchase-invoices.index'))<a class="lst-no" href="{{ route('purchase-invoices.index') }}">فاتورة شراء</a>@else فاتورة شراء@endif أو @if(current_employee_can_route('offer-vouchers.index'))<a class="lst-no" href="{{ route('offer-vouchers.index') }}">سند عرض</a>@else سند عرض@endif مُرحَّل.</p></div>
             @endif
           </div>
         @endif

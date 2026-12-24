@@ -129,10 +129,10 @@
                             <div><dt class="text-slate-500">المستودع</dt><dd class="font-bold">{{ $item->warehouse->name }}</dd></div>
                             @endif
                             @if (\App\Support\DocumentEditFeatures::showAdditionalCost())
-                            <div><dt class="text-slate-500">تكلفة إضافية</dt><dd class="font-bold tabular-nums">{{ $money($item->additional_cost) }}</dd></div>
+                            @unless (current_workspace_is_no_stock())<div><dt class="text-slate-500">تكلفة إضافية</dt><dd class="font-bold tabular-nums">{{ $money($item->additional_cost) }}</dd></div>@endunless
                             @endif
-                            <div><dt class="text-slate-500">سعر البيع</dt><dd class="font-bold tabular-nums">{{ $money($item->sell_price) }}</dd></div>
-                            <div><dt class="text-slate-500">سعر الكرت</dt><dd class="font-bold tabular-nums">{{ $item->card_price !== null ? $money($item->card_price) : '—' }}</dd></div>
+                            @unless (current_workspace_is_no_stock())<div><dt class="text-slate-500">سعر البيع</dt><dd class="font-bold tabular-nums">{{ $money($item->sell_price) }}</dd></div>@endunless
+                            @unless (current_workspace_is_no_stock())<div><dt class="text-slate-500">سعر الكرت</dt><dd class="font-bold tabular-nums">{{ $item->card_price !== null ? $money($item->card_price) : '—' }}</dd></div>@endunless
                             @if ($item->extra_number || $item->model_number)
                                 <div class="col-span-2 sm:col-span-4 text-slate-500">رقم إضافي: <span class="font-bold text-slate-700" dir="ltr">{{ $item->extra_number ?: '—' }}</span> · رقم الموديل: <span class="font-bold text-slate-700" dir="ltr">{{ $item->model_number ?: '—' }}</span></div>
                             @endif

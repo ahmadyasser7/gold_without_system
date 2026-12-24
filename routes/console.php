@@ -10,3 +10,6 @@ Artisan::command('inspire', function () {
 
 // فروع (مساحات عمل) جديدة تُربط بالمتجر تلقائيًا: توكن + إشعارات، دون تدخل يدوي.
 Schedule::command('store:link-workspaces')->everyFiveMinutes()->withoutOverlapping(10);
+
+// إرسال فواتير البيع ومرتجعاتها المنتظرة إلى زاتكا (المساحات المفعّلة فقط).
+Schedule::command('zatca:auto-submit --limit=50')->everyFiveMinutes()->withoutOverlapping(10);

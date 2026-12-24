@@ -283,6 +283,36 @@ class SupplierStatementController extends Controller
         $sheet->setRightToLeft(true);
         $sheet->setTitle('كشف حساب موردين');
 
+        if ($request->input('mode') === 'totals') {
+            $th = ['المورد', 'رقم المورد', 'رصيد أول المدة', 'إجمالي مدين', 'إجمالي دائن', 'الرصيد الختامي'];
+            $sheet->fromArray($th, null, 'A1');
+            $sheet->getStyle([1, 1, count($th), 1])->getFont()->setBold(true);
+            $sheet->getStyle([1, 1, count($th), 1])->getFill()
+                ->setFillType(Fill::FILL_SOLID)->getStartColor()->setRGB('F1F5F9');
+            $r = 2;
+            foreach ($statements as $statement) {
+                $supplier = $statement['supplier'];
+                $opening = (float) $statement['openingBalance'];
+                $debit = (float) collect($statement['entries'])->sum('debit');
+                $credit = (float) collect($statement['entries'])->sum('credit');
+                $closing = $opening + ($credit - $debit);
+                $sheet->fromArray([$supplier->name, $supplier->number, round($opening, 2), round($debit, 2), round($credit, 2), round($closing, 2)], null, 'A'.$r);
+                $r++;
+            }
+            foreach (range('A', 'F') as $col) {
+                $sheet->getColumnDimension($col)->setAutoSize(true);
+            }
+            $sheet->getStyle([1, 1, count($th), max($r - 1, 1)])->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
+
+            $writer = new Xlsx($spreadsheet);
+
+            return response()->streamDownload(function () use ($writer) {
+                $writer->save('php://output');
+            }, 'كشف-حساب-موردين-إجماليات-'.now()->format('Y-m-d').'.xlsx', [
+                'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            ]);
+        }
+
         $headers = ['المورد', 'رقم المورد', 'التاريخ', 'المرجع', 'النوع', 'مدين', 'دائن', 'الرصيد'];
         $row = 1;
         $sheet->fromArray($headers, null, 'A'.$row);

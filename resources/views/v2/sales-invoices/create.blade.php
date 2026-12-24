@@ -2,7 +2,7 @@
      تُرسل إلى نفس sales-invoices.store بنفس أسماء الحقول (راجع IMPL-MAP.md). تُحمَّل تلقائيًا بدل sales-invoices.create لمستخدمي V2. --}}
 @extends('v2.layouts.gk')
 
-@section('title', 'فاتورة بيع جديدة')
+@section('title', isset($invoice) ? 'تعديل فاتورة بيع' : 'فاتورة بيع جديدة')
 
 @php
     $noStock = current_workspace_is_no_stock();
@@ -32,7 +32,7 @@
                 $initial[] = [
                     't' => 'w', 'cat' => (int) ($ol['product_category_id'] ?? 0), 'wh' => (int) ($ol['warehouse_id'] ?? 0),
                     'q' => (float) ($ol['weight_g'] ?? 0), 'pr' => (float) ($ol['gold_price_per_gram'] ?? 0), 'mk' => (float) ($ol['manufacturing_fee'] ?? 0),
-                    'desc' => $ol['description'] ?? '',
+                    'desc' => $ol['description'] ?? '', 'st' => (float) ($ol['stones_weight_g'] ?? 0),
                 ];
             } elseif ($oi = $oldItems->get($ol['jewelry_item_id'] ?? 0)) {
                 $initial[] = ['t' => 's', 'id' => $oi->id, 'code' => $oi->item_code, 'name' => $oi->name ?: optional($oi->category)->name,
@@ -106,10 +106,10 @@
         <div class="cmp-bar__tools" id="cmp-bar-tools">
             <div class="cbt cbt--page">
                 <i data-ic="chev-left" data-s="14" data-w="2" data-c="cbt__chev"></i>
-                <div class="ui-page-header__titles"><h1 class="ui-page-header__title"><span>فاتورة بيع جديدة</span> <span class="ui-chip ui-chip--wait"><span class="ui-chip__dot" aria-hidden="true"></span>مسودة</span></h1></div>
+                <div class="ui-page-header__titles"><h1 class="ui-page-header__title"><span>{{ isset($invoice) ? "تعديل فاتورة بيع ".$invoice->invoice_no : "فاتورة بيع جديدة" }}</span> <span class="ui-chip ui-chip--wait"><span class="ui-chip__dot" aria-hidden="true"></span>مسودة</span></h1></div>
                 <span class="cbt__sp"></span>
                 <div class="ui-page-header__actions cbt__acts">
-                    <a href="{{ route('sales-invoices.index') }}" class="ui-btn ui-btn--plain ui-btn--sm fsa-act" id="bCancel"><i data-ic="x" data-s="15" data-w="2"></i>إلغاء</a>
+                    <a href="{{ isset($invoice) ? route('sales-invoices.show', $invoice) : route('sales-invoices.index') }}" class="ui-btn ui-btn--plain ui-btn--sm fsa-act" id="bCancel"><i data-ic="x" data-s="15" data-w="2"></i>إلغاء</a>
                     @if (current_employee_can_route('sales-invoices.print'))
                     <button class="ui-btn ui-btn--soft ui-btn--sm fsa-act" type="button" id="bPrint" title="حفظ وطباعة (Ctrl+P)"><i data-ic="print" data-s="15" data-w="1.8"></i>حفظ وطباعة <kbd class="p3-kbd" dir="ltr">Ctrl+P</kbd></button>
                     @endif
@@ -143,8 +143,9 @@
         @endif
     </div>
 
-    <form class="p3-doc p3e p3e-fs" id="frm" method="POST" action="{{ route('sales-invoices.store') }}" novalidate>
+    <form class="p3-doc p3e p3e-fs" id="frm" method="POST" action="{{ isset($invoice) ? route('sales-invoices.update', $invoice) : route('sales-invoices.store') }}" novalidate>
         @csrf
+        @isset($invoice) @method('PUT') @endisset
         <div id="hid"></div>
         <input type="hidden" name="customer_type" id="h-ctype" value="{{ old('customer_type', 'registered') }}">
         <input type="hidden" name="party_id" id="h-party" value="{{ old('party_id') }}">
@@ -209,7 +210,7 @@
 
             <div class="ui-table-wrap fsa-wrap">
                 <table class="ui-table p3-lines fsa-grid">
-                    <thead><tr><th class="fsa-n">#</th><th class="fsa-part">رقم القطعة</th><th class="p3-wrap">اسم القطعة</th><th class="fsa-c">المتاح</th><th class="fsa-c">الكمية</th><th class="fsa-c" id="thPrice">سعر الوحدة</th><th class="fsa-c">المصنعية</th><th class="fsa-c" id="thVat">الضريبة 15%</th><th class="fsa-c">الإجمالي</th><th class="fsa-x"></th></tr></thead>
+                    <thead><tr><th class="fsa-n">#</th><th class="fsa-part">رقم القطعة</th><th class="p3-wrap">اسم القطعة</th><th class="fsa-c">المتاح</th><th class="fsa-c">الكمية</th>@if ($noStock)<th class="fsa-c" id="thStones">وزن الفصوص</th>@endif<th class="fsa-c" id="thPrice">سعر الوحدة</th><th class="fsa-c">المصنعية</th><th class="fsa-c" id="thVat">الضريبة 15%</th><th class="fsa-c">الإجمالي</th><th class="fsa-x"></th></tr></thead>
                     <tbody id="tbLines"></tbody>
                     <tbody>
                         <tr class="fsa-entry">
@@ -257,6 +258,7 @@
                 <div class="fsa-pf" id="depBox" hidden><label>العربون المخصوم</label><output class="ui-input mono" id="depVal">0.00</output></div>
                 <span class="fsa-sp"></span>
                 <dl class="fsa-tot">
+                    @if ($noStock)<div><dt>إجمالي الوزن القائم</dt><dd class="mono" id="tGross">0.00 غرام</dd></div>@endif
                     <div><dt>قبل الضريبة</dt><dd class="mono" id="tNet">0.00</dd></div>
                     <div><dt id="tVatL">الضريبة 15%</dt><dd class="mono" id="tVat">0.00</dd></div>
                 </dl>
@@ -338,9 +340,9 @@ function depVal() { return link ? Math.min(link.dep, total()) : 0; }
 function balance(l) { var b = CFG.balances.filter(function (x) { return x.category_id == l.cat && x.warehouse_id == l.wh; })[0]; return b ? b.weight_grams : 0; }
 
 function render() {
-  var h = '', net = 0, vat = 0, tot = 0, hid = '';
+  var h = '', net = 0, vat = 0, tot = 0, hid = '', gross = 0;
   L.forEach(function (l, i) {
-    var c = calc(l); net += c.sub; vat += c.tax; tot += c.tot; var k;
+    var c = calc(l); net += c.sub; vat += c.tax; tot += c.tot; if (l.t === 'w') gross += (+l.q || 0); var k;
     if (l.t === 's') {
       hid += '<input type="hidden" name="lines[' + l.id + '][line_type]" value="serialized"><input type="hidden" name="lines[' + l.id + '][jewelry_item_id]" value="' + l.id + '"><input type="hidden" name="lines[' + l.id + '][unit_price]" value="' + round2(l.pr) + '">';
       h += '<tr data-i="' + i + '"><td class="fsa-n">' + (i + 1) + '</td><td class="mono fsa-part">' + esc(l.code) + '</td><td class="is-item p3-wrap fsa-name"><div class="p3-item"><b>' + esc(l.name) + '</b><button type="button" class="p1c-mv" data-mov="' + i + '" tabindex="-1"><i data-ic="clock" data-s="12" data-w="1.8"></i>حركة الصنف <kbd class="p3-kbd" dir="ltr">F3</kbd></button></div></td>'
@@ -348,12 +350,13 @@ function render() {
         + '<td class="fsa-c"><input class="ui-input p3-price mono" inputmode="decimal" value="' + l.pr + '" data-f="pr" aria-label="سعر الوحدة"></td><td class="fsa-c"><span class="mono" style="color:var(--c-subtle)">—</span></td>';
     } else {
       k = 'wp-' + i; var cat = catById[l.cat] || {}, bal = balance(l);
-      hid += '<input type="hidden" name="lines[' + k + '][line_type]" value="weight_pool"><input type="hidden" name="lines[' + k + '][product_category_id]" value="' + l.cat + '"><input type="hidden" name="lines[' + k + '][warehouse_id]" value="' + (l.wh || whDef) + '"><input type="hidden" name="lines[' + k + '][description]" value="' + esc(l.desc || '') + '"><input type="hidden" name="lines[' + k + '][weight_g]" value="' + l.q + '"><input type="hidden" name="lines[' + k + '][gold_price_per_gram]" value="' + l.pr + '"><input type="hidden" name="lines[' + k + '][manufacturing_fee]" value="' + (l.mk || 0) + '"><input type="hidden" name="lines[' + k + '][unit_price]" value="' + c.tot + '">'
+      hid += '<input type="hidden" name="lines[' + k + '][line_type]" value="weight_pool"><input type="hidden" name="lines[' + k + '][product_category_id]" value="' + l.cat + '"><input type="hidden" name="lines[' + k + '][warehouse_id]" value="' + (l.wh || whDef) + '"><input type="hidden" name="lines[' + k + '][description]" value="' + esc(l.desc || '') + '"><input type="hidden" name="lines[' + k + '][weight_g]" value="' + l.q + '"><input type="hidden" name="lines[' + k + '][gold_price_per_gram]" value="' + l.pr + '"><input type="hidden" name="lines[' + k + '][manufacturing_fee]" value="' + (l.mk || 0) + '">' + (CFG.noStock && l.st > 0 ? '<input type="hidden" name="lines[' + k + '][stones_weight_g]" value="' + l.st + '">' : '') + '<input type="hidden" name="lines[' + k + '][unit_price]" value="' + c.tot + '">'
         + (CFG.weightWs ? '<input type="hidden" name="lines[' + k + '][sale_price]" value="' + round2(l.q * l.pr + (l.mk || 0)) + '">' : '');
       var whSel = (!CFG.noStock && CFG.warehouses.length > 1) ? '<select class="ui-input sv-wh" data-f="wh" aria-label="المستودع">' + CFG.warehouses.map(function (w) { return '<option value="' + w.id + '"' + (w.id == (l.wh || whDef) ? ' selected' : '') + '>' + esc(w.name) + '</option>'; }).join('') + '</select>' : '';
-      h += '<tr data-i="' + i + '"><td class="fsa-n">' + (i + 1) + '</td><td class="mono fsa-part">' + (cat.karat ? 'عيار ' + cat.karat : '—') + '</td><td class="is-item p3-wrap fsa-name"><div class="p3-item"><b>' + esc(cat.name || '') + '</b><small>ذهب بالوزن · السعر للغرام</small>' + whSel + '<button type="button" class="p1c-mv" data-mov="' + i + '" tabindex="-1"><i data-ic="clock" data-s="12" data-w="1.8"></i>حركة الرصيد <kbd class="p3-kbd" dir="ltr">F3</kbd></button></div></td>'
+      h += '<tr data-i="' + i + '"><td class="fsa-n">' + (i + 1) + '</td><td class="mono fsa-part">' + (cat.karat ? 'عيار ' + cat.karat : '—') + '</td><td class="is-item p3-wrap fsa-name"><div class="p3-item"><b>' + esc(cat.name || '') + '</b><small>ذهب بالوزن · السعر للغرام' + (CFG.noStock && l.q > 0 ? ' · سعر الجرام الفعلي ' + f(c.tot / l.q) : '') + '</small>' + whSel + '<button type="button" class="p1c-mv" data-mov="' + i + '" tabindex="-1"><i data-ic="clock" data-s="12" data-w="1.8"></i>حركة الرصيد <kbd class="p3-kbd" dir="ltr">F3</kbd></button></div></td>'
         + '<td class="fsa-c fsa-av"><div class="p3e-cell"><b class="mono fsa-av__n' + (bal < l.q ? ' is-bad' : '') + '">' + f(bal) + '</b></div></td>'
         + '<td class="fsa-c"><div class="p3e-cell"><input class="ui-input p3-qty" inputmode="decimal" value="' + (l.q || '') + '" data-f="q" aria-label="الوزن (غرام)" title="الوزن بالغرام"><span class="erp-sub">غرام</span></div></td>'
+        + (CFG.noStock ? '<td class="fsa-c"><div class="p3e-cell"><input class="ui-input p3-qty" inputmode="decimal" placeholder="0" value="' + (l.st || '') + '" data-f="st" aria-label="وزن الفصوص (غرام)" title="وزن الفصوص بالغرام (اختياري)"><span class="erp-sub">غرام</span></div></td>' : '')
         + '<td class="fsa-c"><input class="ui-input p3-price mono" inputmode="decimal" value="' + l.pr + '" data-f="pr" aria-label="سعر الجرام"></td>'
         + '<td class="fsa-c"><input class="ui-input p2e-disc mono" placeholder="0" value="' + (l.mk || '') + '" data-f="mk" aria-label="المصنعية (ر.س)" title="المصنعية (ر.س)"></td>';
     }
@@ -361,6 +364,7 @@ function render() {
   });
   $('tbLines').innerHTML = h; $('hid').innerHTML = hid; ghyIcons($('tbLines'));
   $('nextNo').textContent = L.length + 1; $('hint').style.visibility = L.length ? 'hidden' : 'visible';
+  if ($('tGross')) $('tGross').textContent = f(gross) + ' غرام';
   $('tNet').textContent = f(net); $('tVat').textContent = f(vat); $('tTot').textContent = f(tot);
   var m = taxMode(); $('thPrice').textContent = m === 'inclusive' ? 'سعر الوحدة (شامل)' : 'سعر الوحدة'; $('tVatL').textContent = $('thVat').textContent = m === 'none' ? 'الضريبة' : 'الضريبة 15%';
   if ($('bPost')) $('bPost').disabled = !L.length;
@@ -418,7 +422,7 @@ function ensureGold(cb) {
 function addGoldLine(catId, after, copy) {
   var c = catById[catId]; if (!c) return;
   ensureGold(function () {
-    var n = { t: 'w', cat: catId, wh: (copy && copy.wh) || whDef, q: 0, pr: (copy && copy.pr) || +(gold[c.karat] || 0), mk: 0, desc: '' };
+    var n = { t: 'w', cat: catId, wh: (copy && copy.wh) || whDef, q: 0, pr: (copy && copy.pr) || +(gold[c.karat] || 0), mk: 0, st: 0, desc: '' };
     if (after == null) L.push(n); else L.splice(after + 1, 0, n);
     q.value = ''; closeList(); render(); focusLine(after == null ? L.length - 1 : after + 1, 'q');
   });

@@ -12,6 +12,13 @@ class PrintColumnRegistry
      * العرض والمحاذاة قيم ابتدائية ويمكن تعديلها من مصمم الطباعة.
      */
     private const COLUMNS = [
+        // فاتورة البيع: العنصر الخامس = ظاهر افتراضيًا (الأعمدة الإضافية مخفية حتى يفعّلها المستخدم). 'variants' يتوسع لعمود لكل متغير.
+        'sales_invoice' => [
+            ['item_code', 'الصنف', 'right', 13], ['description', 'البيان', 'right', 43], ['weight', 'الوزن', 'right', 8], ['karat', 'العيار', 'right', 6],
+            ['variants', 'المتغيرات', 'center', 7], ['stones_weight', 'وزن الفصوص', 'right', 9, false], ['customer_code', 'رمز العميل', 'center', 9], ['total', 'القيمة', 'left', 11],
+            ['category', 'التصنيف', 'right', 12, false], ['qty', 'الكمية', 'center', 6, false], ['unit_price', 'سعر الوحدة', 'left', 10, false],
+            ['gold_price', 'سعر الجرام', 'left', 9, false], ['making_fee', 'المصنعية', 'left', 9, false], ['line_tax', 'الضريبة', 'left', 9, false],
+        ],
         'main_accounting_chart_report' => [['branch', 'الفرع', 'right', 16], ['code', 'الكود', 'center', 12], ['name', 'الحساب', 'right', 30], ['type', 'النوع', 'right', 12], ['debit', 'مدين', 'left', 10], ['credit', 'دائن', 'left', 10], ['closing_balance', 'الصافي', 'left', 10]],
         'main_branch_reports_report' => [['branch', 'الفرع', 'right', 18], ['sales_total', 'المبيعات', 'left', 12], ['returned_value', 'المرتجعات', 'left', 12], ['purchases_total', 'المشتريات', 'left', 12], ['cash_balance', 'الصناديق', 'left', 12], ['inventory_cost', 'المخزون', 'left', 12], ['net_profit', 'صافي الربح', 'left', 12]],
         'main_financial_statement_report' => [['code', 'الكود', 'center', 16], ['name', 'البند', 'right', 60], ['balance', 'الرصيد', 'left', 24]],
@@ -65,12 +72,15 @@ class PrintColumnRegistry
 
     public static function for(string $type): array
     {
+        // عرض السعر يطبع بتخطيط فاتورة البيع فيشاركها كتالوج الأعمدة.
+        $type = $type === 'price_quote' ? 'sales_invoice' : $type;
+
         return collect(self::COLUMNS[$type] ?? [])->map(fn (array $column) => [
             'key' => $column[0],
             'label' => $column[1],
             'align' => $column[2] ?? 'right',
             'width' => $column[3] ?? null,
-            'visible' => true,
+            'visible' => $column[4] ?? true,
         ])->all();
     }
 
@@ -138,5 +148,86 @@ class PrintColumnRegistry
             ->values();
 
         return ($result->isEmpty() ? $columns->values() : $result)->all();
+    }
+
+    /**
+     * أعمدة جدول فاتورة البيع للطباعة: من إعداد القالب إن وُجد، وإلا الافتراضي (الوزن والعيار من مفتاحي show_weight وshow_karat
+     * القديمين). «المتغيرات» يتوسع لعمود لكل متغير، والعرض يُطبَّع إلى 100%.
+     *
+     * @param  Collection  $variantDefinitions  تعريفات المتغيرات الموجودة بقطع الفاتورة
+     * @return array<int, array{key: string, label: string, align: string, width: float, definition: mixed}>
+     */
+    public static function salesLayoutColumns(array $config, Collection $variantDefinitions, bool $anyItemHasKarat): array
+    {
+        $customized = ! empty($config['_columns_customized']) && is_array($config['report_columns'] ?? null);
+        $columns = $customized
+            ? self::normalize('sales_invoice', $config['report_columns'])
+            : self::salesInvoiceDefaults($config);
+
+        $result = [];
+        foreach ($columns as $column) {
+            if (! $column['visible']) {
+                continue;
+            }
+            if ($column['key'] === 'karat' && ! $customized && ! $anyItemHasKarat) {
+                continue;
+            }
+            if ($column['key'] === 'variants') {
+                $each = max(4.5, round(((float) $column['width']) / max($variantDefinitions->count(), 1), 2));
+                foreach ($variantDefinitions as $definition) {
+                    $result[] = ['key' => 'variant', 'label' => $definition->name, 'align' => $column['align'], 'width' => $each, 'definition' => $definition];
+                }
+
+                continue;
+            }
+            $result[] = ['key' => $column['key'], 'label' => $column['label'], 'align' => $column['align'], 'width' => (float) $column['width'], 'definition' => null];
+        }
+
+        if ($result === []) {
+            $result = collect(self::salesInvoiceDefaults($config))->where('visible', true)->map(fn ($c) => $c + ['definition' => null])->values()->all();
+        }
+
+        if (! $customized) {
+            // الاحتفاظ بمخرجات القالب غير المخصَّص كما كانت: المتغيرات ضيقة (4.5–7%) والبيان يأخذ الباقي.
+            $variantCount = count(array_filter($result, fn ($c) => $c['key'] === 'variant'));
+            $fixed = array_sum(array_map(fn ($c) => in_array($c['key'], ['description', 'variant'], true) ? 0 : $c['width'], $result));
+            $variantWidth = $variantCount === 0 ? 0 : max(4.5, min(7, round((100 - $fixed - 20) / $variantCount, 2)));
+            foreach ($result as &$c) {
+                if ($c['key'] === 'variant') {
+                    $c['width'] = $variantWidth;
+                } elseif ($c['key'] === 'description') {
+                    $c['width'] = round(100 - $fixed - $variantWidth * $variantCount, 2);
+                }
+            }
+            unset($c);
+        }
+
+        $sum = max(array_sum(array_column($result, 'width')), 1);
+
+        return array_map(fn ($c) => ['width' => round($c['width'] * 100 / $sum, 2)] + $c, $result);
+    }
+
+    /** الأعمدة الافتراضية لفاتورة البيع قبل تخصيصها: الوزن والعيار حسب المفتاحين القديمين. */
+    public static function salesInvoiceDefaults(array $config): array
+    {
+        return collect(self::for('sales_invoice'))->map(function (array $column) use ($config) {
+            if ($column['key'] === 'weight') {
+                $column['visible'] = (bool) ($config['show_weight'] ?? true);
+            }
+            if ($column['key'] === 'karat') {
+                $column['visible'] = (bool) ($config['show_karat'] ?? true);
+            }
+            // «وزن بدون مخزون» لا متغيرات فيه: عمود «وزن الفصوص» الثابت يحل محلها.
+            if (function_exists('current_workspace_is_no_stock') && current_workspace_is_no_stock()) {
+                if ($column['key'] === 'variants') {
+                    $column['visible'] = false;
+                }
+                if ($column['key'] === 'stones_weight') {
+                    $column['visible'] = true;
+                }
+            }
+
+            return $column;
+        })->all();
     }
 }

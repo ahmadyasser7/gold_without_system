@@ -52,6 +52,16 @@ if (! function_exists('workspace_display_name')) {
     }
 }
 
+if (! function_exists('zatca_settings_allowed')) {
+    /** تاب «الربط مع زاتكا» للمطوّر فقط: بريد الحساب الحالي ضمن `config('zatca.settings_emails')`. */
+    function zatca_settings_allowed(): bool
+    {
+        $email = strtolower((string) auth()->user()?->email);
+
+        return $email !== '' && in_array($email, (array) config('zatca.settings_emails', []), true);
+    }
+}
+
 if (! function_exists('current_employee_can_route')) {
     function current_employee_can_route(?string $routeName): bool
     {

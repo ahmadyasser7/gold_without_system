@@ -34,6 +34,7 @@
 @push('head')
 <style>
 .gk-root{--tt:#b4540a}
+.gk-root #grid tbody td{color:#000}
 .gk-root .tt-bar{--tt:#b4540a}.gk-root .tt-pg.is-on{border-color:#b4540a;background:#b4540a;color:#fff}
 .gk-root .ui-btn--primary .p3-kbd{color:#16233b;background:#fff}
 .gk-root .lst-body{flex:1;min-height:0;max-height:none;display:flex;flex-direction:column}

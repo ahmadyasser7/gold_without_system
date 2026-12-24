@@ -17,7 +17,7 @@
 .gk-root .rp-alert.ok{background:#e9f7f1;border-color:#a9dcc8;color:#0f6a50}
 .gk-root .rp-alert.blu{background:#eaf1ff;border-color:#b6ccf5;color:#1d3f8a}
 .gk-root .rp-t{width:100%;border-collapse:collapse}
-.gk-root .rp-t th{height:24px;font-size:12.5px;font-weight:600;text-align:right;padding:0 10px;background:#eef3f4;border-bottom:1px solid var(--c-line);white-space:nowrap}
+.gk-root .rp-t th{height:24px;font-size:13px;font-weight:600;text-align:right;padding:0 10px;background:#e9ecf1;color:#000;border-bottom:1px solid var(--c-line);white-space:nowrap}
 .gk-root .rp-t td{height:23px;padding:0 10px;border-bottom:1px solid #eef1f5;font-size:13px;white-space:nowrap}
 .gk-root .rp-t .e{text-align:left}
 .gk-root .rp-t tbody tr:hover{background:#f6f9ff}
@@ -29,5 +29,6 @@
 .gk-root .rp-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
 .gk-root .rp-h{margin:0;padding:6px 12px;font-size:13.5px;border-bottom:1px solid var(--c-line);background:#fafbfc;border-radius:6px 6px 0 0}
 .gk-root .dim{color:#888}
+.gk-root .rp-flt .ui-btn{height:29px;font-size:12.5px;padding:0 10px}
 </style>
 @endpush

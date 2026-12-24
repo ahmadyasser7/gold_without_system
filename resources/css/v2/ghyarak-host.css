@@ -14,3 +14,7 @@ html[data-color-boost="1"]{filter:contrast(1.06) saturate(1.3)}
 html[data-color-boost="2"]{filter:contrast(1.14) saturate(1.65)}
 html[data-color-boost="2"] body{font-weight:500}
 @media print{html[data-color-boost]{filter:none}}
+
+/* مقبض إظهار الشريط حين يكون مخفيًا: كبير وبلون واضح حتى يمكن إيجاده والضغط عليه (كان 32×10px شبه خفي) */
+.gk-root.cmp-bar-off .cmp-top--host .cmp-top__hide{width:72px!important;height:24px!important;margin-inline-start:-36px!important;background:#0b7285!important;border:0!important;color:#fff!important;border-radius:0 0 12px 12px!important;box-shadow:0 2px 6px rgba(0,0,0,.25)!important;position:fixed!important;top:0!important;bottom:auto!important;z-index:2147483000!important;inset-inline-start:50%!important}
+.gk-root.cmp-bar-off .cmp-top--host .cmp-top__hide svg{transform:rotate(180deg);width:16px;height:16px}

@@ -67,7 +67,7 @@
 
 @push('head')
 <style>
-/* ملء ارتفاع الشاشة داخل غلاف V2 (الغلاف لا يحسب شريط المضيف 36px ولا شريط الحالة 20px). تُنقل للمخطط العام إن اعتمدها الشركة 1. */
+/* ملء ارتفاع الشاشة داخل غلاف V2 (الغلاف لا يحسب شريط المضيف 36px ولا شريط الحالة 20px). تُنقل للمخطط العام إن اعتُمد. */
 .gk-root .pv2 .cmp-shell{display:flex!important;flex-direction:column;height:calc((100vh - 56px) / var(--cmp-scale,.92));min-height:0}
 .gk-root .pv2 .cmp-shell .cmp-shell__main{flex:1;min-height:0;display:flex;flex-direction:column}
 .gk-root .pv2 .cmp-shell__main .dv-sheet{flex:1;min-height:0;display:flex;flex-direction:column}
@@ -202,7 +202,7 @@
             @if ($pool)
               <td class="dv-pn">ذهب بالوزن</td>
               <td class="dv-nm">{{ filled($line->description) ? $line->description : ($line->category->name ?? '—') }} <span class="erp-sub">{{ $line->category->name ?? '—' }} — مستودع: {{ $line->warehouse->name ?? '—' }}</span></td>
-              <td class="mono">{{ $line->category?->karat ?: '—' }} / {{ number_format((float) $line->weight_g, 3) }} جم</td>
+              <td class="mono">{{ $line->category?->karat ?: '—' }} / {{ number_format((float) $line->weight_g, 3) }} جم @if ((float) ($line->stones_weight_g ?? 0) > 0)<span class="erp-sub">فصوص {{ number_format((float) $line->stones_weight_g, 3) }} جم</span>@endif</td>
               <td><span class="dv-ty w">جرام {{ $fmt($line->gold_price_per_gram) }} + مصنعية {{ $fmt($line->manufacturing_fee) }}</span></td>
             @else
               <td class="dv-pn mono"><a class="dv-lnk" href="{{ route('items.show', $line->jewelryItem) }}">{{ $line->jewelryItem->item_code }}</a></td>
@@ -225,7 +225,7 @@
         @endforeach
         </tbody>
       </table></div>
-      <div class="dv-gfoot"><span>{{ $inv->lines->count() }} {{ $isNs ? 'سطر' : 'قطعة' }} · الوزن {{ number_format($totalWeight, 3) }} جم</span><span class="dv-gfoot__sp"></span><span class="dv-faint" id="gHint">للقراءة فقط@unless ($isNs) · Enter يفتح بطاقة القطعة@endunless</span></div>
+      <div class="dv-gfoot"><span>{{ $inv->lines->count() }} {{ $isNs ? 'سطر' : 'قطعة' }} · {{ $isNs ? 'إجمالي الوزن القائم' : 'الوزن' }} {{ number_format($totalWeight, 3) }} جم</span><span class="dv-gfoot__sp"></span><span class="dv-faint" id="gHint">للقراءة فقط@unless ($isNs) · Enter يفتح بطاقة القطعة@endunless</span></div>
     </section>
 
     <aside class="dv-dock" aria-label="تفاصيل الفاتورة" id="dock">
@@ -257,7 +257,7 @@
               <tr><td><a class="dv-lnk mono" href="{{ route('customer-reservations.show', $inv->customerReservation) }}">حجز / عربون</a></td><td class="dv-dim">عربون مخصوم</td><td class="n mono">{{ $fmt($inv->deposit_applied) }}</td></tr>
             @endif
             @foreach ($returns as $r)
-              <tr><td><a class="dv-lnk mono" href="{{ route('sales-returns.show', $r) }}">{{ $r->return_no }}</a></td><td class="dv-dim">مرتجع بيع · {{ $r->status === 'posted' ? 'مُرحّل' : 'مسودة' }} · <bdi class="mono">{{ $fmtDate($r->return_date) }}</bdi></td><td class="n mono">{{ $r->lines->count() }} بند</td></tr>
+              <tr><td>@if(current_employee_can_route('sales-returns.show'))<a class="dv-lnk mono" href="{{ route('sales-returns.show', $r) }}">{{ $r->return_no }}</a>@else<span class="mono">{{ $r->return_no }}</span>@endif</td><td class="dv-dim">مرتجع بيع · {{ $r->status === 'posted' ? 'مُرحّل' : 'مسودة' }} · <bdi class="mono">{{ $fmtDate($r->return_date) }}</bdi></td><td class="n mono">{{ $r->lines->count() }} بند</td></tr>
             @endforeach
           </tbody></table>
         @else

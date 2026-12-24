@@ -19,7 +19,7 @@
         'editing' => $editing,
         'show' => $editing ? route('price-quotes.show', $quote) : null,
         'partyLocked' => $editing && ($partyLocked ?? false),
-        'lines' => $editing ? $editLines : [],
+        'lines' => $editing ? collect($editLines)->map(function ($x) use ($quote) { $ln = $quote->lines->firstWhere('id', $x['id'] ?? 0); $st = $ln ? (float) ($ln->stones_weight_g ?? 0) : 0; return $x + ['s' => $st > 0 ? rtrim(rtrim(number_format($st, 3, '.', ''), '0'), '.') : '']; })->values() : [],
         'head' => $editing ? [
             'kind' => $quote->customer_id ? 'registered' : 'walk_in', 'party' => $quote->customer_id, 'partyName' => $quote->customer ? $quote->customer->name.($quote->customer->number ? ' — '.$quote->customer->number : '') : '',
             'date' => $quote->quote_date->format('Y/m/d'), 'pay' => $quote->payment_method, 'notes' => $quote->notes,
@@ -138,7 +138,7 @@
       </div>
       <div class="ui-table-wrap fsa-wrap">
         <table class="ui-table p3-lines fsa-grid pc-grid wl">
-          <thead><tr><th class="fsa-n">#</th><th style="width:190px">التصنيف (ذهب بالوزن) *</th><th class="p3-wrap">البيان</th><th class="fsa-c" style="width:100px">الوزن (جم) *</th><th class="fsa-c" style="width:110px">سعر الجرام</th><th class="fsa-c" style="width:120px">سعر البيع *</th><th class="fsa-c" style="width:100px">المصنعية</th><th class="fsa-c" style="width:90px">الضريبة</th><th class="fsa-x" style="width:44px"></th></tr></thead>
+          <thead><tr><th class="fsa-n">#</th><th style="width:190px">التصنيف (ذهب بالوزن) *</th><th class="p3-wrap">البيان</th><th class="fsa-c" style="width:100px">الوزن (جم) *</th><th class="fsa-c" style="width:100px">وزن الفصوص (جم)</th><th class="fsa-c" style="width:110px">سعر الجرام</th><th class="fsa-c" style="width:120px">سعر البيع *</th><th class="fsa-c" style="width:100px">المصنعية</th><th class="fsa-c" style="width:90px">الضريبة</th><th class="fsa-x" style="width:44px"></th></tr></thead>
           <tbody id="tbLines"></tbody>
         </table>
       </div>
@@ -153,7 +153,7 @@
         <span class="fsa-sp"></span>
         <dl class="fsa-tot">
           <div><dt>عدد الأسطر</dt><dd class="mono" id="tCnt">0</dd></div>
-          <div><dt>الوزن (جم)</dt><dd class="mono" id="tW">0.000</dd></div>
+          <div><dt>إجمالي الوزن القائم (جم)</dt><dd class="mono" id="tW">0.000</dd></div>
           <div><dt>المجموع الفرعي</dt><dd class="mono" id="tSub">0.00</dd></div>
           <div><dt>الضريبة</dt><dd class="mono" id="tVat">0.00</dd></div>
         </dl>
@@ -198,6 +198,7 @@ function rowH(l, i) {
     CFG.cats.map(function (x) { return '<option value="' + x.id + '"' + (String(l.cat) === x.id ? ' selected' : '') + '>' + esc(x.name) + ' — عيار ' + x.karat + '</option>'; }).join('') + '</select></td>' +
     '<td><input class="ui-input q-d" data-u="' + l.u + '" value="' + esc(l.d) + '" placeholder="بيان اختياري" maxlength="255"></td>' +
     '<td class="fsa-c"><input class="ui-input mono q-w" data-u="' + l.u + '" dir="ltr" inputmode="decimal" value="' + esc(l.w) + '" placeholder="0.000" style="text-align:end"' + (l.min > 0 ? ' title="الحد الأدنى ' + l.min.toFixed(3) + ' جم (مباع/مرتجع)"' : '') + '>' + (l.min > 0 ? '<small class="dv-dim" style="display:block;font-size:10px;text-align:center">الأدنى ' + l.min.toFixed(3) + '</small>' : '') + '</td>' +
+    '<td class="fsa-c"><input class="ui-input mono q-s" data-u="' + l.u + '" dir="ltr" inputmode="decimal" value="' + esc(l.s || '') + '" placeholder="0.000" aria-label="وزن الفصوص (جم)" style="text-align:end"></td>' +
     '<td class="fsa-c"><input class="ui-input mono q-r" data-u="' + l.u + '" dir="ltr" inputmode="decimal" value="' + esc(l.r) + '" placeholder="' + (cc && RATE[cc.karat] ? f(RATE[cc.karat]) : '—') + '" style="text-align:end"></td>' +
     '<td class="fsa-c"><input class="ui-input mono q-p" data-u="' + l.u + '" dir="ltr" inputmode="decimal" value="' + esc(l.p) + '" placeholder="0.00" style="text-align:end"></td>' +
     '<td class="fsa-c mono" id="fee-' + l.u + '">' + (ok ? f(c.fee) : '—') + '</td><td class="fsa-c mono" id="tx-' + l.u + '">' + (cc ? (cc.karat === 24 ? '<span class="dv-dim">بدون</span>' : f(c.tax)) : '—') + '</td>' +
@@ -223,7 +224,7 @@ function lineFields(fd) {
   var i = 0; L.forEach(function (l) {
     if (!valid(l)) return;
     if (l.id) fd.append('lines[' + i + '][id]', l.id);
-    fd.append('lines[' + i + '][product_category_id]', l.cat); fd.append('lines[' + i + '][weight_g]', num(l.w));
+    fd.append('lines[' + i + '][product_category_id]', l.cat); fd.append('lines[' + i + '][weight_g]', num(l.w)); if (num(l.s) > 0) fd.append('lines[' + i + '][stones_weight_g]', num(l.s));
     fd.append('lines[' + i + '][sale_price]', num(l.p)); if (num(l.r) > 0) fd.append('lines[' + i + '][gold_price_per_gram]', num(l.r));
     if (l.d) fd.append('lines[' + i + '][description]', l.d); i++;
   });
@@ -285,7 +286,7 @@ cu.addEventListener('blur', function () { setTimeout(function () { cd.hidden = t
 
 /* ---- حقول الأسطر ---- */
 function lineOf(t) { return L.filter(function (x) { return x.u === +t.dataset.u; })[0]; }
-$('tbLines').addEventListener('input', function (e) { var t = e.target, l = lineOf(t); if (!l) return; if (t.classList.contains('q-d')) l.d = t.value; if (t.classList.contains('q-w')) l.w = t.value; if (t.classList.contains('q-r')) l.r = t.value; if (t.classList.contains('q-p')) l.p = t.value; t.classList.remove('is-bad'); summary(); });
+$('tbLines').addEventListener('input', function (e) { var t = e.target, l = lineOf(t); if (!l) return; if (t.classList.contains('q-d')) l.d = t.value; if (t.classList.contains('q-w')) l.w = t.value; if (t.classList.contains('q-s')) l.s = t.value; if (t.classList.contains('q-r')) l.r = t.value; if (t.classList.contains('q-p')) l.p = t.value; t.classList.remove('is-bad'); summary(); });
 $('tbLines').addEventListener('change', function (e) { var t = e.target, l = lineOf(t); if (l && t.classList.contains('q-c')) { l.cat = t.value; render(); var n = document.querySelector('.q-w[data-u="' + l.u + '"]'); if (n) n.focus(); } });
 $('tbLines').addEventListener('click', function (e) { var x = e.target.closest('.q-x'); if (x && !x.disabled) { L = L.filter(function (l) { return l.u !== +x.dataset.u; }); if (!L.length) L.push({ u: uid++, cat: '', d: '', w: '', r: '', p: '' }); render(); } });
 $('bAdd').addEventListener('click', function () { addLine(true); });
@@ -324,7 +325,7 @@ function showServerErrors(errs) {
     if (m) {
       var idx = +m[1], vis = L.filter(valid)[idx] || L[idx];
       msgs.push('السطر ' + (idx + 1) + ': ' + msg);
-      if (vis) { var cls = { product_category_id: 'q-c', weight_g: 'q-w', sale_price: 'q-p', gold_price_per_gram: 'q-r', description: 'q-d' }[m[2]]; var el = cls && document.querySelector('.' + cls + '[data-u="' + vis.u + '"]'); mark(el); if (!first) first = el; }
+      if (vis) { var cls = { product_category_id: 'q-c', weight_g: 'q-w', stones_weight_g: 'q-s', sale_price: 'q-p', gold_price_per_gram: 'q-r', description: 'q-d' }[m[2]]; var el = cls && document.querySelector('.' + cls + '[data-u="' + vis.u + '"]'); mark(el); if (!first) first = el; }
     } else { msgs.push(msg); var el2 = HDR[k] && $(HDR[k]); mark(el2); if (!first) first = el2; }
   });
   fail(msgs.length ? msgs : ['راجع الحقول المعلَّمة'], first);
@@ -374,7 +375,7 @@ document.addEventListener('keydown', function (e) {
 });
 
 if (CFG.editing) {
-  var H = CFG.head; L = CFG.lines.map(function (x) { return { u: uid++, id: x.id, cat: x.cat, d: x.d, w: x.w, r: x.r, p: x.p, min: x.min, locked: x.locked }; });
+  var H = CFG.head; L = CFG.lines.map(function (x) { return { u: uid++, id: x.id, cat: x.cat, d: x.d, w: x.w, s: x.s || '', r: x.r, p: x.p, min: x.min, locked: x.locked }; });
   $('d-date').value = H.date; $('d-pay').value = H.pay || ''; $('d-note').value = H.notes || '';
   $('d-wn').value = H.wn || ''; $('d-wp').value = H.wp || ''; $('d-wit').value = H.wit || ''; $('d-win').value = H.win || ''; $('d-wtx').checked = H.wtx;
   $('d-wtn').value = H.wtn || ''; $('d-wcr').value = H.wcr || ''; $('d-wad').value = H.wad || '';

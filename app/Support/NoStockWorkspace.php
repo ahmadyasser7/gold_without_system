@@ -7,6 +7,7 @@ use App\Models\Warehouse;
 
 /**
  * مساحة «وزن بدون مخزون»: بيع ذهب بالوزن فقط، بلا مشتريات ولا رصيد ولا تكلفة.
+ * الاستثناء: «سندات الشراء» (مستند توثيق فقط، بلا قيد ولا مخزون) متاحة فيها.
  * كل ما يعتمد على المخزون مخفي ومحجوب، ولها مستودع ثابت واحد تُربط به حسابات الإيراد.
  */
 class NoStockWorkspace
@@ -19,11 +20,12 @@ class NoStockWorkspace
     private const BLOCKED_ROUTES = [
         'items.', 'stocktakes.', 'weight-stocktakes.', 'gold-balances.', 'gold-scraps.', 'print-cards.',
         'variant-definitions.', 'variant-prices.', 'ai-images.',
-        'purchase-invoices.', 'purchase-returns.', 'purchase-vouchers.',
+        'purchase-invoices.', 'purchase-returns.',
         'offer-vouchers.', 'offer-returns.', 'unpaid-items.', 'customer-payouts.',
         'quotations.', 'quotation-returns.', 'customer-reservations.',
         'exhibitions.', 'exhibition-', 'ecommerce.',
         'reports.consignment', 'reports.purchases', 'reports.sales-profit', 'reports.inventory',
+        'reports.stock-balances', 'reports.item-movements', 'reports.stock-turnover',
         'reports.offer-vouchers', 'reports.exhibitions', 'reports.gold-weight',
         'reports.weight-balances', 'reports.weight-purchases', 'reports.weight-offers',
     ];

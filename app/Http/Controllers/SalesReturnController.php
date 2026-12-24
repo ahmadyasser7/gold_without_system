@@ -724,7 +724,7 @@ class SalesReturnController extends Controller
             }
         });
 
-        return redirect()->route('sales-returns.show', $salesReturn)->with('status', 'تم تحديث المرتجع.');
+        return $this->storeResponse($request, redirect()->route('sales-returns.show', $salesReturn)->with('status', 'تم تحديث المرتجع.'));
     }
 
     /** تصحيح مرتجع مُرحَّل: التاريخ والملاحظات فقط (قرار المالك: مسموح ما لم يعتمد عليه مستند لاحق). */
@@ -905,7 +905,17 @@ class SalesReturnController extends Controller
         );
 
         $title = 'مرتجع بيع';
-        $qrDataUri = $config['show_qr_code'] ? PrintTemplateController::generateQrDataUri($summary->docNo, $summary->partyName, $summary->total) : null;
+        // إشعار دائن مرسل لزاتكا: يُطبع رمز المرحلة الثانية (إلزامي) حتى لو أُخفي رمز القالب.
+        if ($salesReturn->zatca_qr) {
+            $config['show_qr_code'] = true;
+        }
+        $qrDataUri = $config['show_qr_code']
+            ? ($salesReturn->zatca_qr
+                ? PrintTemplateController::generateQrPayloadDataUri((string) $salesReturn->zatca_qr)
+                : (($phaseOne = \App\Support\DocumentPhaseOneQr::payload((int) $salesReturn->workspace_id, $salesReturn->posted_at ?? $salesReturn->created_at, (float) $summary->total, (float) $summary->tax))
+                    ? PrintTemplateController::generateQrPayloadDataUri($phaseOne)
+                    : PrintTemplateController::generateQrDataUri($summary->docNo, $summary->partyName, $summary->total)))
+            : null;
 
         return view('print.sales-return', compact('summary', 'lines', 'config', 'setting', 'qrDataUri', 'title'));
     }

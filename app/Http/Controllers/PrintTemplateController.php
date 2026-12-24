@@ -83,6 +83,7 @@ class PrintTemplateController extends Controller
             'show_commission_rows' => true,
             'show_notes' => true,
             'show_qr_code' => false,
+            'show_company_header' => true,
             'qr_size' => 28,
             'qr_position' => 'left',
             'show_status_badge' => false,
@@ -401,6 +402,13 @@ class PrintTemplateController extends Controller
         $config = array_merge(self::defaultConfigFor($type), $storedConfig);
         if (PrintDocumentTypes::isReport($type) && PrintColumnRegistry::for($type) !== []) {
             $config['report_columns'] = PrintColumnRegistry::normalize($type, $config['report_columns'] ?? []);
+        }
+        // فاتورة البيع: أعمدة الجدول قابلة للتخصيص؛ القالب غير المخصَّص يبدأ بالافتراضي (الوزن والعيار من المفتاحين القديمين).
+        if (in_array($type, ['sales_invoice', 'price_quote'], true)) {
+            $config['_columns_customized'] = ! empty($storedConfig['report_columns']);
+            $config['report_columns'] = $config['_columns_customized']
+                ? PrintColumnRegistry::normalize($type, $config['report_columns'])
+                : PrintColumnRegistry::salesInvoiceDefaults($config);
         }
 
         // قيمة تشغيلية فقط حتى يعرف قالب التقرير نوعه ويطبّق سجل الأعمدة الصحيح.

@@ -37,7 +37,7 @@
     <i data-ic="chev-left" data-s="14" data-w="2" data-c="cmp-bar__sep"></i><a href="{{ route($pfx.'.index') }}" class="cmp-bar__sec" style="font-weight:500">{{ $N }}</a>
     <i data-ic="chev-left" data-s="14" data-w="2" data-c="cmp-bar__sep"></i><a href="#" class="cmp-bar__page" aria-current="page">استيراد من Excel</a>
     <div class="cmp-bar__tools"><div class="cbt cbt--page"><div class="ui-page-header__titles"><h1 class="ui-page-header__title"><span class="sr-only">استيراد {{ $N }}</span></h1></div><span class="cbt__sp"></span>
-      <div class="ui-page-header__actions cbt__acts"><a href="{{ route($pfx.'.import.template') }}" class="ui-btn ui-btn--soft fsa-act lst-b">تنزيل القالب</a><a href="{{ route($pfx.'.index') }}" class="ui-btn ui-btn--soft fsa-act lst-b">رجوع</a></div></div></div>
+      <div class="ui-page-header__actions cbt__acts">@if(current_employee_can_route($pfx.'.import.template'))<a href="{{ route($pfx.'.import.template') }}" class="ui-btn ui-btn--soft fsa-act lst-b">تنزيل القالب</a>@endif<a href="{{ route($pfx.'.index') }}" class="ui-btn ui-btn--soft fsa-act lst-b">رجوع</a></div></div></div>
   </div>
 </nav>
 @endsection

@@ -62,6 +62,7 @@
 .gk-root .vd .due{max-height:260px;overflow:auto;border:1px solid var(--c-line)}.gk-root .vd .due div{display:flex;gap:8px;align-items:center;padding:4px 8px;border-bottom:1px solid #eef1f5;font-size:12.5px}.gk-root .vd .due div input[type=number]{width:96px;height:24px}
 .gk-root .vd .due div span.sp{flex:1}
 .gk-root .lst-note-err{color:#c4293a}
+.gk-root #grid th,.gk-root #grid td{padding-inline:6px}.gk-root #grid td{color:#16233b}.gk-root #grid th{height:20px}
 </style>
 @endpush
 

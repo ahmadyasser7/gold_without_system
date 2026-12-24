@@ -630,6 +630,19 @@ class SalesInvoiceController extends Controller
         return redirect()->route('sales-invoices.show', $salesInvoice)->with('status', 'حُذف المرفق.');
     }
 
+    /** قبل صدور رمز زاتكا (المرحلة الثانية) يُطبع رمز المرحلة الأولى القابل للمسح بدل الرمز النصي. */
+    private function phaseOneQrDataUri(SalesInvoice $document): ?string
+    {
+        $payload = \App\Support\DocumentPhaseOneQr::payload(
+            (int) $document->workspace_id,
+            $document->posted_at ?? $document->created_at,
+            (float) $document->total,
+            (float) $document->tax,
+        );
+
+        return $payload ? PrintTemplateController::generateQrPayloadDataUri($payload) : null;
+    }
+
     public function print(SalesInvoice $salesInvoice)
     {
         $salesInvoice->load([
@@ -642,10 +655,15 @@ class SalesInvoiceController extends Controller
         $config = PrintTemplateController::mergeConfigFor('sales_invoice', $template->config ?? []);
         $setting = Setting::current();
         $document = $salesInvoice;
+        // رمز المرحلة الثانية (زاتكا) إلزامي على الفاتورة المرسلة: يُطبع حتى لو أُخفي رمز القالب.
+        if ($document->zatca_qr) {
+            $config['show_qr_code'] = true;
+        }
         $qrDataUri = $config['show_qr_code']
             ? ($document->zatca_qr
                 ? PrintTemplateController::generateQrPayloadDataUri((string) $document->zatca_qr)
-                : PrintTemplateController::generateQrDataUri($document->invoice_no, $document->partyName(), (float) $document->total))
+                : ($this->phaseOneQrDataUri($document)
+                    ?? PrintTemplateController::generateQrDataUri($document->invoice_no, $document->partyName(), (float) $document->total)))
             : null;
 
         return view('print.sales-invoice', compact('document', 'config', 'setting', 'qrDataUri'));
@@ -847,6 +865,7 @@ class SalesInvoiceController extends Controller
             'warehouse_name' => $line->warehouse?->name,
             'description' => $line->description,
             'weight_g' => (float) $line->weight_g,
+            'stones_weight_g' => $line->stones_weight_g !== null ? (float) $line->stones_weight_g : null,
             'gold_price_per_gram' => (float) $line->gold_price_per_gram,
             'manufacturing_fee' => (float) $line->manufacturing_fee,
             'unit_price' => (float) $line->unit_price,
@@ -995,6 +1014,7 @@ class SalesInvoiceController extends Controller
             'lines.*.weight_g' => ['nullable', 'numeric', 'min:0.001', 'required_if:lines.*.line_type,weight_pool'],
             'lines.*.gold_price_per_gram' => ['nullable', 'numeric', 'min:0', 'required_if:lines.*.line_type,weight_pool'],
             'lines.*.manufacturing_fee' => ['nullable', 'numeric', 'min:0'],
+            'lines.*.stones_weight_g' => ['nullable', 'numeric', 'min:0'],
             'lines.*.sale_price' => ['nullable', 'numeric', 'min:0'],
             'lines.*.description' => ['nullable', 'string', 'max:255'],
             'lines.*.price_quote_line_id' => ['nullable', 'integer'],
@@ -1365,6 +1385,7 @@ class SalesInvoiceController extends Controller
                 'warehouse_id' => $lineData['warehouse_id'],
                 'description' => filled($lineData['description'] ?? null) ? trim((string) $lineData['description']) : null,
                 'weight_g' => $lineData['weight_g'],
+                'stones_weight_g' => filled($lineData['stones_weight_g'] ?? null) ? $lineData['stones_weight_g'] : null,
                 'gold_price_per_gram' => $lineData['gold_price_per_gram'],
                 'manufacturing_fee' => $lineData['manufacturing_fee'] ?? 0,
                 'item_condition' => 'new',

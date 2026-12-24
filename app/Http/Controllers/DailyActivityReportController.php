@@ -13,7 +13,7 @@ class DailyActivityReportController extends Controller
 {
     public function index(Request $request, DailyActivityReportService $service)
     {
-        return view('reports.daily-activity', ['report' => $service->build($this->date($request))]);
+        return view('reports.daily-activity', ['report' => $service->build($this->date($request)), 'workspaceName' => current_workspace()?->name]);
     }
 
     public function print(Request $request, DailyActivityReportService $service)
@@ -21,6 +21,7 @@ class DailyActivityReportController extends Controller
         return view('reports.daily-activity-print', [
             'report' => $service->build($this->date($request)),
             'setting' => Setting::current(),
+            'workspaceName' => current_workspace()?->name,
         ]);
     }
 
@@ -43,56 +44,49 @@ class DailyActivityReportController extends Controller
         $write = function (array $cells, bool $bold = false) use ($sheet, &$row) {
             $sheet->fromArray($cells, null, 'A'.$row);
             if ($bold) {
-                $sheet->getStyle('A'.$row.':F'.$row)->getFont()->setBold(true);
+                $sheet->getStyle('A'.$row.':G'.$row)->getFont()->setBold(true);
             }
             $row++;
         };
 
-        $title('تقرير اليوم — '.$r['date']);
+        $title('تقرير اليوم — '.(current_workspace()?->name ? current_workspace()->name.' — ' : '').$r['date']);
         $row++;
-        $t = $r['totals'];
-        $write(['المبيعات', $t['sales']]);
-        $write(['مرتجعات المبيعات', $t['sales_returns']]);
-        $write(['صافي المبيعات', $t['net_sales']], true);
-        if ($r['with_purchases']) {
-            $write(['المشتريات', $t['purchases']]);
+        foreach (DailyActivityReportService::summaryCards($r) as $card) {
+            $write([$card['label'], $card['value'], $card['sub']], $card['key'] === 'closing');
         }
-        $write(['المقبوض', $t['receipts']]);
-        $write(['المصروف', $t['payments']]);
-        $write(['صافي حركة النقد', $t['net_cash']], true);
         $row++;
 
         $title('المبيعات');
-        $write(['الرقم', 'العميل', 'طريقة الدفع', 'قبل الضريبة', 'الضريبة', 'الإجمالي'], true);
+        $write(['الرقم', 'العميل', 'طريقة الدفع', 'الصندوق', 'قبل الضريبة', 'الضريبة', 'الإجمالي'], true);
         foreach ($r['sales'] as $x) {
-            $write([$x->invoice_no, $x->partyName(), trim($x->report_payment['label'].' '.($x->report_payment['detail'] ? '('.$x->report_payment['detail'].')' : '')), (float) $x->subtotal, (float) $x->tax, (float) $x->total]);
+            $write([$x->invoice_no, $x->partyName(), trim($x->report_payment['label'].' '.($x->report_payment['detail'] ? '('.$x->report_payment['detail'].')' : '')), $x->report_box, (float) $x->subtotal, (float) $x->tax, (float) $x->total]);
         }
         $row++;
 
         if ($r['with_purchases']) {
             $title('المشتريات');
-            $write(['الرقم', 'الجهة', 'طريقة الدفع', 'قبل الضريبة', 'الضريبة', 'الإجمالي'], true);
+            $write(['الرقم', 'الجهة', 'طريقة الدفع', 'الصندوق', 'قبل الضريبة', 'الضريبة', 'الإجمالي'], true);
             foreach ($r['purchases'] as $x) {
-                $write([$x->invoice_no, $x->partyName(), trim($x->report_payment['label'].' '.($x->report_payment['detail'] ? '('.$x->report_payment['detail'].')' : '')), (float) $x->subtotal, (float) $x->tax_amount, (float) $x->total]);
+                $write([$x->invoice_no, $x->partyName(), trim($x->report_payment['label'].' '.($x->report_payment['detail'] ? '('.$x->report_payment['detail'].')' : '')), $x->report_box, (float) $x->subtotal, (float) $x->tax_amount, (float) $x->total]);
             }
             $row++;
         }
 
         foreach (['receipts' => 'سندات القبض', 'payments' => 'سندات الصرف'] as $key => $label) {
             $title($label);
-            $write(['الرقم', 'الجهة', 'طريقة الدفع', 'المبلغ'], true);
+            $write(['الرقم', 'الجهة', 'طريقة الدفع', 'الصندوق', 'المبلغ'], true);
             foreach ($r[$key] as $x) {
-                $write([$x->voucher_no, DailyActivityReportService::voucherParty($x), $methods[$x->method] ?? $x->method, (float) $x->amount]);
+                $write([$x->voucher_no, DailyActivityReportService::voucherParty($x), $methods[$x->method] ?? $x->method, $x->report_box, (float) $x->amount]);
             }
             $row++;
         }
 
         $sheet->getColumnDimension('A')->setWidth(24);
         $sheet->getColumnDimension('B')->setWidth(34);
-        foreach (['C', 'D', 'E', 'F'] as $col) {
-            $sheet->getColumnDimension($col)->setWidth($col === 'C' ? 30 : 16);
+        foreach (['C', 'D', 'E', 'F', 'G'] as $col) {
+            $sheet->getColumnDimension($col)->setWidth(in_array($col, ['C', 'D'], true) ? 30 : 16);
         }
-        $sheet->getStyle('A1:F'.max($row - 1, 1))->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
+        $sheet->getStyle('A1:G'.max($row - 1, 1))->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
 
         $tmp = tempnam(sys_get_temp_dir(), 'report_').'.xlsx';
         (new Xlsx($spreadsheet))->save($tmp);

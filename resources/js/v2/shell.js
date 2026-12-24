@@ -37,15 +37,25 @@
 
     /* ───── حجم العرض (Aa) ───── */
     var zoom = parseInt(store('v2.zoom', 100), 10) || 100;
+    var hostMode = !!body.dataset.v2Host;
+    /* بالمضيف: التكبير على الشريط ولوحة البحث فقط (لو طُبّق على <html> تضاعف مع تكبير صفحة كل iframe)، ثم يُنقل لصفحات النوافذ */
+    function zoomTargets() { return hostMode ? [$('#v2Host'), $('#v2Jump')].filter(Boolean) : [document.documentElement]; }
+    function eachFrameDoc(fn) {
+        if (!hostMode) return;
+        $$('#v2Panes iframe').forEach(function (f) { try { fn(f.contentDocument.documentElement); } catch (e) { /* لم تُحمَّل بعد: تقرأ التخزين عند تحميلها */ } });
+    }
     function applyZoom(v) {
         zoom = Math.max(70, Math.min(150, v));
-        document.documentElement.style.zoom = zoom === 100 ? '' : String(zoom / 100);
+        var z = zoom === 100 ? '' : String(zoom / 100);
+        zoomTargets().forEach(function (el) { el.style.zoom = z; });
+        eachFrameDoc(function (el) { el.style.zoom = z; });
         save('v2.zoom', zoom);
         var label = $('#v2ZoomVal');
         if (label) label.textContent = zoom + '%';
     }
     var zoomLabel = $('#v2ZoomVal');
     if (zoomLabel) zoomLabel.textContent = zoom + '%';
+    if (hostMode && zoom !== 100) zoomTargets().forEach(function (el) { el.style.zoom = String(zoom / 100); });
     $$('[data-zoom]').forEach(function (b) {
         b.addEventListener('click', function () {
             var step = parseInt(b.dataset.zoom, 10);
@@ -58,6 +68,7 @@
     function applyBoost(v) {
         boost = v === 1 || v === 2 ? v : 0;
         if (boost) document.documentElement.dataset.colorBoost = boost; else delete document.documentElement.dataset.colorBoost;
+        eachFrameDoc(function (el) { if (boost) el.dataset.colorBoost = boost; else delete el.dataset.colorBoost; });
         save('v2.boost', boost);
         $$('[data-boost]').forEach(function (b) { b.setAttribute('aria-pressed', String(parseInt(b.dataset.boost, 10) === boost)); });
     }
@@ -134,44 +145,126 @@
         if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
     });
 
-    /* ───── النوافذ (تبويبات محفوظة بالمتصفح، بدون iframes) ─────
-       كل نافذة = {id, url, title}. النافذة النشطة لكل تبويب متصفح محفوظة بـ sessionStorage، فتبقى النوافذ بين
-       الصفحات وبعد إعادة فتح المتصفح (localStorage) وكل تنقّل داخل نافذة يحدّث عنوانها. الحد الأقصى 8 نوافذ. */
+    /* ───── النوافذ ─────
+       وضع المضيف (الأساسي، كما بغيارك): الصفحة /windows تحمل الشريط وكل نافذة = iframe خاص بها يبقى حيًا بصفحته ومرشحاته ومكان تمريره، فالتبديل فوري
+       ولا يُعاد تحميل شيء. النافذة الأولى فقط تُحمَّل عند الفتح والبقية عند أول عرض. غطاء تحميل خفيف يظهر فوق النافذة ريثما تصل صفحتها.
+       الوضع القديم (بدون #v2Panes، حين UI_V2_WINDOWS=false): تبويبات محفوظة بالمتصفح وكل تبديل تحميل كامل للصفحة.
+       كل نافذة = {id, url, title}. القائمة محفوظة (localStorage) والنافذة النشطة لكل تبويب متصفح بـ sessionStorage. الحد الأقصى 8 نوافذ. */
     var tabsBox = $('#v2Tabs');
     var addBtn = $('#v2TabAdd');
+    var panes = $('#v2Panes');
     var TKEY = 'v2.tabs.' + ws;
     var AKEY = 'v2.active.' + ws;
     var MAX_TABS = 8;
     var tabs = store(TKEY, []);
     if (!Array.isArray(tabs)) tabs = [];
     var activeId = null;
-    try { activeId = sessionStorage.getItem(AKEY); } catch (e) { /* no-op */ }
+    try { activeId = sessionStorage.getItem(AKEY) || localStorage.getItem(AKEY + '.last'); } catch (e) { /* no-op */ }
+    var appSuffix = (document.title.split(' — ')[1] || '').trim();
 
     function uid() { return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
     function persist() {
-        save(TKEY, tabs);
-        try { sessionStorage.setItem(AKEY, activeId || ''); } catch (e) { /* no-op */ }
+        save(TKEY, tabs.map(function (t) { return { id: t.id, url: t.url, title: t.title }; }));
+        try { sessionStorage.setItem(AKEY, activeId || ''); localStorage.setItem(AKEY + '.last', activeId || ''); } catch (e) { /* no-op */ }
+    }
+    /* مسار من هذا الموقع فقط (المتصفح يقرأ «\» كـ «/» ويحذف التبويبات): نحلّله كما يفعل المتصفح ونقارن الأصل */
+    function safePath(p) {
+        if (typeof p !== 'string' || p.charAt(0) !== '/') return null;
+        try {
+            var u = new URL(p, location.origin);
+            return u.origin === location.origin && u.pathname.indexOf('//') !== 0 ? u.pathname + u.search + u.hash : null;
+        } catch (e) { return null; }
+    }
+    var homeUrl = safePath(home.replace(/^https?:\/\/[^/]+/i, '') || '/') || '/';
+    function current() { return tabs.filter(function (x) { return x.id === activeId; })[0] || null; }
+
+    var cover = $('#v2Cover'), coverText = $('#v2CoverText');
+    function drawCover() {
+        var t = current();
+        if (!cover) return;
+        cover.classList.toggle('is-on', !!(t && t.loading));
+        if (t && t.loading && coverText) coverText.textContent = 'جارٍ فتح «' + t.title + '»…';
+    }
+    function loaded(t) { clearInterval(t.watch); t.loading = false; drawCover(); }
+    function loading(t) {
+        clearInterval(t.watch);
+        t.loading = true;
+        var began = Date.now();
+        t.watch = setInterval(function () {
+            try {
+                var d = t.frame && t.frame.contentDocument;
+                /* الصفحة وصلت (DOM جاهز) — نكشفها قبل انتظار الصور والخطوط. الوثيقة القديمة موسومة data-v2-old فلا تُحسب */
+                if (d && d.URL !== 'about:blank' && d.readyState !== 'loading' && d.body && !d.documentElement.dataset.v2Old) { loaded(t); return; }
+            } catch (e) { /* لم تصل بعد */ }
+            if (Date.now() - began > 20000) loaded(t);
+        }, 60);
+        drawCover();
     }
 
-    (function bootTabs() {
-        if (!tabsBox) return;
-        var url = currentUrl();
-        var t = tabs.filter(function (x) { return x.id === activeId; })[0];
-        if (!t) t = tabs.filter(function (x) { return x.url === url; })[0];
-        if (!t) {
-            t = { id: uid(), url: url, title: cleanTitle() };
-            tabs.push(t);
-            while (tabs.length > MAX_TABS) {
-                var drop = tabs.filter(function (x) { return x !== t; })[0];
-                tabs.splice(tabs.indexOf(drop), 1);
-            }
-        }
-        t.url = url;
-        t.title = cleanTitle();
-        activeId = t.id;
-        persist();
+    function frameDocTitle(d) { return (d.title || '').split(' — ')[0].trim(); }
+    function onFrameLoad(t) {
+        try {
+            var w = t.frame.contentWindow;
+            var u = w.location.pathname + w.location.search;
+            if (u !== 'about:blank') t.url = u;
+            var title = frameDocTitle(w.document);
+            if (title) t.title = title;
+        } catch (e) { /* صفحة من أصل آخر لا تُعرض داخل نافذة */ }
+        loaded(t);
         renderTabs();
-    })();
+        persist();
+        if (t.id === activeId) setDocTitle(t);
+    }
+    function setDocTitle(t) { document.title = t.title + (appSuffix ? ' — ' + appSuffix : ''); }
+    function ensureFrame(t) {
+        if (t.frame) return;
+        var f = document.createElement('iframe');
+        f.className = 'v2-frame';
+        f.title = t.title;
+        f.src = t.url;
+        f.addEventListener('load', function () { onFrameLoad(t); });
+        panes.appendChild(f);
+        t.frame = f;
+        loading(t);
+    }
+    function activateTab(t) {
+        activeId = t.id;
+        ensureFrame(t);
+        tabs.forEach(function (x) { if (x.frame) x.frame.hidden = x !== t; });
+        drawCover();
+        renderTabs();
+        persist();
+        setDocTitle(t);
+        var fw = t.frame && t.frame.contentWindow;
+        try { if (fw && !t.loading) fw.focus(); } catch (e) { /* no-op */ }
+    }
+    /* تنقّل داخل النافذة المعروضة (رابط بالشريط/لوحة البحث/Alt+…): الإطار نفسه يتغيّر، والنوافذ الأخرى لا تتأثر */
+    function goActive(url) {
+        var t = current();
+        if (!t) return;
+        ensureFrame(t);
+        t.frame.hidden = false;
+        try { t.frame.contentDocument.documentElement.dataset.v2Old = '1'; } catch (e) { /* لم يُحمَّل شيء بعد */ }
+        t.frame.src = url;
+        loading(t);
+    }
+
+    function bootHost() {
+        tabs = tabs.map(function (x) { var u = safePath(x && x.url); return u ? { id: String(x.id || uid()), url: u, title: String(x.title || 'لوحة التحكم'), frame: null } : null; })
+            .filter(Boolean).slice(0, MAX_TABS);
+        var open = safePath(new URLSearchParams(location.search).get('open'));
+        if (!tabs.length) tabs.push({ id: uid(), url: open || homeUrl, title: 'لوحة التحكم', frame: null });
+        var start = current() || tabs[0];
+        /* صفحة فُتحت وحدها ثم سُلّمت للمضيف: تُفتح بنافذتها إن كانت مفتوحة، وإلا بنافذة جديدة (أو مكان الحالية عند بلوغ الحد) */
+        if (open) {
+            var same = tabs.filter(function (x) { return x.url === open; })[0];
+            if (same) start = same;
+            else if (tabs.length < MAX_TABS) { start = { id: uid(), url: open, title: 'جارٍ التحميل', frame: null }; tabs.push(start); }
+            else { start.url = open; start.title = 'جارٍ التحميل'; }
+            try { history.replaceState(null, '', location.pathname); } catch (e) { /* no-op */ }
+        }
+        activateTab(start);
+    }
 
     function renderTabs() {
         if (!tabsBox) return;
@@ -191,6 +284,7 @@
             function go(e) {
                 if (e.target.closest('.cmp-win__x')) { e.preventDefault(); e.stopPropagation(); closeTab(t.id); return; }
                 if (t.id === activeId) return;
+                if (panes) { activateTab(t); return; }
                 activeId = t.id; persist();
                 window.V2.navigate(t.url);
             }
@@ -199,6 +293,7 @@
             tabsBox.insertBefore(d, addBtn);
         });
         tabsBox.classList.toggle('is-single', tabs.length < 2);
+        if (addBtn) addBtn.disabled = tabs.length >= MAX_TABS;
         var on = $('.cmp-win__tab.is-on', tabsBox);
         if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
@@ -208,9 +303,11 @@
         var i = tabs.findIndex(function (x) { return x.id === id; });
         if (i < 0) return;
         var wasActive = id === activeId;
-        tabs.splice(i, 1);
+        var gone = tabs.splice(i, 1)[0];
+        if (gone.frame) { clearInterval(gone.watch); gone.frame.remove(); }
         if (wasActive) {
             var next = tabs[Math.min(i, tabs.length - 1)];
+            if (panes) { activateTab(next); return; }
             activeId = next.id;
             persist();
             window.V2.navigate(next.url);
@@ -222,13 +319,62 @@
 
     function newTab() {
         if (tabs.length >= MAX_TABS) { toast('الحد الأقصى ' + MAX_TABS + ' نوافذ — أغلق نافذة أولًا'); return; }
-        var t = { id: uid(), url: home, title: 'لوحة التحكم' };
+        var t = { id: uid(), url: homeUrl, title: 'لوحة التحكم', frame: null };
         tabs.push(t);
+        if (panes) { activateTab(t); return; }
         activeId = t.id;
         persist();
         window.V2.navigate(home);
     }
     if (addBtn) addBtn.addEventListener('click', function (e) { e.preventDefault(); newTab(); });
+    window.V2.newTab = newTab;
+
+    if (panes) {
+        window.V2.navigate = goActive;
+        window.V2.isHost = true;
+        /* روابط الشريط (الشعار/التنبيهات/الإعدادات/ما الجديد…) تفتح بالنافذة المعروضة؛ الخروج وتبديل الشركة/الواجهة تبقى بالصفحة الكاملة */
+        if (host) host.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('a[href]');
+            if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (a.target && a.target !== '_self')) return;
+            var u = new URL(a.href, location.href);
+            if (u.origin !== location.origin || /^\/(logout|workspaces|ui)(\/|$)/.test(u.pathname)) return;
+            e.preventDefault();
+            goActive(u.pathname + u.search);
+        });
+        /* النقر داخل صفحة نافذة لا يصل للمضيف فتبقى قوائم الشريط مفتوحة: عند انتقال التركيز لإطار نغلقها كنقرة خارجية */
+        window.addEventListener('blur', function () {
+            setTimeout(function () { if (document.activeElement && document.activeElement.tagName === 'IFRAME') { closePops(); closePal(); } }, 0);
+        });
+        /* Ctrl+P والتركيز بالمضيف: تُطبع صفحة النافذة لا الغلاف كله */
+        window.addEventListener('keydown', function (e) {
+            if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.code !== 'KeyP' || e.defaultPrevented) return;
+            var t = current(), w = t && t.frame && t.frame.contentWindow;
+            if (!w) return;
+            e.preventDefault();
+            try { w.focus(); w.print(); } catch (err) { /* الصفحة ما زالت تُحمَّل */ }
+        });
+        bootHost();
+    } else {
+        (function bootTabs() {
+            if (!tabsBox) return;
+            var url = currentUrl();
+            var t = tabs.filter(function (x) { return x.id === activeId; })[0];
+            if (!t) t = tabs.filter(function (x) { return x.url === url; })[0];
+            if (!t) {
+                t = { id: uid(), url: url, title: cleanTitle() };
+                tabs.push(t);
+                while (tabs.length > MAX_TABS) {
+                    var drop = tabs.filter(function (x) { return x !== t; })[0];
+                    tabs.splice(tabs.indexOf(drop), 1);
+                }
+            }
+            t.url = url;
+            t.title = cleanTitle();
+            activeId = t.id;
+            persist();
+            renderTabs();
+        })();
+    }
 
     /* ───── المفضلة (نجمة بالصفحة + قائمة بلوحة التحكم) ───── */
     var FKEY = 'v2.fav.' + ws;
@@ -344,7 +490,14 @@
     }
 
     /* مفاتيح عامة (مرحلة capture حتى تعمل حتى داخل الحقول) */
+    /* صفحة نافذة داخل iframe: الشريط والبحث وإنشاء النوافذ عند المضيف، فنمرّر إليه مفاتيحها */
+    var parentV2 = null;
+    try { if (window.top !== window && window.parent.V2 && window.parent.V2.isHost) parentV2 = window.parent.V2; } catch (e) { parentV2 = null; }
     document.addEventListener('keydown', function (e) {
+        if (parentV2) {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && !e.altKey && e.code === 'KeyF') { e.preventDefault(); e.stopPropagation(); parentV2.openPalette(); return; }
+            if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.code === 'KeyT') { e.preventDefault(); parentV2.newTab(); return; }
+        }
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && !e.altKey && e.code === 'KeyF') {
             e.preventDefault(); e.stopPropagation();
             if (palOpen()) closePal(); else openPal();
