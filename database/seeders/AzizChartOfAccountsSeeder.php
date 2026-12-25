@@ -111,7 +111,7 @@ class AzizChartOfAccountsSeeder extends Seeder
                     $this->node('1109', 'حسابات مدينة متوعة الشبكات غير المحصلة', 'asset', 'debit', true, false, true, [
                         $this->node('110901', 'شبكات غير محصلة الاهلى 101', 'asset', 'debit', false, false, true),
                         $this->node('110902', 'شبكات غير محصلة الاهلى 108', 'asset', 'debit', false, false, true),
-                        $this->node('110903', 'شبكات غير محصلة الانماء', 'asset', 'debit', false, false, true),
+                        $this->node('110903', 'شبكات غير محصلة - بنك آخر', 'asset', 'debit', false, false, true),
                         $this->node('110904', 'شبكات غير محصلة الاهلى استقطاع', 'asset', 'debit', false, false, true),
                         $this->node('110905', 'صندوق مراقبة الشبكات السعودية', 'asset', 'debit', false, false, true),
                     ]),
@@ -170,7 +170,7 @@ class AzizChartOfAccountsSeeder extends Seeder
                     $this->node('2108', 'المخصصات', 'liability', 'credit', true, false, true),
                 ]),
                 $this->node('22', 'الالتزامات طويلة الأجل', 'liability', 'credit', true, true, true, [
-                    $this->node('2201', 'قرض البنك الاهلى', 'liability', 'credit', false, false, true),
+                    $this->node('2201', 'قرض بنكي', 'liability', 'credit', false, false, true),
                 ]),
             ]),
             $this->node('3', 'حقوق الملكية', 'equity', 'credit', true, true, true, [
@@ -231,7 +231,7 @@ class AzizChartOfAccountsSeeder extends Seeder
                     $this->node('6116', 'مواد تعبئة وتغليف', 'expense', 'debit', false, false, true),
                     $this->node('6117', 'اكراميات', 'expense', 'debit', false, false, true),
                     $this->node('6118', 'مصروفات سنوات سابقة', 'expense', 'debit', false, false, true),
-                    $this->node('6119', 'مخصص الاميرة سلوى', 'expense', 'debit', false, false, true),
+                    $this->node('6119', 'مخصصات خاصة', 'expense', 'debit', false, false, true),
                     $this->node('6120', 'غرامات ومخالفات', 'expense', 'debit', false, false, true),
                 ]),
                 $this->node('6199', 'مصروفات متنوعة', 'expense', 'debit', false, false, false),
@@ -341,7 +341,7 @@ class AzizChartOfAccountsSeeder extends Seeder
                 $this->node('75', 'الايجارات', 'expense', 'debit', true, false, true, [
                     $this->node('7501', 'ايجار المعرض', 'expense', 'debit', false, false, true),
                     $this->node('7502', 'ايجار المصنع', 'expense', 'debit', false, false, true),
-                    $this->node('7503', 'ايجار المعرض خاص 2020', 'expense', 'debit', false, false, true),
+                    $this->node('7503', 'ايجار المعرض 2', 'expense', 'debit', false, false, true),
                 ]),
                 $this->node('76', 'الزكاة', 'expense', 'debit', true, false, true, [
                     $this->node('7601', 'زكاة الفروع', 'expense', 'debit', false, false, true),
