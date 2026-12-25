@@ -80,7 +80,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
-  @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3200); @endif
   var rows = [].slice.call(document.querySelectorAll('#tb tr[data-url]')), cur = null, o = document.getElementById('bOpen');
   function select(r) { rows.forEach(function (x) { x.classList.remove('cur'); }); cur = r; if (!r) return; r.classList.add('cur'); r.scrollIntoView({ block: 'nearest' }); o.href = r.dataset.url; o.classList.remove('lst-dis'); o.removeAttribute('aria-disabled'); }

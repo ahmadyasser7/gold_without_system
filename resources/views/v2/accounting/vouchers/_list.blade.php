@@ -35,7 +35,7 @@
     $svg = fn ($d, $s = 16, $w = 1.8) => '<svg viewBox="0 0 24 24" width="'.$s.'" height="'.$s.'" fill="none" stroke="currentColor" stroke-width="'.$w.'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="'.$d.'"/></svg>';
     $partyJs = $isR
         ? ['customers' => $customers->map(fn ($c) => ['id' => $c->id, 'n' => $c->name, 'a' => $c->accounting_account_id])->values(), 'suppliers' => $suppliers->map(fn ($c) => ['id' => $c->id, 'n' => $c->name, 'a' => $c->accounting_account_id])->values()]
-        : ['customers' => $customers->map(fn ($c) => ['id' => $c->id, 'n' => $c->name, 'a' => $c->accounting_account_id])->values(), 'suppliers' => $suppliers->map(fn ($c) => ['id' => $c->id, 'n' => $c->name, 'a' => $c->accounting_account_id])->values()];
+        : ['customers' => $customers->map(fn ($c) => ['id' => $c->id, 'n' => $c->name, 'a' => $c->payable_accounting_account_id])->values(), 'suppliers' => $suppliers->map(fn ($c) => ['id' => $c->id, 'n' => $c->name, 'a' => $c->accounting_account_id])->values()];
 @endphp
 
 @push('head')
@@ -214,11 +214,31 @@
       <div id="w-corr" hidden><label>سبب التصحيح <span class="lst-dim">(سند مرحَّل)</span></label><input type="text" name="correction_reason" id="v-corr" maxlength="200"></div>
       <div class="full"><label>ملاحظات</label><textarea name="notes" id="v-notes" maxlength="1000"></textarea></div>
       @unless ($isR)
-        <div class="full" id="w-due" hidden>
-          <button type="button" class="ui-btn ui-btn--soft" id="bDue">ربط قطع مستحقة الدفع</button> <span id="dueSum" class="lst-dim"></span>
-          <div id="dueHidden"></div>
-          <p class="lst-dim" style="margin:4px 0 0">السند المرتبط بقطع يُرحَّل فور الحفظ وتُسجَّل تسوية القطع المختارة تلقائيًا.</p>
+        {{-- ربط اختياري بالقطع المستحقة: يظهر فقط حين يكون للعميل/المورد المختار قطع مستحقة (مثل التصميم القديم) --}}
+        <div class="full dbox" id="w-due" hidden>
+          <button type="button" class="dbtn" id="bDue"><span class="dbtn__t"><i data-ic="list" data-s="16" data-w="1.8"></i><span id="dueBadge"></span></span><span class="dbtn__a">اختيار القطع للسداد</span></button>
+          <div id="dueSel" class="dsel" hidden></div>
+          <p class="dmsg dmsg--warn" id="dueWarn" hidden></p>
+          <p class="dmsg dmsg--err" id="dueErr" hidden></p>
+          <p class="lst-dim" id="dueHint" style="margin:6px 0 0" hidden>السند المرتبط بقطع يُرحَّل فور الحفظ، وتُسجَّل تسوية القطع المختارة تلقائيًا (القطعة المسددة كاملًا تخرج من «القطع مستحقة الدفع»، والجزئية تبقى بالمتبقي).</p>
         </div>
+        <style>
+          .gk-root .vd .dbox{display:block}
+          .gk-root .vd .dbtn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border:1px solid #f0c36a;background:#fff8e6;border-radius:10px;cursor:pointer;font:inherit;text-align:start}
+          .gk-root .vd .dbtn:hover{background:#fff1cc}.gk-root .vd .dbtn:focus-visible{outline:2px solid #f0c36a;outline-offset:2px}
+          .gk-root .vd .dbtn__t{display:flex;align-items:center;gap:8px;font-weight:700;color:#7a4b00;font-size:13px}
+          .gk-root .vd .dbtn__a{flex:none;background:var(--c-primary,#1f6feb);color:#fff;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700}
+          .gk-root .vd .dsel{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+          .gk-root .vd .dchip{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--c-line);border-radius:10px;background:#fff}
+          .gk-root .vd .dchip__i{flex:1;min-width:0}.gk-root .vd .dchip__i b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+          .gk-root .vd .dchip__i small{color:#7b8696;font-size:11px}
+          .gk-root .vd .dchip input[type=number]{width:104px;height:28px}
+          .gk-root .vd .dchip__x{border:0;background:none;cursor:pointer;color:#8a94a3;font-size:18px;line-height:1;padding:2px 6px;border-radius:6px}.gk-root .vd .dchip__x:hover{background:#fdecec;color:#c4293a}
+          .gk-root .vd .dmsg{margin:8px 0 0;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;line-height:1.7}
+          .gk-root .vd .dmsg--warn{background:#fff8e6;border:1px solid #f0c36a;color:#7a4b00}.gk-root .vd .dmsg--err{background:#fdecec;border:1px solid #f3b5ba;color:#a4202f}
+          .gk-root .vd .dbdg{border-radius:8px;padding:1px 8px;font-size:11px;font-weight:700;background:#fdecec;color:#a4202f}.gk-root .vd .dbdg--p{background:#efe9fd;color:#5b34b5}
+          .gk-root .vd .due div .dm{display:block;color:#7b8696;font-size:11px}
+        </style>
       @endunless
     </div>
     <div class="a"><button class="ui-btn ui-btn--primary" type="submit" id="vOk">حفظ كمسودة</button><button class="ui-btn ui-btn--plain" type="button" data-close>إلغاء <kbd class="dv-k" dir="ltr">Esc</kbd></button></div>
@@ -226,7 +246,7 @@
 </div>
 @endif
 @if (! $isR)
-<div class="vd" id="dlgDue" hidden><div class="vbox"><h3>القطع المستحقة الدفع <span class="lst-dim" id="dueParty"></span></h3><div class="b" style="display:block"><label><input type="checkbox" id="dueAll"> تحديد الكل</label><div class="due" id="dueList"></div></div><div class="a"><span>المجموع المختار: <b class="mono" id="dueTot">0.00</b></span><span style="flex:1"></span><button class="ui-btn ui-btn--primary" type="button" id="dueApply">اعتماد</button><button class="ui-btn ui-btn--plain" type="button" data-close-due>إلغاء</button></div></div></div>
+<div class="vd" id="dlgDue" hidden><div class="vbox"><h3>القطع المستحقة الدفع <span class="lst-dim" id="dueParty"></span></h3><div class="b" style="display:block"><label><input type="checkbox" id="dueAll"> تحديد الكل بالمتبقي كاملًا</label><div class="due" id="dueList"></div></div><div class="a"><span>المجموع المختار: <b class="mono" id="dueTot">0.00</b></span><span style="flex:1"></span><button class="ui-btn ui-btn--primary" type="button" id="dueApply">اعتماد</button><button class="ui-btn ui-btn--plain" type="button" data-close-due>إلغاء</button></div></div></div>
 @endif
 @if ($canCreate)
 <div class="vd" id="dlgImp" hidden>
@@ -260,7 +280,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var fmt = function (n) { return Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var rows = function () { return $$('#tb tr.lst-row'); }, cur = null;
   try { var pt = sessionStorage.getItem('lst.toast'); if (pt) { sessionStorage.removeItem('lst.toast'); GkUi.toast(pt, 2600); } } catch (e) {}
-  @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3200); @elseif ($errors->any()) GkUi.toast(@json($errors->first()), 3600); @endif
 
   /* ---- لوحة التصفية ---- */
@@ -300,20 +319,23 @@ document.addEventListener('DOMContentLoaded', function () {
   function openD(id) { var d = $(id); if (d) d.hidden = false; return d; }
   function closeAll() { $$('.vd').forEach(function (d) { d.hidden = true; }); }
   $$('[data-close]').forEach(function (b) { b.addEventListener('click', closeAll); });
-  $$('.vd').forEach(function (d) { d.addEventListener('mousedown', function (e) { if (e.target === d && d.id !== 'dlgV') closeAll(); }); });
+  $$('.vd').forEach(function (d) { d.addEventListener('mousedown', function (e) { if (e.target !== d || d.id === 'dlgV') return; if (d.id === 'dlgDue') d.hidden = true; else closeAll(); }); });
   var ptSel = $('#v-pt'), due = [], dueData = null;
   function syncParty() {
     if (!ptSel) return; var t = ptSel.value;
     ['customer', 'supplier', 'employee', 'other'].forEach(function (k) { var w = $('#w-' + k); if (w) w.hidden = k !== t; });
     var e = $('#w-ept'); if (e) e.hidden = t !== 'employee';
-    var w = $('#w-due'); if (w) w.hidden = !(t === 'customer' || t === 'supplier');
   }
+  var counterAuto = false;
+  function setCounter(v) { var c = $('#v-counter'); c.value = v || ''; c.dispatchEvent(new Event('change', { bubbles: true })); }
   function autoCounter() {
     var t = ptSel.value, id = t === 'customer' ? $('#v-cust').value : t === 'supplier' ? $('#v-supp').value : '';
-    if (!id) return; var list = PARTY[t === 'customer' ? 'customers' : 'suppliers'], p = list.filter(function (x) { return String(x.id) === String(id); })[0];
-    if (p && p.a) $('#v-counter').value = p.a;
+    var list = (t === 'customer' || t === 'supplier') ? PARTY[t === 'customer' ? 'customers' : 'suppliers'] : [];
+    var p = id ? list.filter(function (x) { return String(x.id) === String(id); })[0] : null;
+    if (p && p.a) { setCounter(p.a); counterAuto = true; }
+    else if (counterAuto) { setCounter(''); counterAuto = false; }
   }
-  if (ptSel) { ptSel.addEventListener('change', function () { syncParty(); resetDue(); }); $('#v-cust').addEventListener('change', function () { autoCounter(); resetDue(); }); $('#v-supp').addEventListener('change', function () { autoCounter(); resetDue(); }); }
+  if (ptSel) { ptSel.addEventListener('change', function () { syncParty(); autoCounter(); lookupDue(); }); $('#v-cust').addEventListener('change', function () { autoCounter(); lookupDue(); }); $('#v-supp').addEventListener('change', function () { autoCounter(); lookupDue(); }); }
   function today() { var d = new Date(); return d.getFullYear() + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + ('0' + d.getDate()).slice(-2); }
   function fill(r) {
     var d = r ? r.dataset : {}; var f = $('#fV');
@@ -322,53 +344,106 @@ document.addEventListener('DOMContentLoaded', function () {
     $('#v-cust').value = d.cust || ''; $('#v-supp').value = d.supp || ''; $('#v-emp').value = d.emp || ''; $('#v-pname').value = d.pname || '';
     $('#v-counter').value = d.counter || ''; $('#v-amount').value = d.amount || ''; $('#v-meth').value = d.method || 'cash'; $('#v-ref').value = d.ref || ''; $('#v-notes').value = d.notes || '';
     var e = $('#v-ept'); if (e) e.value = d.ept || '';
-    syncParty();
+    syncParty(); lookupDue();
   }
   function newV() {
-    fill(null); $('#fV').action = @json(route($rp.'store')); $('#v-method').disabled = true; $('#vT').textContent = @json($single.' جديد'); $('#vOk').textContent = 'حفظ كمسودة'; $('#w-corr').hidden = true;
+    fill(null); $('#fV').action = @json(route($rp.'store')); $('#v-method').disabled = true; $('#vT').textContent = @json($single.' جديد'); dueBase = 'حفظ كمسودة'; setOk(); $('#w-corr').hidden = true;
     openD('#dlgV'); $('#v-cash').focus();
   }
   function editV() {
     if (!cur || !cur.dataset.update) { GkUi.toast('لا يمكن تعديل هذا السند', 1800); return; }
     fill(cur); $('#fV').action = cur.dataset.update; $('#v-method').disabled = false; $('#v-method').value = 'PUT';
-    $('#vT').textContent = 'تعديل ' + cur.dataset.no; $('#vOk').textContent = 'حفظ التعديل'; $('#w-corr').hidden = cur.dataset.status !== 'posted';
+    $('#vT').textContent = 'تعديل ' + cur.dataset.no; dueBase = 'حفظ التعديل'; setOk(); $('#w-corr').hidden = cur.dataset.status !== 'posted';
     openD('#dlgV'); $('#v-amount').focus();
   }
   on('#bNew', newV); on('#bEdit', editV); on('#bImp', function () { openD('#dlgImp'); });
   $('#v-date') && $('#v-date').addEventListener('input', function () { var el = this, d = el.value.replace(/\D/g, '').slice(0, 8); el.value = d.length > 6 ? d.slice(0, 4) + '/' + d.slice(4, 6) + '/' + d.slice(6) : d.length > 4 ? d.slice(0, 4) + '/' + d.slice(4) : d; });
 
-  /* ---- ربط القطع المستحقة (سند الصرف فقط) ---- */
-  function resetDue() { due = []; dueData = null; var h = $('#dueHidden'); if (h) h.innerHTML = ''; var s = $('#dueSum'); if (s) s.textContent = ''; }
+  /* ---- ربط القطع المستحقة (سند الصرف فقط) — مثل التصميم القديم: يظهر عند وجود قطع للطرف، شرائح بالمبالغ، ملاحظات تلقائية، تحقق من المبلغ ---- */
+  var dueSel = [], dueLast = '', dueTok = 0, dueBase = 'حفظ كمسودة';
+  var r2 = function (n) { return Math.round((Number(n) || 0) * 100) / 100; };
+  function mk(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+  function dueById(id) { return dueData && dueData.items.filter(function (i) { return String(i.item_id) === String(id); })[0]; }
+  function dueRef(i) { return i.sale_no ? 'بيع ' + i.sale_no : i.voucher_no ? 'سند عرض ' + i.voucher_no : ''; }
+  function dueSum() { return r2(dueSel.reduce(function (t, x) { return t + (Number(x.amount) || 0); }, 0)); }
   function partyNow() { var t = ptSel.value, id = t === 'customer' ? $('#v-cust').value : t === 'supplier' ? $('#v-supp').value : ''; return id ? { type: t, id: id } : null; }
-  function dueTot() { var s = 0; $$('#dueList input[type=checkbox]').forEach(function (c) { if (c.checked) s += +c.closest('div').querySelector('input[type=number]').value || 0; }); $('#dueTot').textContent = fmt(s); return s; }
-  if (!IS_R) {
-    $('#bDue').addEventListener('click', function () {
-      var p = partyNow(); if (!p) { GkUi.toast('اختر العميل أو المورد أولًا', 2000); return; }
-      fetch(DUE_URL + '?party_type=' + p.type + '&party_id=' + p.id, { headers: { Accept: 'application/json' }, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
-        dueData = j; $('#dueParty').textContent = '— ' + j.count + ' قطعة، إجمالي ' + fmt(j.total) + ' ر.س';
-        var l = $('#dueList'); l.innerHTML = '';
-        if (!j.items.length) { l.innerHTML = '<div><span class="lst-dim">لا توجد قطع مستحقة لهذا الطرف.</span></div>'; }
-        j.items.forEach(function (i) {
-          var sel = due.filter(function (x) { return String(x.item_id) === String(i.item_id); })[0];
-          var row = document.createElement('div');
-          row.innerHTML = '<input type="checkbox"' + (sel ? ' checked' : '') + ' data-id="' + i.item_id + '"><span><b class="mono">' + (i.code || '') + '</b> ' + (i.name || '') + '</span><span class="sp lst-dim">' + (i.sale_no || i.voucher_no || '') + ' · ' + (i.status_label || '') + '</span><span class="lst-dim">المتبقي <b class="mono">' + fmt(i.due) + '</b></span><input type="number" step="0.01" min="0.01" max="' + i.due + '" value="' + (sel ? sel.amount : i.due) + '">';
-          l.appendChild(row);
-          row.querySelector('input[type=number]').addEventListener('input', function () { if (+this.value > i.due) this.value = i.due; dueTot(); });
-          row.querySelector('input[type=checkbox]').addEventListener('change', dueTot);
-        });
-        dueTot(); openD('#dlgDue');
-      });
+  function setOk() { var b = $('#vOk'); if (b) b.textContent = dueSel.length ? 'حفظ وترحيل' : dueBase; }
+  function dueValid() {
+    var w = $('#dueWarn'), er = $('#dueErr'); if (!w) return true; w.hidden = true; er.hidden = true;
+    if (!dueSel.length) return true;
+    var sm = dueSum(), v = r2($('#v-amount').value);
+    if (v < sm - 0.004) { er.textContent = 'مبلغ السند (' + fmt(v) + ') أقل من مجموع القطع المختارة (' + fmt(sm) + ') — ارفع المبلغ أو خفّض مبالغ القطع.'; er.hidden = false; return false; }
+    if (v > sm + 0.004) { w.textContent = 'المبلغ أكبر من مجموع القطع المختارة — الباقي ' + fmt(v - sm) + ' ر.س يبقى دفعة عامة على حساب الطرف.'; w.hidden = false; }
+    return true;
+  }
+  function dueNotes() {
+    var n = $('#v-notes'); if (!n) return;
+    var rows2 = dueSel.map(function (x) { var i = dueById(x.item_id); return i ? i.code + (dueRef(i) ? ' (' + dueRef(i) + ')' : '') : null; }).filter(Boolean);
+    var t = rows2.length ? 'سداد مستحق ' + (rows2.length > 1 ? 'القطع ' : 'القطعة ') + rows2.join('، ') : '';
+    var c = n.value.trim(); if (c === '' || c === dueLast) n.value = t; dueLast = t;
+  }
+  function dueRender(syncAmt) {
+    var box = $('#dueSel'); if (!box) return; box.replaceChildren(); box.hidden = !dueSel.length; $('#dueHint').hidden = !dueSel.length;
+    dueSel.forEach(function (x, idx) {
+      var i = dueById(x.item_id); if (!i) return;
+      var row = mk('div', 'dchip'), inf = mk('div', 'dchip__i');
+      inf.appendChild(mk('b', '', (i.code || '') + (i.name ? ' — ' + i.name : '')));
+      inf.appendChild(mk('small', '', (dueRef(i) ? dueRef(i) + ' · ' : '') + 'المتبقي ' + fmt(i.due)));
+      var hid = mk('input'); hid.type = 'hidden'; hid.name = 'due_items[' + idx + '][item_id]'; hid.value = i.item_id;
+      var am = mk('input', 'mono'); am.type = 'number'; am.step = '0.01'; am.min = '0.01'; am.max = i.due; am.name = 'due_items[' + idx + '][amount]'; am.value = x.amount; am.dir = 'ltr'; am.setAttribute('aria-label', 'المبلغ المسدد للقطعة ' + i.code);
+      am.addEventListener('input', function () { var v = r2(am.value); if (v > i.due) { v = i.due; am.value = v; } x.amount = v; $('#v-amount').value = dueSum() || ''; dueValid(); });
+      var rm = mk('button', 'dchip__x', '×'); rm.type = 'button'; rm.setAttribute('aria-label', 'إزالة القطعة'); rm.addEventListener('click', function () { dueSel.splice(idx, 1); dueChanged(true); });
+      row.append(inf, hid, am, mk('span', 'lst-dim', 'ر.س'), rm); box.appendChild(row);
     });
-    $('#dueAll').addEventListener('change', function () { var on = this.checked; $$('#dueList input[type=checkbox]').forEach(function (c) { c.checked = on; }); dueTot(); });
+    if (syncAmt) $('#v-amount').value = dueSel.length ? dueSum().toFixed(2) : '';
+    setOk(); dueValid();
+  }
+  function dueChanged(syncAmt) { dueNotes(); dueRender(syncAmt); }
+  function dueBox() {
+    var w = $('#w-due'); if (!w) return; var p = partyNow(), ok = p && dueData && dueData.count > 0; w.hidden = !ok;
+    if (ok) $('#dueBadge').textContent = 'لدى هذا ' + (p.type === 'customer' ? 'العميل' : 'المورد') + ' ' + dueData.count + ' قطعة مستحقة (إجمالي ' + fmt(dueData.total) + ' ر.س)';
+  }
+  function resetDue() {
+    var n = $('#v-notes'); if (dueSel.length && n && n.value.trim() === dueLast) n.value = '';
+    dueSel = []; dueLast = ''; dueData = null; dueTok++;
+    if ($('#w-due')) { $('#w-due').hidden = true; dueRender(false); }
+  }
+  function lookupDue() {
+    if (IS_R || !$('#w-due')) return; resetDue(); var p = partyNow(); if (!p) return; var mine = dueTok;
+    fetch(DUE_URL + '?party_type=' + p.type + '&party_id=' + p.id, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (mine !== dueTok || !j) return; dueData = { items: j.items || [], count: j.count || 0, total: j.total || 0 }; dueBox(); }).catch(function () {});
+  }
+  if (!IS_R) {
+    function pickRows() { return $$('#dueList > div[data-id]'); }
+    function pickTot() { var t = 0; pickRows().forEach(function (r) { var c = r.querySelector('input[type=checkbox]'); if (c.checked) t += Math.min(r2(r.querySelector('input[type=number]').value), dueById(r.dataset.id).due); }); $('#dueTot').textContent = fmt(t); return t; }
+    $('#bDue').addEventListener('click', function () {
+      if (!dueData) return;
+      $('#dueParty').textContent = '— ' + dueData.count + ' قطعة، إجمالي ' + fmt(dueData.total) + ' ر.س'; $('#dueAll').checked = false;
+      var l = $('#dueList'); l.replaceChildren();
+      dueData.items.forEach(function (i) {
+        var sel = dueSel.filter(function (x) { return String(x.item_id) === String(i.item_id); })[0];
+        var row = mk('div'); row.dataset.id = i.item_id;
+        var cb = mk('input'); cb.type = 'checkbox'; cb.checked = !!sel;
+        var nm = mk('span'); var b = mk('b', 'mono', i.code || ''); nm.append(b, document.createTextNode(' ' + (i.name || '')));
+        var meta = []; if (i.voucher_no) meta.push('سند عرض ' + i.voucher_no); if (i.legacy) meta.push('قطعة قديمة' + (i.payout_no ? ' ' + i.payout_no : '')); if (i.sale_no) meta.push('بيع ' + i.sale_no);
+        var mt = mk('span', 'sp lst-dim', meta.join(' · '));
+        var bd = mk('span', 'dbdg' + (i.status === 'partial' ? ' dbdg--p' : ''), i.status_label || '');
+        var du = mk('span', 'lst-dim'); du.append(document.createTextNode('المتبقي '), mk('b', 'mono', fmt(i.due)));
+        var am = mk('input'); am.type = 'number'; am.step = '0.01'; am.min = '0.01'; am.max = i.due; am.value = sel ? sel.amount : i.due; am.disabled = !cb.checked; am.dir = 'ltr';
+        cb.addEventListener('change', function () { am.disabled = !cb.checked; pickTot(); });
+        am.addEventListener('input', function () { if (r2(am.value) > i.due) am.value = i.due; pickTot(); });
+        row.append(cb, nm, mt, bd, du, am); l.appendChild(row);
+      });
+      pickTot(); openD('#dlgDue');
+    });
+    $('#dueAll').addEventListener('change', function () { var on = this.checked; pickRows().forEach(function (r) { var c = r.querySelector('input[type=checkbox]'), a = r.querySelector('input[type=number]'); c.checked = on; a.disabled = !on; if (on) a.value = dueById(r.dataset.id).due; }); pickTot(); });
     $$('[data-close-due]').forEach(function (b) { b.addEventListener('click', function () { $('#dlgDue').hidden = true; }); });
     $('#dueApply').addEventListener('click', function () {
-      due = []; var h = $('#dueHidden'); h.innerHTML = '';
-      $$('#dueList input[type=checkbox]').forEach(function (c) { if (c.checked) { var amt = c.closest('div').querySelector('input[type=number]').value; due.push({ item_id: c.dataset.id, amount: amt }); } });
-      due.forEach(function (x, i) { h.insertAdjacentHTML('beforeend', '<input type="hidden" name="due_items[' + i + '][item_id]" value="' + x.item_id + '"><input type="hidden" name="due_items[' + i + '][amount]" value="' + x.amount + '">'); });
-      var s = dueTot(); $('#dueSum').textContent = due.length ? due.length + ' قطعة · ' + fmt(s) + ' ر.س' : '';
-      if (due.length) { $('#v-amount').value = (Math.round(s * 100) / 100).toFixed(2); $('#vOk').textContent = 'حفظ وترحيل'; } else { $('#vOk').textContent = 'حفظ كمسودة'; }
-      $('#dlgDue').hidden = true;
+      var nx = []; pickRows().forEach(function (r) { if (!r.querySelector('input[type=checkbox]').checked) return; var n = Math.min(r2(r.querySelector('input[type=number]').value), dueById(r.dataset.id).due); if (n > 0) nx.push({ item_id: r.dataset.id, amount: n }); });
+      dueSel = nx; dueChanged(true); $('#dlgDue').hidden = true;
     });
+    $('#v-amount').addEventListener('input', dueValid);
+    $('#fV').addEventListener('submit', function (e) { if (!dueValid()) { e.preventDefault(); e.stopImmediatePropagation(); $('#dueErr').scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, true);
   }
 
   /* ---- لوحة المفاتيح ---- */

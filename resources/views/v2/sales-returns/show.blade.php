@@ -65,6 +65,7 @@
 .gk-root .jw-ns{margin-inline-start:6px}
 .gk-root .dv-grid .dv-sd.returned,.gk-root .dv-grid .dv-sd.in_stock{color:#0b7285}.gk-root .dv-grid .dv-sd.reserved{color:#b4540a}.gk-root .dv-rs{color:var(--c-muted);font-size:12px}
 </style>
+@include('v2.partials._doc-show-fix')
 @endpush
 
 @section('title', 'مرتجع بيع '.$ret->return_no)

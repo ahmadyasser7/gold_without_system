@@ -34,4 +34,14 @@
             <span class="cmp-status__user">المستخدم: {{ current_employee()?->name ?? auth()->user()->name }}</span>
         </footer>
     </div>
+    {{-- رابط القسم في الشريط العلوي (المبيعات/المشتريات/…) يفتح صفحة القسم لا لوحة التحكم: خريطة اسم القسم ← رابط صفحته (مركزيًا لكل الصفحات) --}}
+    @php
+        $secKeys = ['المبيعات' => 'sales', 'المشتريات' => 'purchases', 'العروض' => 'purchases', 'المخزون' => 'inventory', 'العملاء والموردين' => 'parties', 'العملاء والموردون' => 'parties',
+            'المحاسبة' => 'accounting_tree', 'الحسابات' => 'cash', 'المعارض' => 'exhibitions', 'التقارير' => 'reports', 'الموظفون' => 'employees', 'المتجر الإلكتروني' => 'ecommerce',
+            'الإعدادات' => 'settings', 'النظام' => 'settings', 'الإدارة العامة' => 'settings'];
+        // «المحاسبة» بصفحات الصناديق والسندات والتحويلات تفتح قسم «الحسابات» (cash) لا شجرة المحاسبة
+        if (request()->routeIs('accounting.cash-accounts.*', 'accounting.receipt-vouchers.*', 'accounting.payment-vouchers.*', 'accounting.cash-transfers.*')) { $secKeys['المحاسبة'] = 'cash'; }
+        $secMap = collect($secKeys)->map(fn ($k) => route('sections.show', $k))->all();
+    @endphp
+    <script>(function () { var M = @json($secMap); function fix() { [].forEach.call(document.querySelectorAll('.cmp-bar__sec'), function (a) { var t = (a.textContent || '').trim() || a.getAttribute('aria-label') || ''; if (M[t]) a.setAttribute('href', M[t]); }); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix(); })();</script>
 @endsection

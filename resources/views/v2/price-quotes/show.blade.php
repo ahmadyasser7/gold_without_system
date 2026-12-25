@@ -23,6 +23,10 @@
     $canJournal = false; // قرار المالك: لا ذكر للقيود المحاسبية في واجهة عروض الأسعار (المنطق الخلفي كما هو)
     $canPrint = current_employee_can_route('price-quotes.print');
     $walkIn = ! $quote->customer_id;
+    // «الترحيل» حالة فقط (مسودة ⇄ مُرحَّل): لا قيد ولا قيود على التعديل. يُخفى الزر إن لم يُنفَّذ الترحيل المخطط بعد.
+    $postable = \Illuminate\Support\Facades\Schema::hasColumn('price_quotes', 'posted_at');
+    $isPosted = $postable && $quote->posted_at !== null;
+    $canPost = $postable && ! $isPosted && current_employee_can_route('price-quotes.post');
 
     $chip = ['open' => ['مفتوح', ''], 'partial' => ['جزئي', ''], 'closed' => ['مغلق', ' dv-chip--ok']][$st];
     $methodLabels = ['cash' => 'نقدًا', 'transfer' => 'تحويل بنكي', 'card' => 'شبكة'];
@@ -46,7 +50,7 @@
     $cmCount = $comments->count();
     $atCount = $attachments->count();
     $me = current_employee();
-    $actionLabels = ActivityLog::ACTION_LABELS + ['commented' => 'تعليق', 'attached' => 'إرفاق ملف', 'detached' => 'حذف مرفق'];
+    $actionLabels = ActivityLog::ACTION_LABELS + ['commented' => 'تعليق', 'attached' => 'إرفاق ملف', 'detached' => 'حذف مرفق', 'posted' => 'ترحيل'];
     $showIdentityFields = $open && $walkIn && $canConvert && $cashThreshold !== null;
 @endphp
 
@@ -55,6 +59,27 @@
 .gk-root .pv2 .cmp-shell{display:flex!important;flex-direction:column;height:calc((100vh - 56px) / var(--cmp-scale,.92));min-height:0}
 .gk-root .pv2 .cmp-shell .cmp-shell__main{flex:1;min-height:0;display:flex;flex-direction:column}
 .gk-root .pv2 .cmp-shell__main .dv-sheet{flex:1;min-height:0;display:flex;flex-direction:column}
+/* شاشة قصيرة: جدول البنود كان يحتفظ بحدّ أدنى 170px فيُدفع شريط التفاصيل (المستندات المرتبطة…) خلف شريط الدفع والإجماليات. نخفض الحد الأدنى ليتقلص الجدول ويبقى الشريطان ظاهرين تحت دون تداخل. */
+.gk-root .dv-body:has(>.dv-dock)>.dv-lines{min-height:56px}
+.gk-root .dv-sheet>.dv-bot{position:static}
+/* نافذة التعليقات والمرفقات: عمودان متساويان ببطاقتين مرتبتين، حقل التعليق بعرض كامل وزر الإضافة تحته، وحالات فارغة واضحة */
+#pop-notes.dv-pop{width:min(760px,100%)}
+#pop-notes .p56t-panels{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px;margin-top:0;align-items:stretch}
+#pop-notes .p56t-panels__main,#pop-notes .p56t-panels__side{display:flex;flex-direction:column;gap:8px;padding:10px 12px;background:#f8fafc;border:1px solid #dbe2ec;border-radius:4px}
+#pop-notes h4{margin:0 0 2px;padding-bottom:6px;border-bottom:1px solid #dbe2ec;font-size:13px;display:flex;align-items:center;gap:6px}
+#pop-notes h4 .dv-n,#pop-notes>h3 .dv-n{margin-inline-start:0}
+#pop-notes .dv-none{margin:0;padding:14px 0;text-align:center;color:#8a98b0;font-size:12.5px}
+#pop-notes .dv-cm{max-height:150px;overflow:auto;margin:0}
+#pop-notes .dv-cmf{flex-direction:column;align-items:stretch;gap:6px;margin-top:auto}
+#pop-notes .dv-cmf textarea{width:100%;min-height:62px;resize:vertical;padding:6px 8px;border:1px solid #b9c0cb;border-radius:3px;background:#fff}
+#pop-notes .dv-cmf textarea:focus{outline:2px solid var(--c-brand,#155eef);outline-offset:-1px}
+#pop-notes .dv-cmf .ui-btn,#pop-notes #flForm .ui-btn{align-self:flex-start}
+#pop-notes #flForm{margin-top:auto;display:flex}
+@media(max-width:700px){#pop-notes .p56t-panels{grid-template-columns:minmax(0,1fr)}}
+/* الشريط الفارغ تحت شريط الدفع = حشوة سفلية في main#main (cmp-shell__main): قاعدة الشاشات اللمسية (pointer:coarse) تضع padding-bottom:16vh!important (~81px). صفحة المستند لا تحتاجها فنصفّرها */
+html .gk-root .pv2 .cmp-shell__main:has(>.dv-sheet){padding-bottom:0!important}
+/* داخل نافذة (iframe): الغلاف يملأ ارتفاع الإطار بالـ flex (كحساب القوائم) — كان الارتفاع الثابت يترك شريطًا فارغًا ملوّنًا تحت شريط الدفع وشريط الحالة غير ملاصق للأسفل */
+html.v2-framed .gk-root.cmp-framed .pv2 .cmp-shell{height:auto!important;flex:1 1 auto}
 .gk-root .pv2 .dv-sheet .dv-bot{position:static}
 [hidden]{display:none!important}
 .gk-root .dv-cm{list-style:none;margin:0 0 6px;padding:0}.gk-root .dv-cm li{padding:3px 0;border-bottom:1px solid #e4e7ec}.gk-root .dv-cm p{margin:2px 0 0}.gk-root .dv-cmf{display:flex;gap:6px;align-items:flex-start;margin-top:4px}.gk-root .dv-cmf textarea{flex:1;font:inherit;font-size:12px;border:1px solid #c3c9d3;border-radius:2px;padding:3px 5px}
@@ -62,7 +87,7 @@
 .gk-root .dv-grid tr.dv-cn td{color:#8a8f99}
 .gk-root .dv-pop h4{margin:4px 0;font-size:12.5px}
 .gk-root .dv-dis{opacity:.45;pointer-events:none}
-.gk-root .dv-grid input.wIn{width:100%;text-align:end}
+.gk-root .dv-grid input.wIn{width:100%;text-align:end;height:24px;min-height:0;padding:0 6px;border-radius:2px;font-size:12.5px;box-sizing:border-box}.gk-root .dv-grid td:has(>input.wIn){padding-top:2px;padding-bottom:2px}
 .gk-root .dv-idn{display:grid;gap:2px}.gk-root .dv-idn select,.gk-root .dv-idn input{font:inherit;font-size:12px;border:1px solid #c3c9d3;border-radius:2px;padding:2px 5px;background:#fff;min-width:0}
 </style>
 @endpush
@@ -77,7 +102,7 @@
     <div class="cmp-bar__tools" id="cmp-bar-tools">
       <div class="cbt cbt--page">
         <i data-ic="chev-left" data-s="14" data-w="2" data-c="cbt__chev"></i>
-        <div class="ui-page-header__titles"><h1 class="ui-page-header__title"><span>عرض سعر</span> <span class="mono dv-no">{{ $quote->quote_no }}</span> <span class="dv-chip{{ $chip[1] }}">{{ $chip[0] }}</span></h1></div>
+        <div class="ui-page-header__titles"><h1 class="ui-page-header__title"><span>عرض سعر</span> <span class="mono dv-no">{{ $quote->quote_no }}</span> @if ($postable)<span class="dv-chip{{ $isPosted ? ' dv-chip--ok' : '' }}" title="{{ $isPosted ? 'رُحِّل '.$fmtDt($quote->posted_at) : 'لم يُرحَّل بعد' }}">{{ $isPosted ? 'مُرحَّل' : 'مسودة' }}</span>@else<span class="dv-chip{{ $chip[1] }}">{{ $chip[0] }}</span>@endif</h1></div>
         <span class="cbt__sp"></span>
         <div class="ui-page-header__actions cbt__acts" id="acts">
           @if ($prevQuoteId)
@@ -100,6 +125,9 @@
           @endif
           @if ($canReturn)
             <a class="ui-btn ui-btn--soft dv-b" id="bEdit" href="{{ route('price-quote-returns.create', ['price_quote_id' => $quote->id]) }}" title="مرتجع من هذا العرض (F3)">مرتجع <kbd class="dv-k" dir="ltr">F3</kbd></a>
+          @endif
+          @if ($canPost)
+            <button type="button" class="ui-btn ui-btn--soft dv-b" id="bPost" title="ترحيل العرض — حالة فقط بلا قيد (F9)">ترحيل <kbd class="dv-k" dir="ltr">F9</kbd></button>
           @endif
           @if ($canConvert)
             <button type="button" class="ui-btn ui-btn--primary dv-b" id="bMain" title="إنشاء فاتورة بيع بالأوزان المُدخلة (Ctrl+Enter)">إنشاء فاتورة بيع (مسودة) <kbd class="dv-k" dir="ltr">Ctrl+Enter</kbd></button>
@@ -167,7 +195,7 @@
   <div class="dv-body">
     <section class="dv-card dv-lines" aria-label="البنود">
       <div class="dv-lines__w" id="gridW"><table class="dv-grid" id="grid">
-        <thead><tr><th class="dv-ix">#</th><th>التصنيف / البيان</th><th class="n" style="width:84px">سعر الجرام</th><th class="n" style="width:84px">المصنعية</th><th class="n" style="width:104px">السعر</th><th class="n" style="width:84px">الوزن</th><th class="n" style="width:92px">المباع</th><th class="n" style="width:84px">المرتجع</th><th class="n" style="width:92px">لدى العميل</th>@if ($canConvert)<th class="n" style="width:120px">الوزن المشترى</th>@endif</tr></thead>
+        <thead><tr><th class="dv-ix">#</th><th>التصنيف / البيان</th><th class="n" style="width:84px">سعر الجرام</th><th class="n" style="width:84px">المصنعية</th><th class="n" style="width:104px">السعر</th><th class="n" style="width:84px">الوزن</th><th class="n" style="width:92px">المباع</th><th class="n" style="width:84px">المرتجع</th><th class="n" style="width:92px">لدى العميل</th></tr></thead>
         <tbody>
         @foreach ($quote->lines as $line)
           @php $p = $progress['lines'][$line->id]; @endphp
@@ -181,15 +209,12 @@
             <td class="n mono">{{ $w3($p['sold']) }}@if ($p['draft'] > 0)<div class="erp-sub">منه {{ $w3($p['draft']) }} بمسودة</div>@endif @if ($p['sales_returned'] > 0)<div class="erp-sub">منه {{ $w3($p['sales_returned']) }} رجع بمرتجع بيع</div>@endif</td>
             <td class="n mono">{{ $w3($p['returned']) }}</td>
             <td class="n mono"><b>{{ $w3($p['remaining']) }}</b></td>
-            @if ($canConvert)
-              <td class="n">@if ($p['remaining'] > \App\Models\PriceQuote::EPSILON)<input form="fConvert" class="ui-input mono wIn" name="weights[{{ $line->id }}]" data-i="{{ $loop->index }}" data-rem="{{ $p['remaining'] }}" data-price="{{ (float) $line->price }}" data-qty="{{ (float) $line->weight_g }}" dir="ltr" inputmode="decimal" placeholder="0.000" value="{{ old('weights.'.$line->id) }}" autocomplete="off" aria-label="الوزن المشترى للسطر {{ $loop->iteration }}">@else<span class="dv-dim">—</span>@endif</td>
-            @endif
           </tr>
         @endforeach
-        <tr class="tf"><td colspan="4">الإجمالي (الضريبة {{ $fmt($quote->tax) }})</td><td class="n mono">{{ $fmt($quote->total) }}</td><td class="n mono">{{ $w3($totals['quoted']) }}</td><td class="n mono">{{ $w3($totals['sold']) }}</td><td class="n mono">{{ $w3($totals['returned']) }}</td><td class="n mono">{{ $w3($totals['remaining']) }}</td>@if ($canConvert)<td></td>@endif</tr>
+        <tr class="tf"><td colspan="4">الإجمالي (الضريبة {{ $fmt($quote->tax) }})</td><td class="n mono">{{ $fmt($quote->total) }}</td><td class="n mono">{{ $w3($totals['quoted']) }}</td><td class="n mono">{{ $w3($totals['sold']) }}</td><td class="n mono">{{ $w3($totals['returned']) }}</td><td class="n mono">{{ $w3($totals['remaining']) }}</td></tr>
         </tbody>
       </table></div>
-      <div class="dv-gfoot"><span>{{ $quote->lines->count() }} سطر · إجمالي الوزن القائم {{ $w3($totals['quoted']) }} جم</span><span class="dv-gfoot__sp"></span><span class="dv-faint" id="gHint">{{ $canConvert ? 'أدخل الوزن الذي اشتراه العميل ثم «إنشاء فاتورة بيع» — يُحسب السعر بالتناسب من السعر المعروض' : 'للقراءة فقط' }}</span></div>
+      <div class="dv-gfoot"><span>{{ $quote->lines->count() }} سطر · إجمالي الوزن القائم {{ $w3($totals['quoted']) }} جم</span><span class="dv-gfoot__sp"></span><span class="dv-faint" id="gHint">{{ $canConvert ? '«إنشاء فاتورة بيع» يحوّل كامل الوزن المتبقي لدى العميل بالسعر المعروض' : 'للقراءة فقط' }}</span></div>
     </section>
 
     <aside class="dv-dock" aria-label="تفاصيل العرض" id="dock">
@@ -329,13 +354,17 @@
 </div>
 
 {{-- نماذج الإجراءات (تُرسَل بعد تأكيد GkUi.confirm) --}}
-@if ($canConvert)<form id="fConvert" method="POST" action="{{ route('price-quotes.convert', $quote) }}" hidden>@csrf</form>@endif
+@if ($canConvert)<form id="fConvert" method="POST" action="{{ route('price-quotes.convert', $quote) }}" hidden>@csrf
+  @foreach ($quote->lines as $line)@php $p = $progress['lines'][$line->id]; @endphp@if ($p['remaining'] > \App\Models\PriceQuote::EPSILON)<input type="hidden" class="wIn" name="weights[{{ $line->id }}]" data-i="{{ $loop->index }}" data-rem="{{ $p['remaining'] }}" data-price="{{ (float) $line->price }}" data-qty="{{ (float) $line->weight_g }}" value="{{ $p['remaining'] }}">@endif @endforeach
+</form>@endif
+@if ($canPost)<form id="fPost" method="POST" action="{{ route('price-quotes.post', $quote) }}" hidden>@csrf</form>@endif
 @if ($canDelete)<form id="fDelete" method="POST" action="{{ route('price-quotes.destroy', $quote) }}" hidden>@csrf @method('DELETE')</form>@endif
 @endsection
 
 @section('gk_keys')
   @if ($canPrint)<span><kbd dir="ltr">Ctrl+P</kbd> طباعة</span>@endif
   @if ($canConvert)<span><kbd dir="ltr">Ctrl+Enter</kbd> إنشاء فاتورة بيع</span>@endif
+  @if ($canPost)<span><kbd dir="ltr">F9</kbd> ترحيل</span>@endif
   @if ($canEdit)<span><kbd dir="ltr">F2</kbd> تعديل</span>@endif
   @if ($canReturn)<span><kbd dir="ltr">F3</kbd> مرتجع</span>@endif
   @if ($canDelete)<span><kbd dir="ltr">Del</kbd> حذف العرض</span>@endif
@@ -390,10 +419,17 @@ document.addEventListener('DOMContentLoaded', function () {
       if (w > 0) { any = true; wsum += w; tot += (+inp.dataset.price) * w / (+inp.dataset.qty); }
       if (w > rem + EPS && !bad) bad = { i: +inp.dataset.i + 1, w: w, rem: rem, el: inp };
     });
-    if (!any) { GkUi.toast('أدخل وزنًا مشتَرى لسطر واحد على الأقل'); var e0 = $('input.wIn'); if (e0) e0.focus(); return; }
+    if (!any) { GkUi.toast('لا وزن متبقٍ لدى العميل للتحويل'); return; }
     if (bad) { banner('تعذّر التحويل:', 'الوزن المُدخل للسطر ' + bad.i + ' (' + w3(bad.w) + ' جم) أكبر من المتبقي لدى العميل (' + w3(bad.rem) + ' جم).'); bad.el.focus(); return; }
     $$('.dv-ban--cli').forEach(function (x) { x.remove(); });
     GkUi.confirm('تُنشأ فاتورة بيع مسودة بالأوزان المُدخلة (' + w3(wsum) + ' جم) بالسعر المعروض بالتناسب (' + fmt(tot) + ' ر.س)، ويمكن تعديلها قبل الترحيل. لا يُرحَّل شيء الآن.', { ok: 'إنشاء المسودة', title: 'إنشاء فاتورة بيع من العرض {{ $quote->quote_no }}؟', tone: 'info' }).then(function (yes) {
+      if (yes) { $$('button', f).forEach(function (b) { b.disabled = true; }); f.submit(); }
+    });
+  }
+  /* ---- ترحيل العرض: حالة فقط ---- */
+  function doPost() {
+    var f = $('#fPost'); if (!f || dlgOpen()) return;
+    GkUi.confirm('يصير العرض «مُرحَّل». الترحيل حالة فقط: لا قيد محاسبي ولا أثر على المخزون ولا منع للتعديل.', { ok: 'ترحيل', title: 'ترحيل العرض {{ $quote->quote_no }}؟', tone: 'info' }).then(function (yes) {
       if (yes) { $$('button', f).forEach(function (b) { b.disabled = true; }); f.submit(); }
     });
   }
@@ -429,6 +465,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var d = e.target.closest('[data-dk]'); if (d) { setDock(d.dataset.dk); return; }
     if (e.target.closest('#bMain')) { doConvert(); return; }
     if (e.target.closest('#bDel')) { doDelete(); return; }
+    if (e.target.closest('#bPost')) { doPost(); return; }
     if (e.target.closest('#foldB')) { setFold(!$('#fold').classList.contains('is-shut')); return; }
     if (e.target.closest('#bDet')) { setBot(!$('#botc').classList.contains('is-shut')); return; }
     if (!e.target.closest('.dv-pop') && dock) setDock(dock);
@@ -445,6 +482,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (e.altKey && c === 'KeyI') { e.preventDefault(); setFold(!$('#fold').classList.contains('is-shut')); return; }
     if (e.altKey && c === 'KeyD') { e.preventDefault(); setBot(!$('#botc').classList.contains('is-shut')); return; }
     if (e.ctrlKey && c === 'KeyP') { var pr = $('#bPrint'); if (pr) { e.preventDefault(); window.open(pr.href, '_blank'); } return; }
+    if (c === 'F9') { if ($('#bPost')) { e.preventDefault(); doPost(); } return; }
     if (c === 'F2') { var md = $('#bModify'); if (md) { e.preventDefault(); location.href = md.href; } return; }
     if (c === 'F3') { var ed = $('#bEdit'); if (ed) { e.preventDefault(); location.href = ed.href; } return; }
     if (k === 'Escape') { e.preventDefault(); if (dock) { setDock(dock); focusRow(sel); return; } location.href = LIST; return; }
@@ -459,7 +497,6 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   var hk = (location.hash || '').slice(1);
   if (DK.indexOf(hk) > -1) setDock(hk);
-  else if (hk === 'convert' && $('input.wIn')) { $('input.wIn').focus(); }
   else focusRow(0);
 });
 </script>

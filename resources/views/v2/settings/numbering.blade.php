@@ -29,8 +29,7 @@
 @method('PUT')
 <div class="x-ban ok">{!! S::ic('lock', 15) !!}<span><b>الترقيم الضريبي محمي.</b> فواتير البيع ومرتجعاتها متتابعة بلا فجوات. تغيير البادئة يسري على المستندات <b>الجديدة فقط</b>، وتبقى السابقة بأرقامها.</span><span style="flex:1"></span><span class="x-chip c-w x-dirty">تغييرات غير محفوظة</span></div>
 <section class="x-card"><div style="max-height:calc((100vh - 230px) / .92);overflow:auto"><table class="ui-table lst-grid"><thead><tr><th class="w">المستند</th><th>البادئة</th><th>مثال على الرقم</th><th></th></tr></thead><tbody>
-@foreach (\App\Support\DocumentNumberingKeys::GROUPS as $groupName => $keys)
-    @php if (! current_workspace_is_no_stock()) { unset($keys['price_quote'], $keys['price_quote_return']); } @endphp
+@foreach (\App\Support\DocumentNumberingKeys::forCurrentWorkspace() as $groupName => $keys)
     <tr class="g"><td colspan="4">{{ $groupName }} <span class="lst-dim">· {{ count($keys) }}</span></td></tr>
     @foreach ($keys as $key => [$label, $default])
     @php $total++; $val = old($key, $prefixes[$key] ?? $default); @endphp

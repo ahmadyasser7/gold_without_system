@@ -61,7 +61,7 @@ class SalesInvoiceController extends Controller
         $dateFrom = preg_match('/^\d{4}[-\/]\d{2}[-\/]\d{2}$/', (string) $request->query('from')) ? str_replace('/', '-', (string) $request->query('from')) : '';
         $dateTo = preg_match('/^\d{4}[-\/]\d{2}[-\/]\d{2}$/', (string) $request->query('to')) ? str_replace('/', '-', (string) $request->query('to')) : '';
         $pay = in_array($request->query('pay'), ['cash', 'card', 'transfer', 'mixed', 'credit'], true) ? (string) $request->query('pay') : '';
-        $per = in_array((int) $request->query('per'), [25, 50, 100], true) ? (int) $request->query('per') : 20;
+        $per = in_array((int) $request->query('per'), [25, 50, 100], true) ? (int) $request->query('per') : (ui_v2() ? 25 : 20);
 
         $applyFilters = function ($q) use ($selectedIds, $search, $dateFrom, $dateTo, $pay) {
             if ($selectedIds->isNotEmpty()) {
@@ -687,10 +687,23 @@ class SalesInvoiceController extends Controller
             $posted = app(SalesDocumentPostingService::class)->postSalesInvoice($invoice->fresh());
         } catch (ValidationException $e) {
             return $response->with('warning', 'حُفظت كمسودة ولم تُرحَّل: '.collect($e->errors())->flatten()->first());
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return $response->with('warning', 'حُفظت كمسودة ولم تُرحَّل. '.$this->missingSetupMessage($e));
         }
         app(CommissionService::class)->recordForInvoice($posted);
 
         return redirect()->route('sales-invoices.show', $posted)->with('status', 'تم حفظ فاتورة البيع وترحيلها رقم '.$posted->invoice_no);
+    }
+
+    /** رسالة مفهومة بدل صفحة 404 عندما ينقص الترحيلَ سجلٌّ أساسي (شجرة حسابات/صندوق/مستودع) في المساحة. */
+    private function missingSetupMessage(\Illuminate\Database\Eloquent\ModelNotFoundException $e): string
+    {
+        return match (class_basename((string) $e->getModel())) {
+            'AccountingAccount' => 'تعذّر الترحيل: شجرة الحسابات غير مُعدّة لهذه المساحة (حساب مطلوب غير موجود). أنشئ دليل الحسابات من المحاسبة ثم أعد المحاولة.',
+            'CashAccount' => 'تعذّر الترحيل: الصندوق أو الحساب النقدي المختار غير موجود. اختر صندوقًا صحيحًا.',
+            'Warehouse' => 'تعذّر الترحيل: المستودع غير موجود. راجع إعداد المستودعات.',
+            default => 'تعذّر الترحيل: سجل مطلوب غير موجود ('.class_basename((string) $e->getModel()).'). راجع إعدادات المساحة.',
+        };
     }
 
     public function post(SalesInvoice $salesInvoice, SalesDocumentPostingService $service, CommissionService $commissions)
@@ -699,6 +712,8 @@ class SalesInvoiceController extends Controller
             $salesInvoice = $service->postSalesInvoice($salesInvoice);
         } catch (ValidationException $e) {
             return back()->with('error', collect($e->errors())->flatten()->first());
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return back()->with('error', $this->missingSetupMessage($e));
         }
 
         $commissions->recordForInvoice($salesInvoice);

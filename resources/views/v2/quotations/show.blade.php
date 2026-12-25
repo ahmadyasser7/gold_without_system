@@ -75,6 +75,7 @@
 .gk-root .dv-grid tr.dv-cn td{color:#8a8f99}.gk-root .dv-grid tr.dv-cn td.dv-key,.gk-root .dv-grid tr.dv-cn td .dv-lnk{text-decoration:line-through;color:#8a8f99}
 .gk-root .dv-late{color:#b4540a;font-weight:600}
 </style>
+@include('v2.partials._doc-show-fix')
 @endpush
 
 @section('title', 'سند أمانة '.$q->quotation_no)

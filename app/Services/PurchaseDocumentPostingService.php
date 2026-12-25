@@ -2668,6 +2668,10 @@ class PurchaseDocumentPostingService
         string $documentLabel,
         float $balanceAdjustment = 0,
     ): void {
+        if (\App\Support\DocumentEditFeatures::allowNegativeCash()) {
+            return;
+        }
+
         $balance = (float) $this->financialReport
             ->generalLedger($this->cashLedgerAccountId($cashAccount), null, $asOfDate)['closing_balance'];
         $available = $balance + $balanceAdjustment;

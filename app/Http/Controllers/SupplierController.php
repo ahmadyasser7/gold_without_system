@@ -125,6 +125,29 @@ class SupplierController extends Controller
     }
 
     /** ملف المورد: V2 فقط (القديمة بلا صفحة تفاصيل). */
+    /** ملخص للقراءة السريعة تحت حقل اختيار المورد في المستندات (نفس صيغة CustomerController::summary). */
+    public function summary(Supplier $supplier, PartyLedgerService $ledger)
+    {
+        $parts = array_filter([
+            $supplier->building_no ? 'مبنى '.$supplier->building_no : null,
+            $supplier->street,
+            $supplier->district ? 'حي '.$supplier->district : null,
+            $supplier->city,
+            $supplier->postal_code ? 'الرمز البريدي '.$supplier->postal_code : null,
+            $supplier->additional_no ? 'الرقم الإضافي '.$supplier->additional_no : null,
+            $supplier->short_address ? 'العنوان المختصر '.$supplier->short_address : null,
+        ]);
+
+        return response()->json([
+            'name' => $supplier->name,
+            'phone' => $supplier->phone,
+            'address' => $parts ? implode('، ', $parts) : ($supplier->address ?: null),
+            'tax_number' => $supplier->tax_number,
+            'commercial_register' => $supplier->commercial_register,
+            'balance' => current_employee_can_route('suppliers.show') ? $ledger->supplierBalance($supplier->id) : null,
+        ]);
+    }
+
     public function show(Request $request, Supplier $supplier)
     {
         if (! ui_v2()) {

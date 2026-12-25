@@ -185,7 +185,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var $ = function (s) { return document.querySelector(s); }, CSRF = @json(csrf_token());
-  @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3200); @endif
   try { var pt = sessionStorage.getItem('lst.toast'); if (pt) { sessionStorage.removeItem('lst.toast'); GkUi.toast(pt, 2600); } } catch (e) {}
   var arch = $('#bArch');

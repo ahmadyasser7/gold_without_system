@@ -103,6 +103,7 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/sections/{section}', [\App\Http\Controllers\SectionController::class, 'show'])->name('sections.show');
     // مضيف النوافذ لواجهة V2: الشريط + iframe لكل نافذة (resources/js/v2/shell.js). لمستخدم V1 يرجع للوحة التحكم.
     Route::get('/windows', fn () => ui_v2() ? view('v2.windows') : redirect()->route('dashboard'))->name('windows');
     Route::get('/main/accounting/chart', [MainAccountingController::class, 'chart'])->name('main.accounting.chart');
@@ -157,12 +158,15 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::get('/payroll-runs/{payrollRun}/print', [PayrollRunController::class, 'print'])->name('payroll-runs.print');
     Route::get('/payroll-runs/{payrollRun}', [PayrollRunController::class, 'show'])->name('payroll-runs.show');
     Route::put('/payroll-runs/{payrollRun}', [PayrollRunController::class, 'update'])->name('payroll-runs.update');
+    Route::post('/payroll-runs/{payrollRun}/columns', [PayrollRunController::class, 'storeColumn'])->name('payroll-runs.columns.store');
+    Route::delete('/payroll-runs/{payrollRun}/columns/{column}', [PayrollRunController::class, 'destroyColumn'])->name('payroll-runs.columns.destroy');
     Route::patch('/payroll-runs/{payrollRun}/post', [PayrollRunController::class, 'post'])->name('payroll-runs.post');
     Route::delete('/payroll-runs/{payrollRun}', [PayrollRunController::class, 'destroy'])->name('payroll-runs.destroy');
 
     // العملاء
     Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
     Route::get('/customers/search', [CustomerController::class, 'searchOptions'])->name('customers.search');
+    Route::get('/customers/{customer}/summary', [CustomerController::class, 'summary'])->whereNumber('customer')->name('customers.summary');
     Route::get('/customers/import/template', [CustomerController::class, 'importTemplate'])->name('customers.import.template');
     Route::get('/customers/import/wizard', [PartyImportWizardController::class, 'page'])->defaults('kind', 'customer')->name('customers.import.wizard');
     Route::post('/customers/import/analyze', [PartyImportWizardController::class, 'analyze'])->defaults('kind', 'customer')->name('customers.import.analyze');
@@ -192,6 +196,7 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::post('/suppliers/import', [SupplierController::class, 'importUpload'])->name('suppliers.import.upload');
     Route::post('/suppliers', [SupplierController::class, 'store'])->name('suppliers.store');
     Route::get('/suppliers/create', [SupplierController::class, 'create'])->name('suppliers.create');
+    Route::get('/suppliers/{supplier}/summary', [SupplierController::class, 'summary'])->whereNumber('supplier')->name('suppliers.summary');
     Route::get('/suppliers/{supplier}', [SupplierController::class, 'show'])->name('suppliers.show');
     Route::post('/suppliers/{supplier}/comments', [SupplierController::class, 'addComment'])->name('suppliers.comment');
     Route::get('/suppliers/{supplier}/edit', [SupplierController::class, 'edit'])->name('suppliers.edit');
@@ -309,7 +314,8 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     // التصنيفات
     Route::get('/categories', [ProductCategoryController::class, 'index'])->name('categories.index');
     Route::post('/categories', [ProductCategoryController::class, 'store'])->name('categories.store');
-    Route::get('/categories/{category}/edit', [ProductCategoryController::class, 'edit'])->name('categories.edit');
+    Route::get('/categories/{category}', [ProductCategoryController::class, 'show'])->whereNumber('category')->name('categories.show');
+    Route::get('/categories/{category}/edit',[ProductCategoryController::class, 'edit'])->name('categories.edit');
     Route::put('/categories/{category}', [ProductCategoryController::class, 'update'])->name('categories.update');
     Route::delete('/categories/{category}', [ProductCategoryController::class, 'destroy'])->name('categories.destroy');
 
@@ -487,6 +493,7 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::get('/purchase-invoices/{purchaseInvoice}/edit', [PurchaseInvoiceController::class, 'edit'])->name('purchase-invoices.edit');
     Route::put('/purchase-invoices/{purchaseInvoice}', [PurchaseInvoiceController::class, 'update'])->name('purchase-invoices.update');
     Route::patch('/purchase-invoices/{purchaseInvoice}/post', [PurchaseInvoiceController::class, 'post'])->name('purchase-invoices.post');
+    Route::get('/purchase-invoices/{purchaseInvoice}/post', fn (\App\Models\PurchaseInvoice $purchaseInvoice) => redirect()->route('purchase-invoices.show', $purchaseInvoice));
     Route::patch('/purchase-invoices/{purchaseInvoice}/cancel', [PurchaseInvoiceController::class, 'cancel'])->name('purchase-invoices.cancel');
     Route::get('/purchase-invoices/{purchaseInvoice}', [PurchaseInvoiceController::class, 'show'])->name('purchase-invoices.show');
     Route::get('/purchase-invoices/{purchaseInvoice}/print', [PurchaseInvoiceController::class, 'print'])->name('purchase-invoices.print');
@@ -506,6 +513,7 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::get('/purchase-returns/{purchaseReturn}/edit', [PurchaseReturnController::class, 'edit'])->name('purchase-returns.edit');
     Route::put('/purchase-returns/{purchaseReturn}', [PurchaseReturnController::class, 'update'])->name('purchase-returns.update');
     Route::patch('/purchase-returns/{purchaseReturn}/post', [PurchaseReturnController::class, 'post'])->name('purchase-returns.post');
+    Route::get('/purchase-returns/{purchaseReturn}/post', fn (\App\Models\PurchaseReturn $purchaseReturn) => redirect()->route('purchase-returns.show', $purchaseReturn));
     Route::patch('/purchase-returns/{purchaseReturn}/cancel', [PurchaseReturnController::class, 'cancel'])->name('purchase-returns.cancel');
     Route::get('/purchase-returns/{purchaseReturn}', [PurchaseReturnController::class, 'show'])->name('purchase-returns.show');
     Route::get('/purchase-returns/{purchaseReturn}/print', [PurchaseReturnController::class, 'print'])->name('purchase-returns.print');
@@ -520,6 +528,7 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::get('/offer-vouchers/{offerVoucher}/edit', [OfferVoucherController::class, 'edit'])->name('offer-vouchers.edit');
     Route::put('/offer-vouchers/{offerVoucher}', [OfferVoucherController::class, 'update'])->name('offer-vouchers.update');
     Route::patch('/offer-vouchers/{offerVoucher}/post', [OfferVoucherController::class, 'post'])->name('offer-vouchers.post');
+    Route::get('/offer-vouchers/{offerVoucher}/post', fn (\App\Models\OfferVoucher $offerVoucher) => redirect()->route('offer-vouchers.show', $offerVoucher));
     Route::patch('/offer-vouchers/{offerVoucher}/cancel', [OfferVoucherController::class, 'cancel'])->name('offer-vouchers.cancel');
     Route::get('/offer-vouchers/{offerVoucher}', [OfferVoucherController::class, 'show'])->name('offer-vouchers.show');
     Route::get('/offer-vouchers/{offerVoucher}/print', [OfferVoucherController::class, 'print'])->name('offer-vouchers.print');
@@ -551,6 +560,7 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::get('/offer-returns/{offerReturn}/edit', [OfferReturnController::class, 'edit'])->name('offer-returns.edit');
     Route::put('/offer-returns/{offerReturn}', [OfferReturnController::class, 'update'])->name('offer-returns.update');
     Route::patch('/offer-returns/{offerReturn}/post', [OfferReturnController::class, 'post'])->name('offer-returns.post');
+    Route::get('/offer-returns/{offerReturn}/post', fn (\App\Models\OfferReturn $offerReturn) => redirect()->route('offer-returns.show', $offerReturn));
     Route::patch('/offer-returns/{offerReturn}/cancel', [OfferReturnController::class, 'cancel'])->name('offer-returns.cancel');
     Route::get('/offer-returns/{offerReturn}', [OfferReturnController::class, 'show'])->name('offer-returns.show');
     Route::get('/offer-returns/{offerReturn}/print', [OfferReturnController::class, 'print'])->name('offer-returns.print');
@@ -606,6 +616,7 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::get('/quotation-returns/{quotationReturn}/edit', [QuotationReturnController::class, 'edit'])->name('quotation-returns.edit');
     Route::put('/quotation-returns/{quotationReturn}', [QuotationReturnController::class, 'update'])->name('quotation-returns.update');
     Route::patch('/quotation-returns/{quotationReturn}/post', [QuotationReturnController::class, 'post'])->name('quotation-returns.post');
+    Route::get('/quotation-returns/{quotationReturn}/post', fn (\App\Models\QuotationReturn $quotationReturn) => redirect()->route('quotation-returns.show', $quotationReturn));
     Route::patch('/quotation-returns/{quotationReturn}/cancel', [QuotationReturnController::class, 'cancel'])->name('quotation-returns.cancel');
     Route::get('/quotation-returns/{quotationReturn}', [QuotationReturnController::class, 'show'])->name('quotation-returns.show');
     Route::get('/quotation-returns/{quotationReturn}/print', [QuotationReturnController::class, 'print'])->name('quotation-returns.print');
@@ -636,6 +647,8 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::get('/sales-invoices/{salesInvoice}/edit', [SalesInvoiceController::class, 'edit'])->name('sales-invoices.edit');
     Route::put('/sales-invoices/{salesInvoice}', [SalesInvoiceController::class, 'update'])->name('sales-invoices.update');
     Route::patch('/sales-invoices/{salesInvoice}/post', [SalesInvoiceController::class, 'post'])->name('sales-invoices.post');
+    // إعادة تحميل صفحة فشل فيها الترحيل (PATCH) تطلب الرابط بـ GET فكانت تعطي 405؛ نعيد المستخدم لصفحة الفاتورة
+    Route::get('/sales-invoices/{salesInvoice}/post', fn (\App\Models\SalesInvoice $salesInvoice) => redirect()->route('sales-invoices.show', $salesInvoice));
     Route::patch('/sales-invoices/{salesInvoice}/cancel', [SalesInvoiceController::class, 'cancel'])->name('sales-invoices.cancel');
     Route::post('/sales-invoices/{salesInvoice}/convert-to-customer', [SalesInvoiceController::class, 'convertToCustomer'])->name('sales-invoices.convert-to-customer');
     Route::get('/sales-invoices/{salesInvoice}/print', [SalesInvoiceController::class, 'print'])->name('sales-invoices.print');
@@ -661,6 +674,7 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
         Route::get('/price-quotes/{priceQuote}/edit', 'edit')->name('price-quotes.edit');
         Route::put('/price-quotes/{priceQuote}', 'update')->name('price-quotes.update');
         Route::post('/price-quotes/{priceQuote}/convert', 'convert')->name('price-quotes.convert');
+        Route::post('/price-quotes/{priceQuote}/post', 'markPosted')->name('price-quotes.post');
         Route::get('/price-quotes/{priceQuote}', 'show')->name('price-quotes.show');
         Route::delete('/price-quotes/{priceQuote}', 'destroy')->name('price-quotes.destroy');
         Route::get('/price-quotes/{priceQuote}/print', 'print')->name('price-quotes.print');
@@ -691,6 +705,7 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::get('/sales-returns/{salesReturn}/edit', [SalesReturnController::class, 'edit'])->name('sales-returns.edit');
     Route::put('/sales-returns/{salesReturn}', [SalesReturnController::class, 'update'])->name('sales-returns.update');
     Route::patch('/sales-returns/{salesReturn}/post', [SalesReturnController::class, 'post'])->name('sales-returns.post');
+    Route::get('/sales-returns/{salesReturn}/post', fn (\App\Models\SalesReturn $salesReturn) => redirect()->route('sales-returns.show', $salesReturn));
     Route::patch('/sales-returns/{salesReturn}/cancel', [SalesReturnController::class, 'cancel'])->name('sales-returns.cancel');
     Route::get('/sales-returns/{salesReturn}', [SalesReturnController::class, 'show'])->name('sales-returns.show');
     Route::get('/sales-returns/{salesReturn}/print', [SalesReturnController::class, 'print'])->name('sales-returns.print');
@@ -825,6 +840,8 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::post('/reports/zatca/bulk-retry', [\App\Http\Controllers\ZatcaReportController::class, 'bulkRetry'])->name('reports.zatca.bulk-retry');
     Route::get('/settings/features', [SettingController::class, 'features'])->name('settings.features');
     Route::put('/settings/features', [SettingController::class, 'updateFeatures'])->name('settings.features.update');
+    Route::get('/settings/modules', [SettingController::class, 'modules'])->name('settings.modules');
+    Route::post('/settings/modules/{module}', [SettingController::class, 'toggleModule'])->name('settings.modules.toggle');
     Route::get('/settings/numbering', [SettingController::class, 'numbering'])->name('settings.numbering');
     Route::put('/settings/numbering', [SettingController::class, 'updateNumbering'])->name('settings.numbering.update');
     Route::get('/settings/sales-defaults', [WarehouseController::class, 'salesDefaults'])->name('settings.sales-defaults');

@@ -170,7 +170,8 @@ class SettingController extends Controller
                 ->all()
         );
 
-        $setting->update(['document_number_prefixes' => $validated]);
+        // الدمج مع المحفوظ: المستندات غير المعروضة لنوع المساحة (مثل سند الأمانة في «وزن بدون مخزون») تحتفظ ببادئاتها ولا تُمسح عند الحفظ.
+        $setting->update(['document_number_prefixes' => array_merge($setting->document_number_prefixes ?? [], $validated)]);
 
         return back()->with('status', 'تم حفظ إعدادات ترقيم المستندات.');
     }
@@ -188,12 +189,51 @@ class SettingController extends Controller
         } else {
             $featureDefs['hide_manufacturing_fee'][2] = current_workspace_is_no_stock();
         }
+        // «وزن بدون مخزون»: لا فواتير شراء ولا سندات عرض ولا قطع مفردة ولا متغيرات ولها مستودع ثابت واحد، فتُخفى المميزات المتعلقة بها (واجهة V2).
+        $hiddenFeatures = ui_v2() ? array_filter(array_keys($featureDefs), fn (string $k) => \App\Support\WorkspaceModules::featureHidden($k)) : [];
+        $noStockHidden = $hiddenFeatures !== [];
+        if ($noStockHidden) {
+            $featureDefs = array_diff_key($featureDefs, array_flip($hiddenFeatures));
+        }
         $variantDefinitions = \App\Models\ProductVariantDefinition::where('is_active', true)->orderBy('sort_order')->get();
         $pinnedVariantIds = DocumentEditFeatures::pinnedVariantIds();
         $inventoryWarehouses = \App\Models\Warehouse::where('type', 'inventory')->orderBy('name')->get(['id', 'name']);
         $defaultWeightWarehouseId = DocumentEditFeatures::defaultWeightWarehouseId();
 
-        return view('settings.features', compact('features', 'featureDefs', 'variantDefinitions', 'pinnedVariantIds', 'inventoryWarehouses', 'defaultWeightWarehouseId'));
+        return view('settings.features', compact('features', 'featureDefs', 'variantDefinitions', 'pinnedVariantIds', 'inventoryWarehouses', 'defaultWeightWarehouseId', 'noStockHidden'));
+    }
+
+    /** الإعدادات › الوحدات: مدير المساحة يفعّل الأقسام غير الأصلية لنوع مساحته (المشتريات، المعارض…) أو يطفئها. */
+    public function modules()
+    {
+        abort_unless(current_employee()?->is_admin, 403, 'ليس لديك صلاحية للوصول لهذه الصفحة.');
+        abort_unless(ui_v2() && current_workspace(), 404);
+
+        $workspace = current_workspace();
+        $modules = collect(\App\Support\WorkspaceModules::all())->map(fn (array $def, string $key) => $def + [
+            'key' => $key,
+            'is_native' => \App\Support\WorkspaceModules::isNative($key, $workspace),
+            'on' => \App\Support\WorkspaceModules::enabled($key, $workspace),
+            'needs' => collect(\App\Support\WorkspaceModules::withRequirements($key))->reject(fn ($k) => $k === $key)->map(fn ($k) => \App\Support\WorkspaceModules::MODULES[$k]['label'])->values()->all(),
+        ]);
+
+        return view('settings.modules', compact('modules', 'workspace'));
+    }
+
+    public function toggleModule(Request $request, string $module)
+    {
+        abort_unless(current_employee()?->is_admin, 403, 'ليس لديك صلاحية للوصول لهذه الصفحة.');
+        abort_unless(ui_v2() && current_workspace() && \App\Support\WorkspaceModules::exists($module), 404);
+
+        $on = $request->boolean('on');
+        $error = \App\Support\WorkspaceModules::toggle(current_workspace(), $module, $on);
+        if ($error) {
+            return back()->withErrors(['module' => $error]);
+        }
+
+        $label = \App\Support\WorkspaceModules::MODULES[$module]['label'];
+
+        return back()->with('status', $on ? 'تم تفعيل وحدة «'.$label.'» (وما تحتاجه). تظهر صفحاتها الآن بالقوائم.' : 'تم إطفاء وحدة «'.$label.'». البيانات محفوظة وتعود للظهور عند إعادة التفعيل.');
     }
 
     public function updateFeatures(Request $request)
@@ -259,8 +299,7 @@ class SettingController extends Controller
     {
         $allowedTypes = match (true) {
             (bool) current_workspace()?->isMain() => PrintDocumentTypes::mainWorkspaceTypes(),
-            current_workspace_is_no_stock() => null,
-            default => array_values(array_diff(array_keys(PrintDocumentTypes::ALL), PrintDocumentTypes::NO_STOCK_TYPES)),
+            default => PrintDocumentTypes::allowedForCurrentWorkspace(),
         };
         $documentTypes = collect(PrintDocumentTypes::ALL)
             ->when($allowedTypes !== null, fn ($types) => $types->only($allowedTypes))

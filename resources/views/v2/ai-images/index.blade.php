@@ -119,7 +119,6 @@
 @push('v2_scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3200); @endif
   var rows = [].slice.call(document.querySelectorAll('#tb tr[data-gen]')), cur = null, bt = document.getElementById('bToggle');
   function sel(r) { rows.forEach(function (x) { x.classList.remove('cur'); }); cur = r; if (!r) return; r.classList.add('cur'); r.scrollIntoView({ block: 'nearest' }); bt.classList.remove('lst-dis'); }

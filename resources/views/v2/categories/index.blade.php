@@ -5,7 +5,8 @@
     $canStore = current_employee_can_route('categories.store');
     $canUpdate = current_employee_can_route('categories.update');
     $canDestroy = current_employee_can_route('categories.destroy');
-    $rowsJson = $categories->map(fn ($c) => ['id' => $c->id, 'name' => $c->name, 'code' => $c->code_prefix, 'mode' => $c->tracking_mode, 'karat' => $c->karat, 'active' => (bool) $c->is_active, 'items' => $c->jewelry_items_count, 'sort' => $c->sort_order])->values();
+    $ns = current_workspace_is_no_stock();
+    $rowsJson = $categories->map(fn ($c) => ['id' => $c->id, 'name' => $c->name, 'code' => $c->code_prefix, 'mode' => $c->tracking_mode, 'karat' => $c->karat, 'active' => (bool) $c->is_active, 'items' => $c->jewelry_items_count, 'cnt' => $ns ? (int) $c->sold_lines_count : (int) $c->jewelry_items_count, 'sort' => $c->sort_order])->values();
 @endphp
 
 @push('head')
@@ -42,9 +43,10 @@
     <i data-ic="chev-left" data-s="14" data-w="2" data-c="cmp-bar__sep"></i><a href="{{ route('categories.index') }}" class="cmp-bar__page" aria-current="page">التصنيفات</a>
     <div class="cmp-bar__tools" id="cmp-bar-tools">
       <div class="cbt cbt--page">
-        <div class="ui-page-header__titles"><h1 class="ui-page-header__title"><span class="sr-only">التصنيفات</span> <span class="lst-count"><b class="mono">{{ $categories->count() }}</b>تصنيف</span></h1></div>
+        <div class="ui-page-header__titles"><h1 class="ui-page-header__title"><span class="sr-only">التصنيفات</span> <span class="lst-count" style="display:inline-flex;align-items:baseline;gap:6px;margin-inline-start:10px;padding:1px 10px;border-radius:10px;background:#eef2fb"><b class="mono" style="margin:0">{{ $categories->count() }}</b><span>تصنيف</span></span></h1></div>
         <span class="cbt__sp"></span>
         <div class="ui-page-header__actions cbt__acts" id="bar">
+          <button type="button" class="ui-btn ui-btn--soft fsa-act lst-b lst-dis" id="bOpen" title="فتح ملف التصنيف المحدد (Enter أو نقر مزدوج)">ملف التصنيف <kbd class="dv-k" dir="ltr">Enter</kbd></button>
           @if ($canUpdate)<button type="button" class="ui-btn ui-btn--soft fsa-act lst-b lst-dis" id="bEdit" title="تعديل التصنيف المحدد">تعديل <kbd class="dv-k" dir="ltr">F3</kbd></button>@endif
           @if ($canDestroy)<button type="button" class="ui-btn ui-btn--soft fsa-act lst-b lst-dis" id="bDel" title="حذف التصنيف المحدد">حذف <kbd class="dv-k" dir="ltr">Del</kbd></button>@endif
           @if ($canStore)<span class="dv-sep" aria-hidden="true"></span><button type="button" class="ui-btn ui-btn--primary fsa-act lst-b" id="bNew"><i data-ic="plus" data-s="18" data-w="2"></i>تصنيف جديد <kbd class="dv-k" dir="ltr">Ins</kbd></button>@endif
@@ -60,15 +62,15 @@
 <div class="cmp-sub lst-page" id="page"><div class="wh">
   <div class="wh-card">
     <table class="ui-table lst-grid" id="t">
-      <thead><tr><th>بادئة الكود</th><th class="w">اسم التصنيف</th><th>نوع التتبّع</th><th>العيار</th><th class="is-end">عدد القطع</th><th>الحالة</th></tr></thead>
+      <thead><tr><th>بادئة الكود</th><th class="w">اسم التصنيف</th><th>نوع التتبّع</th><th>العيار</th><th class="is-end">{{ $ns ? 'عدد القطع المباعة' : 'عدد القطع' }}</th><th>الحالة</th></tr></thead>
       <tbody id="tb">
       @forelse ($categories as $c)
         <tr data-id="{{ $c->id }}">
-          <td><span class="wh-code">{{ $c->code_prefix }}</span></td>
+          <td><a class="lst-no mono" href="{{ route('categories.show', $c) }}" tabindex="-1">{{ $c->code_prefix }}</a></td>
           <td class="w">{{ $c->name }}</td>
           <td><span class="wh-chip {{ $c->tracking_mode === 'weight_pool' ? 'o' : '' }}">{{ $c->tracking_mode === 'weight_pool' ? 'ذهب بالوزن' : 'قطعة مفردة' }}</span></td>
           <td class="mono">{{ $c->karat ?: '—' }}</td>
-          <td class="is-end mono">{{ number_format($c->jewelry_items_count) }}</td>
+          <td class="is-end mono">{{ number_format($ns ? $c->sold_lines_count : $c->jewelry_items_count) }}</td>
           <td><span class="wh-chip {{ $c->is_active ? 'ok' : 'off' }}">{{ $c->is_active ? 'مفعّل' : 'متوقف' }}</span></td>
         </tr>
       @empty
@@ -77,7 +79,7 @@
       </tbody>
     </table>
   </div>
-  <div class="wh-foot"><span>{{ $categories->count() }} تصنيف · {{ $categories->where('is_active', true)->count() }} مفعّل</span><span class="sp"></span><span>إجمالي القطع <b class="mono">{{ number_format($categories->sum('jewelry_items_count')) }}</b></span></div>
+  <div class="wh-foot"><span>{{ $categories->count() }} تصنيف · {{ $categories->where('is_active', true)->count() }} مفعّل</span><span class="sp"></span><span>{{ $ns ? 'إجمالي القطع المباعة' : 'إجمالي القطع' }} <b class="mono">{{ number_format($ns ? $categories->sum('sold_lines_count') : $categories->sum('jewelry_items_count')) }}</b></span></div>
   <div class="wh-info" id="info"><b>اختر تصنيفًا من القائمة</b><br><span class="lst-dim">تظهر هنا تفاصيله وإجراءاته.</span></div>
 </div></div>
 
@@ -88,18 +90,20 @@
     <div class="b">
       <div class="full"><label>الاسم <b style="color:#c4293a">*</b></label><input type="text" name="name" id="c-name" maxlength="100" placeholder="مثال: خاتم" required></div>
       <div><label>بادئة الكود (حروف إنجليزية) <b style="color:#c4293a">*</b></label><input type="text" name="code_prefix" id="c-code" maxlength="10" placeholder="مثال: RG" dir="ltr" style="text-transform:uppercase" required></div>
-      <div><label>نوع التتبّع</label><select name="tracking_mode" id="c-mode"><option value="serialized">قطعة مفردة</option><option value="weight_pool">ذهب بالوزن</option></select></div>
-      <div id="c-karatw" hidden><label>العيار <b style="color:#c4293a">*</b></label><input type="number" name="karat" id="c-karat" min="1" max="999" placeholder="مثال: 21"></div>
+      @if (current_workspace_is_no_stock())<input type="hidden" name="tracking_mode" id="c-mode" value="weight_pool">@else<div><label>نوع التتبّع</label><select name="tracking_mode" id="c-mode"><option value="serialized">قطعة مفردة</option><option value="weight_pool">ذهب بالوزن</option></select></div>@endif
+      <div id="c-karatw" hidden><label>العيار <b style="color:#c4293a">*</b></label><select name="karat" id="c-karat"><option value="">اختر العيار</option>@foreach ([18, 21, 22, 23, 24] as $k)<option value="{{ $k }}">{{ $k }}</option>@endforeach</select></div>
       <div class="full" id="c-actw" hidden><input type="hidden" name="is_active" value="0"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" name="is_active" value="1" id="c-act" style="width:auto;height:auto"> التصنيف مفعّل</label></div>
     </div>
-    <div class="a"><button class="ui-btn ui-btn--primary" type="submit">حفظ <kbd class="dv-k" dir="ltr">Ctrl+S</kbd></button><button class="ui-btn ui-btn--plain" type="button" data-close>إلغاء <kbd class="dv-k" dir="ltr">Esc</kbd></button></div>
+    <div class="a"><button class="ui-btn ui-btn--primary" type="submit" id="c-save">حفظ <kbd class="dv-k" dir="ltr">Ctrl+S</kbd></button><button class="ui-btn ui-btn--plain" type="button" data-close id="c-close">إلغاء <kbd class="dv-k" dir="ltr">Esc</kbd></button></div>
   </form>
 </div>
+@include('v2.partials._quick-dialog-nav', ['dlg' => 'dlg', 'save' => 'c-save', 'close' => 'c-close'])
 <form method="POST" id="fDel" action="#" hidden>@csrf @method('DELETE')</form>
 @endsection
 
 @section('gk_keys')
   <span><kbd dir="ltr">↑</kbd><kbd dir="ltr">↓</kbd> تنقّل بين التصنيفات</span>
+  <span><kbd dir="ltr">Enter</kbd> ملف التصنيف</span>
   @if ($canStore)<span><kbd dir="ltr">Ins</kbd> تصنيف جديد</span>@endif
   @if ($canUpdate)<span><kbd dir="ltr">F3</kbd> تعديل</span>@endif
   @if ($canDestroy)<span><kbd dir="ltr">Del</kbd> حذف</span>@endif
@@ -110,7 +114,6 @@
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
-  @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3200); @elseif ($errors->any()) GkUi.toast(@json($errors->first()), 3200); @endif
   var DATA = @json($rowsJson), BASE = @json(url('/categories')), OLD = @json(old()), OLD_ID = @json(old('_cid'));
   var rows = $$('#tb tr[data-id]'), cur = null, byId = {}; DATA.forEach(function (d) { byId[d.id] = d; });
@@ -118,16 +121,16 @@ document.addEventListener('DOMContentLoaded', function () {
   function select(r) {
     rows.forEach(function (x) { x.classList.remove('cur'); }); cur = r; if (!r) return; r.classList.add('cur'); r.scrollIntoView({ block: 'nearest' });
     var d = dat();
-    $('#info').innerHTML = '<b>' + d.code + ' — ' + String(d.name).replace(/</g, '&lt;') + '</b> <span class="lst-dim">· ' + d.items + ' قطعة · ' + (d.mode === 'weight_pool' ? 'ذهب بالوزن عيار ' + d.karat : 'قطع مفردة') + (d.active ? '' : ' · متوقف') + '</span>' + (d.items > 0 ? '<br><span class="lst-dim">مرتبط بقطع مخزون: لا يمكن حذفه.</span>' : '');
-    ['#bEdit', '#bDel'].forEach(function (q) { var b = $(q); if (b) { b.classList.remove('lst-dis'); b.removeAttribute('aria-disabled'); } });
+    $('#info').innerHTML = '<b>' + d.code + ' — ' + String(d.name).replace(/</g, '&lt;') + '</b> <span class="lst-dim">· ' + d.cnt + (@json($ns) ? ' قطعة مباعة' : ' قطعة') + ' · ' + (d.mode === 'weight_pool' ? 'ذهب بالوزن عيار ' + d.karat : 'قطع مفردة') + (d.active ? '' : ' · متوقف') + '</span>' + (d.items > 0 ? '<br><span class="lst-dim">مرتبط بقطع مخزون: لا يمكن حذفه.</span>' : '');
+    ['#bOpen', '#bEdit', '#bDel'].forEach(function (q) { var b = $(q); if (b) { b.classList.remove('lst-dis'); b.removeAttribute('aria-disabled'); } });
   }
-  rows.forEach(function (r) { r.addEventListener('click', function () { select(r); }); r.addEventListener('dblclick', function () { select(r); if (be) edit(); }); });
+  rows.forEach(function (r) { r.addEventListener('click', function () { select(r); }); r.addEventListener('dblclick', function () { select(r); openFile(); }); });
   var dlg = $('#dlg'), form = $('#fW');
   function syncMode() { $('#c-karatw').hidden = $('#c-mode').value !== 'weight_pool'; }
   $('#c-mode').addEventListener('change', syncMode);
   function fill(d, old) {
     function g(k, dk) { return old && old[k] !== undefined && old[k] !== null ? old[k] : (d ? d[dk || k] : ''); }
-    $('#c-name').value = g('name') || ''; $('#c-code').value = g('code_prefix', 'code') || ''; $('#c-mode').value = g('tracking_mode', 'mode') || 'serialized'; $('#c-karat').value = g('karat') || '';
+    $('#c-name').value = g('name') || ''; $('#c-code').value = g('code_prefix', 'code') || ''; $('#c-mode').value = @json(current_workspace_is_no_stock()) ? 'weight_pool' : (g('tracking_mode', 'mode') || 'serialized'); var kv = String(g('karat') || ''); if (kv && ![].some.call($('#c-karat').options, function (o) { return o.value === kv; })) { var ko = document.createElement('option'); ko.value = kv; ko.textContent = kv; $('#c-karat').appendChild(ko); } $('#c-karat').value = kv;
     $('#c-act').checked = d ? (old ? !!old.is_active && old.is_active !== '0' : d.active) : true; $('#c-actw').hidden = !d; syncMode();
   }
   function open() { dlg.hidden = false; $('#c-name').focus(); }
@@ -145,6 +148,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (d.items > 0) { GkUi.toast('لا يمكن حذف تصنيف مرتبط بقطع مخزون', 2600); return; }
     GkUi.confirm('هل تريد حذف التصنيف «' + d.name + '»؟', { title: 'حذف التصنيف', tone: 'danger', ok: 'حذف' }).then(function (ok) { if (ok) { var f = $('#fDel'); f.action = BASE + '/' + d.id; f.submit(); } });
   }
+  function openFile() { var d = dat(); if (!d) { GkUi.toast('اختر تصنيفًا أولًا', 1800); return; } location.href = BASE + '/' + d.id; }
+  var bo = $('#bOpen'); if (bo) bo.addEventListener('click', openFile);
   var bn = $('#bNew'), be = $('#bEdit'), bd = $('#bDel');
   if (bn) bn.addEventListener('click', function () { add(); }); if (be) be.addEventListener('click', function () { edit(); }); if (bd) bd.addEventListener('click', del);
   form.addEventListener('submit', function (e) {
@@ -158,6 +163,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var i = rows.indexOf(cur);
     if (e.key === 'ArrowDown') { e.preventDefault(); select(rows[Math.min(rows.length - 1, i + 1)]); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); select(rows[Math.max(0, i - 1)]); }
+    else if (e.key === 'Enter' && cur && !(t && t.closest && t.closest('button,a'))) { e.preventDefault(); openFile(); }
     else if (e.key === 'Insert' && bn) { e.preventDefault(); add(); }
     else if (e.key === 'F3' && be) { e.preventDefault(); edit(); }
     else if (e.key === 'Delete' && bd) { e.preventDefault(); del(); }

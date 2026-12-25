@@ -16,13 +16,12 @@ class PagePermissionService
      */
     public function pages(?Workspace $workspace = null): array
     {
-        $noStock = $workspace ? $workspace->isNoStockKind() : current_workspace_is_no_stock();
+        $workspace ??= current_workspace();
 
+        // الصفحة تظهر صلاحياتها ما دامت وحدتها مفعّلة في المساحة (انظر WorkspaceModules).
         return array_filter(
             config('page_permissions.pages', []),
-            fn (array $page) => $noStock
-                ? ! collect($page['prefixes'] ?? [])->every(fn (string $prefix) => NoStockWorkspace::isBlockedRoute($prefix))
-                : ! ($page['no_stock_only'] ?? false),
+            fn (array $page) => ! collect($page['prefixes'] ?? [])->every(fn (string $prefix) => \App\Support\WorkspaceModules::blocksRoute($prefix, $workspace)),
         );
     }
 

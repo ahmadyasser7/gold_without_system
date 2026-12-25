@@ -83,7 +83,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
-  @if (session('status')) GkUi.toast(@json(session('status')), 3000); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3600); @elseif ($errors->any()) GkUi.toast(@json($errors->first()), 4200); @endif
   var rows = function () { return $$('#tb tr.lst-row'); }, cur = null;
   function setBtn(id, on) { var b = $(id); if (b) b.classList.toggle('lst-dis', !on); }

@@ -111,7 +111,6 @@
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
-  @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3200); @elseif ($errors->any()) GkUi.toast(@json($errors->first()), 3200); @endif
   function tab(t) { $('#p-count').style.display = t === 'count' ? 'flex' : 'none'; $('#p-hist').style.display = t === 'hist' ? 'flex' : 'none'; $$('#seg button').forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); }); var sv = $('#bSave'); if (sv) sv.hidden = t !== 'count'; }
   $$('#seg button').forEach(function (b) { b.addEventListener('click', function () { tab(b.dataset.t); }); });

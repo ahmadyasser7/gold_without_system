@@ -63,7 +63,7 @@ class V2DashboardData
 
             return collect($group['items'])
                 ->filter(fn ($i) => ($i['visible'] ?? false) && ($only === null || in_array($i['key'], $only, true)))
-                ->map(fn ($i) => ['label' => $i['label'], 'url' => route($i['route'])])
+                ->map(fn ($i) => ['label' => $i['label'], 'url' => route($i['route']), 'route' => $i['route']])
                 ->values()->all();
         };
 
@@ -76,7 +76,7 @@ class V2DashboardData
             }
             $cards[] = [
                 'key' => $key, 'label' => $label, 'color' => self::GK[$key][0] ?? $color, 'd' => self::GK[$key][1] ?? self::GK['settings'][1], 'svg' => self::SVG[$key] ?? self::SVG['settings'],
-                'count' => count($pages), 'url' => $pages[0]['url'],
+                'count' => count($pages), 'url' => $key === 'home' ? $pages[0]['url'] : route('sections.show', $key), 'first_url' => $pages[0]['url'],
                 'chips' => array_slice($pages, 0, 3), 'more' => max(0, count($pages) - 3),
                 'live' => $live,
             ];
@@ -150,6 +150,47 @@ class V2DashboardData
             'quick' => self::quick(),
             'cards' => $cards,
         ];
+    }
+
+    /**
+     * صفحة القسم (v2.sections.show): الصفحات المتاحة للموظف في القسم + ألوانه وأيقونته، أو null إن لم يوجد/لا صلاحية.
+     *
+     * @return array{key:string,label:string,color:string,d:string,pages:array<int,array{label:string,url:string,route:?string}>}|null
+     */
+    public static function section(string $key): ?array
+    {
+        $groups = collect(NavigationRegistry::filterForEmployee(
+            NavigationRegistry::resolved(Setting::current()->navigation_config),
+            current_employee()
+        ))->keyBy('key');
+
+        $items = function (string $gk, ?array $only = null) use ($groups): array {
+            $g = $groups->get($gk);
+            if (! $g || ! ($g['effective_visible'] ?? false)) {
+                return [];
+            }
+
+            return collect($g['items'])->filter(fn ($i) => ($i['visible'] ?? false) && ($only === null || in_array($i['key'], $only, true)))
+                ->map(fn ($i) => ['label' => $i['label'], 'url' => route($i['route']), 'route' => $i['route']])->values()->all();
+        };
+
+        $labels = ['sales' => 'المبيعات', 'purchases' => 'المشتريات', 'inventory' => 'المخزون', 'parties' => 'العملاء والموردون', 'accounting_tree' => 'شجرة ودفتر المحاسبة',
+            'cash' => 'الحسابات', 'exhibitions' => 'المعارض', 'reports' => 'التقارير', 'employees' => 'الموظفون', 'ecommerce' => 'المتجر الإلكتروني', 'settings' => 'الإعدادات'];
+        if (! isset($labels[$key])) {
+            return null;
+        }
+
+        $pages = match ($key) {
+            'exhibitions' => $items('more', ['more_exhibitions']),
+            'ecommerce' => $items('more', ['more_ecommerce']),
+            'settings' => array_map(fn ($r) => ['label' => $r['label'], 'url' => $r['url'], 'route' => $r['route']], V2ShellData::settings(false)),
+            default => $items($key),
+        };
+        if ($pages === []) {
+            return null;
+        }
+
+        return ['key' => $key, 'label' => $labels[$key], 'color' => self::GK[$key][0] ?? '#475569', 'd' => self::GK[$key][1] ?? self::GK['settings'][1], 'pages' => $pages];
     }
 
     /** @param array<int, array{0:string,1:string,2:string}> $defs */

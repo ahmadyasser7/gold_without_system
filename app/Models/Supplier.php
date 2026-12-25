@@ -36,6 +36,15 @@ class Supplier extends Model
         });
 
         static::created(function (Supplier $supplier) {
+            // مثل العميل: بلا مجموعة 2201 (مساحة بلا شجرة حسابات أو وزن بدون مخزون) لا يُولَّد حساب الآن — يُولَّد عند أول حركة محاسبية.
+            $group = \App\Models\AccountingAccount::query()->where('code', '2201');
+            if ($supplier->workspace_id) {
+                $group->withoutGlobalScopes()->where('workspace_id', $supplier->workspace_id);
+            }
+            if (! $group->exists()) {
+                return;
+            }
+
             app(\App\Services\PartyAccountProvisioningService::class)->supplierAccountId($supplier);
         });
     }

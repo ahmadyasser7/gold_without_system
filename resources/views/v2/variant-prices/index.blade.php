@@ -87,7 +87,6 @@
 @push('v2_scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif
   @if ($errors->any()) GkUi.toast(@json($errors->first()), 3200); @endif
   var form = document.getElementById('vpForm'); if (!form) return; var busy = false;
   var inputs = [].slice.call(form.querySelectorAll('.vp-in'));

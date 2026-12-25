@@ -4,6 +4,7 @@ var round2 = function (n) { return Math.round((n + Number.EPSILON) * 100) / 100;
 var f = function (n) { return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
 var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 var CATS = CFG.cats.map(function (c) { return [c.id, c.name]; });
+var CATK = {}; CFG.cats.forEach(function (c) { CATK[c.id] = c.karat || ''; });
 var POOL = CFG.pool.map(function (c) { return [c.id, c.name, c.karat]; });
 var WH = CFG.whs.map(function (w) { return [w.id, w.name]; });
 var VDEF = CFG.vdefs.map(function (v) { return [v.id, v.name]; });
@@ -20,11 +21,12 @@ function setV(id, v) { var e = $(id); e.value = v; e.dispatchEvent(new Event('ch
 
 /* ===== الطرف ===== */
 function plistUrl() { return kind === 'supplier' ? CFG.url.suppliers : CFG.url.customers; }
-function clearParty() { $('d-party').value = ''; $('d-psearch').value = ''; $('pBadge').hidden = true; $('d-pdd').hidden = true; }
+function clearParty() { window.partyInfoLoad && partyInfoLoad($('partyInfo'), null); $('d-party').value = ''; $('d-psearch').value = ''; $('pBadge').hidden = true; $('d-pdd').hidden = true; }
 function fillParty() { clearParty(); $('partyLbl').textContent = 'بحث عن ' + (kind === 'supplier' ? 'المورد' : 'العميل') + ' *'; $('bAddParty').title = kind === 'supplier' ? 'إضافة مورد' : 'إضافة عميل'; var st = kind === 'supplier' ? CFG.url.supplierStore : CFG.url.customerStore; $('bAddParty').hidden = !st; }
 function pickParty(p) {
   $('d-party').value = p.id; $('d-psearch').value = p.name + (p.number ? ' — ' + p.number : ''); $('pBadge').textContent = '✓ ' + p.name; $('pBadge').hidden = false;
   $('d-pdd').hidden = true; $('d-psearch').setAttribute('aria-expanded', 'false'); $('d-party').dispatchEvent(new Event('change', { bubbles: true }));
+  if (window.partyInfoLoad) partyInfoLoad($('partyInfo'), kind === 'supplier' ? 'supplier' : 'customer', p.id);
 }
 var pAct = -1, pRes = [], pTimer = null, pCtl = null;
 function pDraw() {
@@ -225,7 +227,9 @@ function send(post, print) {
     }).catch(function () { submitting = false; busy(false); banner('تعذّر الاتصال بالخادم، حاول مرة أخرى.'); });
 }
 function save(post, print) {
-  if (submitting || !validate()) return;
+  if (submitting) return;
+  if (window.imgPending > 0) { setTimeout(function () { save(post, print); }, 150); return; }
+  if (!validate()) return;
   if (!post) { send(false, print); return; }
   var t = totals();
   GkUi.confirm('سيتم ترحيل السند: إنشاء ' + L.length + ' قطعة بمستودعات العرض وقيدها المحاسبي بإجمالي ' + f(t.tot) + ' ر.س (' + payText() + '). لا يمكن التراجع عن الترحيل إلا بمرتجع عرض. هل تريد المتابعة؟', { title: 'تأكيد الترحيل', ok: 'حفظ وترحيل', cancel: 'رجوع للتعديل', tone: 'info' }).then(function (ok) { if (ok) send(true, print); });
@@ -249,7 +253,7 @@ function qaSave() {
   fetch(c ? CFG.url.supplierStore : CFG.url.customerStore, { method: 'POST', body: fd, headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })
     .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
     .then(function (x) {
-      if (x.s === 201) { $('dlgQA').hidden = true; pickParty(x.j); toast('تمت إضافة ' + (c ? 'المورد' : 'العميل') + ' واختياره'); return; }
+      if (x.s === 201) { $('dlgQA').hidden = true; pickParty(x.j); appToast('تمت إضافة ' + (c ? 'المورد' : 'العميل') + ' بنجاح.'); return; }
       if (x.s === 422 && x.j.errors) { showErr(Object.keys(x.j.errors).map(function (k) { return x.j.errors[k][0]; })[0]); return; }
       showErr((x.j && x.j.message) || 'تعذّر الحفظ، حاول مرة أخرى.');
     }).catch(function () { showErr('تعذّر الاتصال بالخادم، حاول مرة أخرى.'); }).then(function () { $('qaOk').disabled = false; });
@@ -296,7 +300,7 @@ if (CFG.tabs.indexOf('item') === -1) $('mPiece').hidden = true; if (CFG.tabs.ind
 $('bAdd').onclick = addLine;
 $('bFold').onclick = function () { openAll = !openAll; L.forEach(function (l) { if (l.t === 'item') l.open = openAll; }); $('bFold').lastChild.textContent = openAll ? 'طيّ كل التفاصيل' : 'فتح كل التفاصيل'; render(); };
 var psI = $('d-psearch');
-psI.addEventListener('input', function () { $('d-party').value = ''; $('pBadge').hidden = true; pAct = -1; pSearch(); $('d-party').dispatchEvent(new Event('change', { bubbles: true })); });
+psI.addEventListener('input', function () { if (window.partyInfoLoad) partyInfoLoad($('partyInfo'), null); $('d-party').value = ''; $('pBadge').hidden = true; pAct = -1; pSearch(); $('d-party').dispatchEvent(new Event('change', { bubbles: true })); });
 psI.addEventListener('focus', function () { if (psI.value.trim() && !$('d-party').value) pSearch(); });
 psI.addEventListener('blur', function () { setTimeout(function () { $('d-pdd').hidden = true; }, 150); });
 $('d-pdd').addEventListener('mousedown', function (e) { var b = e.target.closest('.fsa-dd__i'); if (b) { e.preventDefault(); pickParty(pRes[+b.dataset.p]); } });
@@ -317,9 +321,11 @@ $('tbLines').addEventListener('change', function (e) {
   if (fi !== undefined && fi !== '') { addFiles(+fi, t.files); t.value = ''; return; }
   if (t.dataset.vf) { L[lineOf(t)].vars[+t.dataset.vi][t.dataset.vf] = t.value; return; }
   var l = L[lineOf(t)]; if (l && t.dataset.f === 'ps') { l.ps = t.checked; render(); return; }
-  if (l && t.dataset.f === 'cat' && l.t === 'pool') render(); else if (l && t.dataset.f === 'karat') render();
+  /* اختيار الصنف يضبط العيار تلقائيًا من عيار الصنف (إن كان له عيار) */
+  if (l && t.dataset.f === 'cat' && l.t !== 'pool' && CATK[t.value]) { l.karat = CATK[t.value]; var ks = t.closest('tr').querySelector('[data-f=karat]'); if (ks) { if (![].some.call(ks.options, function (o) { return o.value === l.karat; })) ks.add(new Option(l.karat, l.karat)); ks.value = l.karat; } }
+if (l && t.dataset.f === 'cat' && l.t === 'pool') render(); else if (l && t.dataset.f === 'karat') render();
 });
-function addFiles(i, files) { var ln = L[i]; [].forEach.call(files, function (fl) { if (/^image\//.test(fl.type)) ln.imgs.push({ src: URL.createObjectURL(fl), file: fl }); }); render(); var r = document.querySelector('#tbLines tr[data-d="' + i + '"]'); if (r) r.scrollIntoView({ block: 'nearest' }); }
+function addFiles(i, files) { var ln = L[i]; [].forEach.call(files, function (fl) { if (/^image\//.test(fl.type)) pushImg(ln.imgs, fl); }); render(); var r = document.querySelector('#tbLines tr[data-d="' + i + '"]'); if (r) r.scrollIntoView({ block: 'nearest' }); }
 $('tbLines').addEventListener('click', function (e) {
   var T = e.target, d = T.closest('[data-del]'); if (d) { L.splice(+d.dataset.del, 1); render(); return; }
   var av = T.closest('[data-addvar]'); if (av) { L[+av.dataset.addvar].vars.push({ d: '', v: '' }); render(); return; }
@@ -350,7 +356,7 @@ document.addEventListener('keydown', function (e) {
   var k = e.key, mod = e.ctrlKey || e.metaKey;
   if (GkUi.dialogOpen()) return;
   if (!$('dlgCalc').hidden) { if (k === 'Escape') { e.preventDefault(); $('cNo').click(); } else if (k === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('cSell').click(); } return; }
-  if (!$('dlgQA').hidden) { if (k === 'Escape') { e.preventDefault(); $('qaNo').click(); } else if (k === 'Enter' && mod) { e.preventDefault(); qaSave(); } return; }
+  if (!$('dlgQA').hidden) { if (k === 'Escape') { e.preventDefault(); $('qaNo').click(); } else if (mod && e.code === 'KeyS') { e.preventDefault(); qaSave(); } return; }
   if ($('dlgImp') && !$('dlgImp').hidden) { if (k === 'Escape') { e.preventDefault(); $('iNo').click(); } else if (k === 'Enter' && e.target.tagName !== 'SELECT' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('iOk').click(); } return; }
   if (mod && e.code === 'KeyS') { e.preventDefault(); save(false); return; }
   if (mod && e.code === 'KeyP') { e.preventDefault(); if ($('bPrint')) save(false, true); return; }

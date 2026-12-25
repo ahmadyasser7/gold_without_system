@@ -36,31 +36,31 @@
 @endsection
 
 @section('gk_main')
-<div class="cmp-sub lst-page lst-sec lst-sec--employees lst-mob-q lst-mob-row emp-page cmp-d" id="page" data-plural="الموظفين">
+<div class="cmp-sub lst-page lst-sec lst-sec--employees emp-page cmp-d" id="page" data-plural="الموظفين">
   <div class="lst-tabs" role="group" aria-label="تصفية حسب الحالة"><div class="lst-seg" id="tabs">
     <button type="button" class="lst-tab is-on" data-v="all" aria-pressed="true">الكل <b id="nAll">{{ $rows->count() }}</b></button>
     <button type="button" class="lst-tab" data-v="on" aria-pressed="false">نشط <b id="nOn">{{ $act->count() }}</b></button>
     <button type="button" class="lst-tab" data-v="off" aria-pressed="false">موقوف <b id="nOff">{{ $rows->count() - $act->count() }}</b></button></div>
-    <button type="button" class="lst-fbtn" id="fbtn" aria-controls="lst-fpanel" aria-expanded="true" title="إظهار البحث والفلاتر أو إخفاؤها (Alt+F)">{!! D::ic('filter') !!}<span>تصفية</span><b class="mono" id="fn" hidden>0</b></button></div>
-  <div id="lst-fpanel" class="lst-fpanel"><div class="lst-flt" role="search" aria-label="بحث وتصفية">
+    <button type="button" class="lst-fbtn" id="fbtn" aria-controls="lst-fpanel" aria-expanded="false" title="إظهار البحث والفلاتر أو إخفاؤها (Alt+F)">{!! D::ic('filter') !!}<span>تصفية</span><b class="mono" id="fn" hidden>0</b></button></div>
+  <div id="lst-fpanel" class="lst-fpanel" hidden><div class="lst-flt" role="search" aria-label="بحث وتصفية">
     <div class="ui-field ui-field--grow"><label for="f-q" class="ui-field__label">بحث</label><div class="ui-field__control"><span class="ui-field__icon" aria-hidden="true">{!! D::ic('search', 18) !!}</span><input id="f-q" class="ui-input ui-input--soft ui-input--icon" type="search" placeholder="الاسم أو الرمز أو البريد الإلكتروني أو الدور" autocomplete="off"></div></div>
     <div class="lst-fmore is-open">
       <div class="ui-field ui-field--src"><label for="f-role" class="ui-field__label">الدور</label><div class="ui-field__control"><select id="f-role" class="ui-input ui-input--soft"><option value="">الكل</option>@foreach ($data['roles'] as $rn)<option>{{ $rn }}</option>@endforeach</select></div></div>
       <div class="ui-field ui-field--src"><label for="f-perm" class="ui-field__label">الصلاحيات</label><div class="ui-field__control"><select id="f-perm" class="ui-input ui-input--soft"><option value="">الكل</option><option value="admin">مدير النظام</option><option value="none">بلا صلاحيات</option><option value="restricted">مقيّد</option></select></div></div>
-      <div class="lst-flt__reset"><button type="button" class="ui-btn ui-btn--plain" id="rst">{!! D::ic('copy', 14) !!}إعادة ضبط</button></div></div></div>
+      <div class="lst-flt__reset"><button type="button" class="ui-btn ui-btn--plain" id="rst">{!! D::ic('copy', 14) !!}إعادة ضبط</button></div></div></div></div>
     <div class="lst-kp" aria-label="ملخص" id="kp">
       <div><span class="lst-kp__l">موظفون نشطون</span><b class="lst-kp__v">{{ $act->count() }}</b><span class="lst-kp__s">من {{ $rows->count() }} · {{ $rows->count() - $act->count() }} موقوف</span></div>
       <div><span class="lst-kp__l">مديرو النظام</span><b class="lst-kp__v">{{ $nAdmin }}</b><span class="lst-kp__s">{{ $nRestricted }} نشط بصلاحيات مقيّدة · {{ $nNone }} بلا صلاحيات</span></div>
       <div><span class="lst-kp__l">إجمالي الرواتب الشهرية</span><b class="lst-kp__v">{{ D::fmt($act->sum('total')) }}</b><span class="lst-kp__s">ر.س · أساسي وبدلات للنشطين</span></div>
       <div><span class="lst-kp__l">سلف قائمة</span><b class="lst-kp__v">{{ D::fmt($rows->sum('adv')) }}</b><span class="lst-kp__s">ر.س · على الموظفين من القيود المرحَّلة</span></div>
-    </div></div>
+    </div>
   <div class="lst-body"><section class="lst-card" aria-label="الموظفون">
     <div class="tt-bar tt-bar--one" id="ttbar"><button type="button" class="tt-btn tt-fold" aria-expanded="false">⚙ خيارات الجدول</button>
       <span class="tt-seg" role="group" aria-label="كثافة العرض"><button type="button" class="tt-ico" data-v="roomy" title="مريح" aria-label="مريح" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg></button><button type="button" class="tt-ico" data-v="compact" title="مضغوط" aria-label="مضغوط" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M4 12h16M4 16h16"/></svg></button></span>
       <span class="tt-cols"><button type="button" class="tt-btn tt-ico" id="colsBtn" title="الأعمدة" aria-label="الأعمدة" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM10 4v16M15 4v16"/></svg></button><span class="tt-menu" id="colsMenu" hidden></span></span>
       <button type="button" class="tt-btn tt-ico" id="expBtn" title="تصدير المعروض" aria-label="تصدير المعروض"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4M5 20h14"/></svg></button></div>
     <div class="lst-scroll tt-on" id="scroll" tabindex="0" data-nav-stop><table class="ui-table lst-grid" data-tbar id="grid"@if (! $rows->count()) hidden @endif>
-      <thead><tr><th>الرقم</th><th class="lst-grow">الموظف</th><th>الدور</th><th>الصلاحيات</th><th class="is-end">الأساسي (ر.س)</th><th class="is-end">إجمالي الراتب (ر.س)</th><th class="is-end">سلفة قائمة</th><th>الحالة</th><th><span class="sr-only">إجراءات</span></th></tr></thead>
+      <thead><tr><th>الرقم</th><th class="lst-grow">الموظف</th><th>مساحات العمل</th><th>الدور</th><th>الصلاحيات</th><th class="is-end">الأساسي (ر.س)</th><th class="is-end">إجمالي الراتب (ر.س)</th><th class="is-end">سلفة قائمة</th><th>الحالة</th><th><span class="sr-only">إجراءات</span></th></tr></thead>
       <tbody id="tb">
       @foreach ($rows as $r)
         @php $e = $r['e']; [$pl, $pt] = $permLbl($r); $wsn = $chips[$e->account_id] ?? []; @endphp
@@ -68,7 +68,8 @@
             data-base="{{ $r['base'] }}" data-total="{{ $r['total'] }}" data-adv="{{ $r['adv'] }}" data-q="{{ $e->name }} {{ $r['code'] }} {{ $r['email'] }} {{ $r['role'] }}"
             @if ($canShow) data-href="{{ route('employees.show', $e) }}"@endif @if ($canEdit) data-edit="{{ route('employees.edit', $e) }}"@endif>
           <td>@if ($r['code'])<a class="erp-link mono" href="{{ $canShow ? route('employees.show', $e) : '#' }}" tabindex="-1">{{ $r['code'] }}</a>@else<span class="lst-dim">—</span>@endif</td>
-          <td class="lst-grow"><div class="erp-name-cell"><b>{{ $e->name }}</b><span class="erp-sub">{{ $r['email'] ?: 'بلا بريد — يدخل برمز الموظف' }}</span>@if ($wsn)<span class="em-ws">@foreach ($wsn as $w)<i>{{ $w }}</i>@endforeach</span>@endif</div></td>
+          <td class="lst-grow"><div class="erp-name-cell"><b>{{ $e->name }}</b><span class="erp-sub">{{ $r['email'] ?: 'بلا بريد — يدخل برمز الموظف' }}</span></div></td>
+          <td>@if ($wsn)<span class="em-ws" title="{{ implode('، ', $wsn) }}">@foreach (array_slice($wsn, 0, 2) as $w)<i>{{ $w }}</i>@endforeach @if (count($wsn) > 2)<i class="em-more">+{{ count($wsn) - 2 }}</i>@endif</span>@else<span class="lst-dim">—</span>@endif</td>
           <td>@if ($r['role']){{ $r['role'] }}@else<span class="lst-dim">—</span>@endif</td>
           <td><span class="ui-chip ui-chip--{{ $pt }}">@if ($r['mode'] === 'admin'){!! D::ic('shield', 12, 2) !!} @endif{{ $pl }}</span></td>
           <td class="is-end mono">{{ D::fmt($r['base']) }}</td><td class="is-end mono">{{ D::fmt($r['total']) }}</td><td class="is-end mono">{{ $r['adv'] ? D::fmt($r['adv']) : '—' }}</td>
@@ -97,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function () {
 @include('v2.employees._common-js')
   var CREATE = @json($canCreate ? route('employees.create') : null), SHOW = @json($canShow);
   var S = { q: '', st: 'all', role: '', perm: '' }, dense = 'roomy', hid = [];
-  var COLS = ['الرقم', 'الموظف', 'الدور', 'الصلاحيات', 'الأساسي (ر.س)', 'إجمالي الراتب (ر.س)', 'سلفة قائمة', 'الحالة'];
+  var COLS = ['الرقم', 'الموظف', 'مساحات العمل', 'الدور', 'الصلاحيات', 'الأساسي (ر.س)', 'إجمالي الراتب (ر.س)', 'سلفة قائمة', 'الحالة'];
   var HK = 'lst.employees.hid';
   try { dense = localStorage.getItem('lst.dense') || 'roomy'; hid = JSON.parse(localStorage.getItem(HK) || '[]'); } catch (e) {}
   var rows = function () { return $$('#tb tr.lst-row:not([hidden])'); };
@@ -121,7 +122,7 @@ document.addEventListener('DOMContentLoaded', function () {
       st.innerHTML = '<div class="ui-state ui-state--empty"><span class="ui-state__icon">@php echo D::ic('search', 28, 1.6); @endphp</span><p class="ui-state__text">لا يوجد موظفون يطابقون التصفية الحالية.</p><button type="button" class="ui-btn ui-btn--soft" id="rst2">إعادة ضبط التصفية</button></div>';
       $('#rst2').addEventListener('click', reset);
     } else if (all().length) { st.hidden = true; st.innerHTML = ''; }
-    $('#tf').innerHTML = rs.length ? '<tr><td colspan="4">إجمالي الرواتب الشهرية للنشطين (' + act.length + ')</td><td class="is-end mono">' + fmt(sum(act, 'base')) + '</td><td class="is-end mono">' + fmt(sum(act, 'total')) + '</td><td class="is-end mono">' + fmt(sum(rs, 'adv')) + '</td><td colspan="2"></td></tr>' : '';
+    $('#tf').innerHTML = rs.length ? '<tr><td colspan="5">إجمالي الرواتب الشهرية للنشطين (' + act.length + ')</td><td class="is-end mono">' + fmt(sum(act, 'base')) + '</td><td class="is-end mono">' + fmt(sum(act, 'total')) + '</td><td class="is-end mono">' + fmt(sum(rs, 'adv')) + '</td><td colspan="2"></td></tr>' : '';
     $('#finfo').innerHTML = rs.length + ' من ' + all().length + ' موظف · الصفحة <span class="mono">1</span>';
     paintTable();
     if (list) list.repaint(false);
@@ -148,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function () {
     rows().forEach(function (r) { out.push([].slice.call(r.cells).slice(0, COLS.length).map(function (c) { return c.innerText.replace(/\s+/g, ' ').trim(); })); });
     var csv = '\ufeff' + out.map(function (l) { return l.map(function (v) { return '"' + v.replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'employees.csv'; a.click();
-    GkUi.toast('صُدّر ' + rows().length + ' صفًا');
+    appToast('صُدّر ' + rows().length + ' صفًا');
   });
 
   /* ---- التصفية ---- */

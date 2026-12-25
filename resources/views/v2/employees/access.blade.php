@@ -34,7 +34,7 @@
     'back' => route('employees.index'),
     'titleHtml' => '<span>صلاحيات الموظف · '.e($employee->name).'</span> <span class="ui-chip ui-chip--neutral" id="modeChip"></span>',
     'subText' => 'حالة وصول الموظف وصلاحيات الصفحات والمستودعات والصناديق المسموحة.',
-    'actsHtml' => ($canShow ? '<a href="'.route('employees.show', $employee).'" class="ui-btn ui-btn--plain" id="bFile">'.D::ic('user', 14).'ملف الموظف</a>' : '').'<a href="'.route('employees.index').'" class="ui-btn ui-btn--plain" id="bBack">'.D::ic('back', 14, 2).'العودة إلى الموظفين</a>',
+    'actsHtml' => ($canShow ? '<a href="'.route('employees.show', $employee).'" class="ui-btn ui-btn--soft fsa-act lst-b" id="bFile">ملف الموظف</a>' : '').'<a href="'.route('employees.index').'" class="ui-btn ui-btn--soft fsa-act lst-b" id="bBack">إلغاء <kbd class="dv-k" dir="ltr">Esc</kbd></a><span class="dv-sep" aria-hidden="true"></span><button type="submit" form="aform" class="ui-btn ui-btn--primary fsa-act lst-b" id="bSave">حفظ الصلاحيات <kbd class="p3-kbd" dir="ltr">Ctrl+S</kbd></button>',
 ])
 @endsection
 
@@ -76,7 +76,7 @@
    </div></div>
    <div class="usr-stk"><span class="usr-stk__step"><small id="stepT"></small><b id="stepN">2</b></span>
     <span class="usr-stk__sum"><span>الوصول <b id="sMode"></b></span><span>الصفحات <b id="sPages">0</b></span><span>المستودعات <b id="sWh">0</b></span><span>الصناديق <b id="sCb">0</b></span></span>
-    <a class="usr-b usr-b--soft" href="{{ route('employees.index') }}" id="bCancel">إلغاء</a><button class="usr-b usr-b--pri" type="submit" id="bSave">حفظ الصلاحيات <kbd class="usr-kbd">Ctrl+S</kbd></button><a class="usr-b usr-b--soft usr-b--x" href="{{ route('employees.index') }}" aria-label="إلغاء">{!! D::ic('x', 16, 2) !!}</a></div>
+</div>
  </form></div>
 @endsection
 

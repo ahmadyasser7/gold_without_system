@@ -49,6 +49,33 @@ class DocumentNumberingKeys
         ],
     ];
 
+    /** مستندات محجوبة في مساحة «وزن بدون مخزون» (انظر NoStockWorkspace::BLOCKED_ROUTES): سند الأمانة والمشتريات والمخزون والمتجر والمعارض. */
+    public const NO_STOCK_IRRELEVANT = [
+        'quotation', 'quotation_return',
+        'purchase_invoice', 'purchase_return', 'offer_voucher', 'offer_return', 'customer_payout',
+        'stocktake', 'store_reservation', 'store_reservation_return',
+        'exhibition', 'exhibition_sale', 'exhibition_return', 'exhibition_bulk_return', 'exhibition_external_product',
+        'exhibition_transfer_voucher', 'exhibition_return_voucher', 'exhibition_stocktake_voucher',
+    ];
+
+    /** المجموعات المناسبة لنوع مساحة العمل الحالية: عروض الأسعار لـ«وزن بدون مخزون» فقط، وغير المناسب لها يُحذف مع المجموعات الفارغة. */
+    public static function forCurrentWorkspace(): array
+    {
+        $out = [];
+        foreach (self::GROUPS as $name => $keys) {
+            foreach ($keys as $key => $def) {
+                if (WorkspaceModules::numberingHidden($key)) {
+                    unset($keys[$key]);
+                }
+            }
+            if ($keys) {
+                $out[$name] = $keys;
+            }
+        }
+
+        return $out;
+    }
+
     public static function all(): array
     {
         return array_merge(...array_values(self::GROUPS));

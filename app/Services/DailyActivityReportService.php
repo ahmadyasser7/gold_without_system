@@ -24,8 +24,8 @@ class DailyActivityReportService
     public function build(string $date): array
     {
         $day = Carbon::parse($date)->toDateString();
-        $kind = current_workspace_is_no_stock() ? 'no_stock' : 'standard';
-        $withPurchases = $kind !== 'no_stock';
+        $withPurchases = \App\Support\WorkspaceModules::enabled('purchases');
+        $kind = $withPurchases ? 'standard' : 'no_stock';
 
         $sales = SalesInvoice::with('customer')
             ->where('status', 'posted')->whereDate('posted_at', $day)->orderBy('posted_at')->get();

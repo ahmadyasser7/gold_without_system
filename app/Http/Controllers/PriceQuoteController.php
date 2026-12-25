@@ -34,13 +34,22 @@ class PriceQuoteController extends Controller
     public function index(Request $request, PriceQuoteService $service)
     {
         $search = trim((string) $request->query('search', ''));
-        $status = array_key_exists((string) $request->query('status'), PriceQuote::STATUSES) ? (string) $request->query('status') : 'all';
+        // «الترحيل» حالة فقط (مسودة/مُرحَّل) وتُعرض بدل حالة الوزن في قائمة V2؛ حالات الوزن (مفتوح/جزئي/مغلق) تبقى مقبولة بالرابط.
+        $postable = \Illuminate\Support\Facades\Schema::hasColumn('price_quotes', 'posted_at');
+        $allowed = array_merge(array_keys(PriceQuote::STATUSES), $postable ? ['draft', 'posted'] : []);
+        $status = in_array((string) $request->query('status'), $allowed, true) ? (string) $request->query('status') : 'all';
+        $byStatus = fn ($query, string $key) => match ($key) {
+            'draft' => $query->whereNull('posted_at'),
+            'posted' => $query->whereNotNull('posted_at'),
+            'all' => $query,
+            default => $query->withProgressStatus($key),
+        };
 
         // فلاتر واجهة V2 (من/إلى تاريخ العرض + نوع العميل + عدد الصفوف) — اختيارية ولا تغيّر سلوك الواجهة القديمة بدونها.
         $dateFrom = preg_match('/^\d{4}[-\/]\d{2}[-\/]\d{2}$/', (string) $request->query('from')) ? str_replace('/', '-', (string) $request->query('from')) : '';
         $dateTo = preg_match('/^\d{4}[-\/]\d{2}[-\/]\d{2}$/', (string) $request->query('to')) ? str_replace('/', '-', (string) $request->query('to')) : '';
         $kind = in_array($request->query('kind'), ['registered', 'walk_in'], true) ? (string) $request->query('kind') : '';
-        $per = in_array((int) $request->query('per'), [25, 50, 100], true) ? (int) $request->query('per') : 20;
+        $per = in_array((int) $request->query('per'), [25, 50, 100], true) ? (int) $request->query('per') : (ui_v2() ? 25 : 20);
 
         $applyFilters = function ($query) use ($search, $dateFrom, $dateTo, $kind) {
             return $query
@@ -57,15 +66,15 @@ class PriceQuoteController extends Controller
         };
 
         $quotes = $applyFilters(PriceQuote::with('customer'))
-            ->when($status !== 'all', fn ($query) => $query->withProgressStatus($status))
+            ->when($status !== 'all', fn ($query) => $byStatus($query, $status))
             ->orderByDesc('id')->paginate($per)->withQueryString();
 
         $progress = $quotes->getCollection()->mapWithKeys(fn (PriceQuote $quote) => [$quote->id => $service->progress($quote)]);
 
         // أعداد تبويبات الحالة المحسوبة (تحترم البحث والتاريخ والنوع، لا الحالة نفسها).
         $statusCounts = ['all' => $applyFilters(PriceQuote::query())->count()];
-        foreach (array_keys(PriceQuote::STATUSES) as $key) {
-            $statusCounts[$key] = $applyFilters(PriceQuote::query())->withProgressStatus($key)->count();
+        foreach ($allowed as $key) {
+            $statusCounts[$key] = $byStatus($applyFilters(PriceQuote::query()), $key)->count();
         }
         $filters = ['from' => $dateFrom, 'to' => $dateTo, 'kind' => $kind, 'per' => $per];
 
@@ -527,6 +536,18 @@ class PriceQuoteController extends Controller
         $accountId = Setting::paymentDefaults($allowed)[$method] ?? null;
 
         return $accountId ? ['payment_method' => $method, 'cash_account_id' => $accountId] : [];
+    }
+
+    /** «ترحيل» العرض: حالة فقط (مسودة ← مُرحَّل) — لا قيد ولا أثر محاسبي ولا منع للتعديل. */
+    public function markPosted(PriceQuote $priceQuote)
+    {
+        abort_unless(\Illuminate\Support\Facades\Schema::hasColumn('price_quotes', 'posted_at'), 404);
+        if (! $priceQuote->posted_at) {
+            $priceQuote->forceFill(['posted_at' => now(), 'posted_by_employee_id' => current_employee()?->id])->save();
+            ActivityLogger::log('posted', $priceQuote, 'ترحيل عرض السعر '.$priceQuote->quote_no);
+        }
+
+        return redirect()->route('price-quotes.show', $priceQuote)->with('status', 'تم ترحيل عرض السعر '.$priceQuote->quote_no);
     }
 
     /** حذف العرض ومرتجعاته؛ ممنوع ما دام منه فاتورة بيع غير ملغاة، حتى لا تبقى فاتورة بلا مصدرها. */

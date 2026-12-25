@@ -20,8 +20,8 @@
 
     $voucher = $fromVoucher ?? null;
     $prefill = $partyPrefill ?? null;
-    $oldType = old('party_type', $prefill['type'] ?? 'supplier');
-    $kindKey = ['supplier' => 'supplier', 'customer' => 'customer', 'cash_customer' => 'cash'][$oldType] ?? 'supplier';
+    $oldType = old('party_type', $prefill['type'] ?? 'cash_customer');
+    $kindKey = ['supplier' => 'supplier', 'customer' => 'customer', 'cash_customer' => 'cash'][$oldType] ?? 'cash';
     $selectedParty = $prefill['selected'] ?? null;
     if (old('party_id')) {
         $m = $oldType === 'customer' ? \App\Models\Customer::find(old('party_id')) : \App\Models\Supplier::find(old('party_id'));
@@ -35,7 +35,7 @@
     $birthVal = str_replace('-', '/', (string) old('walk_in_birth_date', $prefill['walk_in_birth_date'] ?? ''));
 
     $cfg = [
-        'cats' => $pieceCats->map(fn ($c) => ['id' => (string) $c->id, 'name' => $c->name])->values(),
+        'cats' => $pieceCats->map(fn ($c) => ['id' => (string) $c->id, 'name' => $c->name, 'karat' => $c->karat ? (string) (int) $c->karat : ''])->values(),
         'pool' => $poolCats->map(fn ($c) => ['id' => (string) $c->id, 'name' => $c->name, 'karat' => $c->karat])->values(),
         'whs' => $warehouses->map(fn ($w) => ['id' => (string) $w->id, 'name' => $w->name])->values(),
         'vdefs' => $variantDefinitions->map(fn ($v) => ['id' => (string) $v->id, 'name' => $v->name])->values(),
@@ -133,7 +133,7 @@
 
 @section('gk_keys')
     <span><kbd dir="ltr">Insert</kbd> سطر جديد</span>
-    <span><kbd dir="ltr">Alt+1/2/3</kbd> مورد / عميل / نقدي</span>
+    <span><kbd dir="ltr">Alt+1/2/3/4</kbd> نقدي / الكل / مورد / عميل</span>
     <span><kbd dir="ltr">Alt+D</kbd> تفاصيل السطر</span>
     <span><kbd dir="ltr">Ctrl+S</kbd> حفظ</span>
     @if ($canPost)<span><kbd dir="ltr">F9</kbd> حفظ وترحيل</span>@endif
@@ -147,8 +147,6 @@
             <div class="erp-banner erp-banner--alert" role="alert"><i data-ic="info" data-s="18"></i><p><b>تعذّر الحفظ.</b> {{ $errors->first() }}@if ($errors->count() > 1) <small>(+{{ $errors->count() - 1 }} أخرى)</small>@endif</p></div>
         @elseif (session('error'))
             <div class="erp-banner erp-banner--alert" role="alert"><i data-ic="info" data-s="18"></i><p>{{ session('error') }}</p></div>
-        @elseif (session('status'))
-            <div class="erp-banner" role="status" style="border-color:var(--c-line);background:#f4f7fb;color:var(--c-ink)"><i data-ic="info" data-s="18"></i><p style="margin:0">{{ session('status') }}</p></div>
         @endif
     </div>
     @if (! empty($importUnmatchedColumns))
@@ -173,13 +171,13 @@
                         <div class="ui-field" style="position:relative"><label for="d-psearch" class="ui-field__label" id="partyLbl">بحث عن المورد *</label>
                             <div class="ui-field__control"><input id="d-psearch" class="ui-input ease" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="d-pdd" placeholder="ابحث بالاسم أو رقم الـID..."><input type="hidden" id="d-party" name="party_id" value="{{ old('party_id', $selectedParty['id'] ?? '') }}"></div>
                             <div id="d-pdd" class="fsa-dd" role="listbox" hidden style="position:absolute;inset-inline:0;top:100%;z-index:40"></div>
-                            <span id="pBadge" class="ui-chip ui-chip--ok" hidden style="margin-top:4px;align-self:flex-start"></span></div>
+                            <span id="pBadge" class="ui-chip ui-chip--ok" hidden style="margin-top:4px;align-self:flex-start"></span>@include('v2.partials._party-info')@include('v2.partials._image-compress')<div id="partyInfo" class="fsa-pinfo" role="status" hidden></div></div>
                         <button class="ui-btn ui-btn--soft ui-btn--sm p3-addrow__btn" data-nav-stop type="button" id="bAddParty" aria-label="إضافة طرف" title="إضافة مورد"><i data-ic="plus" data-s="18" data-w="2"></i></button>
                     </div>
                     <div class="ui-field" id="rowCash" hidden><label for="d-bname" class="ui-field__label">اسم العميل النقدي *</label><div class="ui-field__control"><input id="d-bname" name="walk_in_name" class="ui-input ease" maxlength="150" placeholder="اكتب اسم العميل" value="{{ old('walk_in_name', $prefill['walk_in_name'] ?? '') }}"></div></div>
                 </div>
                 <div class="ui-field fsa-m-s"><label class="ui-field__label" id="d-kindlbl">نوع الطرف المصدر</label>
-                    <div class="ui-field__control"><span class="p3-seg" role="group" aria-labelledby="d-kindlbl" id="kindSeg"><button type="button" data-k="supplier" aria-pressed="true">مورد</button><button type="button" data-k="customer" aria-pressed="false">عميل</button><button type="button" data-k="cash" aria-pressed="false">عميل نقدي</button></span></div></div>
+                    <div class="ui-field__control"><span class="p3-seg" role="group" aria-labelledby="d-kindlbl" id="kindSeg"><button type="button" data-k="cash" aria-pressed="true">عميل نقدي</button><button type="button" data-k="any" aria-pressed="false" title="بحث واحد في الموردين والعملاء">الكل</button><button type="button" data-k="supplier" aria-pressed="false">مورد</button><button type="button" data-k="customer" aria-pressed="false">عميل</button></span></div></div>
                 <div class="ui-field ui-field--date fsa-m-s"><label for="d-date" class="ui-field__label">تاريخ الفاتورة *</label><input id="d-date" name="invoice_date" class="ui-input mono ease" value="{{ $dateVal }}" type="text" data-date></div>
             </div>
 

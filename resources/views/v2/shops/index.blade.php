@@ -11,7 +11,6 @@
 @section('gk_main')
 @push('head')<style>.gk-root .sh-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;max-width:1100px;margin-inline:auto;width:100%}.gk-root .sh-c{display:block;background:#fff;border:1px solid var(--c-line);border-radius:6px;padding:12px;color:inherit;text-decoration:none}.gk-root .sh-c:hover{border-color:#8fb3d9}.gk-root .sh-c svg{width:100%;height:140px;background:#f7f9fb;border-radius:4px;margin:8px 0}</style>@endpush
 <div class="cmp-sub xf-page" id="page">
-  @if (session('status'))<div class="xf-err" style="background:#ecfdf5;border-color:#a7f3d0;color:#065f46">{{ session('status') }}</div>@endif
   @if ($shops->isEmpty())<section class="xf-card" style="text-align:center"><h2>لا توجد محلات بعد</h2><p class="xf-h">أنشئ محلًا، ارسم مخططه، وحدّد أفرعه بين مملوك ومؤجَّر.</p><a class="ui-btn ui-btn--primary fsa-act lst-b" href="{{ route('main.shops.create') }}">+ إنشاء أول محل</a></section>
   @else<div class="sh-g">
     @foreach ($shops as $shop) @php $oc = $shop->branches->where('type', 'owned')->count(); $rc = $shop->branches->where('type', 'rented')->count(); $mx = max(1, $shop->branches->max(fn ($b) => $b->x + $b->w)); $my = max(1, $shop->branches->max(fn ($b) => $b->y + $b->h)); @endphp

@@ -4,7 +4,7 @@
     <div class="qp" style="--dw:560px">
         <div class="qp__h">
             <h2 id="qaT">مورد جديد</h2><span class="sp"></span>
-            <button type="button" class="ui-btn ui-btn--primary" id="qaOk"><span id="qaOkL">حفظ المورد</span> <kbd dir="ltr">Ctrl+Enter</kbd></button>
+            <button type="button" class="ui-btn ui-btn--primary" id="qaOk"><span id="qaOkL">حفظ المورد</span> <kbd dir="ltr">Ctrl+S</kbd></button>
             <button type="button" class="ui-btn ui-btn--plain" id="qaNo">إلغاء <kbd dir="ltr">Esc</kbd></button>
         </div>
         <p id="qaS" class="qp__s">أضف بيانات المورد وسيتم اختياره تلقائيًا بعد الحفظ</p>
@@ -20,3 +20,4 @@
         </div>
     </div>
 </div>
+@include('v2.partials._quick-dialog-nav', ['dlg' => 'dlgQA', 'save' => 'qaOk', 'close' => 'qaNo'])

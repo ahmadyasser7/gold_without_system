@@ -30,7 +30,7 @@
     $dateVal = str_replace('-', '/', old('voucher_date', now()->format('Y-m-d')));
 
     $cfg = [
-        'cats' => $pieceCats->map(fn ($c) => ['id' => (string) $c->id, 'name' => $c->name])->values(),
+        'cats' => $pieceCats->map(fn ($c) => ['id' => (string) $c->id, 'name' => $c->name, 'karat' => $c->karat ? (string) (int) $c->karat : ''])->values(),
         'pool' => $poolCats->map(fn ($c) => ['id' => (string) $c->id, 'name' => $c->name, 'karat' => $c->karat])->values(),
         'whs' => $warehouses->map(fn ($w) => ['id' => (string) $w->id, 'name' => $w->name])->values(),
         'vdefs' => $variantDefinitions->map(fn ($v) => ['id' => (string) $v->id, 'name' => $v->name])->values(),
@@ -142,8 +142,6 @@
             <div class="erp-banner erp-banner--alert" role="alert"><i data-ic="info" data-s="18"></i><p><b>تعذّر الحفظ.</b> {{ $errors->first() }}@if ($errors->count() > 1) <small>(+{{ $errors->count() - 1 }} أخرى)</small>@endif</p></div>
         @elseif (session('error'))
             <div class="erp-banner erp-banner--alert" role="alert"><i data-ic="info" data-s="18"></i><p>{{ session('error') }}</p></div>
-        @elseif (session('status'))
-            <div class="erp-banner" role="status" style="border-color:var(--c-line);background:#f4f7fb;color:var(--c-ink)"><i data-ic="info" data-s="18"></i><p style="margin:0">{{ session('status') }}</p></div>
         @endif
     </div>
     @if (! empty($importUnmatchedColumns))
@@ -166,7 +164,7 @@
                         <div class="ui-field" style="position:relative"><label for="d-psearch" class="ui-field__label" id="partyLbl">بحث عن المورد *</label>
                             <div class="ui-field__control"><input id="d-psearch" class="ui-input ease" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="d-pdd" placeholder="ابحث بالاسم أو رقم الـID..."><input type="hidden" id="d-party" name="party_id" value="{{ old('party_id', $selectedParty['id'] ?? '') }}"></div>
                             <div id="d-pdd" class="fsa-dd" role="listbox" hidden style="position:absolute;inset-inline:0;top:100%;z-index:40"></div>
-                            <span id="pBadge" class="ui-chip ui-chip--ok" hidden style="margin-top:4px;align-self:flex-start"></span></div>
+                            <span id="pBadge" class="ui-chip ui-chip--ok" hidden style="margin-top:4px;align-self:flex-start"></span>@include('v2.partials._party-info')@include('v2.partials._image-compress')<div id="partyInfo" class="fsa-pinfo" role="status" hidden></div></div>
                         <button class="ui-btn ui-btn--soft ui-btn--sm p3-addrow__btn" data-nav-stop type="button" id="bAddParty" aria-label="إضافة طرف" title="إضافة مورد"><i data-ic="plus" data-s="18" data-w="2"></i></button>
                     </div>
                 </div>

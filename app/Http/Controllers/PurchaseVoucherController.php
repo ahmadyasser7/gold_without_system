@@ -41,25 +41,43 @@ class PurchaseVoucherController extends Controller
         $status = in_array($request->query('status'), ['open', 'locked'], true) ? $request->query('status') : 'all';
         $sort = $request->query('sort') === 'oldest' ? 'oldest' : 'newest';
 
-        $vouchers = PurchaseVoucher::query()
-            ->with('customer:id,name,phone')
-            ->withCount(['items', 'images'])
-            ->when($search !== '', function ($query) use ($search) {
-                $query->where(function ($q) use ($search) {
-                    $q->where('voucher_no', 'like', "%{$search}%")
-                        ->orWhere('customer_name', 'like', "%{$search}%")
-                        ->orWhere('customer_phone', 'like', "%{$search}%")
-                        ->orWhere('customer_id_number', 'like', "%{$search}%")
-                        ->orWhereHas('customer', fn ($c) => $c->where('name', 'like', "%{$search}%")->orWhere('phone', 'like', "%{$search}%"));
-                });
-            })
-            ->when($type !== 'all', fn ($q) => $q->where('customer_type', $type))
+        // فلاتر واجهة V2 (من/إلى تاريخ + عدد الصفوف) — اختيارية ولا تغيّر سلوك الواجهة القديمة بدونها.
+        $dateFrom = preg_match('/^\d{4}[-\/]\d{2}[-\/]\d{2}$/', (string) $request->query('from')) ? str_replace('/', '-', (string) $request->query('from')) : '';
+        $dateTo = preg_match('/^\d{4}[-\/]\d{2}[-\/]\d{2}$/', (string) $request->query('to')) ? str_replace('/', '-', (string) $request->query('to')) : '';
+        $per = in_array((int) $request->query('per'), [25, 50, 100], true) ? (int) $request->query('per') : (ui_v2() ? 25 : 20);
+
+        $applyFilters = function ($query) use ($search, $type, $dateFrom, $dateTo) {
+            return $query
+                ->when($search !== '', function ($query) use ($search) {
+                    $query->where(function ($q) use ($search) {
+                        $q->where('voucher_no', 'like', "%{$search}%")
+                            ->orWhere('customer_name', 'like', "%{$search}%")
+                            ->orWhere('customer_phone', 'like', "%{$search}%")
+                            ->orWhere('customer_id_number', 'like', "%{$search}%")
+                            ->orWhereHas('supplier', fn ($s) => $s->where('name', 'like', "%{$search}%")->orWhere('phone', 'like', "%{$search}%"))
+                            ->orWhereHas('customer', fn ($c) => $c->where('name', 'like', "%{$search}%")->orWhere('phone', 'like', "%{$search}%"));
+                    });
+                })
+                ->when($type !== 'all', fn ($q) => $q->where('customer_type', $type))
+                ->when($dateFrom !== '', fn ($q) => $q->whereDate('voucher_date', '>=', $dateFrom))
+                ->when($dateTo !== '', fn ($q) => $q->whereDate('voucher_date', '<=', $dateTo));
+        };
+
+        $vouchers = $applyFilters(PurchaseVoucher::query()
+            ->with('customer:id,name,phone', 'supplier:id,name,phone')
+            ->withCount(['items', 'images']))
             ->when($status === 'locked', fn ($q) => $q->whereNotNull('locked_at'))
             ->when($status === 'open', fn ($q) => $q->whereNull('locked_at'))
             ->orderBy('voucher_date', $sort === 'oldest' ? 'asc' : 'desc')
             ->orderBy('id', $sort === 'oldest' ? 'asc' : 'desc')
-            ->paginate(20)
+            ->paginate($per)
             ->withQueryString();
+
+        // أعداد تبويبات الحالة (تحترم البحث والنوع والتاريخ، لا الحالة نفسها).
+        $lockedCount = $applyFilters(PurchaseVoucher::query())->whereNotNull('locked_at')->count();
+        $allCount = $applyFilters(PurchaseVoucher::query())->count();
+        $statusCounts = ['all' => $allCount, 'open' => $allCount - $lockedCount, 'locked' => $lockedCount];
+        $filters = ['from' => $dateFrom, 'to' => $dateTo, 'per' => $per];
 
         $summary = [
             'total' => PurchaseVoucher::count(),
@@ -67,7 +85,7 @@ class PurchaseVoucherController extends Controller
             'this_month' => PurchaseVoucher::whereBetween('voucher_date', [now()->startOfMonth()->toDateString(), now()->endOfMonth()->toDateString()])->count(),
         ];
 
-        return view('purchase-vouchers.index', compact('vouchers', 'summary', 'search', 'type', 'status', 'sort'));
+        return view('purchase-vouchers.index', compact('vouchers', 'summary', 'search', 'type', 'status', 'sort', 'statusCounts', 'filters'));
     }
 
     public function create()
@@ -108,7 +126,7 @@ class PurchaseVoucherController extends Controller
     public function show(PurchaseVoucher $purchaseVoucher)
     {
         $purchaseVoucher->load([
-            'customer', 'items.images', 'items.category', 'items.warehouse', 'items.variantValues.definition',
+            'customer', 'supplier', 'items.images', 'items.category', 'items.warehouse', 'items.variantValues.definition',
             'idImages', 'createdBy', 'lockedBy', 'purchaseInvoice',
         ]);
         $employee = current_employee();
@@ -130,7 +148,7 @@ class PurchaseVoucherController extends Controller
 
     public function print(PurchaseVoucher $purchaseVoucher)
     {
-        $purchaseVoucher->load(['customer', 'items.images', 'items.category', 'items.variantValues.definition', 'idImages']);
+        $purchaseVoucher->load(['customer', 'supplier', 'items.images', 'items.category', 'items.variantValues.definition', 'idImages']);
 
         return view('purchase-vouchers.document', [
             'voucher' => $purchaseVoucher,
@@ -239,6 +257,9 @@ class PurchaseVoucherController extends Controller
     private function validated(Request $request, ?PurchaseVoucher $voucher = null): array
     {
         $workspaceId = CurrentWorkspace::id();
+        $noStock = current_workspace_is_no_stock();
+        // وزن بدون مخزون: العميل/المورد المسجّل لا يحتاج هوية/جنسية/ميلاد/صورة هوية (للنقدي فقط)
+        $kycOptional = $noStock && $request->input('customer_type') === PurchaseVoucher::TYPE_REGISTERED;
         $existingItemIds = $voucher ? $voucher->items()->pluck('id')->all() : [];
         $existingImages = $voucher ? $voucher->images()->get(['id', 'kind', 'purchase_voucher_item_id'])->keyBy('id') : collect();
 
@@ -247,15 +268,20 @@ class PurchaseVoucherController extends Controller
             'customer_type' => ['required', Rule::in([PurchaseVoucher::TYPE_REGISTERED, PurchaseVoucher::TYPE_CASH])],
             'customer_id' => [
                 'nullable',
-                'required_if:customer_type,'.PurchaseVoucher::TYPE_REGISTERED,
+                Rule::requiredIf(fn () => $request->input('customer_type') === PurchaseVoucher::TYPE_REGISTERED && ! ($noStock && $request->filled('supplier_id'))),
                 // عميل محذوف (soft delete) مقبول فقط لو هو نفسه عميل السند الحالي، حتى يبقى السند قابلًا للتعديل
                 Rule::exists('customers', 'id')->where(fn ($q) => $q->where('workspace_id', $workspaceId)
                     ->where(fn ($w) => $w->whereNull('deleted_at')->when($voucher?->customer_id, fn ($c, $id) => $c->orWhere('id', $id)))),
             ],
+            'supplier_id' => $noStock ? [
+                'nullable',
+                Rule::exists('suppliers', 'id')->where(fn ($q) => $q->where('workspace_id', $workspaceId)
+                    ->where(fn ($w) => $w->whereNull('deleted_at')->when($voucher?->supplier_id, fn ($c, $id) => $c->orWhere('id', $id)))),
+            ] : ['prohibited'],
             'customer_name' => ['nullable', 'required_if:customer_type,'.PurchaseVoucher::TYPE_CASH, 'string', 'max:150'],
             'customer_phone' => ['nullable', 'required_if:customer_type,'.PurchaseVoucher::TYPE_CASH, 'string', 'max:30'],
-            'customer_id_number' => ['required', 'string', 'max:30'],
-            'customer_nationality_country_id' => ['required', 'integer', Rule::exists('country_risk_ratings', 'id')],
+            'customer_id_number' => [$kycOptional ? 'nullable' : 'required', 'string', 'max:30'],
+            'customer_nationality_country_id' => [$kycOptional ? 'nullable' : 'required', 'integer', Rule::exists('country_risk_ratings', 'id')],
             'customer_birth_date' => ['nullable', 'date', 'before_or_equal:today'],
             'voucher_date' => ['required', 'date'],
             'notes' => ['nullable', 'string', 'max:2000'],
@@ -288,7 +314,8 @@ class PurchaseVoucherController extends Controller
             'id_images.*' => ['image', 'max:5120'],
             'after_save' => ['nullable', Rule::in(['index', 'preview'])],
         ], [
-            'customer_id.required_if' => 'اختر العميل المسجل.',
+            'customer_id.required' => 'اختر العميل أو المورد.',
+            'supplier_id.prohibited' => 'المورد غير مدعوم في هذا النوع من مساحات العمل.',
             'customer_name.required_if' => 'اكتب اسم العميل النقدي.',
             'customer_phone.required_if' => 'اكتب رقم جوال العميل.',
             'customer_id_number.required' => 'اكتب رقم هوية العميل.',
@@ -312,8 +339,8 @@ class PurchaseVoucherController extends Controller
         ]);
 
         // العدّ بنفس تصفية syncItemsAndImages — صورة لا تخص هذي القطعة (أو هوية) لا تُحتسب
-        $validator->after(function (Validator $v) use ($request, $existingImages) {
-            if ($request->input('customer_type') === PurchaseVoucher::TYPE_REGISTERED && $request->filled('customer_id')) {
+        $validator->after(function (Validator $v) use ($request, $existingImages, $kycOptional, $noStock) {
+            if ($request->input('customer_type') === PurchaseVoucher::TYPE_REGISTERED && $request->filled('customer_id') && ! $request->filled('supplier_id')) {
                 $customer = \App\Models\Customer::withTrashed()->find((int) $request->input('customer_id'));
                 if ($customer && trim((string) $customer->phone) === '') {
                     $v->errors()->add('customer_id', 'العميل «'.$customer->name.'» ليس له رقم جوال — أضفه من صفحة العملاء أولًا.');
@@ -328,7 +355,7 @@ class PurchaseVoucherController extends Controller
                         && $itemId && $image->purchase_voucher_item_id === $itemId)
                     ->count();
                 $new = count((array) $request->file("lines.$key.images", []));
-                if ($kept + $new === 0) {
+                if (! $noStock && $kept + $new === 0) {
                     $v->errors()->add("lines.$key.images", 'أضف صورة واحدة على الأقل لكل قطعة.');
                 }
             }
@@ -337,7 +364,7 @@ class PurchaseVoucherController extends Controller
                 ->filter(fn ($id) => $existingImages->get((int) $id)?->kind === PurchaseVoucherImage::KIND_ID)
                 ->count();
             $newId = count((array) $request->file('id_images', []));
-            if ($keptId + $newId === 0) {
+            if (! $kycOptional && $keptId + $newId === 0) {
                 $v->errors()->add('id_images', 'أضف صورة هوية العميل.');
             }
         });
@@ -348,15 +375,17 @@ class PurchaseVoucherController extends Controller
     private function headerAttributes(array $validated): array
     {
         $isCash = $validated['customer_type'] === PurchaseVoucher::TYPE_CASH;
+        $kycOff = current_workspace_is_no_stock() && ! $isCash;
 
         return [
             'customer_type' => $validated['customer_type'],
-            'customer_id' => $isCash ? null : $validated['customer_id'],
+            'customer_id' => $isCash || ! empty($validated['supplier_id']) ? null : $validated['customer_id'],
+            'supplier_id' => $isCash ? null : ($validated['supplier_id'] ?? null),
             'customer_name' => $isCash ? trim($validated['customer_name']) : null,
             'customer_phone' => $isCash ? ($validated['customer_phone'] ?? null) : null,
-            'customer_id_number' => $validated['customer_id_number'] ?? null,
-            'customer_nationality_country_id' => $validated['customer_nationality_country_id'] ?? null,
-            'customer_birth_date' => $validated['customer_birth_date'] ?? null,
+            'customer_id_number' => $kycOff ? null : ($validated['customer_id_number'] ?? null),
+            'customer_nationality_country_id' => $kycOff ? null : ($validated['customer_nationality_country_id'] ?? null),
+            'customer_birth_date' => $kycOff ? null : ($validated['customer_birth_date'] ?? null),
             'voucher_date' => $validated['voucher_date'],
             'notes' => $validated['notes'] ?? null,
         ];

@@ -221,7 +221,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* رسائل مؤجَّلة بعد إعادة التحميل + رسائل الجلسة */
   try { var pt = sessionStorage.getItem('lst.toast'); if (pt) { sessionStorage.removeItem('lst.toast'); GkUi.toast(pt, 2600); } } catch (e) {}
-  @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3200); @elseif ($errors->any()) GkUi.toast(@json($errors->first()), 3200); @endif
 
   /* ---- لوحة التصفية (حالة الطي محفوظة) ---- */

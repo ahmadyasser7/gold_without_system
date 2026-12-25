@@ -107,7 +107,6 @@
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
-  @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3200); @elseif ($errors->any()) GkUi.toast(@json($errors->first()), 3200); @endif
   var DATA = @json($rowsJson), BASE = @json(url('/variant-definitions')), OLD = @json(old()), OLD_ID = @json(old('_vid'));
   var rows = $$('#tb tr[data-id]'), cur = null, byId = {}; DATA.forEach(function (d) { byId[d.id] = d; });

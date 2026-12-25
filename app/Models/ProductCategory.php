@@ -27,6 +27,11 @@ class ProductCategory extends Model
         return $this->hasMany(JewelryItem::class, 'category_id');
     }
 
+    public function salesInvoiceLines(): HasMany
+    {
+        return $this->hasMany(SalesInvoiceLine::class, 'product_category_id');
+    }
+
     public function weightBalances(): HasMany
     {
         return $this->hasMany(CategoryWeightBalance::class, 'product_category_id');

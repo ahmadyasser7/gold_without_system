@@ -195,7 +195,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var typing = function (t) { return t && t.matches && t.matches('input:not([type=checkbox]),textarea,select'); };
 
   try { var pt = sessionStorage.getItem('lst.toast'); if (pt) { sessionStorage.removeItem('lst.toast'); GkUi.toast(pt, 2600); } } catch (e) {}
-  @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3200); @elseif ($errors->any()) GkUi.toast(@json($errors->first()), 3200); @endif
 
   /* ---- لوحة التصفية (حالة الطي محفوظة) ---- */
@@ -239,7 +238,7 @@ document.addEventListener('DOMContentLoaded', function () {
     rows().forEach(function (r) { out.push([].slice.call(r.cells).slice(1, -1).map(function (c) { return c.innerText.replace(/\s+/g, ' ').trim(); })); });
     var csv = '\ufeff' + out.map(function (l) { return l.map(function (v) { return '"' + v.replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = (IS_C ? 'customers' : 'suppliers') + '.csv'; a.click();
-    GkUi.toast('صُدّرت ' + rows().length + ' صفًا');
+    appToast('صُدّرت ' + rows().length + ' صفًا');
   });
 
   /* ---- التحديد والشريط الجماعي ---- */

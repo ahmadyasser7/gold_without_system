@@ -15,7 +15,6 @@
 @endsection
 @section('gk_main')
 <div class="cmp-sub xf-page" id="page">
-  @if (session('status'))<div class="xf-err" style="background:#ecfdf5;border-color:#a7f3d0;color:#065f46">{{ session('status') }}</div>@endif
   @if ($errors->any())<div class="xf-err">@foreach ($errors->all() as $er)<div>{{ $er }}</div>@endforeach</div>@endif
   @unless ($rented)<section class="xf-card"><p>هذا فرع مملوك نعمل به @if ($lw) — مرتبط بمساحة العمل «{{ $lw->name }}» @else — غير مرتبط بمساحة عمل بعد (يُحدَّد من المخطط) @endif.</p></section>
   @else

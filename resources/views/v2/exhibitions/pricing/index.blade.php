@@ -33,7 +33,6 @@
 @push('v2_scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  @if (session('status')) GkUi.toast(@json(session('status')), 3400); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3800); @elseif ($errors->any()) GkUi.toast(@json($errors->first()), 4200); @endif
   var pc = [].slice.call(document.querySelectorAll('.pc')), all = document.getElementById('all'), f = document.getElementById('pricingForm');
   function upd() { document.getElementById('cnt').textContent = pc.filter(function (c) { return c.checked; }).length + ' قطعة محددة'; }

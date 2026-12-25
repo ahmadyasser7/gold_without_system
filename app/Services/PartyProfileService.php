@@ -129,13 +129,14 @@ class PartyProfileService
 
     public function customer(Customer $customer, Request $request): array
     {
+        $modules = \App\Support\WorkspaceModules::class;
         $noStock = current_workspace_is_no_stock();
         $pieces = ! $noStock && ! current_workspace_is_weight();
         $allTabs = [
             'sum' => 'الملخص', 'st' => 'كشف الحساب والعمليات', 'dep' => 'حجوزات العربون', 'pv' => 'سندات الصرف',
             'due' => 'القطع المستحقة', 'items' => 'قطع العميل', 'kyc' => 'الهوية والمخاطر', 'sanc' => 'العقوبات', 'nt' => 'ملاحظات',
         ];
-        $hidden = array_merge($noStock ? ['dep', 'pv'] : [], $pieces ? [] : ['due', 'items']);
+        $hidden = array_merge($modules::enabled('reservations') ? [] : ['dep'], $modules::enabled('offers') ? [] : ['pv'], $pieces ? [] : ['due', 'items']);
         $tabs = array_diff_key($allTabs, array_flip($hidden));
         $tab = array_key_exists((string) $request->query('tab'), $tabs) ? (string) $request->query('tab') : 'sum';
 
@@ -153,8 +154,8 @@ class PartyProfileService
         $sanctions = SanctionsScreeningResult::query()->where('screenable_type', Customer::class)->where('screenable_id', $customer->id)
             ->with('sanctionsListEntry', 'reviewedBy')->orderByDesc('similarity_score')->get();
 
-        $reservations = $noStock ? collect() : CustomerReservation::query()->where('customer_id', $customer->id)->with('jewelryItem:id,item_code,name')->latest('id')->get();
-        $payouts = $noStock ? collect() : CustomerPayout::query()->where('party_type', 'customer')->where('customer_id', $customer->id)->latest('id')->get();
+        $reservations = ! $modules::enabled('reservations') ? collect() : CustomerReservation::query()->where('customer_id', $customer->id)->with('jewelryItem:id,item_code,name')->latest('id')->get();
+        $payouts = ! $modules::enabled('offers') ? collect() : CustomerPayout::query()->where('party_type', 'customer')->where('customer_id', $customer->id)->latest('id')->get();
         $dues = $pieces ? app(UnpaidDuesService::class)->rows(app(EmployeeScopeService::class)->allowedWarehouseIds(), 'customer', $customer->id) : collect();
         $itemRows = collect();
         $itemSummary = null;
@@ -187,7 +188,7 @@ class PartyProfileService
 
     public function supplier(Supplier $supplier, Request $request): array
     {
-        $noStock = current_workspace_is_no_stock();
+        $noStock = ! \App\Support\WorkspaceModules::enabled('purchases');
         $tabs = ['sum' => 'الملخص'] + ($noStock ? [] : ['inv' => 'فواتير الشراء']) + ['st' => 'كشف الحساب', 'nt' => 'ملاحظات'];
         $tab = array_key_exists((string) $request->query('tab'), $tabs) ? (string) $request->query('tab') : 'sum';
 

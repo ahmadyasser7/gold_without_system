@@ -41,7 +41,7 @@
 @endsection
 
 @section('gk_main')
-<div class="x-wrap" style="overflow:hidden;align-items:stretch"><div class="x-main" style="min-height:0;height:100%">
+
 <div class="cmp-sub lst-page rep-page rep-admin ua-page cmp-d" id="page" data-screen="list">
   <div class="lst-fpanel" id="fpanel"{{ $hasF ? '' : ' hidden' }}><form class="lst-flt rep-flt" method="GET" action="{{ route('settings.activity-log') }}" role="search" aria-label="بحث وتصفية">
     @foreach (['employee_id' => $F['employee_id'], 'section' => $F['section'], 'per_page' => request('per_page')] as $hk => $hv)@if ($hv)<input type="hidden" name="{{ $hk }}" value="{{ $hv }}">@endif @endforeach
@@ -81,7 +81,7 @@
       @if ($logs->hasPages())<span class="tt-pager__btns" style="display:inline-flex;gap:3px;margin-inline-start:10px">@if ($logs->currentPage() > 1)<a class="tt-pg tt-pg--ico" href="{{ $q(['page' => $logs->currentPage() - 1]) }}" aria-label="الصفحة السابقة" title="الصفحة السابقة">{!! D::ic('back', 14, 2) !!}</a>@endif @if ($logs->hasMorePages())<a class="tt-pg tt-pg--ico" href="{{ $q(['page' => $logs->currentPage() + 1]) }}" aria-label="الصفحة التالية" title="الصفحة التالية" style="transform:scaleX(-1)">{!! D::ic('back', 14, 2) !!}</a>@endif</span>@endif
       <label class="tt-pick" style="margin-inline-start:10px">في الصفحة <select class="tt-sel" id="per" data-native>@foreach ([20, 50, 75, 100, 150, 200] as $n)<option value="{{ $n }}"@selected($A['perPage'] === $n)>{{ $n }}</option>@endforeach</select></label>
       <span class="lst-foot__sp"></span><span class="lst-foot__note">{!! D::ic('info', 14) !!} لا يُسجَّل الخروج عند انتهاء الجلسة ولا محاولات الدخول الفاشلة، ولا يشمل السجل ما قبل تفعيل السجل.</span></div></section></div></section></div></div>
-</div>@include('v2.settings._rail')</div>
+@include('v2.settings._rail', ['railNone' => true])
 @endsection
 
 @section('gk_keys')
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $$('#tb tr').forEach(function (r) { if (r.classList.contains('ua-day')) { day = r.cells[0].querySelector('b').innerText.replace(/\s+/g, ' ').trim(); return; } if (r.cells.length < 6) return; out.push([day + ' ' + r.cells[0].innerText.trim()].concat([].slice.call(r.cells).slice(1).map(function (c) { return c.innerText.replace(/\s+/g, ' ').trim(); }))); });
     var csv = '\ufeff' + out.map(function (l) { return l.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'activity-log.csv'; a.click();
-    GkUi.toast('صُدّرت ' + (out.length - 1) + ' حركة');
+    appToast('صُدّرت ' + (out.length - 1) + ' حركة');
   });
   document.addEventListener('keydown', function (e) {
     if (e.isComposing || dlgOpen()) return;

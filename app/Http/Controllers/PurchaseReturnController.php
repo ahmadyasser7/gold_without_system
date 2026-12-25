@@ -23,6 +23,8 @@ use Illuminate\Validation\ValidationException;
 
 class PurchaseReturnController extends Controller
 {
+    use \App\Http\Controllers\Concerns\ExplainsMissingSetup;
+
     public function index(Request $request)
     {
         $search = trim((string) $request->query('search', ''));
@@ -611,6 +613,8 @@ class PurchaseReturnController extends Controller
             $service->postPurchaseReturn($purchaseReturn);
         } catch (ValidationException $e) {
             return back()->with('error', collect($e->errors())->flatten()->first());
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return back()->with('error', $this->missingSetupMessage($e));
         }
 
         return redirect()->route('purchase-returns.show', $purchaseReturn)->with('status', 'تم ترحيل المرتجع.');

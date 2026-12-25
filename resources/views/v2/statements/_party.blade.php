@@ -17,7 +17,7 @@
 
 @push('head')
 @include('v2.parties._css')
-<style>.gk-root .stm-t{display:flex;gap:6px;padding:0}.gk-root .stm-t a{padding:5px 14px;border:1px solid var(--c-line);border-radius:4px;font-size:12.5px;color:var(--c-muted);background:#fff}.gk-root .stm-t a.on{background:#0b7285;color:#fff;border-color:#0b7285}</style>
+<style>.gk-root .st-fp{width:auto;gap:12px;align-items:flex-end}.gk-root .st-fp .ui-field--date{width:170px;flex:none}.gk-root .st-fp .ui-date__chev{display:none}</style>
 @endpush
 
 @section('title', $isC ? 'كشف حساب عميل' : 'كشف حساب مورد')
@@ -29,8 +29,11 @@
     <i data-ic="chev-left" data-s="14" data-w="2" data-c="cmp-bar__sep"></i><a href="#" class="cmp-bar__page" aria-current="page">كشف حساب الطرف</a>
     <div class="cmp-bar__tools" id="cmp-bar-tools"><div class="cbt cbt--page"><div class="ui-page-header__titles"><h1 class="ui-page-header__title"><span class="sr-only">كشف حساب</span></h1></div><span class="cbt__sp"></span>
       <div class="ui-page-header__actions cbt__acts" id="bar">
-        @if ($canPrint && $blocks->count())<a class="ui-btn ui-btn--soft fsa-act lst-b" id="bPrint" target="_blank" href="{{ route($route.'.print', $q) }}">طباعة <kbd class="dv-k" dir="ltr">Ctrl+P</kbd></a>@endif
-        @if ($canExport && $blocks->count())<a class="ui-btn ui-btn--soft fsa-act lst-b" href="{{ route($route.'.export', $q) }}">Excel</a><a class="ui-btn ui-btn--soft fsa-act lst-b" href="{{ route($route.'.export', $q + ['format' => 'csv']) }}">CSV</a>@endif
+        <span class="lst-seg" role="group" aria-label="نوع الطرف"><a class="lst-tab{{ $isC ? ' is-on' : '' }}" href="{{ route('customer-statement') }}" aria-pressed="{{ $isC ? 'true' : 'false' }}">عميل</a><a class="lst-tab{{ ! $isC ? ' is-on' : '' }}" href="{{ route('supplier-statement') }}" aria-pressed="{{ ! $isC ? 'true' : 'false' }}">مورد</a></span>
+        <span class="dv-sep" aria-hidden="true"></span>
+        @if ($canPrint && $blocks->count())<a class="ui-btn ui-btn--primary fsa-act lst-b" id="bPrint" target="_blank" href="{{ route($route.'.print', $q) }}">طباعة <kbd class="p3-kbd" dir="ltr">Ctrl+P</kbd></a>@endif
+        @if ($canExport && $blocks->count())<a class="ui-btn ui-btn--soft fsa-act lst-b" href="{{ route($route.'.export', $q) }}">Excel (XLSX)</a><a class="ui-btn ui-btn--soft fsa-act lst-b" href="{{ route($route.'.export', $q + ['format' => 'csv']) }}">CSV</a>@endif
+        <a class="ui-btn ui-btn--soft fsa-act lst-b" href="{{ route($isC ? 'customers.index' : 'suppliers.index') }}">رجوع</a>
       </div></div></div>
     <button type="button" class="p56u-star ease" id="star" aria-pressed="false"><i data-ic="star" data-s="15"></i><span id="favT">للمفضلة</span></button>
   </div>
@@ -39,25 +42,25 @@
 
 @section('gk_main')
 <div class="cmp-sub lst-page" id="page" style="background:#fff">
-  <div class="st-flt" style="flex-wrap:wrap">
-    <div class="stm-t"><a href="{{ route('customer-statement') }}" class="{{ $isC ? 'on' : '' }}">عميل</a><a href="{{ route('supplier-statement') }}" class="{{ ! $isC ? 'on' : '' }}">مورد</a></div>
-    <form id="sf" method="GET" action="{{ route($route) }}" style="display:contents">
-      <div class="st-pick" id="pick"><div class="st-pick__box" id="box">
-        <span id="chips">@foreach ($picked as $pk)<span class="st-chip" data-id="{{ $pk['id'] }}">{{ $pk['name'] }}<input type="hidden" name="{{ $param }}[]" value="{{ $pk['id'] }}"><button type="button" aria-label="إزالة">×</button></span>@endforeach</span>
-        <input id="q" type="search" autocomplete="off" placeholder="{{ $all ? 'كل الأطراف ذوي النشاط' : ($isC ? 'اختر عميلًا أو أكثر…' : 'اختر موردًا أو أكثر…') }}" @disabled($all)></div><div class="st-dd" id="dd" hidden></div></div>
-      <label class="st-all"><input type="checkbox" name="all" value="1" id="all" @checked($all)> كل الأطراف ذوي النشاط (حتى {{ $cap }})</label>
-      <label class="st-per">من <input class="ui-input ui-input--soft mono" name="from" value="{{ str_replace('-', '/', (string) $from) }}" placeholder="YYYY/MM/DD" dir="ltr"></label>
-      <label class="st-per">إلى <input class="ui-input ui-input--soft mono" name="to" value="{{ str_replace('-', '/', (string) $to) }}" placeholder="YYYY/MM/DD" dir="ltr"></label>
-      <button class="ui-btn ui-btn--primary" type="submit">عرض</button>
-    </form>
-  </div>
-
-  @if ($blocks->count())
   <div class="st-sum">
-    <div>الرصيد الافتتاحي <b class="mono">{{ $fmt(abs($grand['opening'])) }}</b></div><div>مدين <b class="mono">{{ $fmt($grand['debit']) }}</b></div><div>دائن <b class="mono">{{ $fmt($grand['credit']) }}</b></div>
-    <div class="big {{ $grand['closing'] < 0 ? 'cr' : '' }}">الرصيد الختامي <b class="mono">{{ $fmt(abs($grand['closing'])) }}</b> <span>{{ $lbl($grand['closing']) }}</span></div><div>الحركات <b class="mono">{{ $grand['moves'] }}</b></div>
+    <div>الافتتاحي <b class="mono">{{ $fmt(abs($grand['opening'] ?? 0)) }}</b></div><div>مدين <b class="mono">{{ $fmt($grand['debit'] ?? 0) }}</b></div><div>دائن <b class="mono">{{ $fmt($grand['credit'] ?? 0) }}</b></div>
+    <div class="big {{ ($grand['closing'] ?? 0) < 0 ? 'cr' : '' }}">الرصيد الختامي <b class="mono">{{ $fmt(abs($grand['closing'] ?? 0)) }}</b> <span>{{ $lbl($grand['closing'] ?? 0) }} · ر.س</span></div><div>الحركات <b class="mono">{{ $grand['moves'] ?? 0 }}</b></div>
   </div>
-  @endif
+  <form class="st-flt" id="sf" method="GET" action="{{ route($route) }}">
+    <div class="st-pick" id="pick"><div class="st-pick__box" id="box">
+      <span id="chips">@foreach ($picked as $pk)<span class="st-chip" data-id="{{ $pk['id'] }}">{{ $pk['name'] }}<input type="hidden" name="{{ $param }}[]" value="{{ $pk['id'] }}"><button type="button" aria-label="إزالة">×</button></span>@endforeach</span>
+      <input id="q" type="search" autocomplete="off" placeholder="{{ $all ? 'كل الأطراف ذوي النشاط' : 'ابحث لإضافة طرف…' }}" @disabled($all)></div><div class="st-dd" id="dd" hidden></div></div>
+    <span class="st-rng" dir="ltr">{{ ($from || $to) ? str_replace('-', '/', (string) $from).' – '.str_replace('-', '/', (string) $to) : 'كل الفترات' }}</span>
+    <button type="button" class="ui-btn ui-btn--soft" id="fbtn" aria-expanded="false">تصفية ▾</button>
+    <span class="cbt__sp" style="flex:1"></span>
+    <div class="lst-seg"><a class="lst-tab is-on" href="{{ route($route) }}" aria-pressed="true">حركة الحساب</a><a class="lst-tab" href="{{ route($route.'.items', array_filter([$param => $picked->pluck('id')->all() ?: null, 'all' => $all ? 1 : null])) }}" aria-pressed="false">كشف القطع <b>ق</b></a></div>
+    <div class="st-fp" id="fp" hidden>
+      <div class="ui-field ui-field--date"><label for="f-from" class="ui-field__label">من تاريخ</label><input id="f-from" name="from" value="{{ str_replace('-', '/', (string) $from) }}" class="ui-input ui-input--soft mono" type="text" data-date></div>
+      <div class="ui-field ui-field--date"><label for="f-to" class="ui-field__label">إلى تاريخ</label><input id="f-to" name="to" value="{{ str_replace('-', '/', (string) $to) }}" class="ui-input ui-input--soft mono" type="text" data-date></div>
+      <label class="st-all"><input type="checkbox" name="all" value="1" id="all" @checked($all)> كل الأطراف ذوي النشاط (حد أقصى {{ $cap }} طرف)</label>
+      <button type="submit" class="ui-btn ui-btn--primary" id="apply">تطبيق</button>
+    </div>
+  </form>
   @if ($capped)<div class="cp-warn" style="margin:8px 10px">عُرض أول {{ $cap }} طرفًا فقط من أصل {{ $totalIds }} طرف ذي نشاط (حدّ أقصى للأداء). ضيّق الاختيار أو اختر الأطراف يدويًا.</div>@endif
 
   <div class="st-body{{ $multi ? ' st-multi' : '' }}">
@@ -109,6 +112,9 @@ document.addEventListener('DOMContentLoaded', function () {
   document.addEventListener('click', function (e) { if (!e.target.closest('#pick')) dd.hidden = true; });
   q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var f = dd.querySelector('[data-id]'); if (!dd.hidden && f) f.click(); else if (!q.value) $('#sf').submit(); } });
   sync();
+  var fp = $('#fp'), fb = $('#fbtn');
+  fb.addEventListener('click', function (e) { e.stopPropagation(); fp.hidden = !fp.hidden; fb.setAttribute('aria-expanded', String(!fp.hidden)); });
+  document.addEventListener('mousedown', function (e) { if (!fp.hidden && !e.target.closest('#fp, #fbtn, [class*="ui-date"]')) { fp.hidden = true; fb.setAttribute('aria-expanded', 'false'); } });
   function paintFav() { if (!window.V2) return; var on = V2.favs().some(function (f) { return f.url === V2.currentUrl(); }); $('#favT').textContent = on ? 'في المفضلة' : 'للمفضلة'; $('#star').setAttribute('aria-pressed', String(on)); }
   $('#star').addEventListener('click', function () { if (!window.V2) return; var l = V2.favs(), i = l.findIndex(function (f) { return f.url === V2.currentUrl(); }); if (i >= 0) l.splice(i, 1); else l.push({ url: V2.currentUrl(), title: 'كشف حساب الطرف' }); V2.save('v2.fav.' + V2.ws, l); paintFav(); });
   paintFav();

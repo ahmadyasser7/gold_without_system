@@ -34,8 +34,10 @@ class PayrollRunService
         $gross = $line->base_salary + $line->housing_allowance + $line->transport_allowance
             + $line->meal_allowance + $line->phone_allowance + $line->commission_amount;
 
+        $line->loadMissing("extraAmounts.column");
+        [$extraAdd, $extraDed] = $line->extraTotals();
         $net = round($gross - $line->gosi_employee_amount - $line->advance_deduction
-            - $line->late_penalty_deduction - $line->other_deduction, 2);
+            - $line->late_penalty_deduction - $line->other_deduction + $extraAdd - $extraDed, 2);
 
         $line->update(['gross_amount' => $gross, 'net_amount' => $net]);
     }

@@ -42,12 +42,13 @@
 <form id="sform" method="POST" action="{{ route('settings.sales-defaults.update') }}" class="x-main" novalidate>
 @csrf
 @method('PUT')
+@php $ns = ! \App\Support\WorkspaceModules::enabled('inventory'); @endphp
 @forelse ($warehouses as $w)
-<section class="x-card"><h3>{!! S::ic('cube') !!}{{ $w->name }} <span class="x-n">· رمز {{ $w->code }} · مستودع مخزون</span><span class="sp"></span></h3><div class="x-pad">
+<section class="x-card"><h3>{!! S::ic('cube') !!}{{ $w->name }} <span class="x-n">· رمز {{ $w->code }} · {{ $ns ? 'مستودع مبيعات الوزن' : 'مستودع مخزون' }}</span><span class="sp"></span></h3><div class="x-pad">
  <div class="x-g" style="--c:3">
-  <div class="x-f"><label class="x-l">حساب المخزون</label>{!! $accSel('warehouses['.$w->id.'][inventory_account_id]', old('warehouses.'.$w->id.'.inventory_account_id', $w->inventory_account_id), 'اختر حساب المخزون...', $inventoryAccounts) !!}</div>
+  @unless ($ns)<div class="x-f"><label class="x-l">حساب المخزون</label>{!! $accSel('warehouses['.$w->id.'][inventory_account_id]', old('warehouses.'.$w->id.'.inventory_account_id', $w->inventory_account_id), 'اختر حساب المخزون...', $inventoryAccounts) !!}</div>@endunless
   <div class="x-f"><label class="x-l">حساب إيرادات المبيعات</label>{!! $accSel('warehouses['.$w->id.'][revenue_account_id]', old('warehouses.'.$w->id.'.revenue_account_id', $w->revenue_account_id), 'اختر حساب الإيرادات...', $revenueAccounts) !!}</div>
-  <div class="x-f"><label class="x-l">حساب تكلفة المبيعات</label>{!! $accSel('warehouses['.$w->id.'][cost_of_sales_account_id]', old('warehouses.'.$w->id.'.cost_of_sales_account_id', $w->cost_of_sales_account_id), 'اختر حساب التكلفة...', $costOfSalesAccounts) !!}</div>
+  @unless ($ns)<div class="x-f"><label class="x-l">حساب تكلفة المبيعات</label>{!! $accSel('warehouses['.$w->id.'][cost_of_sales_account_id]', old('warehouses.'.$w->id.'.cost_of_sales_account_id', $w->cost_of_sales_account_id), 'اختر حساب التكلفة...', $costOfSalesAccounts) !!}</div>@endunless
  </div>
  <div class="x-g" style="--c:3">
  @foreach ($PAY as [$n, $l, $pl])<div class="x-f"><label class="x-l">{{ $pl }}</label>{!! $cashSel('warehouses['.$w->id.']['.$n.']', old('warehouses.'.$w->id.'.'.$n, $w->{$n}), 'بدون حساب افتراضي...') !!}</div>@endforeach

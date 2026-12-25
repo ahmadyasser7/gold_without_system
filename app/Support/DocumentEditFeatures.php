@@ -21,6 +21,8 @@ class DocumentEditFeatures
     public const FAMILY_OFFER = 'offer';
     /** مفاتيح عرض (إظهار/إخفاء حقول أو سماح بتعديل حقل) وليست صلاحيات تعديل مستند. */
     public const FAMILY_DISPLAY = 'display';
+    /** مفاتيح سلوك الصناديق (مثل السماح بالرصيد السالب). */
+    public const FAMILY_CASH = 'cash';
 
     /** المفتاح => [عائلة، حالة، الافتراضي، العنوان]. */
     public const FEATURES = [
@@ -32,7 +34,17 @@ class DocumentEditFeatures
         'item_cost_editable' => [self::FAMILY_DISPLAY, 'item_cost_editable', true, 'السماح بتعديل «التكلفة» من شاشة تعديل القطعة (بدون قيد محاسبي)'],
         'name_equals_code' => [self::FAMILY_DISPLAY, 'name_equals_code', false, 'اسم القطعة = رقمها: إخفاء حقل «اسم القطعة» واعتماد رقم القطعة اسمًا لها'],
         'hide_existing_lines_on_edit' => [self::FAMILY_DISPLAY, 'hide_existing_lines', false, 'تعديل سند العرض/فاتورة الشراء: إخفاء القطع المسجّلة سابقًا وإظهار مربع قطعة جديدة فقط (القطع السابقة تبقى محفوظة في السند)'],
+        'allow_negative_cash' => [self::FAMILY_CASH, 'allow_negative_cash', false, 'السماح بأن يصير رصيد الصندوق سالبًا: ترحيل سندات الصرف والمرتجعات والتحويلات بدون التحقق من كفاية رصيد الصندوق'],
         'hide_manufacturing_fee' => [self::FAMILY_DISPLAY, 'hide_manufacturing_fee', false, 'إخفاء حقل «المصنعية» في فاتورة البيع بالتصميم الجديد (يُخفى افتراضيًا في مساحة «وزن بدون مخزون»)'],
+    ];
+
+    /**
+     * مفاتيح لا علاقة لها بمساحة «وزن بدون مخزون» (فواتير الشراء وسندات العرض والقطع المفردة غير موجودة فيها) فتُخفى من صفحة المميزات هناك.
+     * «تكلفة إضافية» مخفية أصلًا في سند الشراء V2 بهذه المساحة (لا يقرأ المفتاح)؛ ويبقى hide_manufacturing_fee الخاص بفاتورة البيع.
+     */
+    public const NO_STOCK_IRRELEVANT = [
+        'purchase_posted_edit', 'purchase_draft_edit', 'offer_posted_edit', 'offer_draft_edit',
+        'show_additional_cost', 'item_cost_editable', 'name_equals_code', 'hide_existing_lines_on_edit',
     ];
 
     /**
@@ -83,6 +95,12 @@ class DocumentEditFeatures
     }
 
     /** هل تُخفى القطع المسجّلة سابقًا في شاشة تعديل السند ويظهر مربع قطعة جديدة فقط؟ */
+    /** يُسمح للصندوق بالنزول تحت الصفر؟ (افتراضيًا لا: يُرفض الصرف إن لم يكفِ الرصيد) */
+    public static function allowNegativeCash(): bool
+    {
+        return (bool) (self::all()['allow_negative_cash'] ?? false);
+    }
+
     public static function hideExistingLinesOnEdit(): bool
     {
         return (bool) (self::all()['hide_existing_lines_on_edit'] ?? false);

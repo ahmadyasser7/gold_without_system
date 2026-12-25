@@ -800,9 +800,7 @@ class PrintTemplateController extends Controller
             return PrintDocumentTypes::mainWorkspaceTypes();
         }
 
-        return current_workspace_is_no_stock()
-            ? null
-            : array_values(array_diff(array_keys(PrintDocumentTypes::ALL), PrintDocumentTypes::NO_STOCK_TYPES));
+        return PrintDocumentTypes::allowedForCurrentWorkspace();
     }
 
     private function activeTypesForCurrentWorkspace(): array

@@ -91,6 +91,7 @@
 .gk-root .pm-act{display:flex;gap:10px;margin-top:4px}.gk-root .pm-act .ui-btn{flex:1;min-height:44px;justify-content:center}
 .gk-root .dv-mt tr.dv-cn td{color:#8a8f99}.gk-root .dv-mt tr.dv-cn td.n{text-decoration:line-through}
 </style>
+@include('v2.partials._doc-show-fix')
 @endpush
 
 @section('title', 'فاتورة شراء '.$inv->invoice_no)
@@ -477,7 +478,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var sel = 0, dock = null, moreOpen = false, moreHl = 0;
   var dlgOpen = function () { return (window.GkUi && GkUi.dialogOpen()) || (typeof payIsOpen === 'function' && payIsOpen()); };
 
-  @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif
 
   /* ---- اللوحات (dock) ---- */
   function setDock(k) {

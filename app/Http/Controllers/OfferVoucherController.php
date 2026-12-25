@@ -37,6 +37,8 @@ use Throwable;
 
 class OfferVoucherController extends Controller
 {
+    use \App\Http\Controllers\Concerns\ExplainsMissingSetup;
+
     /** صور أسطر رُفعت خلال تصحيح سند مُرحّل — تُحذف لو تراجعت المعاملة. */
     private array $storedLineImagePaths = [];
 
@@ -60,7 +62,7 @@ class OfferVoucherController extends Controller
         $dateFrom = preg_match('/^\d{4}[-\/]\d{2}[-\/]\d{2}$/', (string) $request->query('from')) ? str_replace('/', '-', (string) $request->query('from')) : '';
         $dateTo = preg_match('/^\d{4}[-\/]\d{2}[-\/]\d{2}$/', (string) $request->query('to')) ? str_replace('/', '-', (string) $request->query('to')) : '';
         $kind = in_array($request->query('kind'), ['supplier', 'customer'], true) ? (string) $request->query('kind') : '';
-        $per = in_array((int) $request->query('per'), [25, 50, 100], true) ? (int) $request->query('per') : 20;
+        $per = in_array((int) $request->query('per'), [25, 50, 100], true) ? (int) $request->query('per') : (ui_v2() ? 25 : 20);
 
         $applyFilters = function ($q) use ($selectedIds, $search, $dateFrom, $dateTo, $kind) {
             if ($selectedIds->isNotEmpty()) {
@@ -270,12 +272,14 @@ class OfferVoucherController extends Controller
                 return $this->storeResponse($request, $response);
             } catch (ValidationException $e) {
                 return $this->storeResponse($request, redirect()->route('offer-vouchers.show', $voucher)->with('error', 'تم حفظ السند كمسودة، لكن تعذّر ترحيله تلقائيًا: '.collect($e->errors())->flatten()->first()));
+            } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+                return $this->storeResponse($request, redirect()->route('offer-vouchers.show', $voucher)->with('error', 'تم حفظ السند كمسودة، لكن لم يُرحَّل. '.$this->missingSetupMessage($e)));
             }
         }
 
         $response = $request->boolean('print_after_save')
             ? redirect()->route('offer-vouchers.print', $voucher)->with('status', 'تم حفظ سند العرض كمسودة رقم '.$voucher->voucher_no)
-            : redirect()->route('offer-vouchers.index')->with('status', 'تم حفظ سند العرض كمسودة رقم '.$voucher->voucher_no);
+            : redirect()->route('offer-vouchers.show', $voucher)->with('status', 'تم حفظ سند العرض كمسودة رقم '.$voucher->voucher_no);
         if ($warnings) {
             $response->with('warning', implode(' ', $warnings));
         }
@@ -627,6 +631,8 @@ class OfferVoucherController extends Controller
             $service->postOfferVoucher($offerVoucher);
         } catch (ValidationException $e) {
             return back()->with('error', collect($e->errors())->flatten()->first());
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return back()->with('error', $this->missingSetupMessage($e));
         }
 
         return redirect()->route('offer-vouchers.show', $offerVoucher)->with('status', 'تم ترحيل سند العرض وإضافة القطع للمخزون.');

@@ -282,7 +282,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var LIST = @json(route('items.index'));
   var TABS = ['data', 'moves', 'images', 'linked'], cur = 'data', sel = 0;
   var dlgOpen = function () { return window.GkUi && GkUi.dialogOpen(); };
-  @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif
 
   function setTab(k) {
     if (TABS.indexOf(k) < 0) return; cur = k;

@@ -25,7 +25,57 @@ class WarehouseController extends Controller
 
         $valuations = app(\App\Services\WarehouseValuationService::class)->forWarehouses($warehouses);
 
-        return view('warehouses.index', array_merge(compact('warehouses', 'editingWarehouse', 'valuations'), $this->accountOptions()));
+        $extra = ui_v2() ? $this->v2ListData($request, $warehouses, $valuations) : [];
+
+        return view('warehouses.index', array_merge(compact('warehouses', 'editingWarehouse', 'valuations'), $extra, $this->accountOptions()));
+    }
+
+    /** بيانات قائمة V2: تصفية بالنوع/البحث + ترتيب + ترقيم، وإجماليات المجموعة المصفّاة. $warehouses يبقى كل المستودعات (لنافذة التعديل). */
+    private function v2ListData(Request $request, $warehouses, array $valuations): array
+    {
+        $type = in_array($request->query('type'), Warehouse::TYPES, true) ? $request->query('type') : 'all';
+        $search = trim((string) $request->query('search', ''));
+        $sorts = ['name', 'name_desc', 'code', 'items', 'value', 'balance'];
+        $sort = in_array($request->query('sort'), $sorts, true) ? $request->query('sort') : 'name';
+        $per = in_array((int) $request->query('per'), [25, 50, 100], true) ? (int) $request->query('per') : 25;
+
+        $typeCounts = ['all' => $warehouses->count()];
+        foreach (Warehouse::TYPES as $t) {
+            $typeCounts[$t] = $warehouses->where('type', $t)->count();
+        }
+
+        $filtered = $warehouses->filter(function ($w) use ($type, $search) {
+            if ($type !== 'all' && $w->type !== $type) {
+                return false;
+            }
+
+            return $search === '' || mb_stripos($w->name, $search) !== false || mb_stripos($w->code, $search) !== false;
+        });
+
+        $filtered = match ($sort) {
+            'name_desc' => $filtered->sortByDesc('name'),
+            'code' => $filtered->sortBy('code', SORT_NATURAL),
+            'items' => $filtered->sortByDesc('items_count'),
+            'value' => $filtered->sortByDesc(fn ($w) => $valuations[$w->id]['stock_value'] ?? 0),
+            'balance' => $filtered->sortByDesc(fn ($w) => $valuations[$w->id]['ledger_balance'] ?? 0),
+            default => $filtered->sortBy('name'),
+        };
+        $filtered = $filtered->values();
+
+        $totals = [
+            'count' => $filtered->count(),
+            'items' => (int) $filtered->sum('items_count'),
+            'value' => (float) $filtered->sum(fn ($w) => $valuations[$w->id]['stock_value'] ?? 0),
+            'balance' => (float) $filtered->whereNotNull('inventory_account_id')->unique('inventory_account_id')->sum(fn ($w) => $valuations[$w->id]['ledger_balance'] ?? 0),
+        ];
+
+        $page = min(max(1, (int) $request->query('page', 1)), max(1, (int) ceil($filtered->count() / $per)));
+        $pageRows = new \Illuminate\Pagination\LengthAwarePaginator(
+            $filtered->forPage($page, $per)->values(), $filtered->count(), $per, $page,
+            ['path' => $request->url(), 'query' => $request->query()]
+        );
+
+        return compact('pageRows', 'search', 'type', 'sort', 'per', 'typeCounts', 'totals');
     }
 
     public function store(Request $request)

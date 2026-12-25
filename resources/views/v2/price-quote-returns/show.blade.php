@@ -39,6 +39,7 @@
 .gk-root .dv-grid tr.dv-cn td{color:#8a8f99}.gk-root .dv-grid tr.dv-cn td.dv-key{text-decoration:line-through}
 .gk-root .dv-pop h4{margin:4px 0;font-size:12.5px}
 </style>
+@include('v2.partials._doc-show-fix')
 @endpush
 
 @section('title', 'مرتجع عرض سعر '.$return->return_no)

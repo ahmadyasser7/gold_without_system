@@ -57,6 +57,7 @@
 .gk-root .dv-grid .dv-sd.sold{color:#087a55}.gk-root .dv-grid .dv-sd.in_stock{color:#0b45c4}.gk-root .dv-grid .dv-sd.reserved{color:#b4540a}
 .gk-root .dv-grid tr.dv-cn td{color:#8a8f99}.gk-root .dv-grid tr.dv-cn td.dv-key,.gk-root .dv-grid tr.dv-cn td .dv-lnk{text-decoration:line-through;color:#8a8f99}
 </style>
+@include('v2.partials._doc-show-fix')
 @endpush
 
 @section('title', 'مرتجع أمانة '.$r->return_no)

@@ -10,7 +10,7 @@
 .gk-root .x-ic{flex:none;vertical-align:-2px;display:inline-block}
 .gk-root .ui-btn--primary{background:var(--acc)!important;border-color:var(--acc-d)!important;color:#fff!important}
 .gk-root .ui-btn--primary .dv-k{color:#16233b;background:#fff}
-.gk-root .x-wrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px;padding:8px 10px 6px;align-items:start;overflow:auto}
+.gk-root .x-wrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px 10px 6px;align-items:start;overflow:auto}
 .gk-root .x-wrap.nr{grid-template-columns:minmax(0,1fr)}
 .gk-root .x-main{display:flex;flex-direction:column;gap:8px;min-width:0}
 .gk-root .x-card{background:#fff;border:1px solid #b9c0cb;min-width:0;overflow-x:auto}

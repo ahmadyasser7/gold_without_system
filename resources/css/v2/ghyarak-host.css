@@ -18,3 +18,39 @@ html[data-color-boost="2"] body{font-weight:500}
 /* مقبض إظهار الشريط حين يكون مخفيًا: كبير وبلون واضح حتى يمكن إيجاده والضغط عليه (كان 32×10px شبه خفي) */
 .gk-root.cmp-bar-off .cmp-top--host .cmp-top__hide{width:72px!important;height:24px!important;margin-inline-start:-36px!important;background:#0b7285!important;border:0!important;color:#fff!important;border-radius:0 0 12px 12px!important;box-shadow:0 2px 6px rgba(0,0,0,.25)!important;position:fixed!important;top:0!important;bottom:auto!important;z-index:2147483000!important;inset-inline-start:50%!important}
 .gk-root.cmp-bar-off .cmp-top--host .cmp-top__hide svg{transform:rotate(180deg);width:16px;height:16px}
+/* زر إخفاء التوب بار (وهو ظاهر): لسان أكبر وكامل الحواف بدل الشكل المقصوص */
+.gk-root:not(.cmp-bar-off) .cmp-top--host .cmp-top__hide{width:46px!important;height:18px!important;bottom:-18px!important;margin-inline-start:-23px!important;border:1px solid var(--tb-line,#c9d3e3)!important;border-top:0!important;border-radius:0 0 10px 10px!important;background:var(--c-page,#fff)!important;box-shadow:0 2px 4px rgba(16,24,40,.12)!important;z-index:60!important;overflow:visible!important}
+.gk-root:not(.cmp-bar-off) .cmp-top--host .cmp-top__hide svg{width:14px!important;height:14px!important}
+.gk-root:not(.cmp-bar-off) .cmp-top--host .cmp-top__hide:hover{background:var(--c-surface-soft,#f6f8fd)!important}
+#v2Host.gk-root{overflow:visible!important} /* وإلا يقصّ لسان إخفاء الشريط عند حافة الشريط */
+/* طيّ الأدوات (⋯): انزلاق مرتّب — الأيقونات تدخل/تخرج واحدة بعد الأخرى بدل الاختفاء الفجائي */
+.gk-root .cmp-top--host .cmp-top__panel{display:flex;align-items:center;gap:4px;max-width:360px;opacity:1}
+.gk-root .cmp-top--host .cmp-top__bar.is-folded>.cmp-top__tools>.cmp-top__panel{display:flex!important;max-width:0;opacity:0;visibility:hidden;overflow:hidden;gap:0}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim>.cmp-top__tools>.cmp-top__panel{overflow:hidden;transition:max-width .4s cubic-bezier(.4,0,.2,1),opacity .28s ease,visibility 0s}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim.is-folded>.cmp-top__tools>.cmp-top__panel{transition:max-width .4s cubic-bezier(.4,0,.2,1),opacity .28s ease .08s,visibility 0s .4s}
+.gk-root .cmp-top--host .cmp-top__panel>*{transform-origin:center}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim>.cmp-top__tools>.cmp-top__panel>*{transition:transform .3s cubic-bezier(.34,1.4,.64,1),opacity .22s ease}
+.gk-root .cmp-top--host .cmp-top__bar.is-folded>.cmp-top__tools>.cmp-top__panel>*{transform:scale(.4);opacity:0}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim:not(.is-folded)>.cmp-top__tools>.cmp-top__panel>*:nth-child(1){transition-delay:.04s}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim:not(.is-folded)>.cmp-top__tools>.cmp-top__panel>*:nth-child(2){transition-delay:.08s}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim:not(.is-folded)>.cmp-top__tools>.cmp-top__panel>*:nth-child(3){transition-delay:.12s}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim:not(.is-folded)>.cmp-top__tools>.cmp-top__panel>*:nth-child(4){transition-delay:.16s}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim:not(.is-folded)>.cmp-top__tools>.cmp-top__panel>*:nth-child(5){transition-delay:.2s}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim:not(.is-folded)>.cmp-top__tools>.cmp-top__panel>*:nth-child(6){transition-delay:.24s}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim:not(.is-folded)>.cmp-top__tools>.cmp-top__panel>*:nth-child(n+7){transition-delay:.28s}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim.is-folded>.cmp-top__tools>.cmp-top__panel>*:nth-child(1){transition-delay:.24s}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim.is-folded>.cmp-top__tools>.cmp-top__panel>*:nth-child(2){transition-delay:.2s}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim.is-folded>.cmp-top__tools>.cmp-top__panel>*:nth-child(3){transition-delay:.16s}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim.is-folded>.cmp-top__tools>.cmp-top__panel>*:nth-child(4){transition-delay:.12s}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim.is-folded>.cmp-top__tools>.cmp-top__panel>*:nth-child(5){transition-delay:.08s}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim.is-folded>.cmp-top__tools>.cmp-top__panel>*:nth-child(6){transition-delay:.04s}
+.gk-root .cmp-top--host .cmp-top__bar.is-anim.is-folded>.cmp-top__tools>.cmp-top__panel>*:nth-child(n+7){transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.gk-root .cmp-top--host .cmp-top__bar.is-anim *{transition:none!important}}
+/* الصفحة داخل نافذة (iframe): الغلاف يملأ كامل الارتفاع — شريط الحالة ملاصق للأسفل دون فراغ، والجدول يمتد حتى ذيله */
+.gk-root.cmp-framed{min-height:0!important;display:flex;flex-direction:column}
+.gk-root.cmp-framed>.pv2{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.gk-root.cmp-framed>.pv2>.cmp-shell{flex:1 1 auto;min-height:0}
+
+/* قائمة الأفاتار: تلميح زر «ملء الشاشة» (أقصى اليسار) كان يُقصّ عند حافة الشاشة؛ نثبّت حافته مع حافة الزر ليمتد داخل القائمة */
+.gk-root .cmp-top__strip .cmp-top__sb:last-child:hover:after,.gk-root .cmp-top__strip .cmp-top__sb:last-child:focus-visible:after{left:0;right:auto;inset-inline-start:auto;transform:none}
+.gk-root .cmp-top__strip .cmp-top__sb:first-child:hover:after,.gk-root .cmp-top__strip .cmp-top__sb:first-child:focus-visible:after{right:0;left:auto;inset-inline-start:auto;transform:none}

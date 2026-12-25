@@ -220,7 +220,14 @@ class JournalEntryController extends Controller
     {
         $journalEntry->load(['lines.account', 'createdBy', 'postedBy', 'canceledBy', 'period', 'reversalOf', 'reversedBy', 'imbalanceExceptionApprovedBy']);
 
-        return view('accounting.journal-entries.show', compact('journalEntry'));
+        $activity = \App\Models\ActivityLog::with('employee:id,name')
+            ->where('subject_type', AccountingJournalEntry::class)->where('subject_id', $journalEntry->id)
+            ->orderByDesc('id')->limit(50)->get();
+        // السابق = الأحدث رقمًا (ترتيب القائمة تنازلي بالمعرّف)، التالي = الأقدم.
+        $prevEntryId = AccountingJournalEntry::where('id', '>', $journalEntry->id)->min('id');
+        $nextEntryId = AccountingJournalEntry::where('id', '<', $journalEntry->id)->max('id');
+
+        return view('accounting.journal-entries.show', compact('journalEntry', 'activity', 'prevEntryId', 'nextEntryId'));
     }
 
     public function print(AccountingJournalEntry $journalEntry)

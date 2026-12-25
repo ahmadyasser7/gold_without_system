@@ -117,7 +117,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
-  @if (session('status')) GkUi.toast(@json(session('status')), 3400); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3800); @elseif ($errors->any()) GkUi.toast(@json($errors->first()), 4200); @endif
   function tab(k) { $$('[data-tab]').forEach(function (b) { b.classList.toggle('ui-btn--primary', b.dataset.tab === k); b.classList.toggle('ui-btn--soft', b.dataset.tab !== k); }); $$('[data-pan]').forEach(function (p) { p.hidden = p.dataset.pan !== k; }); try { history.replaceState(null, '', '#' + k); } catch (e) {} }
   $$('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { tab(b.dataset.tab); }); });

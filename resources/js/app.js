@@ -299,8 +299,9 @@ function bindPageProgress() {
     });
 }
 
-function bindToasts() {
-    document.querySelectorAll('[data-toast]').forEach(function (toast) {
+function bindToasts(root) {
+    (root || document).querySelectorAll('[data-toast]:not([data-toast-bound])').forEach(function (toast) {
+        toast.dataset.toastBound = '1';
         var duration = Number(toast.dataset.timeout) || 5000;
         var remaining = duration;
         var startedAt = Date.now();
@@ -360,6 +361,37 @@ function bindToasts() {
         startTimer();
     });
 }
+
+// رسالة نجاح/خطأ بتصميم V2 الجديد (مكوّن ui-toast في ghyarak.css) تُستدعى من الجافاسكربت: window.appToast(message, type = 'success')
+// تُضاف داخل .gk-root (أنماط ui-toast مقيّدة بنطاقه) — أسفل اليسار.
+window.appToast = function (message, type) {
+    type = type || 'success';
+    var cfg = {
+        success: { title: 'تمت العملية بنجاح', ms: 5000, cls: '', svg: '<path d="M20 6 9 17l-5-5"/>' },
+        error: { title: 'تعذر إكمال العملية', ms: 7000, cls: ' ui-toast--error', svg: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>' },
+        warning: { title: 'تنبيه', ms: 6500, cls: ' ui-toast--warn', svg: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>' },
+        info: { title: 'معلومة', ms: 5500, cls: '', svg: '<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/>' }
+    }[type];
+    if (!cfg) return;
+    var host = document.querySelector('.gk-root.cmp-framed') || document.querySelector('.gk-root') || document.body;
+    var old = host.querySelector(':scope > .ui-toast[data-app-toast]');
+    if (old) old.remove();
+    var el = document.createElement('div');
+    el.className = 'ui-toast ui-toast--floating' + cfg.cls;
+    el.setAttribute('data-app-toast', '');
+    el.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    el.innerHTML = '<span class="ui-toast__check"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + cfg.svg + '</svg></span>'
+        + '<div class="ui-toast__body"><span class="ui-toast__title"></span><span class="ui-toast__text"></span></div>'
+        + '<button type="button" class="ui-toast__close" aria-label="إغلاق">×</button>'
+        + '<span class="ui-toast__bar" style="animation-duration:' + cfg.ms + 'ms"></span>';
+    el.querySelector('.ui-toast__title').textContent = cfg.title;
+    el.querySelector('.ui-toast__text').textContent = message;
+    var t;
+    function close() { clearTimeout(t); el.remove(); }
+    el.querySelector('.ui-toast__close').addEventListener('click', close);
+    host.appendChild(el);
+    t = setTimeout(close, cfg.ms);
+};
 
 function bindConfirmDialog() {
     var modal = document.getElementById('appConfirmDialog');

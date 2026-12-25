@@ -38,6 +38,8 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class PurchaseInvoiceController extends Controller
 {
+    use \App\Http\Controllers\Concerns\ExplainsMissingSetup;
+
     /** صور سند الشراء المنسوخة للقرص العام بالطلب الحالي — تُحذف لو فشل الحفظ. */
     private array $copiedVoucherImagePaths = [];
 
@@ -65,7 +67,7 @@ class PurchaseInvoiceController extends Controller
         $dateTo = preg_match('/^\d{4}[-\/]\d{2}[-\/]\d{2}$/', (string) $request->query('to')) ? str_replace('/', '-', (string) $request->query('to')) : '';
         $pay = in_array($request->query('pay'), ['immediate', 'deferred'], true) ? (string) $request->query('pay') : '';
         $ps = in_array($request->query('ps'), ['unpaid', 'partial', 'paid'], true) ? (string) $request->query('ps') : '';
-        $per = in_array((int) $request->query('per'), [25, 50, 100], true) ? (int) $request->query('per') : 20;
+        $per = in_array((int) $request->query('per'), [25, 50, 100], true) ? (int) $request->query('per') : (ui_v2() ? 25 : 20);
 
         $applyFilters = function ($q) use ($selectedIds, $search, $dateFrom, $dateTo, $pay, $ps) {
             if ($selectedIds->isNotEmpty()) {
@@ -372,6 +374,8 @@ class PurchaseInvoiceController extends Controller
                 return $this->storeResponse($request, redirect()->route($afterSave, $invoice)->with('status', 'تم حفظ الفاتورة رقم '.$invoice->invoice_no.' وترحيلها مباشرة.'));
             } catch (ValidationException $e) {
                 return $this->storeResponse($request, redirect()->route('purchase-invoices.show', $invoice)->with('error', 'تم حفظ الفاتورة كمسودة، لكن تعذّر ترحيلها تلقائيًا: '.collect($e->errors())->flatten()->first()));
+            } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+                return $this->storeResponse($request, redirect()->route('purchase-invoices.show', $invoice)->with('error', 'تم حفظ الفاتورة كمسودة، لكن لم تُرحَّل. '.$this->missingSetupMessage($e)));
             }
         }
 
@@ -379,7 +383,7 @@ class PurchaseInvoiceController extends Controller
             return $this->storeResponse($request, redirect()->route('purchase-invoices.print', $invoice)->with('status', 'تم حفظ الفاتورة كمسودة رقم '.$invoice->invoice_no));
         }
 
-        return $this->storeResponse($request, redirect()->route('purchase-invoices.index')->with('status', 'تم حفظ الفاتورة كمسودة رقم '.$invoice->invoice_no));
+        return $this->storeResponse($request, redirect()->route('purchase-invoices.show', $invoice)->with('status', 'تم حفظ الفاتورة كمسودة رقم '.$invoice->invoice_no));
     }
 
     /** واجهة V2 تحفظ بـfetch: النجاح يرجع JSON فيه وجهة التحويل (رسالة الحالة مُخزَّنة بالجلسة للصفحة التالية)، وأخطاء التحقق 422 JSON تلقائيًا. غير ذلك يبقى التحويل العادي. */
@@ -727,6 +731,8 @@ class PurchaseInvoiceController extends Controller
             $service->postPurchaseInvoice($purchaseInvoice);
         } catch (ValidationException $e) {
             return back()->with('error', collect($e->errors())->flatten()->first());
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return back()->with('error', $this->missingSetupMessage($e));
         }
 
         return redirect()->route('purchase-invoices.show', $purchaseInvoice)->with('status', 'تم ترحيل الفاتورة وإضافة القطع للمخزون.');

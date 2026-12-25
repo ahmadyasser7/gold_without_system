@@ -147,7 +147,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var ACC = @json($accJs), INIT = @json($initial), CAN_AS = @json($canAutosave), IS_POSTED = @json($isPosted);
   var form = $('#jf'), jb = $('#jb'), idx = 0, byId = {};
   ACC.forEach(function (a) { byId[a.id] = a; });
-  @if (session('status')) GkUi.toast(@json(session('status')), 2800); @endif
   @if (session('warning')) GkUi.toast(@json(session('warning')), 5200); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3600); @elseif ($errors->any()) GkUi.toast(@json($errors->first()), 4200); @endif
   var f2 = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };

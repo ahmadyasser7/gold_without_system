@@ -91,7 +91,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var $ = function (s) { return document.querySelector(s); }, OPTS = @json($opts), rows = [].slice.call(document.querySelectorAll('#tb tr')), cur = null;
-  @if (session('status')) GkUi.toast(@json(session('status')), 3400); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3600); @elseif ($errors->any()) GkUi.toast(@json($errors->first()), 4200); @endif
   function sel(r) { rows.forEach(function (x) { x.classList.remove('is-sel'); }); cur = r; var d = r && r.dataset.status === 'draft'; if (r) { r.classList.add('is-sel'); r.scrollIntoView({ block: 'nearest' }); }
     ['#bPost', '#bCancel'].forEach(function (s) { var b = $(s); if (b) b.classList.toggle('lst-dis', !d); }); }

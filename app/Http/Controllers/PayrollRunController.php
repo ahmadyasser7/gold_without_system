@@ -21,7 +21,8 @@ class PayrollRunController extends Controller
 
     public function print(PayrollRun $payrollRun)
     {
-        $payrollRun->load(['lines.employee', 'postedBy']);
+        $payrollRun->load(['lines.employee', 'lines.extraAmounts', 'columns', 'postedBy']);
+        $xcols = $payrollRun->columns;
         $f = fn ($v) => number_format((float) $v, 2);
 
         $rows = $payrollRun->lines->sortBy(fn ($l) => $l->employee?->name)->map(fn ($l) => [
@@ -35,6 +36,7 @@ class PayrollRunController extends Controller
             'late' => $f($l->late_penalty_deduction),
             'other' => $f($l->other_deduction),
             'net' => $f($l->net_amount),
+        ] + $xcols->mapWithKeys(fn ($c) => ['x'.$c->id => $f(optional($l->extraAmounts->firstWhere('payroll_run_column_id', $c->id))->amount ?? 0)])->all() + [
             '_highlight' => (float) $l->net_amount < 0 ? 'danger' : null,
         ])->values()->all();
 
@@ -52,8 +54,8 @@ class PayrollRunController extends Controller
             'columns' => collect([
                 'employee' => 'الموظف', 'base_salary' => 'الأساسي', 'allowances' => 'البدلات', 'commission' => 'العمولة',
                 'gross' => 'الإجمالي', 'gosi' => 'التأمينات', 'advance' => 'السلفة', 'late' => 'غرامات التأخير',
-                'other' => 'خصومات أخرى', 'net' => 'الصافي',
-            ])->map(fn ($label, $key) => ['key' => $key, 'label' => $label])->values()->all(),
+                'other' => 'خصومات أخرى',
+            ] + $xcols->mapWithKeys(fn ($c) => ['x'.$c->id => ($c->isAddition() ? '+ ' : '− ').$c->name])->all() + ['net' => 'الصافي'])->map(fn ($label, $key) => ['key' => $key, 'label' => $label])->values()->all(),
             'groups' => [['title' => null, 'rows' => $rows, 'subtotal' => null]],
             'totals' => [
                 ['label' => 'عدد الموظفين', 'value' => number_format($payrollRun->lines->count())],
@@ -89,9 +91,10 @@ class PayrollRunController extends Controller
 
     public function show(PayrollRun $payrollRun)
     {
-        $payrollRun->load(['lines.employee', 'journalEntry', 'createdBy', 'postedBy']);
+        $payrollRun->load(['lines.employee', 'lines.extraAmounts', 'columns', 'journalEntry', 'createdBy', 'postedBy']);
+        $accounts = \App\Models\AccountingAccount::where('is_group', false)->orderBy('code')->get(['id', 'code', 'name_ar']);
 
-        return view('payroll-runs.show', compact('payrollRun'));
+        return view('payroll-runs.show', compact('payrollRun', 'accounts'));
     }
 
     public function update(Request $request, PayrollRun $payrollRun, PayrollRunService $service)
@@ -107,7 +110,12 @@ class PayrollRunController extends Controller
             'late_penalty_deduction.*' => ['nullable', 'numeric', 'min:0'],
             'other_deduction' => ['nullable', 'array'],
             'other_deduction.*' => ['nullable', 'numeric', 'min:0'],
+            'extra' => ['nullable', 'array'],
+            'extra.*' => ['nullable', 'array'],
+            'extra.*.*' => ['nullable', 'numeric', 'min:0'],
         ]);
+        $payrollRun->load('columns');
+        $colKinds = $payrollRun->columns->mapWithKeys(fn ($c) => [$c->id => $c->isAddition()]);
 
         // نتحقق من كل الأسطر قبل أي حفظ: الصافي السالب يرفض الحفظ كله ويسمّي الموظف.
         $values = [];
@@ -115,7 +123,12 @@ class PayrollRunController extends Controller
             $advance = (float) ($validated['advance_deduction'][$line->id] ?? 0);
             $late = (float) ($validated['late_penalty_deduction'][$line->id] ?? 0);
             $other = (float) ($validated['other_deduction'][$line->id] ?? 0);
-            $net = round((float) $line->gross_amount - (float) $line->gosi_employee_amount - $advance - $late - $other, 2);
+            $xa = 0.0; $xd = 0.0;
+            foreach ((array) ($validated['extra'][$line->id] ?? []) as $cid => $amt) {
+                if (! $colKinds->has((int) $cid)) { continue; }
+                if ($colKinds[(int) $cid]) { $xa += (float) $amt; } else { $xd += (float) $amt; }
+            }
+            $net = round((float) $line->gross_amount - (float) $line->gosi_employee_amount - $advance - $late - $other + $xa - $xd, 2);
 
             if ($net < 0) {
                 return back()->withInput()->with('error', 'الخصومات أكبر من إجمالي راتب "'.$line->employee->label().'" فيصير الصافي سالبًا — صحّح الخصومات وأعد الحفظ.');
@@ -126,6 +139,10 @@ class PayrollRunController extends Controller
 
         foreach ($payrollRun->lines as $line) {
             [$advance, $late, $other] = $values[$line->id];
+            foreach ($colKinds->keys() as $cid) {
+                \App\Models\PayrollRunLineAmount::updateOrCreate(['payroll_run_line_id' => $line->id, 'payroll_run_column_id' => $cid], ['amount' => (float) ($validated['extra'][$line->id][$cid] ?? 0)]);
+            }
+            $line->unsetRelation('extraAmounts');
             $line->advance_deduction = $advance;
             $line->late_penalty_deduction = $late;
             $line->other_deduction = $other;
@@ -134,6 +151,32 @@ class PayrollRunController extends Controller
         }
 
         return back()->with('status', 'تم حفظ التعديلات.');
+    }
+
+    public function storeColumn(Request $request, PayrollRun $payrollRun)
+    {
+        if ($payrollRun->status !== 'draft') {
+            return back()->with('error', 'المسيّر مُرحّل — ما تقدر تضيف أعمدة.');
+        }
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:80'],
+            'kind' => ['required', 'in:addition,deduction'],
+            'accounting_account_id' => ['required', 'integer', function ($attr, $v, $fail) { if (! \App\Models\AccountingAccount::where('id', $v)->where('is_group', false)->exists()) { $fail('الحساب المحاسبي المحدد غير صالح.'); } }],
+        ], ['name.required' => 'اكتب اسم العمود.', 'accounting_account_id.required' => 'اختر الحساب المحاسبي للعمود.']);
+        $payrollRun->columns()->create($data + ['sort' => (int) $payrollRun->columns()->max('sort') + 1]);
+
+        return back()->with('status', 'تمت إضافة العمود.');
+    }
+
+    public function destroyColumn(PayrollRun $payrollRun, \App\Models\PayrollRunColumn $column, PayrollRunService $service)
+    {
+        if ($payrollRun->status !== 'draft' || $column->payroll_run_id !== $payrollRun->id) {
+            return back()->with('error', 'ما تقدر تحذف هذا العمود.');
+        }
+        $column->delete();
+        foreach ($payrollRun->lines()->get() as $line) { $service->recalculate($line); }
+
+        return back()->with('status', 'تم حذف العمود.');
     }
 
     public function post(PayrollRun $payrollRun, PayrollPostingService $posting)

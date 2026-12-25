@@ -3,7 +3,6 @@
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var typing = function (t) { return t && t.matches && t.matches('input:not([type=checkbox]):not([type=radio]),textarea,select'); };
   var SYS = window.SYS = { onSave: null, onIns: null };
-  @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3600); @endif
   @if (isset($errors) && $errors->any()) GkUi.toast(@json($errors->first()), 4200); @endif
   var PAGE_TITLE = @json($favTitle ?? 'الإعدادات');

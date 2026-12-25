@@ -18,7 +18,10 @@
 .gk-root a.lst-b.lst-dis,.gk-root button.lst-b.lst-dis{opacity:.45;pointer-events:none}
 /* قائمة الموظفين */
 .gk-root .lst-count b{font-weight:700}
-.gk-root .em-ws{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+html .gk-root .emp-page .lst-fbtn{display:inline-flex!important}html .gk-root .emp-page .lst-fpanel[hidden]{display:none!important}
+.gk-root .em-ws{display:inline-flex;gap:4px;flex-wrap:nowrap;white-space:nowrap}
+.gk-root .em-ws i.em-more{background:#e6f4f7;border-color:#b9dde4;color:#0b7285}
+.gk-root .em-ws i{max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .gk-root .em-ws i{font-style:normal;font-size:10.5px;color:#4b5565;background:#eef1f5;border:1px solid #d0d7e2;padding:0 5px;line-height:15px}
 /* ملف الموظف */
 .gk-root .emp-pane__b .kv{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:6px 4px;margin:0}

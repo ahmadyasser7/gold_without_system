@@ -60,7 +60,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
-  @if (session('status')) GkUi.toast(@json(session('status')), 3400); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3800); @elseif ($errors->any()) GkUi.toast(@json($errors->first()), 4200); @endif
   $$('[data-x]').forEach(function (b) { b.addEventListener('click', function () { b.closest('.vd').hidden = true; }); });
   $$('[data-price]').forEach(function (b) { b.addEventListener('click', function () { $('#fP').action = b.dataset.url; $('#pC').textContent = b.dataset.code; $('#pN').textContent = b.dataset.name + ' — السعر الحالي ' + b.dataset.cur; $('#pNew').value = b.dataset.cur; $('#dlgP').hidden = false; $('#pNew').select(); }); });

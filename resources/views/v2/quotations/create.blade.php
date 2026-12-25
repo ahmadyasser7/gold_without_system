@@ -147,7 +147,7 @@
                     <div class="p3-addrow">
                         <div class="ui-field sv-pick"><label for="d-party" class="ui-field__label">العميل *</label>
                             <div class="ui-field__control"><input id="d-party" class="ui-input ease" autocomplete="off" @if ($custLocked) disabled title="لا يمكن تغيير العميل: السند مرتبط بمستندات أو مقفل" @endif role="combobox" aria-expanded="false" aria-controls="d-partydd" placeholder="ابحث بالاسم أو رقم العميل..."></div>
-                            <div class="fsa-dd" id="d-partydd" role="listbox" hidden></div></div>
+                            <div class="fsa-dd" id="d-partydd" role="listbox" hidden></div>@include('v2.partials._party-info')<div id="partyInfo" class="fsa-pinfo" role="status" hidden></div></div>
                         @if ($canAddCustomer)
                         <a class="ui-btn ui-btn--soft ui-btn--sm p3-addrow__btn" data-nav-stop href="{{ route('customers.index') }}" target="_blank" rel="noopener" aria-label="إضافة عميل" title="إضافة عميل (صفحة العملاء بتبويب جديد)"><i data-ic="plus" data-s="18" data-w="2"></i></a>
                         @endif
@@ -304,7 +304,7 @@ $('d-tax').addEventListener('change', render);
 
 /* ===== العميل ===== */
 var pq = $('d-party'), pd = $('d-partydd'), pres = [], pact = -1, pt;
-function setParty(id, name, num) { $('h-party').value = id || ''; pq.value = name ? (num ? num + ' — ' + name : name) : ''; pd.hidden = true; pq.setAttribute('aria-expanded', 'false'); }
+function setParty(id, name, num) { $('h-party').value = id || ''; pq.value = name ? (num ? num + ' — ' + name : name) : ''; pd.hidden = true; pq.setAttribute('aria-expanded', 'false'); if (window.partyInfoLoad) partyInfoLoad($('partyInfo'), id ? 'customer' : null, id); }
 function drawParty() {
   var h = '<div class="fsa-dd__h"><span>الرقم</span><span>الاسم</span><span></span><span></span></div>';
   pres.forEach(function (c, i) { h += '<button class="p3-pick__item fsa-dd__i' + (i === pact ? ' is-on' : '') + '" type="button" role="option" data-c="' + i + '"><span class="mono">' + esc(c.number || '') + '</span><span class="fsa-dd__nm">' + esc(c.name) + '</span><span></span><span></span></button>'; });
@@ -312,7 +312,7 @@ function drawParty() {
   pd.innerHTML = h; pd.hidden = false; pq.setAttribute('aria-expanded', 'true');
 }
 pq.addEventListener('input', function () {
-  $('h-party').value = ''; clearTimeout(pt); var s = pq.value.trim(); if (!s) { pd.hidden = true; return; }
+  $('h-party').value = ''; if (window.partyInfoLoad) partyInfoLoad($('partyInfo'), null); clearTimeout(pt); var s = pq.value.trim(); if (!s) { pd.hidden = true; return; }
   pt = setTimeout(function () { fetch(CFG.url.customers + '?q=' + encodeURIComponent(s), { headers: { Accept: 'application/json' }, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (r) { pres = r || []; pact = pres.length ? 0 : -1; drawParty(); }); }, 200);
 });
 pd.addEventListener('mousedown', function (e) { var b = e.target.closest('[data-c]'); if (b) { e.preventDefault(); var c = pres[+b.dataset.c]; setParty(c.id, c.name, c.number); } });
@@ -335,7 +335,7 @@ if ($('bImport')) {
         var added = 0; (x.j.lines || []).forEach(function (ln) { if (addItem(ln, true)) added++; });
         $('dlgImp').hidden = true; $('i-file').value = ''; render();
         var sk = x.j.skipped || [];
-        GkUi.toast('تم استيراد ' + added + ' قطعة من الملف' + (sk.length ? ' — وتجاهل ' + sk.length + ' صف' : ' — راجعها قبل الحفظ'), 3000);
+        appToast('تم استيراد ' + added + ' قطعة من الملف' + (sk.length ? ' — وتجاهل ' + sk.length + ' صف' : ' — راجعها قبل الحفظ'), 3000);
         if (sk.length) $('banner').innerHTML = '<div class="erp-banner erp-banner--alert" role="status"><i data-ic="info" data-s="18"></i><p><b>صفوف متجاهَلة:</b> ' + esc(sk.slice(0, 6).map(function (s) { return 'صف ' + s.row + ' («' + s.identifier + '»): ' + s.reason; }).join(' — ')) + (sk.length > 6 ? ' …' : '') + '</p></div>', (window.ghyIcons && ghyIcons($('banner')));
       }).catch(function () { showErr('تعذّر الاتصال بالخادم أو قراءة الملف.'); }).then(function () { $('iOk').disabled = false; });
   };

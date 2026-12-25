@@ -15,6 +15,9 @@
     $fmt = fn ($n) => number_format((float) $n, 2);
     $w3 = fn ($n) => number_format((float) $n, 3);
     $stl = ['open' => ['مفتوح', 'wait'], 'partial' => ['جزئي', 'info'], 'closed' => ['مغلق', 'done']];
+    // «الترحيل» حالة فقط: يظهر بدل حالة الوزن في عمود الحالة والتبويبات (الوزن المتبقي له عمود «لدى العميل»)
+    $postable = \Illuminate\Support\Facades\Schema::hasColumn('price_quotes', 'posted_at');
+    $tabLabels = $postable ? ['all' => 'الكل', 'draft' => 'مسودة', 'posted' => 'مُرحَّل'] : ['all' => 'الكل', 'open' => 'مفتوح', 'partial' => 'جزئي', 'closed' => 'مغلق'];
     $base = ['search' => $search ?: null, 'status' => $status !== 'all' ? $status : null,
         'from' => $filters['from'] ?: null, 'to' => $filters['to'] ?: null, 'kind' => $filters['kind'] ?: null, 'per' => $filters['per'] !== 20 ? $filters['per'] : null];
     $url = fn (array $over = []) => route('price-quotes.index', array_filter(array_merge($base, ['page' => null], $over), fn ($v) => $v !== null && $v !== ''));
@@ -88,7 +91,7 @@
 <div class="cmp-sub lst-page" id="page">
   <div class="lst-tabs" role="group" aria-label="تصفية بالحالة">
     <div class="lst-seg" id="tabs">
-      @foreach (['all' => 'الكل', 'open' => 'مفتوح', 'partial' => 'جزئي', 'closed' => 'مغلق'] as $k => $lbl)
+      @foreach ($tabLabels as $k => $lbl)
         <a class="lst-tab{{ $status === $k ? ' is-on' : '' }}" href="{{ $url(['status' => $k === 'all' ? null : $k]) }}" data-v="{{ $k }}" aria-pressed="{{ $status === $k ? 'true' : 'false' }}">{{ $lbl }} <b>{{ $statusCounts[$k] }}</b></a>
       @endforeach
     </div>
@@ -141,7 +144,7 @@
               @php
                 $pg = $progress[$quote->id];
                 $t = $pg['totals'];
-                [$sl, $st] = $stl[$pg['status']];
+                [$sl, $st] = $postable ? ($quote->posted_at ? ['مُرحَّل', 'done'] : ['مسودة', 'wait']) : $stl[$pg['status']];
                 $linked = in_array($quote->id, $linkedIds, true);
               @endphp
               <tr class="lst-row lst-row--{{ $pg['status'] }}" data-id="{{ $quote->id }}" data-no="{{ $quote->quote_no }}" data-status="{{ $pg['status'] }}" data-total="{{ (float) $quote->total }}" data-quoted="{{ $t['quoted'] }}" data-rem="{{ $t['remaining'] }}" data-linked="{{ $linked ? 1 : 0 }}"
@@ -203,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var PDF = @json($canPdf ? route('price-quotes.pdf.export') : null), BULK = @json($canBulkDelete ? route('price-quotes.bulk-destroy') : null);
   var CAN_DELETE = @json($canDelete), CAN_PRINT = @json($canPrint), CAN_CONVERT = @json($canConvert), CAN_RETURN = @json($canReturn), LAST = {{ $last }}, PAGE = {{ $page }};
   var PREV = @json($page > 1 ? $url(['page' => $page - 1]) : null), NEXT = @json($page < $last ? $url(['page' => $page + 1]) : null);
-  var TABS = [@json($url(['status' => null])), @json($url(['status' => 'open'])), @json($url(['status' => 'partial'])), @json($url(['status' => 'closed']))];
+  var TABS = [@json($url(['status' => null]))@foreach (array_slice(array_keys($tabLabels), 1) as $tk), @json($url(['status' => $tk]))@endforeach];
   var CSRF = @json(csrf_token());
   var dlgOpen = function () { return window.GkUi && GkUi.dialogOpen(); };
   var rows = function () { return $$('#tb tr.lst-row'); };
@@ -211,7 +214,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* رسائل مؤجَّلة بعد إعادة التحميل + رسائل الجلسة */
   try { var pt = sessionStorage.getItem('lst.toast'); if (pt) { sessionStorage.removeItem('lst.toast'); GkUi.toast(pt, 2600); } } catch (e) {}
-  @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3200); @elseif ($errors->any()) GkUi.toast(@json($errors->first()), 3200); @endif
 
   /* ---- لوحة التصفية (حالة الطي محفوظة) ---- */
@@ -341,7 +343,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var blob = await res.blob(), cd = res.headers.get('content-disposition') || '', m = /filename\*?=(?:UTF-8'')?"?([^";]+)/i.exec(cd);
         var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = m ? decodeURIComponent(m[1]) : (s.length === 1 ? s[0].dataset.no + '.pdf' : 'price-quotes.zip');
         document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-        GkUi.toast('تم تصدير ' + s.length + (s.length === 1 ? ' عرض' : ' عروض') + ' PDF');
+        appToast('تم تصدير ' + s.length + (s.length === 1 ? ' عرض' : ' عروض') + ' PDF');
       } else {
         var msg = 'تعذّر تصدير PDF'; try { var j = await res.json(); msg = (j.errors && Object.values(j.errors)[0][0]) || j.message || msg; } catch (e) {}
         GkUi.toast(msg, 3600);
@@ -393,7 +395,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if ((e.key === 'Insert' || (e.key === 'F7' && !mod)) && CREATE) { e.preventDefault(); location.href = CREATE; return; }
     if (e.code === 'F3' && !mod && CAN_CONVERT) { e.preventDefault(); convertRow(curRow()); return; }
     if (e.code === 'F9' && !mod && CAN_RETURN) { e.preventDefault(); returnRow(curRow()); return; }
-    if (e.altKey && !mod && /^Digit[1-4]$/.test(e.code)) { e.preventDefault(); location.href = TABS[+e.code.slice(5) - 1]; return; }
+    if (e.altKey && !mod && /^Digit[1-4]$/.test(e.code)) { e.preventDefault(); var tgt = TABS[+e.code.slice(5) - 1]; if (tgt) location.href = tgt; return; }
     if (mod && !e.altKey && e.code === 'KeyP') { e.preventDefault(); printRow(curRow()); return; }
     if (e.key === 'Escape' && !mod) {
       if (selRows().length) { e.preventDefault(); rows().forEach(function (r) { setRow(r, false); }); paintSel(); return; }

@@ -66,6 +66,7 @@ class V2SettingsData
         ['الشركة', [
             ['general', 'الإعدادات العامة', 'building', 'settings.general', ['settings.general*']],
             ['features', 'المميزات', 'toggle', 'settings.features', ['settings.features*']],
+            ['modules', 'الوحدات', 'layout', 'settings.modules', ['settings.modules*']],
             ['numbering', 'ترقيم المستندات', 'hash', 'settings.numbering', ['settings.numbering*']],
             ['sales-defaults', 'افتراضيات البيع والدفع', 'wallet', 'settings.sales-defaults', ['settings.sales-defaults*', 'settings.payment-defaults*']],
             ['payroll-accounts', 'حسابات الرواتب', 'coins', 'settings.payroll-accounts', ['settings.payroll-accounts*']],

@@ -40,7 +40,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var $ = function (s) { return document.querySelector(s); }, rows = [].slice.call(document.querySelectorAll('#tb tr')), cur = null, state = { q: '', st: 'all' };
-  @if (session('status')) GkUi.toast(@json(session('status')), 3400); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3600); @endif
   function vis() { return rows.filter(function (r) { return !r.hidden; }); }
   function sel(r) { rows.forEach(function (x) { x.classList.remove('is-sel'); }); cur = r; if (r) { r.classList.add('is-sel'); r.scrollIntoView({ block: 'nearest' }); } $('#bOpen').classList.toggle('lst-dis', !r); }

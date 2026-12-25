@@ -5,6 +5,8 @@
 @font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-style:normal;font-display:swap;src:url('/fonts/v2/IBMPlexSansArabic-Bold.ttf') format('truetype')}
 /* صفحة «اختيار مساحة العمل» — التصميم المسطّح المعتمد (docs/design-proposals/workspaces/A-1-choose.html).
    مدخل Vite مستقل يُحمَّل من workspaces/choose.blade.php فقط. */
+/* الصفحة مُكبَّرة بـ zoom:.92 فيُخطئ Chrome بحساب bottom للعناصر الثابتة (يظهر التنبيه أعلى الصفحة ومقصوصًا) — نحسب الموضع من الأعلى */
+body:has(.ws-page) [data-toast-container] { bottom: auto; top: calc(100vh / .92 - 140px); }
 body:has(.ws-page) { zoom: .92; background: #f0f0f0; font-size: 12.5px; line-height: 1.5;  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-variant-numeric: normal; }
 .ws-page, dialog.ws-dlg { font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; }
 .ws-page :focus-visible, dialog.ws-dlg :focus-visible { outline: 2px solid #2563eb; outline-offset: 1px; }

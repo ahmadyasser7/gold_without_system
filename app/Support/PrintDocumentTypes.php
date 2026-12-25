@@ -291,6 +291,27 @@ class PrintDocumentTypes
     /** أنواع مستندات مساحة «وزن بدون مخزون» وحدها. */
     public const NO_STOCK_TYPES = ['price_quote', 'price_quote_return'];
 
+    /** أنواع (أو بادئات أنواع) مستندات وتقارير لا وجود لها في «وزن بدون مخزون» لأن صفحاتها محجوبة هناك (انظر NoStockWorkspace). */
+    public const NO_STOCK_IRRELEVANT_PREFIXES = [
+        'purchase_invoice', 'purchase_return', 'offer_voucher', 'offer_return', 'customer_payout',
+        'quotation', 'customer_reservation', 'exhibition_',
+        'inventory_report', 'purchases_report', 'sales_profit_report', 'consignment_report', 'offer_vouchers_report',
+        'exhibitions_report', 'gold_weight_report', 'vat_purchases_detail_report',
+        'weight_balances_report', 'weight_purchases_report', 'weight_offers_report',
+    ];
+
+    /** هل النوع مخفي في المساحة الحالية لأن وحدته غير مفعّلة (انظر WorkspaceModules)؟ */
+    public static function isNoStockIrrelevant(string $type): bool
+    {
+        return WorkspaceModules::printHidden($type);
+    }
+
+    /** أنواع الطباعة المتاحة لمساحة (غير رئيسية) حسب وحداتها المفعّلة. */
+    public static function allowedForCurrentWorkspace(): array
+    {
+        return array_values(array_filter(array_keys(self::ALL), fn (string $type) => ! self::isNoStockIrrelevant($type)));
+    }
+
     public static function mainWorkspaceTypes(): array
     {
         return self::MAIN_WORKSPACE_TYPES;

@@ -254,4 +254,8 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('focus', focusFirst);
 });
 </script>
+<script>
+(function(){var e=document.querySelector("#f-short_address");if(!e)return;e.setAttribute("dir","ltr");e.style.textTransform="uppercase";
+e.addEventListener("input",function(){var p=e.selectionStart;var v=e.value.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).toUpperCase().replace(/[^A-Z0-9]/g,"");if(v!==e.value){e.value=v;try{e.setSelectionRange(p,p)}catch(x){}}});})();
+</script>
 @endpush

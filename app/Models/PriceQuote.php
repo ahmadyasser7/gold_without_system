@@ -21,13 +21,14 @@ class PriceQuote extends Model
     protected $fillable = [
         'quote_no', 'quote_date', 'customer_id', 'walk_in_name', 'walk_in_phone', 'walk_in_has_tax_number',
         'walk_in_identity_type', 'walk_in_identity_number', 'walk_in_national_address', 'walk_in_tax_number', 'walk_in_commercial_register',
-        'subtotal', 'tax', 'total', 'notes', 'payment_method', 'created_by_employee_id',
+        'subtotal', 'tax', 'total', 'notes', 'payment_method', 'created_by_employee_id', 'posted_at', 'posted_by_employee_id',
     ];
 
     protected function casts(): array
     {
         return [
             'quote_date' => 'date',
+            'posted_at' => 'datetime',
             'walk_in_has_tax_number' => 'boolean',
             'subtotal' => 'decimal:2',
             'tax' => 'decimal:2',

@@ -184,13 +184,6 @@ class V2OpsReports
         $kpis[] = ['l' => 'المصروف', 'v' => V2Report::fm($t['payments']), 's' => $report['payments']->count().' سند صرف · ر.س'];
         $kpis[] = ['l' => 'صافي حركة النقد', 'v' => ($t['net_cash'] >= 0 ? '+' : '').V2Report::fm($t['net_cash']), 's' => 'المقبوض − المصروف', 'tone' => $t['net_cash'] >= 0 ? 'pos' : 'neg'];
 
-        $sumCol = function (string $title, Collection $by, float $total) {
-            return ['t' => $title, 'rows' => $by->map(fn ($m) => [$m['label'], V2Report::fm($m['total']), $total > 0 ? round($m['total'] / $total * 100, 1) : null])->values()->all(), 'empty' => 'لا سندات في هذا اليوم.'];
-        };
-        $sum = ['btn' => 'ملخص اليوم', 'cols' => [
-            $sumCol('سندات القبض حسب طريقة الدفع', $report['receipts_by_method'], (float) $t['receipts']),
-            $sumCol('سندات الصرف حسب طريقة الدفع', $report['payments_by_method'], (float) $t['payments']),
-        ]];
         $groups = [];
 
         $groups[] = [
@@ -234,7 +227,7 @@ class V2OpsReports
             'key' => 'day', 'title' => 'تقرير اليوم', 'crumb' => 'تقرير اليوم', 'accent' => 'rep-dyx', 'kpClass' => 'dr-kp',
             'sub' => 'نشاط اليوم: المبيعات والمشتريات وسندات القبض والصرف والمرتجعات.',
             'period' => 'يوم '.V2Report::showDate($date).' · '.\Illuminate\Support\Carbon::parse($date)->locale('ar')->dayName,
-            'kpis' => $kpis, 'sum' => $sum, 'groups' => $groups, 'action' => route('reports.daily-activity'),
+            'kpis' => $kpis, 'groups' => $groups, 'action' => route('reports.daily-activity'),
             'filters' => [['t' => 'date', 'name' => 'date', 'l' => 'التاريخ', 'v' => $date]],
             'print' => ['default' => route('reports.daily-activity.print', $q)],
             'xlsx' => current_employee_can_route('reports.daily-activity.export') ? route('reports.daily-activity.export', $q) : null,

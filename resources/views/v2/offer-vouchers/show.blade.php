@@ -72,6 +72,7 @@
 .gk-root .dv-grid .dv-sd.returned{color:#b4540a}
 .gk-root .dv-mt tr.dv-cn td{color:#8a8f99}.gk-root .dv-mt tr.dv-cn td.n{text-decoration:line-through}
 </style>
+@include('v2.partials._doc-show-fix')
 @endpush
 
 @section('title', 'سند عرض '.$inv->voucher_no)
@@ -378,7 +379,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var sel = 0, dock = null, moreOpen = false, moreHl = 0;
   var dlgOpen = function () { return window.GkUi && GkUi.dialogOpen(); };
 
-  @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif
 
   /* ---- اللوحات (dock) ---- */
   function setDock(k) {

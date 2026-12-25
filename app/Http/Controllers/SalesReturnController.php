@@ -21,6 +21,8 @@ use Illuminate\Validation\ValidationException;
 
 class SalesReturnController extends Controller
 {
+    use \App\Http\Controllers\Concerns\ExplainsMissingSetup;
+
     /** طرق التسوية الأربع (مصدر واحد للتحقق والتصفية والعرض). */
     public const SETTLEMENTS = ['cash_refund', 'receivable_reversal', 'customer_credit', 'reopen_reservation'];
 
@@ -45,7 +47,7 @@ class SalesReturnController extends Controller
         $dateTo = preg_match('/^\d{4}[-\/]\d{2}[-\/]\d{2}$/', (string) $request->query('to')) ? str_replace('/', '-', (string) $request->query('to')) : '';
         $settle = in_array($request->query('settle'), self::SETTLEMENTS, true) ? (string) $request->query('settle') : '';
         $sort = in_array($request->query('sort'), ['newest', 'oldest'], true) ? $request->query('sort') : 'newest';
-        $per = in_array((int) $request->query('per'), [25, 50, 100], true) ? (int) $request->query('per') : 20;
+        $per = in_array((int) $request->query('per'), [25, 50, 100], true) ? (int) $request->query('per') : (ui_v2() ? 25 : 20);
 
         $applyFilters = function ($q) use ($selectedIds, $search, $dateFrom, $dateTo, $settle) {
             if ($selectedIds->isNotEmpty()) {
@@ -432,6 +434,8 @@ class SalesReturnController extends Controller
             $posted = app(SalesDocumentPostingService::class)->postSalesReturn($return->fresh());
         } catch (ValidationException $e) {
             return $response->with('warning', 'حُفظ كمسودة ولم يُرحَّل: '.collect($e->errors())->flatten()->first());
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return $response->with('warning', 'حُفظ كمسودة ولم يُرحَّل. '.$this->missingSetupMessage($e));
         }
 
         return redirect()->route('sales-returns.show', $posted)->with('status', 'تم حفظ مرتجع البيع وترحيله رقم '.$posted->return_no);
@@ -926,6 +930,8 @@ class SalesReturnController extends Controller
             $service->postSalesReturn($salesReturn);
         } catch (ValidationException $e) {
             return back()->with('error', collect($e->errors())->flatten()->first());
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return back()->with('error', $this->missingSetupMessage($e));
         }
 
         return redirect()->route('sales-returns.show', $salesReturn)->with('status', 'تم ترحيل المرتجع.');

@@ -18,6 +18,7 @@ class PayrollPostingService
             throw ValidationException::withMessages(['run' => 'هذا المسيّر مُرحّل بالفعل.']);
         }
 
+        $run->load("columns", "lines.extraAmounts.column");
         $lines = $run->lines;
         if ($lines->isEmpty()) {
             throw ValidationException::withMessages(['run' => 'المسيّر ما فيه أي سطر رواتب.']);
@@ -25,8 +26,9 @@ class PayrollPostingService
 
         // صافي سالب = الخصومات أكبر من الإجمالي: القيد ما يتوازن (الأسطر <= 0 تُتجاوز بالدائن) فنرفض بوضوح.
         foreach ($lines as $line) {
+            [$xa, $xd] = $line->extraTotals();
             $net = round((float) $line->gross_amount - (float) $line->gosi_employee_amount
-                - (float) $line->advance_deduction - (float) $line->late_penalty_deduction - (float) $line->other_deduction, 2);
+                - (float) $line->advance_deduction - (float) $line->late_penalty_deduction - (float) $line->other_deduction + $xa - $xd, 2);
             if ($net < 0 || (float) $line->net_amount < 0) {
                 throw ValidationException::withMessages(['run' => 'لا يمكن الترحيل: خصومات الموظف "'.$line->employee->label().'" أكبر من إجمالي راتبه فيصير الصافي سالبًا — صحّح الخصومات أولًا.']);
             }
@@ -112,6 +114,15 @@ class PayrollPostingService
                 'credit' => $totalOtherDeductions,
                 'description' => 'خصومات أخرى مخصومة من الرواتب',
             ];
+        }
+
+        // الأعمدة المخصّصة: الإضافة مدين على حسابها، والخصم دائن على حسابها (مجمّعة لكل عمود).
+        foreach ($run->columns as $col) {
+            $tot = round((float) $col->amounts()->sum("amount"), 2);
+            if ($tot <= 0) { continue; }
+            $entryLines[] = $col->isAddition()
+                ? ["accounting_account_id" => $col->accounting_account_id, "debit" => $tot, "description" => "إضافة للرواتب: ".$col->name]
+                : ["accounting_account_id" => $col->accounting_account_id, "credit" => $tot, "description" => "خصم من الرواتب: ".$col->name];
         }
 
         return DB::transaction(function () use ($run, $entryLines) {

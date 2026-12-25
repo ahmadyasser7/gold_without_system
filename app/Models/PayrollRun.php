@@ -30,6 +30,11 @@ class PayrollRun extends Model
         return $this->hasMany(PayrollRunLine::class);
     }
 
+    public function columns(): HasMany
+    {
+        return $this->hasMany(PayrollRunColumn::class)->orderBy('sort')->orderBy('id');
+    }
+
     public function journalEntry(): BelongsTo
     {
         return $this->belongsTo(AccountingJournalEntry::class, 'journal_entry_id');

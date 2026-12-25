@@ -40,7 +40,6 @@
 @push('v2_scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  @if (session('status')) GkUi.toast(@json(session('status')), 3600); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3600); @endif
   var r = document.getElementById('fReopen');
   if (r) r.addEventListener('submit', function (e) { if (!confirm('تأكيد فتح هذا الشهر؟ سيسمح بإضافة وتعديل الحركات النقدية فيه، ويمكن إقفاله مرة أخرى بعد الانتهاء.')) e.preventDefault(); });

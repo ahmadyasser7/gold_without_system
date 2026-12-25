@@ -177,6 +177,30 @@ class CustomerController extends Controller
         return response()->json($customers);
     }
 
+    /** ملخّص العميل المختار في فاتورة البيع (سطر معلومات تحت الحقل): الرصيد والعنوان والرقم الضريبي والسجل. */
+    public function summary(Customer $customer, PartyLedgerService $ledger)
+    {
+        $parts = array_filter([
+            $customer->building_no ? 'مبنى '.$customer->building_no : null,
+            $customer->street,
+            $customer->district ? 'حي '.$customer->district : null,
+            $customer->city,
+            $customer->postal_code ? 'الرمز البريدي '.$customer->postal_code : null,
+            $customer->additional_no ? 'الرقم الإضافي '.$customer->additional_no : null,
+            $customer->short_address ? 'العنوان المختصر '.$customer->short_address : null,
+        ]);
+
+        return response()->json([
+            'name' => $customer->name,
+            'phone' => $customer->phone,
+            'address' => $parts ? implode('، ', $parts) : ($customer->address ?: null),
+            'tax_number' => $customer->tax_number,
+            'commercial_register' => $customer->commercial_register,
+            // الرصيد حساس: يُرسل فقط لمن يملك صلاحية عرض العميل
+            'balance' => current_employee_can_route('customers.show') ? $ledger->customerBalance($customer->id) : null,
+        ]);
+    }
+
     public function store(Request $request, SanctionsScreeningService $screening)
     {
         $validated = $this->validated($request);

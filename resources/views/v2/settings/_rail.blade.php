@@ -6,7 +6,7 @@
     use App\Support\V2SettingsData as S;
     $railActive = S::activeKey($railActive ?? null);
     $isAdminEmp = (bool) current_employee()?->is_admin;
-    $railAdminOnly = ['features', 'backups'];
+    $railAdminOnly = ['features', 'modules', 'backups'];
 @endphp
 @once
 @push('head')
@@ -22,7 +22,7 @@
 .gk-root .ac .ui-btn--primary,.gk-root .cbt__acts .ui-btn--primary{background:var(--acc)!important;border-color:var(--acc-d)!important;color:#fff!important}
 .gk-root .ac .ui-btn--primary:hover,.gk-root .cbt__acts .ui-btn--primary:hover{background:var(--acc-d)!important}
 .gk-root .ac .ui-btn--primary .dv-k,.gk-root .cbt__acts .ui-btn--primary .dv-k{color:#16233b;background:#fff}
-.gk-root .x-wrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px;padding:8px 10px 6px;align-items:start;overflow:auto}
+.gk-root .x-wrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px 10px 6px;align-items:start;overflow:auto}
 .gk-root .x-wrap.nr{grid-template-columns:minmax(0,1fr)}
 .gk-root .x-main{display:flex;flex-direction:column;gap:8px;min-width:0}
 .gk-root .x-rail{background:#fff;border:1px solid #b9c0cb;position:sticky;top:0;font-size:12px}
@@ -67,11 +67,11 @@
 </style>
 @endpush
 @endonce
-@if (empty($railNone))
+@if (false && empty($railNone)) {{-- الرف الجانبي أُلغي نهائيًا بقرار المالك: الإعدادات من قسم «الإعدادات» فقط --}}
 <nav class="x-rail" aria-label="صفحات الإعدادات">
 @foreach (S::RAIL as [$groupTitle, $items])
     @php
-        $visible = collect($items)->filter(fn ($it) => ! (in_array($it[0], $railAdminOnly, true) && ! $isAdminEmp) && \Illuminate\Support\Facades\Route::has($it[3]) && current_employee_can_route($it[3]));
+        $visible = collect($items)->filter(fn ($it) => ! (in_array($it[0], $railAdminOnly, true) && ! $isAdminEmp) && \Illuminate\Support\Facades\Route::has($it[3]) && ! \App\Support\NoStockWorkspace::blocks($it[3]) && current_employee_can_route($it[3]));
     @endphp
     @if ($visible->isNotEmpty())
     <div class="x-rg">{{ $groupTitle }}</div>

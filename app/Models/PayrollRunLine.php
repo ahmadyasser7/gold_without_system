@@ -42,6 +42,22 @@ class PayrollRunLine extends Model
         return $this->belongsTo(PayrollRun::class);
     }
 
+    public function extraAmounts(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PayrollRunLineAmount::class);
+    }
+
+    /** مجموع الأعمدة المخصّصة: [إضافات, خصومات] (يتطلب تحميل extraAmounts.column). */
+    public function extraTotals(): array
+    {
+        $add = 0.0; $ded = 0.0;
+        foreach ($this->extraAmounts as $a) {
+            if ($a->column?->isAddition()) { $add += (float) $a->amount; } else { $ded += (float) $a->amount; }
+        }
+
+        return [round($add, 2), round($ded, 2)];
+    }
+
     public function employee(): BelongsTo
     {
         return $this->belongsTo(Employee::class);

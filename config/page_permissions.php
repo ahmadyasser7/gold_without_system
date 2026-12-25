@@ -10,6 +10,7 @@ return [
         'windows',
         'logout',
         'releases',
+        'sections.show', // صفحة القسم (V2): محتواها يُفلتر بصلاحيات الموظف؛ بلا أي صفحة مسموحة في القسم تعطي 404
         'subscription.index',
         // سعر الذهب الحالي (JSON) لنماذج البيع والشراء — بيانات سوق عامة لا تخص صفحة بعينها
         'gold-price.current',

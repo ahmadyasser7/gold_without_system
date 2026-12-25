@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function save() {
     if (!saveBtn || saveBtn.disabled) return; saveBtn.disabled = true;
     fetch(SAVE_URL, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': CSRF, Accept: 'application/json' }, body: JSON.stringify({ layout_json: { version: 1, elements: elements } }) })
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function () { GkUi.toast('تم حفظ التخطيط'); $('#ac').classList.remove('dirty'); })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function () { appToast('تم حفظ التخطيط'); $('#ac').classList.remove('dirty'); })
       .catch(function () { GkUi.toast('تعذّر الحفظ', 3200); }).then(function () { saveBtn.disabled = false; });
   }
   if (saveBtn) saveBtn.addEventListener('click', save); SYS.onSave = save;

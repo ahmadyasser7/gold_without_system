@@ -21,7 +21,7 @@ class PurchaseVoucher extends Model
     public const TYPE_CASH = 'cash';
 
     protected $fillable = [
-        'voucher_no', 'voucher_date', 'customer_type', 'customer_id',
+        'voucher_no', 'voucher_date', 'customer_type', 'customer_id', 'supplier_id',
         'customer_name', 'customer_phone', 'customer_id_number', 'customer_nationality_country_id', 'customer_birth_date', 'notes',
         'share_token', 'share_pin', 'share_blur_id', 'share_expires_at', 'locked_at', 'locked_by_employee_id', 'created_by_employee_id',
         'purchase_invoice_id',
@@ -49,6 +49,16 @@ class PurchaseVoucher extends Model
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class)->withTrashed();
+    }
+
+    public function supplier(): BelongsTo
+    {
+        return $this->belongsTo(Supplier::class)->withTrashed();
+    }
+
+    public function isSupplier(): bool
+    {
+        return ! $this->isCash() && $this->supplier_id !== null;
     }
 
     public function items(): HasMany
@@ -99,11 +109,19 @@ class PurchaseVoucher extends Model
 
     public function partyName(): string
     {
+        if ($this->isSupplier()) {
+            return (string) $this->supplier?->name;
+        }
+
         return $this->isCash() ? (string) $this->customer_name : (string) $this->customer?->name;
     }
 
     public function partyPhone(): ?string
     {
+        if ($this->isSupplier()) {
+            return $this->supplier?->phone;
+        }
+
         return $this->isCash() ? $this->customer_phone : $this->customer?->phone;
     }
 

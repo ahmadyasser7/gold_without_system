@@ -99,6 +99,11 @@
             m.hidden = !open;
             b.setAttribute('aria-expanded', String(open));
             if (open) {
+                /* القوائم قرب حافة الشاشة تُزاح لتبقى كاملة داخل النافذة (لا تُقصّ من اليسار/اليمين) */
+                m.style.translate = '';
+                var r = m.getBoundingClientRect(), vw = document.documentElement.clientWidth, dx = 0;
+                if (r.left < 8) dx = 8 - r.left; else if (r.right > vw - 8) dx = vw - 8 - r.right;
+                if (dx) m.style.translate = Math.round(dx) + 'px 0';
                 var first = m.querySelector('[data-stop2]');
                 if (first) first.focus();
             }
@@ -121,13 +126,15 @@
 
     /* طيّ الأدوات (⋯) وإخفاء الشريط (سهم أسفله) — كلاهما محفوظ */
     var host = $('#v2Host'), bar = $('#v2Bar'), fold = $('#v2Fold'), hide = $('#v2Hide');
-    function setFold(on) {
+    var foldT;
+    function setFold(on, animate) {
         if (!bar || !fold) return;
+        if (animate) { bar.classList.add('is-anim'); clearTimeout(foldT); foldT = setTimeout(function () { bar.classList.remove('is-anim'); }, 650); }
         bar.classList.toggle('is-folded', on);
         fold.setAttribute('aria-expanded', String(!on));
         save('v2.fold', on);
     }
-    if (fold) { setFold(!!store('v2.fold', false)); fold.addEventListener('click', function (e) { e.stopPropagation(); setFold(!bar.classList.contains('is-folded')); }); }
+    if (fold) { setFold(!!store('v2.fold', false)); fold.addEventListener('click', function (e) { e.stopPropagation(); setFold(!bar.classList.contains('is-folded'), true); }); }
     function setHide(on) {
         if (!host || !hide) return;
         host.classList.toggle('cmp-bar-off', on);

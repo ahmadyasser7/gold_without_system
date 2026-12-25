@@ -37,7 +37,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var rows = [].slice.call(document.querySelectorAll('#tb tr')), cur = null;
-  @if (session('status')) GkUi.toast(@json(session('status')), 3400); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3800); @elseif ($errors->any()) GkUi.toast(@json($errors->first()), 4200); @endif
   function sel(r) { rows.forEach(function (x) { x.classList.remove('is-sel'); }); cur = r; if (r) { r.classList.add('is-sel'); r.scrollIntoView({ block: 'nearest' }); } }
   rows.forEach(function (r) { r.addEventListener('click', function (e) { if (e.target.closest('a,button,form')) return; sel(r); }); r.addEventListener('dblclick', function (e) { if (r.dataset.url && !e.target.closest('a,button,form')) location.href = r.dataset.url; }); }); if (rows[0]) sel(rows[0]);

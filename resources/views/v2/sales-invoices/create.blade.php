@@ -81,7 +81,7 @@
         ],
         'old' => [
             'payMode' => old('payment_mode', 'single'), 'payMethod' => old('payment_method', ''), 'splits' => old('payment_splits', []),
-            'customerType' => old('customer_type', 'registered'),
+            'customerType' => old('customer_type', 'walk_in'),
             'acct' => old('cash_account_id'), 'card' => old('card_type_id', old('card_label')),
         ],
     ];
@@ -169,7 +169,7 @@
         @csrf
         @isset($invoice) @method('PUT') @endisset
         <div id="hid"></div>
-        <input type="hidden" name="customer_type" id="h-ctype" value="{{ old('customer_type', 'registered') }}">
+        <input type="hidden" name="customer_type" id="h-ctype" value="{{ old('customer_type', 'walk_in') }}">
         <input type="hidden" name="party_id" id="h-party" value="{{ old('party_id') }}">
         <input type="hidden" name="customer_reservation_id" id="h-rsv" value="">
         <input type="hidden" name="deposit_applied" id="h-dep" value="">
@@ -187,8 +187,12 @@
                         <button type="button" class="ui-btn ui-btn--soft ui-btn--sm p3-addrow__btn" data-nav-stop id="bNewCust" aria-label="إضافة عميل" title="تسجيل عميل جديد"><i data-ic="plus" data-s="18" data-w="2"></i></button>
                         @endif
                     </div>
+                    <style>.fsa-pinfo{margin:4px 0 0;padding:5px 10px;border-radius:6px;background:var(--c-surface-soft,#f6f8fd);color:var(--c-muted,#5b6b86);font-size:12.5px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fsa-pinfo[hidden]{display:none}</style>
+                    <div id="partyInfo" class="fsa-pinfo" role="status" hidden></div>
                     <div class="ui-field" id="rowCash" hidden><label for="d-bname" class="ui-field__label">اسم العميل النقدي *</label><div class="ui-field__control"><input id="d-bname" name="walk_in_name" class="ui-input ease" maxlength="150" placeholder="عميل نقدي" value="{{ old('walk_in_name') }}"></div></div>
                 </div>
+                <div class="ui-field fsa-m-s"><label class="ui-field__label" id="d-kindlbl">نوع العميل</label>
+                    <div class="ui-field__control"><span class="p3-seg" role="group" aria-labelledby="d-kindlbl" id="kindSeg"><button type="button" data-k="cash" aria-pressed="true">عميل نقدي</button><button type="button" data-k="reg" aria-pressed="false">عميل مسجّل</button></span></div></div>
                 <div class="ui-field fsa-c-phone" id="rowPhone" hidden><label for="d-phone" class="ui-field__label">جوال العميل النقدي (اختياري)</label><div class="ui-field__control"><input id="d-phone" name="walk_in_phone" class="ui-input mono ease" inputmode="tel" dir="ltr" maxlength="30" value="{{ old('walk_in_phone') }}"></div></div>
             </div>
 
@@ -442,6 +446,7 @@ function addPiece(x) {
   q.value = ''; closeList(); render(); focusLine(L.length - 1, 'pr');
 }
 function ensureGold(cb) {
+  if (CFG.noStock && !gold) gold = {}; /* «وزن بدون مخزون»: السعر يُحسب من إجمالي البيع فلا حاجة لسعر الذهب (وكان جلبه من مزوّد خارجي يسبب تعليقًا عند أول اختيار) */
   if (gold) return cb(); fetch(CFG.url.gold, { headers: { Accept: 'application/json' }, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) { gold = (d && d.prices) || {}; cb(); }).catch(function () { gold = {}; cb(); });
 }
 function addGoldLine(catId, after, copy) {
@@ -488,7 +493,23 @@ $('tbLines').addEventListener('click', function (e) { var b = e.target.closest('
 
 /* ===== العميل ===== */
 var pq = $('d-party'), pd = $('d-partydd'), pres = [], pact = -1, pt;
-function setParty(id, name) { $('h-party').value = id || ''; pq.value = name || ''; pd.hidden = true; pq.setAttribute('aria-expanded', 'false'); }
+function setParty(id, name) { $('h-party').value = id || ''; pq.value = name || ''; pd.hidden = true; pq.setAttribute('aria-expanded', 'false'); partyInfo(); }
+/* سطر معلومات العميل المختار (صف واحد): الرصيد، العنوان، الرقم الضريبي، السجل التجاري */
+var piSeq = 0;
+function partyInfo() {
+  var box = $('partyInfo'), id = $('h-party').value, n = ++piSeq;
+  if (!id || kind === 'cash') { box.hidden = true; box.textContent = ''; return; }
+  fetch(@json(url('/customers')) + '/' + encodeURIComponent(id) + '/summary', { headers: { Accept: 'application/json' }, credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    if (n !== piSeq || $('h-party').value !== String(id)) return;
+    var p = [];
+    if (d.balance !== null && d.balance !== undefined) { var b = +d.balance; p.push(b > 0 ? 'الرصيد: عليه مستحق ' + f(b) + ' ر.س' : b < 0 ? 'الرصيد: له ' + f(-b) + ' ر.س' : 'الرصيد: صفر'); }
+    if (d.phone) p.push('الجوال: ' + d.phone);
+    p.push('العنوان: ' + (d.address || 'غير مسجّل'));
+    p.push('الرقم الضريبي: ' + (d.tax_number || 'غير مسجّل'));
+    p.push('السجل التجاري: ' + (d.commercial_register || 'غير مسجّل'));
+    var t = p.join('  ·  '); box.textContent = t; box.title = t; box.hidden = false;
+  }).catch(function () { if (n === piSeq) box.hidden = true; });
+}
 function drawParty() {
   var h = '<div class="fsa-dd__h"><span>الرقم</span><span>الاسم</span><span></span><span></span></div>';
   pres.forEach(function (c, i) { h += '<button class="p3-pick__item fsa-dd__i' + (i === pact ? ' is-on' : '') + '" type="button" role="option" data-c="' + i + '"><span class="mono">' + esc(c.number || '') + '</span><span class="fsa-dd__nm">' + esc(c.name) + '</span><span></span><span></span></button>'; });
@@ -496,17 +517,19 @@ function drawParty() {
   pd.innerHTML = h; pd.hidden = false; pq.setAttribute('aria-expanded', 'true');
 }
 pq.addEventListener('input', function () {
-  $('h-party').value = ''; clearTimeout(pt); var s = pq.value.trim(); if (!s) { pd.hidden = true; return; }
+  $('h-party').value = ''; partyInfo(); clearTimeout(pt); var s = pq.value.trim(); if (!s) { pd.hidden = true; return; }
   pt = setTimeout(function () { fetch(CFG.url.customers + '?q=' + encodeURIComponent(s), { headers: { Accept: 'application/json' }, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (r) { pres = r || []; pact = pres.length ? 0 : -1; drawParty(); }); }, 200);
 });
 pd.addEventListener('mousedown', function (e) { var b = e.target.closest('[data-c]'); if (b) { e.preventDefault(); var c = pres[+b.dataset.c]; setParty(c.id, c.name); } });
 pq.addEventListener('blur', function () { setTimeout(function () { pd.hidden = true; }, 120); });
 function setKind(k, silent) {
-  kind = k; $('h-ctype').value = k === 'cash' ? 'walk_in' : 'registered';
-  $('rowParty').hidden = k === 'cash'; $('rowCash').hidden = k !== 'cash';
+  kind = k; document.querySelectorAll('#kindSeg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === k); });
+  $('h-ctype').value = k === 'cash' ? 'walk_in' : 'registered';
+  $('rowParty').hidden = k === 'cash'; $('rowCash').hidden = k !== 'cash'; if (k === 'cash') $('partyInfo').hidden = true; else if ($('h-party').value) partyInfo();
   $('d-bname').disabled = k !== 'cash'; walkExtras();
   if (!silent) { GkUi.toast(k === 'cash' ? 'عميل نقدي (Alt+2)' : 'عميل مسجّل (Alt+1)'); (k === 'cash' ? $('d-bname') : pq).focus(); }
 }
+$('kindSeg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setKind(b.dataset.k); });
 function walkExtras() {
   var c = kind === 'cash', over = CFG.cashLimit !== null && total() > CFG.cashLimit;
   $('rowPhone').hidden = !c; $('natBox').hidden = !c; $('taxFields').hidden = !(c && $('d-hastax').checked); $('rowIdent').hidden = !(c && over);
@@ -575,7 +598,7 @@ function rsvPick(i) {
     var it = d.item; L.push({ t: 's', id: it.id, code: it.item_code, name: it.name || it.category || '', cost: +it.cost || 0, cond: it.condition || 'new', pr: +d.agreed_price, rsv: d.id });
     link = { id: d.id, no: d.reservation_no, dep: +d.deposit_applied };
     $('rsvTag').textContent = 'مرتبطة بالحجز ' + d.reservation_no + ' · العربون ' + f(link.dep) + ' ر.س يُخصم من المطلوب'; $('rsvTag').hidden = false;
-    render(); GkUi.toast('تم ربط الحجز ' + d.reservation_no); focusLine(L.length - 1, 'pr');
+    render(); appToast('تم ربط الحجز ' + d.reservation_no); focusLine(L.length - 1, 'pr');
   }).catch(function (res) { (res && res.json ? res.json() : Promise.resolve({})).then(function (j) { GkUi.toast((j && j.message) || 'تعذّر ربط الحجز'); }); });
 }
 if ($('bRsv')) $('bRsv').onclick = rsvOpen;
@@ -585,25 +608,53 @@ $('rsvL').addEventListener('mousedown', function (e) { var b = e.target.closest(
 if ($('bNewCust')) {
   var ncOpen = function () { return !$('dlgCust').hidden; };
   var ncShut = function () { $('dlgCust').hidden = true; pq.focus(); };
-  $('bNewCust').onclick = function () { $('fCust').reset(); $('nc-err').hidden = true; $('dlgCust').hidden = false; $('nc-name').value = pq.value.trim(); $('nc-name').focus(); $('nc-name').select(); };
+  function ncSup() { return !!($('nc-issup') && $('nc-issup').checked); }
+  function ncTax() {
+    var on = $('nc-hastax').checked, sup = ncSup(), w = sup ? 'المورد' : 'العميل';
+    $('nc-taxbox').style.display = on ? 'grid' : 'none';
+    $('nc-name-l').innerHTML = on ? 'اسم المنشأة <b>*</b>' : 'اسم ' + w + ' <b>*</b>';
+    $('nc-title').textContent = 'تسجيل ' + w + ' سريع';
+    $('nc-save-l').textContent = sup ? 'حفظ المورد' : 'حفظ واختيار العميل';
+    $('nc-phone-l').innerHTML = sup ? 'رقم الجوال (اختياري)' : 'رقم الجوال <b>*</b>';
+    $('fCust').setAttribute('aria-label', 'تسجيل ' + w + ' سريع');
+  }
+  document.querySelectorAll('input[name=nc-type]').forEach(function (r) { r.addEventListener('change', ncTax); });
+  $('nc-hastax').addEventListener('change', function () { ncTax(); if (this.checked) $('nc-tax').focus(); });
+  $('bNewCust').onclick = function () { $('fCust').reset(); ncTax();  $('nc-err').hidden = true; $('dlgCust').hidden = false; $('nc-name').value = pq.value.trim(); $('nc-name').focus(); $('nc-name').select(); };
   $('nc-close').onclick = ncShut;
   $('fCust').addEventListener('submit', function (e) {
     e.preventDefault();
     var body = { name: $('nc-name').value.trim(), phone: $('nc-phone').value.trim() };
-    if ($('nc-tax').value.trim()) body.tax_number = $('nc-tax').value.trim();
     var err = $('nc-err'); err.hidden = true;
-    if (!body.name || !body.phone) { err.textContent = 'الاسم والجوال مطلوبان.'; err.hidden = false; return; }
+    var isCust = $('nc-iscust').checked, isSup = $('nc-issup') && $('nc-issup').checked;
+    if (!isCust && !isSup) { err.textContent = 'اختر نوع الطرف: عميل أو مورد.'; err.hidden = false; return; }
+    if ($('nc-hastax').checked) {
+      body.tax_number = $('nc-tax').value.trim();
+      if (!body.tax_number) { err.textContent = 'أدخل الرقم الضريبي.'; err.hidden = false; $('nc-tax').focus(); return; }
+      [['commercial_register', 'nc-cr'], ['building_no', 'nc-bno'], ['street', 'nc-street'], ['district', 'nc-dist'], ['additional_no', 'nc-addno'], ['postal_code', 'nc-post'], ['short_address', 'nc-short']].forEach(function (m) { var v = $(m[1]).value.trim(); if (v) body[m[0]] = v; });
+    }
+    if (!body.name) { err.textContent = 'الاسم مطلوب.'; err.hidden = false; return; }
+    if (isCust && !body.phone) { err.textContent = 'الاسم والجوال مطلوبان للعميل.'; err.hidden = false; return; }
     $('nc-save').disabled = true;
-    fetch(@json(route('customers.store')), { method: 'POST', credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content },
-      body: JSON.stringify(body) })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (x) {
-        if (!x.ok) { var m = x.j && x.j.errors ? Object.keys(x.j.errors).map(function (k) { return x.j.errors[k][0]; }).join(' ') : ((x.j && x.j.message) || 'تعذّر الحفظ.'); err.textContent = m; err.hidden = false; return; }
-        setKind('reg', true); setParty(x.j.id, x.j.name); $('dlgCust').hidden = true; q.focus();
-      })
-      .catch(function () { err.textContent = 'تعذّر الحفظ. حاول مرة أخرى.'; err.hidden = false; })
-      .then(function () { $('nc-save').disabled = false; });
+    var post = function (url) {
+      return fetch(url, { method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content },
+        body: JSON.stringify(body) }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
+    };
+    var msg = function (x) { return x.j && x.j.errors ? Object.keys(x.j.errors).map(function (k) { return x.j.errors[k][0]; }).join(' ') : ((x.j && x.j.message) || 'تعذّر الحفظ.'); };
+    var chain = isCust ? post(@json(route('customers.store'))) : Promise.resolve(null);
+    chain.then(function (cx) {
+      if (cx && !cx.ok) { err.textContent = msg(cx); err.hidden = false; return; }
+      var supUrl = $('fCust').dataset.supUrl;
+      if (!isSup) { setKind('reg', true); setParty(cx.j.id, cx.j.name); $('dlgCust').hidden = true; appToast('تمت إضافة العميل بنجاح.'); q.focus(); return; }
+      return post(supUrl).then(function (sx) {
+        if (cx) { setKind('reg', true); setParty(cx.j.id, cx.j.name); }
+        if (!sx.ok) { if (cx) { $('dlgCust').hidden = true; GkUi.toast('حُفظ العميل، وتعذّر حفظ المورد: ' + msg(sx)); } else { err.textContent = msg(sx); err.hidden = false; } return; }
+        $('dlgCust').hidden = true; appToast(cx ? 'تمت إضافة العميل والمورد بنجاح.' : 'تمت إضافة المورد بنجاح.'); (cx ? q : pq).focus();
+      });
+    })
+    .catch(function () { err.textContent = 'تعذّر الحفظ. حاول مرة أخرى.'; err.hidden = false; })
+    .then(function () { $('nc-save').disabled = false; });
   });
 }
 
@@ -698,7 +749,7 @@ document.addEventListener('keydown', function (e) {
   if (GkUi.dialogOpen()) return;
   if (!$('dlgRsv').hidden) { e.preventDefault(); e.stopImmediatePropagation(); if (k === 'Escape') { $('dlgRsv').hidden = true; $('bRsv').focus(); } else if (k === 'ArrowDown') { rsvAt = Math.min(rsvRows.length - 1, rsvAt + 1); rsvDraw(); } else if (k === 'ArrowUp') { rsvAt = Math.max(0, rsvAt - 1); rsvDraw(); } else if (k === 'Enter') { rsvPick(rsvAt); } return; }
   if (!$('dlgMov').hidden) { e.preventDefault(); e.stopImmediatePropagation(); if (k === 'Escape' || k === 'F3') { $('dlgMov').hidden = true; q.focus(); } return; }
-  if ($('dlgCust') && !$('dlgCust').hidden) { if (k === 'Escape') { e.preventDefault(); $('nc-close').click(); } else if (mod && (k === 'Enter' || e.code === 'KeyS')) { e.preventDefault(); if (!$('nc-save').disabled) $('fCust').requestSubmit(); } return; }
+  if ($('dlgCust') && !$('dlgCust').hidden) { if (k === 'Escape') { e.preventDefault(); $('nc-close').click(); } else if (mod && e.code === 'KeyS') { e.preventDefault(); if (!$('nc-save').disabled) $('fCust').requestSubmit(); } return; }
   if ($('dlgImp') && !$('dlgImp').hidden) { if (k === 'Escape') { e.preventDefault(); $('impClose').click(); } return; }
   if (mod && e.code === 'KeyS') { e.preventDefault(); save(false); return; }
   if (mod && e.code === 'KeyP') { e.preventDefault(); if ($('bPrint')) save(false, true); return; }
@@ -730,6 +781,7 @@ GkNav.init({
 });
 
 /* ===== تهيئة ===== */
+if (!CFG.noStock) setTimeout(function () { ensureGold(function () {}); }, 400); /* جلب أسعار الذهب مسبقًا في الخلفية حتى لا يتأخر أول اختيار تصنيف */
 CFG.initial.forEach(function (l) { L.push(l); });
 if (CFG.link) { link = { id: CFG.link.id, no: CFG.link.no, dep: CFG.link.dep }; L.forEach(function (l) { if (l.t === 's') l.rsv = CFG.link.id; }); $('rsvTag').textContent = 'مرتبطة بالحجز ' + CFG.link.no + ' · العربون ' + f(CFG.link.dep) + ' ر.س يُخصم من المطلوب'; $('rsvTag').hidden = false; if (CFG.link.cid) setParty(CFG.link.cid, CFG.link.cname); else { kind = 'cash'; $('d-bname').value = CFG.link.cname || ''; } }
 else if (CFG.oldParty && CFG.oldParty.name) setParty(CFG.oldParty.id, CFG.oldParty.name);

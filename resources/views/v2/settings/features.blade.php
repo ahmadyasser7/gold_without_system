@@ -4,8 +4,10 @@
 @php
     use App\Support\V2SettingsData as S;
     $favTitle = 'المميزات';
-    $editFeatures = collect($featureDefs)->reject(fn ($d) => $d[0] === 'display');
+    $editFeatures = collect($featureDefs)->reject(fn ($d) => in_array($d[0], ['display', 'cash'], true));
+    $cashFeatures = collect($featureDefs)->filter(fn ($d) => $d[0] === 'cash');
     $displayFeatures = collect($featureDefs)->filter(fn ($d) => $d[0] === 'display');
+    $noStock = $noStockHidden ?? false; // «وزن بدون مخزون»: تُخفى البطاقات التي لا علاقة لها بالمساحة
     $row = function ($key, $def) use ($features) {
         $on = (bool) ($features[$key] ?? $def[2]);
         $d = 'الافتراضي: '.($def[2] ? 'مفعّل' : 'معطّل').($def[1] === 'posted' ? ' — يعكس القيد والمخزون ثم يعيد الترحيل' : '');
@@ -32,12 +34,14 @@
 @csrf
 @method('PUT')
 <div class="x-ban">{!! S::ic('shield', 15) !!}<span>هذه الصفحة للمالك والمشرف. الصلاحيات الفردية للموظفين (صلاحية «تعديل» على الصفحة) تبقى مطلوبة فوق هذه المفاتيح.</span><span style="flex:1"></span><span class="x-chip c-w x-dirty">تغييرات غير محفوظة</span></div>
-<section class="x-card"><h3>{!! S::ic('toggle') !!}تعديل مستندات الشراء والعرض<span class="sp"></span></h3>
+@if ($editFeatures->isNotEmpty())<section class="x-card"><h3>{!! S::ic('toggle') !!}تعديل مستندات الشراء والعرض<span class="sp"></span></h3>
 @foreach ($editFeatures as $key => $def){!! $row($key, $def) !!}@endforeach
-<div style="padding:5px 10px;background:#fafbfc;border-top:1px solid #e4e7ec" class="x-h">المفتاح يعني «السماح بالتعديل». المستند الملغى لا يُعدَّل أبدًا مهما كانت المفاتيح.</div></section>
-<section class="x-card"><h3>{!! S::ic('eye') !!}إظهار وإخفاء الحقول وتعديل التكلفة<span class="sp"></span></h3>
+<div style="padding:5px 10px;background:#fafbfc;border-top:1px solid #e4e7ec" class="x-h">المفتاح يعني «السماح بالتعديل». المستند الملغى لا يُعدَّل أبدًا مهما كانت المفاتيح.</div></section>@endif
+<section class="x-card"><h3>{!! S::ic('eye') !!}{{ $noStock ? 'إظهار وإخفاء الحقول' : 'إظهار وإخفاء الحقول وتعديل التكلفة' }}<span class="sp"></span></h3>
 @foreach ($displayFeatures as $key => $def){!! $row($key, $def) !!}@endforeach</section>
-<div class="x-g" style="--c:2;align-items:start">
+@if ($cashFeatures->isNotEmpty())<section class="x-card"><h3>{!! S::ic('toggle') !!}الصناديق<span class="sp"></span></h3>
+@foreach ($cashFeatures as $key => $def){!! $row($key, $def) !!}@endforeach</section>@endif
+@unless ($noStock)<div class="x-g" style="--c:2;align-items:start">
  <section class="x-card" data-testid="default-weight-warehouse"><h3>{!! S::ic('cube') !!}مستودع الذهب الافتراضي<span class="sp"></span></h3><div class="x-pad">
   <input type="hidden" name="default_weight_warehouse_present" value="1">
   <div class="x-f"><label class="x-l" for="dww">المستودع</label>
@@ -50,7 +54,7 @@
   @if ($variantDefinitions->isEmpty())<p class="x-h">لا توجد متغيرات ديناميكية معرّفة بعد.</p>@else
   <div style="display:flex;gap:6px;flex-wrap:wrap">@foreach ($variantDefinitions as $vd)@php $pin = in_array($vd->id, $pinnedVariantIds, true); @endphp<label class="x-chip {{ $pin ? 'c-i' : 'c-n' }} pinchip" style="display:inline-flex;gap:5px;align-items:center;padding:3px 9px;font-size:12px;cursor:pointer;border:1px solid {{ $pin ? '#a9c0f5' : '#d0d4da' }}"><input type="checkbox" name="pinned_variant_ids[]" value="{{ $vd->id }}" @checked($pin)> {{ $vd->name }}</label>@endforeach</div>@endif
  </div></section>
-</div>
+</div>@endunless
 </form>
 </div>@include('v2.settings._rail')</div></div></div>
 @endsection

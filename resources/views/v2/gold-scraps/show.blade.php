@@ -72,7 +72,7 @@
 
 @push('v2_scripts')
 <script>
-document.addEventListener('DOMContentLoaded', function () { @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif });
+document.addEventListener('DOMContentLoaded', function () {});
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !GkUi.dialogOpen()) location.href = @json(route('gold-scraps.index')); });
 </script>
 @endpush

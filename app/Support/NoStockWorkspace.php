@@ -16,38 +16,14 @@ class NoStockWorkspace
 
     public const WAREHOUSE_NAME = 'مستودع مبيعات الوزن';
 
-    /** بادئات أسماء المسارات المحجوبة في هذا النوع. */
-    private const BLOCKED_ROUTES = [
-        'items.', 'stocktakes.', 'weight-stocktakes.', 'gold-balances.', 'gold-scraps.', 'print-cards.',
-        'variant-definitions.', 'variant-prices.', 'ai-images.',
-        'purchase-invoices.', 'purchase-returns.',
-        'offer-vouchers.', 'offer-returns.', 'unpaid-items.', 'customer-payouts.',
-        'quotations.', 'quotation-returns.', 'customer-reservations.',
-        'exhibitions.', 'exhibition-', 'ecommerce.',
-        'reports.consignment', 'reports.purchases', 'reports.sales-profit', 'reports.inventory',
-        'reports.stock-balances', 'reports.item-movements', 'reports.stock-turnover',
-        'reports.offer-vouchers', 'reports.exhibitions', 'reports.gold-weight',
-        'reports.weight-balances', 'reports.weight-purchases', 'reports.weight-offers',
-    ];
-
-    /** عكس القائمة أعلاه: صفحات لا توجد إلا في هذا النوع. */
-    private const EXCLUSIVE_ROUTES = ['price-quotes.', 'price-quote-returns.'];
-
+    /**
+     * هل الراوت محجوب في المساحة الحالية؟ القرار للوحدات (WorkspaceModules): وحدة غير مفعّلة = صفحاتها محجوبة.
+     * في «وزن بدون مخزون» تبدأ المشتريات والعروض والمخزون والمعارض… مطفأة ويفعّلها المدير من الإعدادات › الوحدات؛
+     * وعروض الأسعار أصلية لها وتُحجب في بقية الأنواع ما لم تُفعَّل.
+     */
     public static function blocks(?string $routeName): bool
     {
-        if ($routeName === null) {
-            return false;
-        }
-
-        return current_workspace_is_no_stock()
-            ? str($routeName)->startsWith(self::BLOCKED_ROUTES)
-            : str($routeName)->startsWith(self::EXCLUSIVE_ROUTES);
-    }
-
-    /** هل المسار من المحجوبة في هذا النوع (بصرف النظر عن المساحة الحالية). */
-    public static function isBlockedRoute(?string $routeName): bool
-    {
-        return $routeName !== null && str($routeName)->startsWith(self::BLOCKED_ROUTES);
+        return WorkspaceModules::blocksRoute($routeName);
     }
 
     public static function warehouse(): ?Warehouse

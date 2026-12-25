@@ -28,7 +28,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var $ = function (s) { return document.querySelector(s); }, f = $('#fB');
-  @if (session('status')) GkUi.toast(@json(session('status')), 3000); @endif
   function upd() { var n = document.querySelectorAll('#box input[type=checkbox]:checked').length; $('#cnt').textContent = n + ' مختارة'; $('#okB').disabled = n === 0; }
   $('#sup').addEventListener('change', function () {
     var id = this.value; if (!id) { $('#box').innerHTML = '<p class="xf-h">اختر موردًا أولًا لعرض قطعه المتوفرة بالمعرض.</p>'; upd(); return; }

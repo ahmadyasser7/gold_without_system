@@ -8,6 +8,22 @@
     $isMainWs = (bool) current_workspace()?->isMain();
     $pageTitle = trim($__env->yieldContent('title')) ?: 'لوحة التحكم';
     $v2Settings = $v2Settings ?? [];
+    $v2SetIc = [
+        'settings.general' => '<path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1M9 13h1m4 0h1M10 21v-4h4v4"/>',
+        'settings.navigation' => '<path d="M4 6h16M4 12h16M4 18h10"/>',
+        'settings.numbering' => '<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
+        'settings.sales-defaults' => '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+        'settings.printing' => '<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>',
+        'settings.card-types.index' => '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/>',
+        'settings.card-designs.index' => '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A3.6 3.6 0 0 0 21 11c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="11" r="1"/>',
+        'settings.printers.index' => '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',
+        'settings.activity-log' => '<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>',
+        'settings.ai-image-generation' => '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>',
+        'settings.features' => '<path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+        'settings.backups' => '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+        'workspaces.choose' => '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+        '_' => '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+    ];
     $v2Alerts = $v2Alerts ?? collect();
     $v2Notes = $v2Notes ?? collect();
     $v2Palette = $v2Palette ?? [];
@@ -69,7 +85,7 @@
            <button type="button" class="ui-icon-btn ease cmp-top__fold" id="v2Fold" aria-expanded="true" aria-controls="cmp-top-folded" aria-label="الأدوات" title="الأدوات"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg>@if ($alertTotal > 0)<span class="ui-count-badge ui-icon-btn__badge cmp-top__fold-n">{{ $alertTotal > 99 ? '99+' : $alertTotal }}</span>@endif</button>
            <div class="cmp-top__panel" id="cmp-top-folded" role="group" aria-label="الأدوات">
             <a href="{{ route('dashboard') }}" class="ui-icon-btn ease" aria-label="لوحة التحكم" title="لوحة التحكم"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg></a>
-            <a href="{{ route('releases') }}" class="wn-pill" title="سجل الإصدارات (v{{ \App\Support\ReleaseNotes::current() }})">ما الجديد</a>
+            <a href="{{ route('releases') }}" class="ui-icon-btn ease cmp-top__news" aria-label="ما الجديد" title="ما الجديد — سجل الإصدارات (v{{ \App\Support\ReleaseNotes::current() }})"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="m3 11 18-5v12L3 14v-3z M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg></a>
             <div class="cmp-disp" id="v2Aa" data-pop="aa">
              <button type="button" class="ui-icon-btn ease cmp-disp__tog" data-pb aria-haspopup="dialog" aria-expanded="false" aria-label="العرض" title="العرض"><span class="cmp-disp__ico" aria-hidden="true"><i>A</i><b>A</b></span></button>
              <div class="cmp-disp__pop" role="dialog" aria-label="العرض" hidden>
@@ -102,9 +118,9 @@
             <div class="pv2-pop-wrap" data-pop="alerts" style="position:relative">
              <button type="button" class="ui-icon-btn ease pv2-top__bell" data-pb aria-haspopup="dialog" aria-expanded="false" title="التنبيهات"><svg class="ui-icon" width="21" height="21" viewBox="0 0 24 24" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M12 8v5M12 16.5h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg><span class="sr-only">التنبيهات</span>@if ($alertTotal > 0)<span class="ui-count-badge ui-icon-btn__badge">{{ $alertTotal > 99 ? '99+' : $alertTotal }}</span>@endif</button>
              <div class="pv2-pop hpop" role="dialog" aria-label="التنبيهات" hidden>
-              <div class="al-hd">يحتاج انتباه</div>
+              <div class="al-hd"><span>يحتاج انتباه</span>@if ($alertTotal > 0)<em class="al-n">{{ $alertTotal > 99 ? '99+' : $alertTotal }}</em>@endif</div>
               @forelse ($v2Alerts as $alert)
-               <a class="al-i" href="{{ $alert['url'] }}" data-stop2><b>{{ $alert['count'] }} — {{ $alert['label'] }}</b></a>
+               <a class="al-i al-row" href="{{ $alert['url'] }}" data-stop2><span class="al-ic al-ic--warn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></span><span class="al-tx"><b>{{ $alert['label'] }}</b></span><em class="al-n">{{ $alert['count'] }}</em></a>
               @empty
                <div class="al-em">لا توجد تنبيهات حاليًا</div>
               @endforelse
@@ -113,18 +129,21 @@
             <div class="pv2-pop-wrap" data-pop="notes" style="position:relative">
              <button type="button" class="ui-icon-btn ease pv2-top__bell" data-pb aria-haspopup="dialog" aria-expanded="false" title="آخر العمليات"><svg class="ui-icon" width="21" height="21" viewBox="0 0 24 24" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"></path></svg><span class="sr-only">آخر العمليات</span></button>
              <div class="pv2-pop hpop" role="dialog" aria-label="آخر العمليات" hidden>
-              <div class="al-hd">آخر العمليات</div>
+              <div class="al-hd"><span>آخر العمليات</span></div>
               @forelse ($v2Notes as $log)
-               <div class="al-i" tabindex="0" data-stop2>
-                <b>{{ $log->actionLabel() }}{{ $log->subjectLabel() ? ' '.$log->subjectLabel() : '' }}</b>
-                <span>{{ \Illuminate\Support\Str::limit((string) $log->description, 60) }}</span>
-                <small>{{ $log->employee?->name ?? '—' }} · {{ $log->created_at?->format('Y/m/d H:i') }}</small>
+               @php($alK = in_array($log->action, ['created', 'updated', 'deleted'], true) ? $log->action : 'other')
+               <div class="al-i al-row" tabindex="0" data-stop2>
+                <span class="al-ic al-ic--{{ $alK }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">@if ($alK === 'created')<path d="M12 5v14M5 12h14"/>@elseif ($alK === 'updated')<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>@elseif ($alK === 'deleted')<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>@else<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>@endif</svg></span>
+                <span class="al-tx">
+                 <b>{{ $log->actionLabel() }}{{ $log->subjectLabel() ? ' '.$log->subjectLabel() : '' }}<small>{{ $log->created_at?->format('m/d H:i') }}</small></b>
+                 <span>{{ \Illuminate\Support\Str::limit((string) $log->description, 60) }} · {{ $log->employee?->name ?? '—' }}</span>
+                </span>
                </div>
               @empty
                <div class="al-em">لا توجد عمليات لعرضها</div>
               @endforelse
               @if ($v2Notes->isNotEmpty() && \Illuminate\Support\Facades\Route::has('settings.activity-log'))
-               <a class="al-i" style="text-align:center;font-weight:700" href="{{ route('settings.activity-log') }}" data-stop2>عرض سجل العمليات كاملًا</a>
+               <a class="al-i al-more" href="{{ route('settings.activity-log') }}" data-stop2>عرض سجل العمليات كاملًا</a>
               @endif
              </div>
             </div>
@@ -134,7 +153,7 @@
              <div class="pv2-pop hpop" role="dialog" aria-label="الإعدادات" hidden>
               <div class="al-hd">{{ $isMainWs ? 'إعدادات الإدارة العامة' : 'الإعدادات' }}</div>
               @foreach ($v2Settings as $row)
-               <a class="al-i{{ request()->routeIs($row['route'].'*') ? ' is-cur' : '' }}" href="{{ $row['url'] }}" data-stop2><b>{{ $row['label'] }}</b></a>
+               <a class="al-i al-i--ic{{ request()->routeIs($row['route'].'*') ? ' is-cur' : '' }}" href="{{ $row['url'] }}" data-stop2><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" stroke-width="1.8" fill="none" aria-hidden="true" focusable="false">{!! $v2SetIc[$row['route']] ?? $v2SetIc['_'] !!}</svg><b>{{ $row['label'] }}</b></a>
               @endforeach
              </div>
             </div>
@@ -214,5 +233,7 @@
     @stack('v2_scripts')
 
     @include('v2.layouts.partials._submit-guard')
+    @include('v2.partials._smart-select')
+    @include('v2.partials._dialog-nav')
 </body>
 </html>

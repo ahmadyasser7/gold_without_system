@@ -23,7 +23,6 @@
 @push('v2_scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  @if (session('status')) GkUi.toast(@json(session('status')), 3400); @endif
   @if ($errors->any()) GkUi.toast(@json($errors->first()), 4200); @endif
   document.querySelectorAll('form[data-confirm]').forEach(function (f) { f.addEventListener('submit', function (e) { if (!confirm(f.dataset.confirm)) e.preventDefault(); }); });
   document.addEventListener('keydown', function (e) { var b = document.getElementById('bBack'); if (e.key === 'Escape' && b && !document.querySelector('.vd:not([hidden])')) location.href = b.href; });

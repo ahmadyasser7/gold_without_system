@@ -170,7 +170,6 @@
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
-  @if (session('status')) GkUi.toast(@json(session('status')), 2600); @endif
   @if (session('error')) GkUi.toast(@json(session('error')), 3200); @elseif ($errors->any()) GkUi.toast(@json($errors->first()), 3200); @endif
   var dlg = $('#dlgPrint'), PRINT = @json($printUrl);
   function openPrint() { if (!$('#bPrint')) return; $('#pf').src = PRINT + (PRINT.indexOf('?') === -1 ? '?' : '&') + 'embed=1'; dlg.hidden = false; }

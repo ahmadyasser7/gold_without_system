@@ -388,6 +388,10 @@ class CashDocumentPostingService
      */
     public function assertSufficientCash(CashAccount $cashAccount, float $amount, string $asOfDate): void
     {
+        if (\App\Support\DocumentEditFeatures::allowNegativeCash()) {
+            return;
+        }
+
         $balance = $this->availableBalance($cashAccount, $asOfDate);
 
         if ($balance < $amount - 0.01) {
@@ -408,6 +412,10 @@ class CashDocumentPostingService
         string $asOfDate,
         float $balanceAdjustment = 0
     ): void {
+        if (\App\Support\DocumentEditFeatures::allowNegativeCash()) {
+            return;
+        }
+
         $availableBalance = $this->availableBalance($cashAccount, $asOfDate) + $balanceAdjustment;
 
         if ($availableBalance < $amount - 0.01) {
