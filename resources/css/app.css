@@ -261,12 +261,12 @@ dialog:modal {
 
 .tb-nav-item.is-active {
     background: var(--color-brand);
-    color: var(--color-brand-accent);
+    color: #fff;
 }
 
 .tb-dd-link.is-active {
     background: var(--color-brand);
-    color: var(--color-brand-accent);
+    color: #fff;
 }
 
 /* جولة التعريف بالميزات (Onboarding Tour) — مرحلة صفر: البنية التحتية العامة فقط

@@ -79,6 +79,13 @@ for (const c of changed) {
   t = t.replace(/'العالمية'/g, "config('app.short_name')").replace(/العالمية/g, 'الأفق');
   fs.writeFileSync(c.dst, t);
 }
+// تبويب القائمة المحدد (الثيم العصري): نص أبيض على لون الهوية بدل الرمادي — مطلوب في هذا المشروع فقط
+{
+  const css = path.join(HERE, 'resources/css/app.css');
+  const t = fs.readFileSync(css, 'utf8');
+  const n = t.replace(/(\.tb-(?:nav-item|dd-link)\.is-active\s*\{[^}]*?color:\s*)var\(--color-brand-accent\)/g, '$1#fff');
+  if (n !== t) fs.writeFileSync(css, n);
+}
 // لون الهوية (idempotent)
 execSync('node scripts/set-brand-color.cjs "' + JSON.parse(fs.readFileSync(path.join(HERE, 'brand-palette.json'), 'utf8')).primary + '"', { cwd: HERE, stdio: 'inherit' });
 console.log('تم. شغّل: php artisan migrate && npm run build && php artisan view:clear');
