@@ -95,6 +95,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/workspaces/switch', [WorkspaceController::class, 'switch'])->name('workspaces.switch');
     Route::post('/workspaces', [WorkspaceController::class, 'store'])->name('workspaces.store');
     Route::patch('/workspaces/{workspace}', [WorkspaceController::class, 'update'])->name('workspaces.update');
+    // ثيم الواجهة الشخصي (العصري/الكلاسيكي): من صفحة اختيار المساحة (المالك) ومن الإعدادات العامة (كل مستخدم)
+    Route::put('/account/theme', [\App\Http\Controllers\AccountThemeController::class, 'update'])->name('account.theme');
     Route::post('/workspaces/{workspace}/clone-chart', [WorkspaceController::class, 'cloneChart'])->name('workspaces.clone-chart');
     Route::delete('/workspaces/{workspace}', [WorkspaceController::class, 'destroy'])->name('workspaces.destroy');
 });

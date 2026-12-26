@@ -10,7 +10,7 @@
 
 <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
     <div class="flex items-center gap-3 border-b border-slate-100 bg-slate-50/60 px-5 py-4">
-        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#14532D]/[0.08] text-[#14532D]">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.08] text-[#7F1D2D]">
             <i data-lucide="gift" class="h-4 w-4"></i>
         </span>
         <div>

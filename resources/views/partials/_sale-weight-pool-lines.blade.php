@@ -52,7 +52,7 @@
             <div>
                 <div class="mb-1.5 flex items-center justify-between gap-2">
                     <label class="block text-xs font-semibold text-slate-600">تصنيف الذهب</label>
-                    <button type="button" data-wp-quick-add-category class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#14532D]/[0.08] text-[#14532D] transition hover:bg-[#14532D] hover:text-white" title="إضافة تصنيف ذهب بالوزن جديد">
+                    <button type="button" data-wp-quick-add-category class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#7F1D2D]/[0.08] text-[#7F1D2D] transition hover:bg-[#7F1D2D] hover:text-white" title="إضافة تصنيف ذهب بالوزن جديد">
                         <i data-lucide="plus" class="h-3.5 w-3.5"></i>
                     </button>
                 </div>
@@ -119,7 +119,7 @@
             </div>
         @endif
         <div class="mt-3 flex flex-wrap items-center gap-2">
-            <button type="button" data-wp-add class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-l from-[#14532D] to-[#0B3D21] px-4 py-2 text-xs font-extrabold text-[#E8EBEF] shadow-[0_8px_20px_rgba(20,83,45,.18)] transition hover:-translate-y-0.5">
+            <button type="button" data-wp-add class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-4 py-2 text-xs font-extrabold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5">
                 <i data-lucide="plus" class="h-3.5 w-3.5"></i> <span data-wp-add-label>إضافة سطر ذهب بالوزن</span>
             </button>
             <button type="button" data-wp-cancel-edit class="hidden inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50">
@@ -485,7 +485,7 @@
                     (simple ? '<input type="hidden" name="lines[' + key + '][sale_price]" value="' + total + '">' : '') +
                     (data.price_quote_line_id ? '<input type="hidden" name="lines[' + key + '][price_quote_line_id]" value="' + data.price_quote_line_id + '">' : '') +
                     '<div class="flex items-center gap-1">' +
-                        '<button type="button" data-wp-edit class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#14532D]/[0.08] text-[#14532D] transition hover:bg-[#14532D] hover:text-white" title="تعديل السطر"><i data-lucide="pencil" class="h-4 w-4"></i></button>' +
+                        '<button type="button" data-wp-edit class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D] transition hover:bg-[#7F1D2D] hover:text-white" title="تعديل السطر"><i data-lucide="pencil" class="h-4 w-4"></i></button>' +
                         '<button type="button" data-wp-remove class="flex h-7 w-7 items-center justify-center rounded-lg bg-red-50 text-red-500 transition hover:bg-red-100 hover:text-red-600" title="إزالة"><i data-lucide="x" class="h-4 w-4"></i></button>' +
                     '</div>' +
                 '</td>' +
@@ -496,7 +496,7 @@
                 '<td class="px-3 py-3 text-xs text-slate-600"' + (root.dataset.noStock === '1' ? '' : ' hidden') + '>' + (stonesG > 0 ? formatNumber(stonesG, 3) + ' جم' : '—') + '</td>' +
                 '<td class="px-3 py-3 text-xs text-slate-600' + hiddenCls + '"' + (root.dataset.noStock === '1' ? ' hidden' : '') + ' data-wp-cell-price>' + formatNumber(pricePerGram, 2) + '</td>' +
                 '<td class="px-3 py-3 text-xs text-slate-600"' + (root.dataset.noStock === '1' ? ' hidden' : '') + ' data-wp-cell-fee>' + (isBullionCategory(category) ? '—' : formatNumber(fee, 2)) + '</td>' +
-                '<td class="px-3 py-3 text-xs font-extrabold text-[#14532D]" data-wp-cell-total>' + formatNumber(total, 2) + taxNote + '</td>';
+                '<td class="px-3 py-3 text-xs font-extrabold text-[#7F1D2D]" data-wp-cell-total>' + formatNumber(total, 2) + taxNote + '</td>';
 
             if (replaceTr && replaceTr.parentNode) {
                 replaceTr.parentNode.replaceChild(tr, replaceTr);

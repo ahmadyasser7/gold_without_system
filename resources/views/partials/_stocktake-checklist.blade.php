@@ -33,12 +33,12 @@
 
             <div class="space-y-1.5 rounded-xl bg-slate-50 p-3 text-sm">
                 <div class="flex justify-between"><span class="text-slate-500">كل القطع</span><b data-total-count>0</b></div>
-                <div class="flex justify-between"><span class="text-slate-500">المجرودة</span><b class="text-[#14532D]" data-done-count>0</b></div>
+                <div class="flex justify-between"><span class="text-slate-500">المجرودة</span><b class="text-[#7F1D2D]" data-done-count>0</b></div>
                 <div class="flex justify-between"><span class="text-slate-500">المتبقية</span><b class="text-amber-600" data-left-count>0</b></div>
             </div>
 
             <button type="submit" data-submit-btn disabled
-                class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#14532D] px-5 py-3 text-sm font-extrabold text-white transition hover:bg-[#0F4427] disabled:cursor-not-allowed disabled:opacity-40">
+                class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-3 text-sm font-extrabold text-white transition hover:bg-[#681825] disabled:cursor-not-allowed disabled:opacity-40">
                 <i data-lucide="save" class="h-4 w-4"></i>
                 حفظ الجرد
             </button>
@@ -157,7 +157,7 @@
                 '<td class="px-4 py-2.5 font-bold">' + esc(i.name || '—') + '</td>' +
                 '<td class="px-4 py-2.5 text-xs">' + esc(modelOf(i)) + '</td>' +
                 '<td class="px-4 py-2.5 text-xs">' + esc(weightOf(i)) + '</td>' +
-                '<td class="px-4 py-2.5 text-xs font-bold no-underline">' + (d ? '<span class="text-[#14532D]">تم الجرد</span>' : '<span class="text-amber-600">لم تُجرد</span>') + '</td></tr>';
+                '<td class="px-4 py-2.5 text-xs font-bold no-underline">' + (d ? '<span class="text-[#7F1D2D]">تم الجرد</span>' : '<span class="text-amber-600">لم تُجرد</span>') + '</td></tr>';
         }).join('');
         pageInfo.textContent = 'صفحة ' + (page + 1) + ' من ' + pages;
         nextBtn.disabled = page === 0;

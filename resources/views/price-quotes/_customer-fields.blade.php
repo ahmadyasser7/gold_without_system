@@ -6,8 +6,8 @@
 <div data-quote-customer>
     <input type="hidden" name="customer_type" value="{{ $type }}" data-quote-customer-type>
     <div class="mb-4 flex w-full rounded-xl border border-slate-200 bg-slate-50 p-1">
-        <button type="button" data-quote-tab="walk_in" class="quote-tab inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $type === 'walk_in' ? 'bg-[#14532D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}"><i data-lucide="store" class="h-3.5 w-3.5"></i> عميل نقدي</button>
-        <button type="button" data-quote-tab="registered" class="quote-tab inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $type === 'registered' ? 'bg-[#14532D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}"><i data-lucide="user-check" class="h-3.5 w-3.5"></i> عميل مسجّل</button>
+        <button type="button" data-quote-tab="walk_in" class="quote-tab inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $type === 'walk_in' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}"><i data-lucide="store" class="h-3.5 w-3.5"></i> عميل نقدي</button>
+        <button type="button" data-quote-tab="registered" class="quote-tab inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $type === 'registered' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}"><i data-lucide="user-check" class="h-3.5 w-3.5"></i> عميل مسجّل</button>
     </div>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div class="sm:col-span-2" data-quote-registered @if ($type !== 'registered') hidden @endif>
@@ -78,7 +78,7 @@
             root.querySelector('[data-quote-walk-in]').hidden = type.value !== 'walk_in';
             root.querySelectorAll('[data-quote-tab]').forEach(function (b) {
                 var on = b === btn;
-                ['bg-[#14532D]', 'text-[#CDD3DA]', 'shadow-sm'].forEach(function (c) { b.classList.toggle(c, on); });
+                ['bg-[#7F1D2D]', 'text-[#CDD3DA]', 'shadow-sm'].forEach(function (c) { b.classList.toggle(c, on); });
                 b.classList.toggle('text-slate-500', !on);
             });
         });

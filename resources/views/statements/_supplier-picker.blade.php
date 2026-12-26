@@ -4,7 +4,7 @@
                     <label for="supplier_search" class="block text-xs font-semibold text-slate-600">الموردين</label>
                     <label class="flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-slate-500">
                         <input type="checkbox" id="all_suppliers" name="all" value="1" data-all-toggle {{ $all ? 'checked' : '' }}
-                            class="h-3.5 w-3.5 rounded border-slate-300 text-[#14532D] focus:ring-[#A8B0BB]">
+                            class="h-3.5 w-3.5 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
                         كشف كامل لجميع الموردين
                     </label>
                 </div>
@@ -36,9 +36,9 @@
                         <div class="mt-2 flex flex-wrap gap-1.5">
                             @foreach ($pickedSuppliers as $pickedSupplier)
                                 <button type="button" data-remove-supplier="{{ $pickedSupplier->id }}"
-                                    class="inline-flex items-center gap-1.5 rounded-lg border border-[#14532D]/10 bg-[#14532D]/[0.06] px-2.5 py-1.5 text-xs font-semibold text-[#14532D] transition hover:bg-red-50">
+                                    class="inline-flex items-center gap-1.5 rounded-lg border border-[#7F1D2D]/10 bg-[#7F1D2D]/[0.06] px-2.5 py-1.5 text-xs font-semibold text-[#7F1D2D] transition hover:bg-red-50">
                                     <span>{{ $pickedSupplier->name }}</span>
-                                    <span class="font-mono text-[10px] text-[#14532D]/55">#{{ $pickedSupplier->number }}</span>
+                                    <span class="font-mono text-[10px] text-[#7F1D2D]/55">#{{ $pickedSupplier->number }}</span>
                                     <i data-lucide="x" class="h-3.5 w-3.5"></i>
                                 </button>
                             @endforeach

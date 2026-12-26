@@ -5,7 +5,7 @@
 @endphp
 <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm print:border print:shadow-none" data-testid="party-ledger">
     <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
-        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#14532D]/[0.07] text-[#14532D] print:hidden"><i data-lucide="users-round" class="h-4 w-4"></i></span>
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D] print:hidden"><i data-lucide="users-round" class="h-4 w-4"></i></span>
         <div>
             <h2 class="font-bold text-slate-800">حركة {{ $partyKind }}: #{{ $partyLedger['party']->number }} — {{ $partyName }}</h2>
             <p class="mt-0.5 text-xs text-slate-400">{{ $partyLedger['rows']->count() }} حركة في كل الحسابات — {{ $balanceNote }}</p>

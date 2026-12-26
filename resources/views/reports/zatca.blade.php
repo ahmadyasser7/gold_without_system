@@ -14,7 +14,7 @@
     $rows = $tab === 'returns' ? $returns : $invoices;
 @endphp
 <div class="mx-auto max-w-[1100px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#14532D] to-[#082F1A] px-5 py-6 text-white shadow-[0_14px_35px_rgba(11,61,33,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
         <div class="relative">
             <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2]"><i data-lucide="shield-check" class="h-4 w-4"></i> التقارير</div>
             <h1 class="text-2xl font-extrabold tracking-tight sm:text-[1.75rem]">تقرير حالات زاتكا</h1>
@@ -38,7 +38,7 @@
     <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
         @foreach ($statusMeta as $key => $meta)
             <a href="{{ route('reports.zatca', ['tab' => $tab, 'status' => $status === $key ? null : $key]) }}"
-               class="rounded-2xl border bg-white p-4 shadow-sm transition hover:shadow {{ $status === $key ? 'border-[#14532D] ring-2 ring-[#14532D]/20' : 'border-slate-200/80' }}">
+               class="rounded-2xl border bg-white p-4 shadow-sm transition hover:shadow {{ $status === $key ? 'border-[#7F1D2D] ring-2 ring-[#7F1D2D]/20' : 'border-slate-200/80' }}">
                 <div class="text-xs font-semibold text-slate-500">{{ $meta['label'] }}</div>
                 <div class="mt-1 text-2xl font-extrabold text-slate-800">{{ number_format($stats[$key]) }}</div>
             </a>
@@ -47,15 +47,15 @@
 
     <div class="flex flex-wrap items-center justify-between gap-3">
         <nav class="flex gap-1.5 rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-sm">
-            <a href="{{ route('reports.zatca', ['tab' => 'invoices', 'status' => $status]) }}" class="rounded-xl px-4 py-2 text-sm font-bold {{ $tab === 'invoices' ? 'bg-[#14532D] text-white' : 'text-slate-600 hover:bg-slate-50' }}">فواتير البيع ({{ $invoices->total() }})</a>
-            <a href="{{ route('reports.zatca', ['tab' => 'returns', 'status' => $status]) }}" class="rounded-xl px-4 py-2 text-sm font-bold {{ $tab === 'returns' ? 'bg-[#14532D] text-white' : 'text-slate-600 hover:bg-slate-50' }}">مرتجعات البيع ({{ $returns->total() }})</a>
+            <a href="{{ route('reports.zatca', ['tab' => 'invoices', 'status' => $status]) }}" class="rounded-xl px-4 py-2 text-sm font-bold {{ $tab === 'invoices' ? 'bg-[#7F1D2D] text-white' : 'text-slate-600 hover:bg-slate-50' }}">فواتير البيع ({{ $invoices->total() }})</a>
+            <a href="{{ route('reports.zatca', ['tab' => 'returns', 'status' => $status]) }}" class="rounded-xl px-4 py-2 text-sm font-bold {{ $tab === 'returns' ? 'bg-[#7F1D2D] text-white' : 'text-slate-600 hover:bg-slate-50' }}">مرتجعات البيع ({{ $returns->total() }})</a>
         </nav>
 
         @if ($active && current_employee_can_route('reports.zatca.bulk-retry'))
             <form method="POST" action="{{ route('reports.zatca.bulk-retry') }}">
                 @csrf
                 <input type="hidden" name="type" value="{{ $tab }}">
-                <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#14532D] px-4 py-2 text-xs font-bold text-white hover:bg-[#0F4427]">
+                <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-4 py-2 text-xs font-bold text-white hover:bg-[#681825]">
                     <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i> إعادة إرسال المعلقة والمرفوضة (حتى 20)
                 </button>
             </form>

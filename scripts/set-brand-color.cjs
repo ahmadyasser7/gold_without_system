@@ -15,7 +15,9 @@ const path = require('path');
 const root = path.resolve(__dirname, '..');
 const paletteFile = path.join(root, 'brand-palette.json');
 const palette = JSON.parse(fs.readFileSync(paletteFile, 'utf8'));
-const KEYS = ['primary', 'dark', 'mid', 'accent'];
+const KEYS = ['primary', 'dark', 'mid', 'accent', 'deep'];
+// ألوان المشروع الأساس (العالمية، الأخضر): الملفات المنسوخة منه بالمزامنة تحملها دائمًا، فتُحوَّل هي أيضًا مع اللوحة الحالية.
+const BASE_PALETTE = { primary: '#14532D', dark: '#0B3D21', mid: '#0F4427', accent: '#166534', deep: '#082F1A' };
 
 if (process.argv.includes('--show')) { console.log(palette); process.exit(0); }
 
@@ -32,6 +34,7 @@ const next = {
   dark: toHex(scale(primary, 0.72)),
   mid: toHex(scale(primary, 0.82)),
   accent: toHex(scale(primary, 1.12)),
+  deep: toHex(scale(primary, 0.5)),
 };
 
 const IGNORE = new Set(['vendor', 'node_modules', 'build', '.git', 'storage']);
@@ -51,8 +54,9 @@ for (const top of ['resources', 'app', 'config']) {
   if (!fs.existsSync(base)) continue;
   for (const f of walk(base)) {
     let s = fs.readFileSync(f, 'utf8'), t = s;
-    for (const k of KEYS) {
-      const oldHex = palette[k], newHex = next[k];
+    for (const src of [palette, BASE_PALETTE]) for (const k of KEYS) {
+      const oldHex = src[k], newHex = next[k];
+      if (!oldHex || oldHex.toUpperCase() === newHex.toUpperCase()) continue;
       t = t.replace(new RegExp(oldHex.replace('#', '#'), 'gi'), () => { hits++; return newHex; });
       t = t.replace(new RegExp("FF" + oldHex.slice(1), "gi"), () => { hits++; return "FF" + newHex.slice(1); }); // ألوان Excel بصيغة ARGB
       const [r, g, b] = toRgb(oldHex), [nr, ng, nb] = toRgb(newHex);

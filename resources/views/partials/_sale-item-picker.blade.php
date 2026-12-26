@@ -24,7 +24,7 @@
     <div class="border-b border-slate-100 p-4" data-pricing-tool>
         <label class="mb-2 block text-xs font-semibold text-slate-600">طريقة تحديد سعر البيع</label>
         <div class="mb-3 inline-flex flex-wrap gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
-            <button type="button" data-pricing-tab-btn="manual" class="pricing-tab-btn rounded-lg bg-[#14532D] px-3 py-1.5 text-xs font-bold text-[#CDD3DA] shadow-sm transition">يدوي</button>
+            <button type="button" data-pricing-tab-btn="manual" class="pricing-tab-btn rounded-lg bg-[#7F1D2D] px-3 py-1.5 text-xs font-bold text-[#CDD3DA] shadow-sm transition">يدوي</button>
             <button type="button" data-pricing-tab-btn="weight" class="pricing-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-500 transition hover:bg-slate-100">حسب الوزن</button>
             <button type="button" data-pricing-tab-btn="margin" class="pricing-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-500 transition hover:bg-slate-100">التكلفة + هامش</button>
             <button type="button" data-pricing-tab-btn="card" class="pricing-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-500 transition hover:bg-slate-100">سعر الكرت</button>
@@ -33,7 +33,7 @@
         <div class="mb-3 hidden items-center gap-2" data-apply-scope-toggle>
             <span class="text-[11px] font-semibold text-slate-500">نطاق التطبيق:</span>
             <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-1">
-                <button type="button" data-apply-scope-btn="all" class="apply-scope-btn rounded-md bg-[#14532D] px-2.5 py-1 text-[11px] font-bold text-[#CDD3DA] shadow-sm transition">كل القطع</button>
+                <button type="button" data-apply-scope-btn="all" class="apply-scope-btn rounded-md bg-[#7F1D2D] px-2.5 py-1 text-[11px] font-bold text-[#CDD3DA] shadow-sm transition">كل القطع</button>
                 <button type="button" data-apply-scope-btn="selected" class="apply-scope-btn rounded-md px-2.5 py-1 text-[11px] font-bold text-slate-500 transition hover:bg-slate-100">قطع محددة</button>
             </div>
         </div>
@@ -48,27 +48,27 @@
                 </div>
                 <div data-variant-price-inputs class="contents"></div>
             </div>
-            <button type="button" data-apply-weight-pricing class="rounded-lg bg-[#14532D] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#0F4427]">تطبيق على كل القطع</button>
+            <button type="button" data-apply-weight-pricing class="rounded-lg bg-[#7F1D2D] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#681825]">تطبيق على كل القطع</button>
             <p class="text-[11px] text-slate-400">السعر = (وزن الذهب × سعر الجرام) + مجموع (قيمة كل متغير × سعر وحدته). حقول المتغيرات تظهر تلقائيًا حسب القطع المضافة.</p>
         </div>
 
         <div data-pricing-panel="margin" class="hidden space-y-3">
             <div class="flex flex-wrap items-end gap-3">
                 <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
-                    <button type="button" data-margin-type-btn="percentage" class="margin-type-btn rounded-lg bg-[#14532D] px-3 py-1.5 text-xs font-bold text-[#CDD3DA] shadow-sm transition">نسبة مئوية</button>
+                    <button type="button" data-margin-type-btn="percentage" class="margin-type-btn rounded-lg bg-[#7F1D2D] px-3 py-1.5 text-xs font-bold text-[#CDD3DA] shadow-sm transition">نسبة مئوية</button>
                     <button type="button" data-margin-type-btn="fixed" class="margin-type-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-500 transition hover:bg-slate-100">مبلغ ثابت</button>
                 </div>
                 <div>
                     <label class="mb-1 block text-[11px] font-semibold text-slate-500" data-margin-value-label>نسبة الهامش %</label>
                     <input type="number" step="0.01" data-margin-value class="w-32 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs outline-none transition focus:border-[#A8B0BB]">
                 </div>
-                <button type="button" data-apply-margin-pricing class="rounded-lg bg-[#14532D] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#0F4427]">تطبيق على كل القطع</button>
+                <button type="button" data-apply-margin-pricing class="rounded-lg bg-[#7F1D2D] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#681825]">تطبيق على كل القطع</button>
             </div>
             <p class="text-[11px] text-slate-400">السعر = تكلفة القطعة + (التكلفة × النسبة%) — أو تكلفة القطعة + مبلغ ثابت.</p>
         </div>
 
         <div data-pricing-panel="card" class="hidden space-y-2">
-            <button type="button" data-apply-card-pricing class="rounded-lg bg-[#14532D] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#0F4427]">تطبيق سعر الكرت على كل القطع</button>
+            <button type="button" data-apply-card-pricing class="rounded-lg bg-[#7F1D2D] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#681825]">تطبيق سعر الكرت على كل القطع</button>
             <p class="text-[11px] text-slate-400">يستخدم سعر البطاقة المسجّل مسبقًا لكل قطعة (إن وُجد لها سعر كرت).</p>
         </div>
     </div>
@@ -100,7 +100,7 @@
 </div>
 
 <div class="fixed inset-x-0 bottom-6 z-[1300] hidden justify-center" data-floating-apply-wrap>
-    <button type="button" data-floating-apply-btn class="flex items-center gap-2 rounded-full bg-[#14532D] px-6 py-3 text-sm font-extrabold text-[#CDD3DA] shadow-[0_10px_30px_rgba(0,0,0,.3)] transition hover:bg-[#0F4427]">
+    <button type="button" data-floating-apply-btn class="flex items-center gap-2 rounded-full bg-[#7F1D2D] px-6 py-3 text-sm font-extrabold text-[#CDD3DA] shadow-[0_10px_30px_rgba(0,0,0,.3)] transition hover:bg-[#681825]">
         <i data-lucide="check" class="h-4 w-4"></i>
         تطبيق على <span data-floating-apply-count>0</span> قطعة محددة
     </button>
@@ -189,7 +189,7 @@
         function setActiveButton(buttons, activeBtn) {
             buttons.forEach(function (b) {
                 var active = b === activeBtn;
-                b.classList.toggle('bg-[#14532D]', active);
+                b.classList.toggle('bg-[#7F1D2D]', active);
                 b.classList.toggle('text-[#CDD3DA]', active);
                 b.classList.toggle('shadow-sm', active);
                 b.classList.toggle('text-slate-500', !active);
@@ -214,7 +214,7 @@
             applyScope = scope;
             scopeBtns.forEach(function (b) {
                 var active = b.dataset.applyScopeBtn === scope;
-                b.classList.toggle('bg-[#14532D]', active);
+                b.classList.toggle('bg-[#7F1D2D]', active);
                 b.classList.toggle('text-[#CDD3DA]', active);
                 b.classList.toggle('shadow-sm', active);
                 b.classList.toggle('text-slate-500', !active);
@@ -368,7 +368,7 @@
             if (index >= buttons.length) index = 0;
             highlightedIndex = index;
             buttons.forEach(function (btn, i) {
-                btn.classList.toggle('bg-[#14532D]/[0.055]', i === highlightedIndex);
+                btn.classList.toggle('bg-[#7F1D2D]/[0.055]', i === highlightedIndex);
             });
             buttons[highlightedIndex].scrollIntoView({ block: 'nearest' });
         }
@@ -398,7 +398,7 @@
             currentResults.forEach(function (item) {
                 var opt = document.createElement('button');
                 opt.type = 'button';
-                opt.className = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-right transition hover:bg-[#14532D]/[0.055]';
+                opt.className = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-right transition hover:bg-[#7F1D2D]/[0.055]';
                 var thumb = item.image
                     ? '<img src="' + item.image + '" class="h-10 w-10 shrink-0 rounded-lg border border-slate-200 object-cover">'
                     : '<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-300"><i data-lucide="gem" class="h-4 w-4"></i></span>';
@@ -461,7 +461,7 @@
             tr.dataset.weight = String(item.weight_g || 0).replace(/,/g, '');
             tr.dataset.condition = item.condition || 'new';
             tr.innerHTML =
-                '<td class="hidden px-3 py-3" data-col="select"><input type="checkbox" data-row-select value="' + item.id + '" class="h-4 w-4 rounded border-slate-300 text-[#14532D] focus:ring-[#A8B0BB]"></td>' +
+                '<td class="hidden px-3 py-3" data-col="select"><input type="checkbox" data-row-select value="' + item.id + '" class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]"></td>' +
                 '<td class="px-4 py-3">' +
                     '<input type="hidden" name="lines[' + item.id + '][jewelry_item_id]" value="' + item.id + '">' +
                     (isLocked
@@ -483,7 +483,7 @@
                 '<td class="px-3 py-3">' +
                     '<input type="number" step="0.01" min="' + (parseFloat(item.cost) || 0) + '" name="lines[' + item.id + '][unit_price]" value="' + (parseFloat(item.sell_price) || 0).toFixed(2) + '" data-unit-price class="w-28 rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-bold text-slate-700 outline-none transition focus:border-[#A8B0BB]">' +
                 '</td>' +
-                '<td class="px-3 py-3 text-xs font-extrabold text-[#14532D]" data-line-total>' + formatNumber(item.sell_price) + '</td>';
+                '<td class="px-3 py-3 text-xs font-extrabold text-[#7F1D2D]" data-line-total>' + formatNumber(item.sell_price) + '</td>';
 
             itemsBox.appendChild(tr);
 

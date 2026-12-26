@@ -18,8 +18,8 @@
 .gk-root .sh-card h2{font-size:13px;font-weight:800;margin:0 0 8px}
 .gk-root .sh-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .gk-root .sh-tool,.gk-root .sh-tab{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer}
-.gk-root .sh-tool.on{border:2px solid #14532D;background:#ecfdf5;font-weight:700}
-.gk-root .sh-tab.on{background:#14532D;color:#fff;border-color:#14532D}
+.gk-root .sh-tool.on{border:2px solid #7F1D2D;background:#ecfdf5;font-weight:700}
+.gk-root .sh-tab.on{background:#7F1D2D;color:#fff;border-color:#7F1D2D}
 .gk-root .sh-canvas{border:1px solid #cbd5e1;border-radius:10px;background:#fff;overflow:hidden}
 .gk-root .sh-canvas svg{display:block;width:100%;touch-action:none;user-select:none}
 .gk-root #isoSvg{display:none;background:linear-gradient(#f8fafc,#e2e8f0)}
@@ -43,7 +43,7 @@
       <button type="button" id="toolDraw" class="sh-tool on">رسم فرع</button>
       <button type="button" id="toolSelect" class="sh-tool">تحديد / تحريك</button>
       <button type="button" id="toolDelete" class="sh-tool" style="color:#b91c1c">حذف المحدد</button>
-      <span class="sh-mut sh-lg" style="margin-inline-start:auto"><span><i style="border-color:#14532D;background:#CFE6D6"></i>مملوك</span> &nbsp; <span><i style="border-color:#9A4A00;background:#FFE2BF"></i>مؤجَّر</span></span>
+      <span class="sh-mut sh-lg" style="margin-inline-start:auto"><span><i style="border-color:#7F1D2D;background:#CFE6D6"></i>مملوك</span> &nbsp; <span><i style="border-color:#9A4A00;background:#FFE2BF"></i>مؤجَّر</span></span>
     </div>
     <div dir="ltr" class="sh-canvas">
       <svg id="planSvg" viewBox="0 0 800 520" role="application" aria-label="لوحة رسم المخطط"></svg>
@@ -82,7 +82,7 @@
     @foreach ($workspaces as $ws) ws[{{ $ws->id }}] = @json($ws->name); @endforeach
 
     var planSvg = document.getElementById('planSvg'), isoSvg = document.getElementById('isoSvg');
-    var COL = { owned: { f: '#CFE6D6', s: '#14532D' }, rented: { f: '#FFE2BF', s: '#9A4A00' } };
+    var COL = { owned: { f: '#CFE6D6', s: '#7F1D2D' }, rented: { f: '#FFE2BF', s: '#9A4A00' } };
 
     function el(name, attrs, parent) {
         var e = document.createElementNS(NS, name);

@@ -42,7 +42,7 @@ class PrintTemplateController extends Controller
             'show_tax_number' => true,
             'header_layout' => 'classic',
             'show_header_background' => false,
-            'header_background_color' => '#14532D',
+            'header_background_color' => '#7F1D2D',
             'title_alignment' => 'left',
             'document_title' => '',
             'document_number_label' => '',
@@ -185,7 +185,7 @@ class PrintTemplateController extends Controller
             'tb_columns_l4_closing_balance' => true,
 
             // المظهر
-            'primary_color' => '#14532D',
+            'primary_color' => '#7F1D2D',
             'secondary_color' => '#A8B0BB',
             'text_color' => '#1F2937',
             'font_family' => 'Cairo',

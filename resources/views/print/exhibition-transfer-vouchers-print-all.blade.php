@@ -22,7 +22,7 @@
 
         $pageWidth = (float) ($config['page_width'] ?? 210);
         $pageHeight = (float) ($config['page_height'] ?? 297);
-        $primary = $config['primary_color'] ?? '#14532D';
+        $primary = $config['primary_color'] ?? '#7F1D2D';
         $secondary = $config['secondary_color'] ?? '#A8B0BB';
         $ink = $config['text_color'] ?? '#1F2937';
 

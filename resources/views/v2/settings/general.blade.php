@@ -49,6 +49,24 @@
   <div class="x-f"><label class="x-l" for="company_address_en">Company Address</label><input class="x-i ltr" dir="ltr" id="company_address_en" name="company_address_en" value="{{ $v('company_address_en') }}">{!! $err('company_address_en') !!}</div>
  </div><p class="x-h">تُستخدم تلقائيًا في الجهة الإنجليزية من ترويسة التقارير عند تفعيلها في قالب الطباعة.</p></div></section>
 </form>
+{{-- «الثيم»: اختيار شخصي لكل مستخدم (AccountThemeController)؛ نموذج مستقل، ويُرسل للنافذة العليا لأن الثيم يغيّر المضيف نفسه --}}
+@php $currentTheme = auth()->user()?->usesClassicTheme() ? 'classic' : 'modern'; @endphp
+<form id="tform" method="POST" action="{{ route('account.theme') }}" target="_top">
+@csrf
+@method('PUT')
+ <section class="x-card"><h3>{!! S::ic('eye') !!}الثيم<span class="sp"></span><span class="x-chip c-i">اختيار شخصي لك وحدك</span></h3><div class="x-pad">
+  <div class="x-g">
+  @foreach (\App\Models\Account::THEMES as $key => $label)
+   <label class="x-f" style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;border:1px solid {{ $currentTheme === $key ? 'var(--c-brand,#0b7285)' : '#b9c0cb' }};padding:8px 10px">
+    <input type="radio" name="theme" value="{{ $key }}" @checked($currentTheme === $key)>
+    <span><b>{{ $label }}</b><span class="x-h" style="display:block;margin:0">{{ $key === 'modern' ? 'التصميم الحالي للنظام (الافتراضي)' : 'التصميم الجديد بنمط النوافذ' }}</span></span>
+   </label>
+  @endforeach
+  </div>
+  <p class="x-h">يتبعك في كل مساحات العمل. «العصري» يرجعك للتصميم السابق.</p>
+  <div style="display:flex;justify-content:flex-end"><button type="submit" class="ui-btn ui-btn--primary">{!! S::ic('check') !!} تطبيق الثيم</button></div>
+ </div></section>
+</form>
 </div>@include('v2.settings._rail')</div></div></div>
 @endsection
 

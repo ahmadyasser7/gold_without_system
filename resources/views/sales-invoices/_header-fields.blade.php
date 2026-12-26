@@ -19,7 +19,7 @@
 
 <div class="{{ $noStock ? '' : 'overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm' }}">
     <div class="{{ $noStock ? 'hidden' : 'flex' }} items-center gap-3 border-b border-slate-100 bg-slate-50/60 px-5 py-4">
-        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#14532D]/[0.08] text-[#14532D]">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.08] text-[#7F1D2D]">
             <i data-lucide="user" class="h-4 w-4"></i>
         </span>
         <div>
@@ -70,17 +70,17 @@
             <input type="hidden" name="customer_type" id="customer-type-hidden" value="{{ old('customer_type', $existingCustomerType) }}">
             <div class="{{ $noStock ? 'flex w-full' : 'inline-flex' }} rounded-xl border border-slate-200 bg-slate-50 p-1">
                 @if ($noStock)
-                <button type="button" data-customer-type-btn="walk_in" class="customer-type-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 {{ $noStock ? 'flex-1 justify-center' : '' }} text-xs font-bold transition {{ old('customer_type', $existingCustomerType) === 'walk_in' ? 'bg-[#14532D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
+                <button type="button" data-customer-type-btn="walk_in" class="customer-type-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 {{ $noStock ? 'flex-1 justify-center' : '' }} text-xs font-bold transition {{ old('customer_type', $existingCustomerType) === 'walk_in' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
                     <i data-lucide="store" class="h-3.5 w-3.5"></i> عميل نقدي
                 </button>
-                <button type="button" data-customer-type-btn="registered" class="customer-type-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 {{ $noStock ? 'flex-1 justify-center' : '' }} text-xs font-bold transition {{ old('customer_type', $existingCustomerType) === 'registered' ? 'bg-[#14532D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
+                <button type="button" data-customer-type-btn="registered" class="customer-type-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 {{ $noStock ? 'flex-1 justify-center' : '' }} text-xs font-bold transition {{ old('customer_type', $existingCustomerType) === 'registered' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
                     <i data-lucide="user-check" class="h-3.5 w-3.5"></i> عميل مسجّل
                 </button>
                 @else
-                <button type="button" data-customer-type-btn="registered" class="customer-type-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 {{ $noStock ? 'flex-1 justify-center' : '' }} text-xs font-bold transition {{ old('customer_type', $existingCustomerType) === 'registered' ? 'bg-[#14532D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
+                <button type="button" data-customer-type-btn="registered" class="customer-type-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 {{ $noStock ? 'flex-1 justify-center' : '' }} text-xs font-bold transition {{ old('customer_type', $existingCustomerType) === 'registered' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
                     <i data-lucide="user-check" class="h-3.5 w-3.5"></i> عميل مسجّل
                 </button>
-                <button type="button" data-customer-type-btn="walk_in" class="customer-type-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 {{ $noStock ? 'flex-1 justify-center' : '' }} text-xs font-bold transition {{ old('customer_type', $existingCustomerType) === 'walk_in' ? 'bg-[#14532D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
+                <button type="button" data-customer-type-btn="walk_in" class="customer-type-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 {{ $noStock ? 'flex-1 justify-center' : '' }} text-xs font-bold transition {{ old('customer_type', $existingCustomerType) === 'walk_in' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
                     <i data-lucide="store" class="h-3.5 w-3.5"></i> عميل نقدي
                 </button>
                 @endif
@@ -116,7 +116,7 @@
             <div id="walk-in-tax-toggle-field" class="sm:col-span-2 {{ old('customer_type', $existingCustomerType) === 'walk_in' ? '' : 'hidden' }}">
                 <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 transition hover:border-[#A8B0BB] hover:bg-white">
                     <input type="checkbox" id="walk-in-has-tax-number" name="walk_in_has_tax_number" value="1" @checked($walkInHasTaxNumber)
-                        class="h-4 w-4 rounded border-slate-300 text-[#14532D] focus:ring-[#14532D]/20">
+                        class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#7F1D2D]/20">
                     <span>
                         <span class="block text-sm font-bold text-slate-700">هل يوجد رقم ضريبي؟</span>
                         <span class="mt-0.5 block text-[11px] text-slate-400">فعّل الخيار لإضافة بيانات المنشأة للفاتورة النقدية</span>
@@ -125,7 +125,7 @@
             </div>
 
             <div id="walk-in-tax-details" class="sm:col-span-2 {{ $walkInTaxFieldsVisible ? '' : 'hidden' }}">
-                <div class="grid grid-cols-1 gap-4 rounded-xl border border-[#14532D]/10 bg-[#14532D]/[0.025] p-4 sm:grid-cols-2">
+                <div class="grid grid-cols-1 gap-4 rounded-xl border border-[#7F1D2D]/10 bg-[#7F1D2D]/[0.025] p-4 sm:grid-cols-2">
                     <div class="sm:col-span-2">
                         <label class="mb-1.5 block text-xs font-semibold text-slate-600">العنوان الوطني <span class="text-red-600">*</span></label>
                         <input type="text" name="walk_in_national_address" value="{{ old('walk_in_national_address', $invoice->walk_in_national_address ?? '') }}" maxlength="500" data-walk-in-tax-input class="{{ $field }}" placeholder="المدينة، الحي، الشارع، رقم المبنى، الرمز البريدي">
@@ -219,10 +219,10 @@
                 <label class="mb-1.5 block text-xs font-semibold text-slate-600">نمط الدفع</label>
                 <input type="hidden" name="payment_mode" id="payment-mode-hidden" value="{{ $paymentMode }}">
                 <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
-                    <button type="button" data-payment-mode-btn="single" class="payment-mode-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $paymentMode !== 'split' ? 'bg-[#14532D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
+                    <button type="button" data-payment-mode-btn="single" class="payment-mode-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $paymentMode !== 'split' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
                         <i data-lucide="wallet" class="h-3.5 w-3.5"></i> دفعة واحدة
                     </button>
-                    <button type="button" data-payment-mode-btn="split" class="payment-mode-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $paymentMode === 'split' ? 'bg-[#14532D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
+                    <button type="button" data-payment-mode-btn="split" class="payment-mode-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $paymentMode === 'split' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">
                         <i data-lucide="wallet-cards" class="h-3.5 w-3.5"></i> دفع مختلط
                     </button>
                 </div>
@@ -263,7 +263,7 @@
             <div id="payment-split-panel" class="sm:col-span-2 {{ $paymentMode === 'split' ? '' : 'hidden' }}">
                 <div class="mb-2 flex items-center justify-between">
                     <p class="text-xs font-semibold text-slate-600">وسائل الدفع <span class="font-normal text-slate-400">— يجب أن يساوي المجموع المبلغ المطلوب بعد خصم العربون</span></p>
-                    <button type="button" id="add-payment-split" class="inline-flex items-center gap-1 text-xs font-bold text-[#14532D] hover:underline">
+                    <button type="button" id="add-payment-split" class="inline-flex items-center gap-1 text-xs font-bold text-[#7F1D2D] hover:underline">
                         <i data-lucide="plus" class="h-3.5 w-3.5"></i> إضافة وسيلة
                     </button>
                 </div>
@@ -459,7 +459,7 @@
             hidden.value = type;
             document.querySelectorAll('[data-customer-type-btn]').forEach(function (b) {
                 var active = b === btn;
-                b.classList.toggle('bg-[#14532D]', active);
+                b.classList.toggle('bg-[#7F1D2D]', active);
                 b.classList.toggle('text-[#CDD3DA]', active);
                 b.classList.toggle('shadow-sm', active);
                 b.classList.toggle('text-slate-500', !active);
@@ -612,7 +612,7 @@
             paymentModeHidden.value = mode;
             document.querySelectorAll('[data-payment-mode-btn]').forEach(function (b) {
                 var active = b === btn;
-                b.classList.toggle('bg-[#14532D]', active);
+                b.classList.toggle('bg-[#7F1D2D]', active);
                 b.classList.toggle('text-[#CDD3DA]', active);
                 b.classList.toggle('shadow-sm', active);
                 b.classList.toggle('text-slate-500', !active);

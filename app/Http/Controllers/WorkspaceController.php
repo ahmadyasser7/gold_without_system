@@ -111,6 +111,7 @@ class WorkspaceController extends Controller
 
                 if ($workspace->isNoStockKind()) {
                     NoStockWorkspace::ensureWarehouse();
+                    \App\Services\NoStockPrintTemplateService::ensureFor((int) $workspace->id);
                 }
 
                 return $workspace;

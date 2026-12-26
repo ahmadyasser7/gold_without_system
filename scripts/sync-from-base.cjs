@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * مزامنة مطابقة بالملّي من المشروع الأساس (العالمية) إلى هذا المشروع (V2 فقط).
+ * مزامنة مطابقة بالملّي من المشروع الأساس (العالمية) إلى هذا المشروع (التصميمان: العصري/القديم والكلاسيكي/V2، حسب ثيم المستخدم).
  *   node scripts/sync-from-base.cjs            # عرض ما سيتغير فقط
  *   node scripts/sync-from-base.cjs --apply    # نسخ الملفات ثم تطبيق لون الهوية واسم الشركة
  * بعدها: php artisan migrate && npm run build && php artisan view:clear
  *
- * القواعد: V2 يُنسخ كاملًا؛ ملفات v1 تُنسخ فقط إن كانت موجودة هنا أصلًا أو بلا نظير V2 بالأساس؛
+ * القواعد: كل الصفحات (القديمة وV2) تُنسخ كاملة؛
  * الملفات المخصّصة لهذا المشروع (CUSTOM) لا تُمسّ؛ بعد النسخ يُعاد لون الهوية (brand-palette.json) واسم الشركة.
  */
 const fs = require('fs');
@@ -19,11 +19,11 @@ const APPLY = process.argv.includes('--apply');
 const ROOTS = ['app', 'config', 'database/migrations', 'database/seeders', 'resources', 'routes/console.php', 'public/fonts', 'lang'];
 const CUSTOM = new Set([
   'app/Console/Commands/LinkStoreWorkspaces.php', 'app/Http/Controllers/Api/StoreCatalogController.php', 'database/seeders/AzizChartOfAccountsSeeder.php', 'database/seeders/ProposedChartOfAccountsSeeder.php',
-  'app/helpers.php', 'config/app.php', 'config/workspaces.php',   'app/Models/Account.php', 'app/Http/Middleware/ResolveWorkspace.php', 'app/Providers/AppServiceProvider.php',
-  'app/Http/Controllers/WorkspaceController.php', 'resources/views/v2/workspaces/choose.blade.php',
+  'config/app.php', 'config/workspaces.php',   'app/Models/Account.php', 'app/Http/Middleware/ResolveWorkspace.php', 'app/Providers/AppServiceProvider.php',
+  'app/Http/Controllers/WorkspaceController.php', 'resources/views/v2/workspaces/choose.blade.php', 'resources/views/workspaces/choose.blade.php',
 ]);
 const SKIP = [
-  /^database\/migrations\/central\/.*ui_v2/, /^resources\/views\/(workspaces)\//, /^resources\/views\/errors\/schema-updating/,
+  /^database\/migrations\/central\/.*ui_v2/, /^resources\/views\/errors\/schema-updating/,
   /^app\/Http\/Middleware\/EnsureSchemaIsCurrent\.php$/, /^app\/Support\/SchemaSentinels\.php$/, /^app\/Console\/Commands\/V2Preflight\.php$/,
   /^config\/schema_guard\.php$/, /\.rej$|\.orig$|\.bak/, /^resources\/(css|js)\/.*\.map$/,
 ];
@@ -48,12 +48,6 @@ for (const r of ROOTS) {
     if (CUSTOM.has(rp) || SKIP.some((re) => re.test(rp))) continue;
     const dst = path.join(HERE, rp);
     const exists = fs.existsSync(dst);
-    const isV1View = /^resources\/views\//.test(rp) && !/^resources\/views\/v2\//.test(rp) && /\.blade\.php$/.test(rp);
-    if (!exists && isV1View) {
-      // ملف v1 غير موجود هنا: يُضاف فقط إن لم يكن له نظير v2 (وإلا فهو من التصميم القديم الذي حُذف عمدًا)
-      const twin = path.join(BASE, 'resources/views/v2', rp.replace(/^resources\/views\//, ''));
-      if (fs.existsSync(twin)) continue;
-    }
     const a = fs.readFileSync(f);
     if (exists && a.equals(fs.readFileSync(dst))) continue;
     changed.push({ rp, f, dst, isNew: !exists });
@@ -65,8 +59,7 @@ const webSrc = fs.readFileSync(path.join(BASE, 'routes/web.php'), 'utf8').split(
 const webDst = path.join(HERE, 'routes/web.php');
 const webChanged = webSrc !== fs.readFileSync(webDst, 'utf8');
 
-// صفحات v1 كاملة صار لها نظير V2 بالأساس: تُحذف هنا (التصميم القديم غير مطلوب)
-const stale = walk(path.join(HERE, 'resources/views')).map((f) => rel(HERE, f)).filter((rp) => !/^resources\/views\/v2\//.test(rp) && /\.blade\.php$/.test(rp) && !/^resources\/views\/(partials|components|print|layouts|errors|auth|emails|vendor)\//.test(rp) && !/\/_[^/]*$/.test(rp) && fs.existsSync(path.join(BASE, 'resources/views/v2', rp.replace(/^resources\/views\//, ''))));
+const stale = []; // لا حذف لصفحات التصميم القديم: هي ثيم «العصري»
 
 console.log(`ملفات ستتغير: ${changed.length} (جديد: ${changed.filter((c) => c.isNew).length})`);
 console.log(`routes/web.php: ${webChanged ? 'يتغير' : 'مطابق'} · صفحات v1 قديمة للحذف: ${stale.length}`);

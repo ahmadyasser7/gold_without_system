@@ -100,7 +100,7 @@
     {{-- الخطوة 1: بيانات العميل --}}
     <section data-step="1" class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
         <div class="mb-4 flex items-center gap-2">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#14532D]/[0.07] text-[#14532D]"><i data-lucide="user" class="h-4 w-4"></i></span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="user" class="h-4 w-4"></i></span>
             <div>
                 <h2 class="text-sm font-bold text-slate-800">بيانات العميل</h2>
                 <p class="text-[11px] text-slate-400">اختر عميلًا مسجلًا أو أدخل بيانات عميل نقدي يدويًا</p>
@@ -194,7 +194,7 @@
 
         <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5" data-id-images-card>
             <div class="mb-3 flex items-center gap-2">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#14532D]/[0.07] text-[#14532D]"><i data-lucide="id-card" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="id-card" class="h-4 w-4"></i></span>
                 <div>
                     <h2 class="text-sm font-bold text-slate-800">صورة هوية العميل <span class="text-red-500">*</span></h2>
                     <p class="text-[11px] text-slate-400">يمكنك إضافة الوجه والظهر. تظهر مموّهة في رابط المشاركة حتى يُدخل العميل رمزه.</p>
@@ -221,7 +221,7 @@
     {{-- الخطوة 3: الحفظ --}}
     <section data-step="3" class="hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
         <div class="mb-4 flex items-center gap-2">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#14532D]/[0.07] text-[#14532D]"><i data-lucide="clipboard-check" class="h-4 w-4"></i></span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="clipboard-check" class="h-4 w-4"></i></span>
             <div>
                 <h2 class="text-sm font-bold text-slate-800">مراجعة وحفظ</h2>
                 <p class="text-[11px] text-slate-400">راجع الملخص ثم احفظ السند أو احفظه واعرض المعاينة</p>
@@ -251,12 +251,12 @@
 
         <div class="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
             <button type="submit" data-submit="index"
-                class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#14532D] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0F4427] focus:outline-none focus:ring-4 focus:ring-[#14532D]/15 disabled:cursor-wait disabled:opacity-60">
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15 disabled:cursor-wait disabled:opacity-60">
                 <i data-lucide="save" class="h-4 w-4"></i>
                 حفظ
             </button>
             <button type="submit" data-submit="preview"
-                class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#14532D]/25 bg-white px-5 py-3 text-sm font-bold text-[#14532D] transition hover:bg-[#14532D]/[0.04] focus:outline-none focus:ring-4 focus:ring-[#14532D]/10 disabled:cursor-wait disabled:opacity-60">
+                class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#7F1D2D]/25 bg-white px-5 py-3 text-sm font-bold text-[#7F1D2D] transition hover:bg-[#7F1D2D]/[0.04] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/10 disabled:cursor-wait disabled:opacity-60">
                 <i data-lucide="eye" class="h-4 w-4"></i>
                 معاينة
             </button>
@@ -270,7 +270,7 @@
             <i data-lucide="arrow-right" class="h-4 w-4"></i>
             السابق
         </button>
-        <button type="button" data-next class="inline-flex items-center gap-2 rounded-xl bg-[#14532D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#0F4427] focus:outline-none focus:ring-4 focus:ring-[#14532D]/15">
+        <button type="button" data-next class="inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
             التالي
             <i data-lucide="arrow-left" class="h-4 w-4"></i>
         </button>
@@ -311,7 +311,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var type = typeInput.value === 'cash' ? 'cash' : 'registered';
         form.querySelectorAll('[data-customer-type-btn]').forEach(function (btn) {
             var active = btn.dataset.customerTypeBtn === type;
-            btn.classList.toggle('bg-[#14532D]', active);
+            btn.classList.toggle('bg-[#7F1D2D]', active);
             btn.classList.toggle('text-[#CDD3DA]', active);
             btn.classList.toggle('shadow-sm', active);
             btn.classList.toggle('text-slate-500', !active);
@@ -569,10 +569,10 @@ document.addEventListener('DOMContentLoaded', function () {
         form.querySelectorAll('[data-step-indicator]').forEach(function (el) {
             var n = parseInt(el.dataset.stepIndicator, 10);
             var num = el.querySelector('[data-step-number]');
-            el.classList.toggle('bg-[#14532D]/[0.06]', n === step);
-            el.classList.toggle('text-[#14532D]', n <= step);
+            el.classList.toggle('bg-[#7F1D2D]/[0.06]', n === step);
+            el.classList.toggle('text-[#7F1D2D]', n <= step);
             el.classList.toggle('text-slate-400', n > step);
-            num.classList.toggle('bg-[#14532D]', n <= step);
+            num.classList.toggle('bg-[#7F1D2D]', n <= step);
             num.classList.toggle('text-white', n <= step);
             num.classList.toggle('bg-slate-100', n > step);
             if (n === step) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current');

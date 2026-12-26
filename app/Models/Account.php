@@ -54,6 +54,25 @@ class Account extends Authenticatable
         return ! (clone $profiles)->exists();
     }
 
+    /** ثيم الواجهة: «العصري» = التصميم القديم (الافتراضي)، «الكلاسيكي» = التصميم الجديد V2. */
+    public const THEME_MODERN = 'modern';
+
+    public const THEME_CLASSIC = 'classic';
+
+    public const THEMES = [self::THEME_MODERN => 'العصري', self::THEME_CLASSIC => 'الكلاسيكي'];
+
+    /** هل اختار هذا المستخدم الثيم الكلاسيكي (التصميم الجديد)؟ بلا اختيار = العصري. */
+    public function usesClassicTheme(): bool
+    {
+        return ($this->getAttributes()['ui_theme'] ?? null) === self::THEME_CLASSIC;
+    }
+
+    /** مالك: يملك مساحة عمل واحدة على الأقل (صاحب الحساب الأصلي، وليس موظف فرع). */
+    public function isWorkspaceOwner(): bool
+    {
+        return $this->workspaces()->wherePivot('is_owner', true)->exists();
+    }
+
     /**
      * مساحات العمل النشطة المتاحة فعليًا للحساب. «الإدارة العامة» (الرئيسية) لا تظهر ولا تُفتح إلا إذا كان للحساب
      * أكثر من فرع نشط (فرعان فأكثر)؛ مع فرع واحد أو بلا فروع تختفي وتبقى الفروع فقط.

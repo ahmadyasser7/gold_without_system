@@ -62,7 +62,7 @@
 
             input.value = '';
             input.disabled = true;
-            statusMessage('جارٍ تحديث كشوفات الحساب...', 'px-3 py-4 text-center text-xs font-semibold text-[#14532D]');
+            statusMessage('جارٍ تحديث كشوفات الحساب...', 'px-3 py-4 text-center text-xs font-semibold text-[#7F1D2D]');
             form.requestSubmit();
         }
 
@@ -81,10 +81,10 @@
                 option.role = 'option';
                 option.disabled = isSelected;
                 option.className = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-right transition ' +
-                    (isSelected ? 'cursor-default bg-slate-50 opacity-55' : 'hover:bg-[#14532D]/[0.055]');
+                    (isSelected ? 'cursor-default bg-slate-50 opacity-55' : 'hover:bg-[#7F1D2D]/[0.055]');
 
                 var avatar = document.createElement('span');
-                avatar.className = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#14532D] text-xs font-extrabold text-[#A8B0BB]';
+                avatar.className = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D] text-xs font-extrabold text-[#A8B0BB]';
                 avatar.textContent = customer.name.charAt(0);
 
                 var details = document.createElement('span');

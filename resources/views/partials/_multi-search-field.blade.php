@@ -25,9 +25,9 @@
         <div class="mt-2 flex flex-wrap gap-1.5">
             @foreach ($selectedItems as $item)
                 <button type="button" data-remove-multi-search="{{ $item['id'] }}" data-field-key="{{ $fieldKey }}"
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-[#14532D]/10 bg-[#14532D]/[0.06] px-2.5 py-1.5 text-xs font-semibold text-[#14532D] transition hover:bg-red-50">
+                    class="inline-flex items-center gap-1.5 rounded-lg border border-[#7F1D2D]/10 bg-[#7F1D2D]/[0.06] px-2.5 py-1.5 text-xs font-semibold text-[#7F1D2D] transition hover:bg-red-50">
                     <span>{{ $item['name'] }}</span>
-                    <span class="font-mono text-[10px] text-[#14532D]/55">{{ $item['number'] }}</span>
+                    <span class="font-mono text-[10px] text-[#7F1D2D]/55">{{ $item['number'] }}</span>
                     <i data-lucide="x" class="h-3.5 w-3.5"></i>
                 </button>
             @endforeach
@@ -82,7 +82,7 @@
         hiddenBox.appendChild(field);
         input.value = '';
         input.disabled = true;
-        statusMessage('جارٍ تحديث النتائج...', 'px-3 py-4 text-center text-xs font-semibold text-[#14532D]');
+        statusMessage('جارٍ تحديث النتائج...', 'px-3 py-4 text-center text-xs font-semibold text-[#7F1D2D]');
         form.requestSubmit();
     }
 
@@ -98,10 +98,10 @@
             option.type = 'button';
             option.disabled = isSelected;
             option.className = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-right transition ' +
-                (isSelected ? 'cursor-default bg-slate-50 opacity-55' : 'hover:bg-[#14532D]/[0.055]');
+                (isSelected ? 'cursor-default bg-slate-50 opacity-55' : 'hover:bg-[#7F1D2D]/[0.055]');
 
             var avatar = document.createElement('span');
-            avatar.className = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#14532D] text-xs font-extrabold text-[#A8B0BB]';
+            avatar.className = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D] text-xs font-extrabold text-[#A8B0BB]';
             avatar.textContent = (item.name || '?').charAt(0);
 
             var details = document.createElement('span');

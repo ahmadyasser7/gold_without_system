@@ -3,7 +3,7 @@
     data-warehouse-id="{{ $stocktake->warehouse_id }}"
     data-exclude-ids="{{ json_encode($excludeIds) }}">
     <h2 class="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800">
-        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#14532D]/[0.08] text-[#14532D]"><i data-lucide="plus" class="h-4 w-4"></i></span>
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="plus" class="h-4 w-4"></i></span>
         إضافة قطعة وُجدت أثناء الجرد
     </h2>
 
@@ -23,7 +23,7 @@
         @csrf
         <div data-staged-list class="mb-3 flex flex-wrap gap-2"></div>
         <button type="submit"
-            class="inline-flex items-center gap-2 rounded-xl bg-[#14532D] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#0F4427]">
+            class="inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
             <i data-lucide="plus" class="h-4 w-4"></i>
             إضافة <span data-staged-count>0</span> قطعة للجرد
         </button>
@@ -80,7 +80,7 @@
         if (index >= buttons.length) index = 0;
         highlightedIndex = index;
         buttons.forEach(function (btn, i) {
-            btn.classList.toggle('bg-[#14532D]/[0.055]', i === highlightedIndex);
+            btn.classList.toggle('bg-[#7F1D2D]/[0.055]', i === highlightedIndex);
         });
         buttons[highlightedIndex].scrollIntoView({ block: 'nearest' });
     }
@@ -116,7 +116,7 @@
         list.forEach(function (item) {
             var opt = document.createElement('button');
             opt.type = 'button';
-            opt.className = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-right transition hover:bg-[#14532D]/[0.055]';
+            opt.className = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-right transition hover:bg-[#7F1D2D]/[0.055]';
             var thumb = item.image
                 ? '<img src="' + item.image + '" class="h-10 w-10 shrink-0 rounded-lg border border-slate-200 object-cover">'
                 : '<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-300"><i data-lucide="gem" class="h-4 w-4"></i></span>';

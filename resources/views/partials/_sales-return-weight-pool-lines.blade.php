@@ -11,7 +11,7 @@
 <section class="rounded-2xl border border-slate-200/80 bg-white shadow-sm mt-5" data-weight-return-picker data-initial-lines="{{ json_encode($initialWeightLines) }}">
     <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
         <h2 class="flex items-center gap-2 text-sm font-bold text-slate-800">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#14532D]/[0.08] text-[#14532D]"><i data-lucide="scale" class="h-4 w-4"></i></span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="scale" class="h-4 w-4"></i></span>
             إرجاع ذهب بالوزن
         </h2>
     </div>

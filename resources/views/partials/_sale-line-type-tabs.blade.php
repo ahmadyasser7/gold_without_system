@@ -7,7 +7,7 @@
 @endphp
 @php $noStock = current_workspace_is_no_stock(); @endphp
 <div @if ($noStock) hidden @endif class="flex items-center gap-1.5 border-b border-slate-100 bg-white px-5 pt-3" data-sale-line-type-tabs @if (current_workspace_is_weight() && empty($initialItems ?? [])) data-default-tab="weight_pool" @endif>
-    <button type="button" class="sale-line-type-tab-btn rounded-t-xl border-x border-t border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-[#14532D]" data-sale-line-type-tab="serialized">
+    <button type="button" class="sale-line-type-tab-btn rounded-t-xl border-x border-t border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-[#7F1D2D]" data-sale-line-type-tab="serialized">
         <i data-lucide="gem" class="-mt-0.5 me-1 inline h-3.5 w-3.5"></i> قطعة مفردة
     </button>
     <button type="button" class="sale-line-type-tab-btn rounded-t-xl border-x border-t border-transparent px-4 py-2.5 text-xs font-bold text-slate-500 hover:text-slate-700" data-sale-line-type-tab="weight_pool">
@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     var active = b === btn;
                     b.classList.toggle('bg-slate-50', active);
                     b.classList.toggle('border-slate-200', active);
-                    b.classList.toggle('text-[#14532D]', active);
+                    b.classList.toggle('text-[#7F1D2D]', active);
                     b.classList.toggle('border-transparent', !active);
                     b.classList.toggle('text-slate-500', !active);
                 });

@@ -9,8 +9,8 @@
 @theme {
     --font-sans: 'Cairo', 'Tajawal', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-brand: #14532D;
-    --color-brand-dark: #0B3D21;
+    --color-brand: #7F1D2D;
+    --color-brand-dark: #5B1520;
     --color-brand-accent: #A8B0BB;
     --color-brand-surface: #F7F8FA;
     --color-brand-ink: #1F2937;

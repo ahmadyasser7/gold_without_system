@@ -34,7 +34,7 @@
             height: 480px;
             top: -160px;
             right: -160px;
-            background: radial-gradient(circle, rgba(20,83,45,.06) 0%, rgba(20,83,45,0) 70%);
+            background: radial-gradient(circle, rgba(127,29,45,.06) 0%, rgba(127,29,45,0) 70%);
         }
         .bg-glow--two {
             width: 380px;
@@ -68,13 +68,13 @@
             width: 38px;
             height: 38px;
             border-radius: 11px;
-            background: linear-gradient(135deg, #14532D, #0B3D21);
+            background: linear-gradient(135deg, #7F1D2D, #5B1520);
             flex-shrink: 0;
         }
         .brand-name {
             font-size: 15px;
             font-weight: 800;
-            color: #14532D;
+            color: #7F1D2D;
         }
         .icon-wrap {
             display: flex;
@@ -84,8 +84,8 @@
             height: 84px;
             margin: 0 auto 22px;
             border-radius: 22px;
-            background: linear-gradient(135deg, rgba(20,83,45,.08), rgba(168,176,187,.1));
-            color: #14532D;
+            background: linear-gradient(135deg, rgba(127,29,45,.08), rgba(168,176,187,.1));
+            color: #7F1D2D;
         }
         .code {
             font-size: 15px;
@@ -130,7 +130,7 @@
         }
         .btn-primary {
             background: #A8B0BB;
-            color: #0B3D21;
+            color: #5B1520;
             box-shadow: 0 10px 24px rgba(168,176,187,.28);
         }
         .btn-primary:hover { background: #C3C9D1; transform: translateY(-1px); }

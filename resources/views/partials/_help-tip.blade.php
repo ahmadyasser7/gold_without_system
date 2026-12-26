@@ -1,6 +1,6 @@
 @php $helpText = $text ?? ''; @endphp
 <span class="inline-flex align-middle" data-help-tip>
-    <button type="button" data-help-btn aria-label="شرح الحقل" class="ms-1 inline-flex h-4 w-4 items-center justify-center rounded-full text-slate-400 transition hover:text-[#14532D] focus:text-[#14532D] focus:outline-none">
+    <button type="button" data-help-btn aria-label="شرح الحقل" class="ms-1 inline-flex h-4 w-4 items-center justify-center rounded-full text-slate-400 transition hover:text-[#7F1D2D] focus:text-[#7F1D2D] focus:outline-none">
         <i data-lucide="circle-help" class="h-4 w-4"></i>
     </button>
     <span data-help-body role="tooltip" class="fixed z-[1500] hidden w-64 rounded-xl border border-slate-200 bg-white p-3 text-right text-xs font-normal leading-6 text-slate-600 shadow-[0_12px_32px_rgba(15,23,42,.18)]">{{ $helpText }}</span>

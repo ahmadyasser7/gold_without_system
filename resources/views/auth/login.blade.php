@@ -10,10 +10,10 @@
 <div class="w-full max-w-sm">
     <div class="mb-8 text-center">
         <span class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl"
-            style="background: linear-gradient(135deg, #14532D, #0B3D21);">
+            style="background: linear-gradient(135deg, #7F1D2D, #5B1520);">
             <i data-lucide="gem" class="h-6 w-6 text-[#A8B0BB]"></i>
         </span>
-        <h1 class="text-xl font-extrabold leading-relaxed text-[#14532D]">{{ $companyName }}</h1>
+        <h1 class="text-xl font-extrabold leading-relaxed text-[#7F1D2D]">{{ $companyName }}</h1>
         <p class="mt-1 text-sm text-slate-500">تسجيل الدخول للوحة التحكم</p>
     </div>
 
@@ -40,7 +40,7 @@
 
             <button type="submit"
                 class="w-full rounded-lg px-4 py-2 text-sm font-semibold text-[#A8B0BB] transition hover:opacity-90"
-                style="background: linear-gradient(135deg, #14532D, #0B3D21);">
+                style="background: linear-gradient(135deg, #7F1D2D, #5B1520);">
                 دخول
             </button>
         </form>

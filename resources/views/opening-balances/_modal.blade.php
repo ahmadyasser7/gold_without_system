@@ -5,9 +5,9 @@
         class="flex max-h-[calc(100vh-3rem)] flex-col">
         @csrf
 
-        <div class="flex shrink-0 items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#14532D]/[0.055] to-white px-5 py-4 sm:px-6">
+        <div class="flex shrink-0 items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4 sm:px-6">
             <div class="flex items-center gap-3">
-                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#14532D] text-[#A8B0BB] shadow-sm">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
                     <i data-lucide="wallet" class="h-5 w-5"></i>
                 </span>
                 <div>
@@ -28,7 +28,7 @@
                     <label class="cursor-pointer">
                         <input type="radio" name="entry_type" value="customers" class="peer sr-only"
                             @checked(old('entry_type', 'customers') === 'customers')>
-                        <span class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 transition peer-checked:border-[#14532D] peer-checked:bg-[#14532D]/[0.055] peer-checked:ring-4 peer-checked:ring-[#14532D]/[0.06]">
+                        <span class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 transition peer-checked:border-[#7F1D2D] peer-checked:bg-[#7F1D2D]/[0.055] peer-checked:ring-4 peer-checked:ring-[#7F1D2D]/[0.06]">
                             <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-sky-700">
                                 <i data-lucide="users" class="h-4 w-4"></i>
                             </span>
@@ -42,7 +42,7 @@
                     <label class="cursor-pointer">
                         <input type="radio" name="entry_type" value="suppliers" class="peer sr-only"
                             @checked(old('entry_type') === 'suppliers')>
-                        <span class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 transition peer-checked:border-[#14532D] peer-checked:bg-[#14532D]/[0.055] peer-checked:ring-4 peer-checked:ring-[#14532D]/[0.06]">
+                        <span class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 transition peer-checked:border-[#7F1D2D] peer-checked:bg-[#7F1D2D]/[0.055] peer-checked:ring-4 peer-checked:ring-[#7F1D2D]/[0.06]">
                             <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-50 text-violet-700">
                                 <i data-lucide="truck" class="h-4 w-4"></i>
                             </span>
@@ -56,7 +56,7 @@
                     <label class="cursor-pointer">
                         <input type="radio" name="entry_type" value="employees" class="peer sr-only"
                             @checked(old('entry_type') === 'employees')>
-                        <span class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 transition peer-checked:border-[#14532D] peer-checked:bg-[#14532D]/[0.055] peer-checked:ring-4 peer-checked:ring-[#14532D]/[0.06]">
+                        <span class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 transition peer-checked:border-[#7F1D2D] peer-checked:bg-[#7F1D2D]/[0.055] peer-checked:ring-4 peer-checked:ring-[#7F1D2D]/[0.06]">
                             <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
                                 <i data-lucide="user" class="h-4 w-4"></i>
                             </span>
@@ -76,7 +76,7 @@
                         <p class="mt-0.5 text-[10px] text-slate-400">يمكنك إضافة أكثر من طرف في المستند نفسه</p>
                     </div>
                     <button type="button" id="add-opening-balance-line"
-                        class="inline-flex items-center gap-1.5 rounded-lg bg-[#14532D]/[0.07] px-3 py-2 text-xs font-bold text-[#14532D] transition hover:bg-[#14532D] hover:text-white">
+                        class="inline-flex items-center gap-1.5 rounded-lg bg-[#7F1D2D]/[0.07] px-3 py-2 text-xs font-bold text-[#7F1D2D] transition hover:bg-[#7F1D2D] hover:text-white">
                         <i data-lucide="plus" class="h-3.5 w-3.5"></i>
                         إضافة سطر
                     </button>
@@ -86,7 +86,7 @@
 
                 <div class="flex items-center justify-between border-t border-slate-100 bg-slate-50/70 px-4 py-3">
                     <span class="text-xs font-semibold text-slate-500">إجمالي مبالغ المستند</span>
-                    <span class="text-base font-extrabold text-[#14532D]">
+                    <span class="text-base font-extrabold text-[#7F1D2D]">
                         <span id="opening-balance-total">0.00</span>
                         <span class="text-[10px] font-semibold">ر.س</span>
                     </span>
@@ -107,7 +107,7 @@
                 إلغاء
             </button>
             <button type="submit"
-                class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#14532D] to-[#0B3D21] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(20,83,45,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(20,83,45,.24)] focus:outline-none focus:ring-4 focus:ring-[#A8B0BB]/20">
+                class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(127,29,45,.24)] focus:outline-none focus:ring-4 focus:ring-[#A8B0BB]/20">
                 <i data-lucide="check" class="h-4 w-4"></i>
                 حفظ كمسودة
             </button>
@@ -237,7 +237,7 @@
                 list.forEach(function (party) {
                     var option = document.createElement('button');
                     option.type = 'button';
-                    option.className = 'flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-right text-sm text-slate-700 transition hover:bg-[#14532D]/[0.055]';
+                    option.className = 'flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-right text-sm text-slate-700 transition hover:bg-[#7F1D2D]/[0.055]';
                     option.innerHTML = '<span class="truncate font-semibold">' + party.name + '</span>' +
                         (hasNumbers() ? '<span class="shrink-0 text-[11px] text-slate-400">#' + party.number + '</span>' : '');
                     option.addEventListener('mousedown', function (e) {

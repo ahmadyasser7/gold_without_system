@@ -10,9 +10,9 @@
         @method('PUT')
         <input type="hidden" name="_edit_payment_voucher_id" value="{{ $editingVoucher?->id }}">
 
-        <div class="flex shrink-0 items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#14532D]/[0.055] to-white px-5 py-4 sm:px-6">
+        <div class="flex shrink-0 items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4 sm:px-6">
             <div class="flex items-center gap-3">
-                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#14532D] text-[#A8B0BB]"><i data-lucide="pencil" class="h-5 w-5"></i></span>
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB]"><i data-lucide="pencil" class="h-5 w-5"></i></span>
                 <div>
                     <h2 class="text-lg font-extrabold text-slate-800">تعديل سند الصرف{{ $editingVoucher ? ' '.$editingVoucher->voucher_no : '' }}</h2>
                     <p class="mt-0.5 text-xs text-slate-400">{{ $isPostedPaymentEdit ? 'سيتم تحديث القيد المحاسبي المرتبط تلقائيًا' : 'تعديل بيانات السند قبل الترحيل' }}</p>
@@ -74,7 +74,7 @@
         </div>
         <div class="flex shrink-0 justify-end gap-3 border-t border-slate-100 px-5 py-4 sm:px-6">
             <button type="button" data-close-payment-voucher-edit-modal class="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600">إلغاء</button>
-            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#14532D] px-5 py-2.5 text-sm font-bold text-white"><i data-lucide="check" class="h-4 w-4"></i> حفظ التعديلات</button>
+            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white"><i data-lucide="check" class="h-4 w-4"></i> حفظ التعديلات</button>
         </div>
     </form>
 </dialog>

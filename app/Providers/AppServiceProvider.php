@@ -87,6 +87,11 @@ class AppServiceProvider extends ServiceProvider
         // نفس مصدر تنبيهات الداشبورد، تُشارَك تلقائيًا مع layouts.app عشان جرس
         // الإشعارات بالتوب بار يظهرها بكل صفحة — بدون ما يحتاج كل كنترولر يمررها يدويًا.
         $appLayoutComposer = function ($view) {
+            // صفحة V2 داخل iframe نافذة (المضيف يحمل الشريط): لا تنبيهات ولا قائمة تنقّل ولا حساب شركات — توفير استعلامات كل تحميل
+            if (\App\Support\V2Frame::skipsShell($view)) {
+                return;
+            }
+
             $view->with('headerAlerts', Auth::check() ? app(AlertService::class)->build() : collect());
 
             $account = Auth::user();
@@ -101,7 +106,7 @@ class AppServiceProvider extends ServiceProvider
         // غلاف V2 فقط: تنبيهات مفلترة بالصلاحيات + إشعارات + لوحة البحث الشامل + قائمة الإعدادات (App\Support\V2ShellData).
         // الصفحات القديمة تكتب @extends('layouts.app') فيبقى اسم العرض layouts.app حتى لو حُلّ ملفه إلى v2 — لذلك يُسجَّل للاسمين ويعمل لمستخدم V2 فقط.
         View::composer(['layouts.app', 'v2.layouts.app'], function ($view) {
-            if (! Auth::check() || ! ui_v2()) {
+            if (! Auth::check() || ! ui_v2() || \App\Support\V2Frame::skipsShell($view)) {
                 return;
             }
             $view->with(\App\Support\V2ShellData::build($view->getData()['navigationGroups'] ?? [], (bool) current_workspace()?->isMain()));

@@ -26,14 +26,14 @@
 
         @if ($group['route'])
             <a href="{{ route($group['route']) }}" title="{{ $group['label'] }}"
-                class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $isGroupActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#14532D]' }}">
+                class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $isGroupActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
                 <i data-lucide="{{ $group['icon'] }}" class="h-[17px] w-[17px] shrink-0"></i>
                 <span class="whitespace-nowrap">{{ $group['label'] }}</span>
             </a>
         @else
             <div class="tb-dropdown relative shrink-0">
                 <button type="button" data-dd-toggle title="{{ $group['label'] }}"
-                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $isGroupActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#14532D]' }}">
+                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $isGroupActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
                     <i data-lucide="{{ $group['icon'] }}" class="h-[17px] w-[17px] shrink-0"></i>
                     <span class="whitespace-nowrap">{{ $group['label'] }}</span>
                     <i data-lucide="chevron-down" class="tb-nav-arrow h-4 w-4 shrink-0"></i>

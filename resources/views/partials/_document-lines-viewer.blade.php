@@ -15,7 +15,7 @@
 <div class="document-lines-viewer" data-lines-root>
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
         <div class="flex items-center gap-2">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#14532D]/[0.07] text-[#14532D]">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
                 <i data-lucide="package" class="h-4 w-4"></i>
             </span>
             <h2 class="text-sm font-bold text-slate-800">{{ $title ?? 'البنود' }}</h2>
@@ -25,7 +25,7 @@
         <div class="flex flex-wrap items-center gap-2">
             @if ($cardPrintItemIds->isNotEmpty())
                 <a href="{{ route('print-cards.index', ['item_ids' => $cardPrintItemIds->all()]) }}"
-                    class="inline-flex items-center gap-1.5 rounded-xl border border-[#14532D]/20 bg-[#14532D]/[0.06] px-3 py-1.5 text-xs font-extrabold text-[#14532D] transition hover:bg-[#14532D]/10"
+                    class="inline-flex items-center gap-1.5 rounded-xl border border-[#7F1D2D]/20 bg-[#7F1D2D]/[0.06] px-3 py-1.5 text-xs font-extrabold text-[#7F1D2D] transition hover:bg-[#7F1D2D]/10"
                     title="يفتح شاشة طباعة الكروت وقائمتها معبّأة بقطع هذا المستند">
                     <i data-lucide="printer" class="h-3.5 w-3.5"></i>
                     طباعة كروت القطع ({{ $cardPrintItemIds->count() }})
@@ -42,7 +42,7 @@
             </div>
 
             <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1" data-lines-view-group>
-                <button type="button" data-lines-view-btn="list" class="lines-view-btn inline-flex items-center gap-1.5 rounded-lg bg-[#14532D] px-3 py-1.5 text-xs font-bold text-[#CDD3DA] shadow-sm transition">
+                <button type="button" data-lines-view-btn="list" class="lines-view-btn inline-flex items-center gap-1.5 rounded-lg bg-[#7F1D2D] px-3 py-1.5 text-xs font-bold text-[#CDD3DA] shadow-sm transition">
                     <i data-lucide="list" class="h-3.5 w-3.5"></i> قائمة
                 </button>
                 <button type="button" data-lines-view-btn="cards" class="lines-view-btn inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold text-slate-500 transition hover:bg-slate-100">
@@ -84,7 +84,7 @@
                         </td>
                         <td class="px-5 py-3.5">
                             @if ($line->jewelryItem)
-                                <a href="{{ route('items.show', $line->jewelryItem) }}" class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-[#14532D] transition hover:bg-[#14532D]/10">{{ $line->jewelryItem->item_code }}</a>
+                                <a href="{{ route('items.show', $line->jewelryItem) }}" class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-[#7F1D2D] transition hover:bg-[#7F1D2D]/10">{{ $line->jewelryItem->item_code }}</a>
                             @else
                                 <span class="text-xs text-slate-400">لم تُنشأ بعد</span>
                             @endif
@@ -173,7 +173,7 @@
                             <div>
                                 <p class="text-slate-400">كود القطعة</p>
                                 @if ($line->jewelryItem)
-                                    <a href="{{ route('items.show', $line->jewelryItem) }}" class="font-mono font-bold text-[#14532D] hover:underline">{{ $line->jewelryItem->item_code }}</a>
+                                    <a href="{{ route('items.show', $line->jewelryItem) }}" class="font-mono font-bold text-[#7F1D2D] hover:underline">{{ $line->jewelryItem->item_code }}</a>
                                 @else
                                     <p class="font-bold text-slate-400">لم تُنشأ بعد</p>
                                 @endif
@@ -215,7 +215,7 @@
                             @endif
                             <div class="col-span-2">
                                 <p class="text-slate-400">سعر البيع</p>
-                                <p class="font-extrabold text-[#14532D]">{{ number_format($line->sell_price, 2) }} <span class="text-[10px] font-semibold">ر.س</span></p>
+                                <p class="font-extrabold text-[#7F1D2D]">{{ number_format($line->sell_price, 2) }} <span class="text-[10px] font-semibold">ر.س</span></p>
                             </div>
                             @if ($showPayout)
                                 <div class="col-span-2">
@@ -291,7 +291,7 @@
                         <td class="px-4 py-3 text-slate-600">{{ $line->model_number ?: '—' }}</td>
                         <td class="px-4 py-3">
                             @if ($line->jewelryItem)
-                                <a href="{{ route('items.show', $line->jewelryItem) }}" class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-[#14532D] transition hover:bg-[#14532D]/10">{{ $line->jewelryItem->item_code }}</a>
+                                <a href="{{ route('items.show', $line->jewelryItem) }}" class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-[#7F1D2D] transition hover:bg-[#7F1D2D]/10">{{ $line->jewelryItem->item_code }}</a>
                             @else
                                 <span class="text-xs text-slate-400">لم تُنشأ بعد</span>
                             @endif
@@ -378,7 +378,7 @@
             <div class="flex flex-wrap items-center gap-2 border-b border-slate-100 px-5 py-3" data-image-viewer-thumbs></div>
             <div class="flex items-center justify-end gap-2 px-5 py-3">
                 <button type="button" class="rounded-lg border border-slate-200 px-4 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50" data-image-viewer-close>إلغاء</button>
-                <a href="#" download class="flex items-center gap-1.5 rounded-lg bg-[#14532D] px-4 py-2 text-xs font-bold text-[#CDD3DA] transition hover:bg-[#0F4427]" data-image-viewer-download>
+                <a href="#" download class="flex items-center gap-1.5 rounded-lg bg-[#7F1D2D] px-4 py-2 text-xs font-bold text-[#CDD3DA] transition hover:bg-[#681825]" data-image-viewer-download>
                     <i data-lucide="download" class="h-4 w-4"></i>
                     تنزيل الصورة
                 </a>
@@ -458,7 +458,7 @@
                     var view = btn.dataset.linesViewBtn;
                     viewGroup.querySelectorAll('[data-lines-view-btn]').forEach(function (b) {
                         var active = b === btn;
-                        b.classList.toggle('bg-[#14532D]', active);
+                        b.classList.toggle('bg-[#7F1D2D]', active);
                         b.classList.toggle('text-[#CDD3DA]', active);
                         b.classList.toggle('shadow-sm', active);
                         b.classList.toggle('text-slate-500', !active);

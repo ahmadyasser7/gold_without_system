@@ -33,6 +33,15 @@
             <h1>اختر مساحة العمل</h1>
             <p>مسجّل دخول كـ {{ auth()->user()->email }}</p>
         </div>
+        @if (auth()->user()->isWorkspaceOwner())
+        {{-- ثيم المالك الشخصي: مفتاح «الثيم الكلاسيكي» — هنا مفعّل؛ إطفاؤه يرجع للثيم العصري (التصميم القديم) --}}
+        <form method="POST" action="{{ route('account.theme') }}">
+            @csrf
+            @method('PUT')
+            <input type="hidden" name="theme" value="modern">
+            <button type="submit" class="ws-btn ws-theme" role="switch" aria-checked="true" tabindex="-1" title="إطفاء الثيم الكلاسيكي والرجوع للعصري">الثيم الكلاسيكي <span class="ws-sw on" aria-hidden="true"></span></button>
+        </form>
+        @endif
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit" class="ws-btn" tabindex="-1">تسجيل الخروج</button>

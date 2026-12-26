@@ -2,7 +2,7 @@
      مقاس الورق لا يُختار من هنا: كل صفحة طباعة تكتب @page size لنوع مستندها (A4 أو A5 أفقي)،
      والمتصفح هو من يضبط إعدادات نافذة الطباعة. --}}
 <style>
-    .print-fab { position: fixed; top: 14px; left: 14px; z-index: 9999; display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border: 0; border-radius: 12px; background: #14532D; color: #fff; font: 700 14px/1 inherit; font-family: inherit; cursor: pointer; box-shadow: 0 6px 18px rgba(15, 23, 42, .25); }
+    .print-fab { position: fixed; top: 14px; left: 14px; z-index: 9999; display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border: 0; border-radius: 12px; background: #7F1D2D; color: #fff; font: 700 14px/1 inherit; font-family: inherit; cursor: pointer; box-shadow: 0 6px 18px rgba(15, 23, 42, .25); }
     .print-fab:hover { background: #0f4023; }
     @media print { .print-fab { display: none !important; } }
 </style>

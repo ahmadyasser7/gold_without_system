@@ -17,7 +17,7 @@
     <div class="rounded-2xl border border-slate-200/80 bg-white shadow-sm">
         <div class="border-b border-slate-100 px-5 py-4">
             <h2 class="flex items-center gap-2 text-sm font-bold text-slate-800">
-                <i data-lucide="calculator" class="h-4 w-4 text-[#14532D]"></i>
+                <i data-lucide="calculator" class="h-4 w-4 text-[#7F1D2D]"></i>
                 {{ $summaryTitle ?? 'ملخص الفاتورة' }}
             </h2>
         </div>
@@ -32,9 +32,9 @@
                 <label class="mb-1.5 block text-xs font-semibold text-slate-600">{{ $autoTaxWorkspace ? 'وضع الضريبة (للقطع المفردة)' : 'وضع الضريبة' }}</label>
                 <input type="hidden" name="tax_mode" id="summary-tax-mode" value="{{ old('tax_mode', $taxMode) }}">
                 <div class="grid grid-cols-3 gap-2">
-                    <button type="button" data-tax-mode-btn="none" class="tax-mode-btn rounded-xl border px-2 py-2 text-[11px] font-bold transition {{ old('tax_mode', $taxMode) === 'none' ? 'border-[#14532D] bg-[#14532D] text-[#CDD3DA]' : 'border-slate-200 text-slate-500 hover:bg-slate-50' }}">بدون ضريبة</button>
-                    <button type="button" data-tax-mode-btn="exclusive" class="tax-mode-btn rounded-xl border px-2 py-2 text-[11px] font-bold transition {{ old('tax_mode', $taxMode) === 'exclusive' ? 'border-[#14532D] bg-[#14532D] text-[#CDD3DA]' : 'border-slate-200 text-slate-500 hover:bg-slate-50' }}">+ ضريبة 15%</button>
-                    <button type="button" data-tax-mode-btn="inclusive" class="tax-mode-btn rounded-xl border px-2 py-2 text-[11px] font-bold transition {{ old('tax_mode', $taxMode) === 'inclusive' ? 'border-[#14532D] bg-[#14532D] text-[#CDD3DA]' : 'border-slate-200 text-slate-500 hover:bg-slate-50' }}">شامل الضريبة</button>
+                    <button type="button" data-tax-mode-btn="none" class="tax-mode-btn rounded-xl border px-2 py-2 text-[11px] font-bold transition {{ old('tax_mode', $taxMode) === 'none' ? 'border-[#7F1D2D] bg-[#7F1D2D] text-[#CDD3DA]' : 'border-slate-200 text-slate-500 hover:bg-slate-50' }}">بدون ضريبة</button>
+                    <button type="button" data-tax-mode-btn="exclusive" class="tax-mode-btn rounded-xl border px-2 py-2 text-[11px] font-bold transition {{ old('tax_mode', $taxMode) === 'exclusive' ? 'border-[#7F1D2D] bg-[#7F1D2D] text-[#CDD3DA]' : 'border-slate-200 text-slate-500 hover:bg-slate-50' }}">+ ضريبة 15%</button>
+                    <button type="button" data-tax-mode-btn="inclusive" class="tax-mode-btn rounded-xl border px-2 py-2 text-[11px] font-bold transition {{ old('tax_mode', $taxMode) === 'inclusive' ? 'border-[#7F1D2D] bg-[#7F1D2D] text-[#CDD3DA]' : 'border-slate-200 text-slate-500 hover:bg-slate-50' }}">شامل الضريبة</button>
                 </div>
             </div>
             <div class="border-t border-slate-100"></div>
@@ -54,28 +54,28 @@
             <div class="border-t border-slate-100"></div>
             <div class="flex items-center justify-between">
                 <span class="text-sm font-bold text-slate-700">الإجمالي</span>
-                <span class="text-lg font-extrabold text-[#14532D]"><span id="summary-total">0.00</span> <small class="text-xs text-slate-400">ر.س</small></span>
+                <span class="text-lg font-extrabold text-[#7F1D2D]"><span id="summary-total">0.00</span> <small class="text-xs text-slate-400">ر.س</small></span>
             </div>
             @if ($depositApplied > 0)
                 <div class="flex items-center justify-between rounded-xl bg-amber-50 px-3 py-2 text-sm">
                     <span class="font-semibold text-amber-700">العربون المخصوم</span>
                     <span class="font-extrabold text-amber-900"><span id="summary-deposit">{{ number_format($depositApplied, 2, '.', '') }}</span> <small class="text-[10px]">ر.س</small></span>
                 </div>
-                <div class="flex items-center justify-between rounded-xl bg-[#14532D]/[0.06] px-3 py-2">
+                <div class="flex items-center justify-between rounded-xl bg-[#7F1D2D]/[0.06] px-3 py-2">
                     <span class="text-sm font-extrabold text-slate-700">المتبقي للدفع</span>
-                    <span class="text-lg font-extrabold text-[#14532D]"><span id="summary-payable">0.00</span> <small class="text-xs text-slate-400">ر.س</small></span>
+                    <span class="text-lg font-extrabold text-[#7F1D2D]"><span id="summary-payable">0.00</span> <small class="text-xs text-slate-400">ر.س</small></span>
                 </div>
             @endif
         </div>
     </div>
 
     @if (! empty($checkout))
-    <button type="button" data-open-checkout class="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#14532D] to-[#0B3D21] px-5 py-3 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(20,83,45,.23)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(20,83,45,.3)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-[0_10px_28px_rgba(20,83,45,.23)]">
+    <button type="button" data-open-checkout class="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-3 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(127,29,45,.23)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(127,29,45,.3)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-[0_10px_28px_rgba(127,29,45,.23)]">
         <i data-lucide="circle-check-big" class="h-4 w-4"></i>
         {{ $checkoutLabel }}
     </button>
     @else
-    <button type="submit" id="invoice-submit-btn" data-invoice-submit class="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#14532D] to-[#0B3D21] px-5 py-3 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(20,83,45,.23)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(20,83,45,.3)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-[0_10px_28px_rgba(20,83,45,.23)]">
+    <button type="submit" id="invoice-submit-btn" data-invoice-submit class="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-3 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(127,29,45,.23)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(127,29,45,.3)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-[0_10px_28px_rgba(127,29,45,.23)]">
         <i data-lucide="save" class="h-4 w-4"></i>
         {{ $saveLabel }}
     </button>
@@ -170,8 +170,8 @@ document.addEventListener('DOMContentLoaded', function () {
             taxModeHidden.value = btn.dataset.taxModeBtn;
             document.querySelectorAll('[data-tax-mode-btn]').forEach(function (b) {
                 var active = b === btn;
-                b.classList.toggle('border-[#14532D]', active);
-                b.classList.toggle('bg-[#14532D]', active);
+                b.classList.toggle('border-[#7F1D2D]', active);
+                b.classList.toggle('bg-[#7F1D2D]', active);
                 b.classList.toggle('text-[#CDD3DA]', active);
                 b.classList.toggle('border-slate-200', !active);
                 b.classList.toggle('text-slate-500', !active);
