@@ -133,7 +133,8 @@
                         <i data-lucide="settings" class="h-[18px] w-[18px]"></i>
                     </button>
 
-                    <div class="tb-dd-menu w-60 origin-top-left rounded-2xl border border-slate-200 bg-white p-1.5 opacity-0 shadow-[0_18px_44px_rgba(0,0,0,.14)] transition invisible -translate-y-1.5">
+                    <div class="tb-dd-menu {{ $isMainWorkspace ? 'w-60' : 'w-[30rem]' }} origin-top-left rounded-2xl border border-slate-200 bg-white p-1.5 opacity-0 shadow-[0_18px_44px_rgba(0,0,0,.14)] transition invisible -translate-y-1.5">
+                        <div class="max-h-[calc(100vh-6rem)] overflow-y-auto">
                         @if ($isMainWorkspace)
                             <div class="border-b border-slate-100 px-3 py-2 text-xs font-bold text-slate-500">إعدادات الإدارة العامة</div>
                             <a href="{{ route('dashboard') }}" class="tb-dd-link mt-1 flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('dashboard') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="layout-dashboard" class="h-4 w-4"></i> لوحة الإدارة العامة</a>
@@ -155,54 +156,52 @@
                             @endif
                             <a href="{{ route('workspaces.choose') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('workspaces.choose') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="building-2" class="h-4 w-4"></i> إدارة مساحات العمل</a>
                         @else
-                            @if (current_employee_can_route('settings.general'))
-                            <a href="{{ route('settings.general') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.general') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="building-2" class="h-4 w-4"></i> الإعدادات العامة</a>
-                            @endif
-                            @if (current_employee_can_route('settings.navigation'))
-                            <a href="{{ route('settings.navigation') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.navigation') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="list" class="h-4 w-4"></i> ترتيب شريط التنقل</a>
-                            @endif
-                            @if (current_employee_can_route('settings.numbering'))
-                            <a href="{{ route('settings.numbering') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.numbering') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="hash" class="h-4 w-4"></i> ترقيم المستندات</a>
-                            @endif
-                            @if (current_employee_can_route('settings.sales-defaults'))
-                            <a href="{{ route('settings.sales-defaults') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.sales-defaults*') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="wallet-cards" class="h-4 w-4"></i> افتراضيات البيع والدفع</a>
-                            @endif
-                            @if (current_employee_can_route('settings.printing'))
-                            <a href="{{ route('settings.printing') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.printing') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="printer" class="h-4 w-4"></i> تخصيص الطباعة</a>
-                            @endif
-                            @if (zatca_settings_allowed() && current_employee()?->is_admin && current_employee_can_route('settings.zatca'))
-                            <a href="{{ route('settings.zatca') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.zatca*', 'reports.zatca*') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="shield-check" class="h-4 w-4"></i> الربط مع زاتكا</a>
-                            @endif
-                            @if (current_employee_can_route('settings.card-types.index'))
-                            <a href="{{ route('settings.card-types.index') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.card-types.*') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="credit-card" class="h-4 w-4"></i> أنواع البطاقات</a>
-                            @endif
-                            @if (current_employee_can_route('settings.card-designs.index'))
-                            <a href="{{ route('settings.card-designs.index') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.card-designs.*') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="layout-template" class="h-4 w-4"></i> تصميم كروت القطع</a>
-                            @endif
-                            @if (current_employee_can_route('settings.printers.index'))
-                            <a href="{{ route('settings.printers.index') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.printers.*') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="printer" class="h-4 w-4"></i> الطابعات</a>
-                            @endif
-                            <div class="tb-dd-sep my-1 border-t border-slate-100"></div>
-                            @if (current_employee_can_route('settings.activity-log'))
-                            <a href="{{ route('settings.activity-log') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.activity-log') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="history" class="h-4 w-4"></i> سجل العمليات</a>
-                            @endif
-                            <div class="tb-dd-sep my-1 border-t border-slate-100"></div>
-                            @if (current_employee_can_route('settings.ai-image-generation'))
-                            <a href="{{ route('settings.ai-image-generation') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.ai-image-generation') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="sparkles" class="h-4 w-4"></i> توليد الصور بالذكاء الاصطناعي</a>
-                            @endif
-                            @if (current_employee()?->is_admin)
-                                <div class="tb-dd-sep my-1 border-t border-slate-100"></div>
-                                @if (current_employee_can_route('settings.features'))
-                                <a href="{{ route('settings.features') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.features*') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="sliders-horizontal" class="h-4 w-4"></i> المميزات</a>
-                                @endif
-                                @if (current_workspace())
-                                <a href="{{ route('settings.modules') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.modules*') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="layers" class="h-4 w-4"></i> الوحدات</a>
-                                @endif
-                                @if (current_employee_can_route('settings.backups'))
-                                <a href="{{ route('settings.backups') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.backups*') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="database" class="h-4 w-4"></i> النسخ الاحتياطي</a>
-                                @endif
-                            @endif
+                            @php
+                                $isAdminEmp = (bool) current_employee()?->is_admin;
+                                $ddGroups = [
+                                    'الإعدادات الأساسية' => [
+                                        ['settings.general', ['settings.general'], 'building-2', 'الإعدادات العامة', current_employee_can_route('settings.general')],
+                                        ['settings.navigation', ['settings.navigation'], 'list', 'ترتيب شريط التنقل', current_employee_can_route('settings.navigation')],
+                                        ['settings.numbering', ['settings.numbering'], 'hash', 'ترقيم المستندات', current_employee_can_route('settings.numbering')],
+                                        ['settings.sales-defaults', ['settings.sales-defaults*'], 'wallet-cards', 'افتراضيات البيع والدفع', current_employee_can_route('settings.sales-defaults')],
+                                        ['settings.zatca', ['settings.zatca*', 'reports.zatca*'], 'shield-check', 'الربط مع زاتكا', zatca_settings_allowed() && $isAdminEmp && current_employee_can_route('settings.zatca')],
+                                    ],
+                                    'الطباعة والبطاقات' => [
+                                        ['settings.printing', ['settings.printing'], 'printer', 'تخصيص الطباعة', current_employee_can_route('settings.printing')],
+                                        ['settings.card-types.index', ['settings.card-types.*'], 'credit-card', 'أنواع البطاقات', current_employee_can_route('settings.card-types.index')],
+                                        ['settings.card-designs.index', ['settings.card-designs.*'], 'layout-template', 'تصميم كروت القطع', current_employee_can_route('settings.card-designs.index')],
+                                        ['settings.printers.index', ['settings.printers.*'], 'printer', 'الطابعات', current_employee_can_route('settings.printers.index')],
+                                    ],
+                                    'النظام والأدوات' => [
+                                        ['settings.features', ['settings.features*'], 'sliders-horizontal', 'المميزات', $isAdminEmp && current_employee_can_route('settings.features')],
+                                        ['settings.modules', ['settings.modules*'], 'layers', 'الوحدات', $isAdminEmp && (bool) current_workspace()],
+                                        ['settings.activity-log', ['settings.activity-log'], 'history', 'سجل العمليات', current_employee_can_route('settings.activity-log')],
+                                        ['settings.backups', ['settings.backups*'], 'database', 'النسخ الاحتياطي', $isAdminEmp && current_employee_can_route('settings.backups')],
+                                        ['settings.ai-image-generation', ['settings.ai-image-generation'], 'sparkles', 'توليد الصور بالذكاء الاصطناعي', current_employee_can_route('settings.ai-image-generation')],
+                                    ],
+                                ];
+                                $ddGroups = array_filter(array_map(fn ($items) => array_values(array_filter($items, fn ($i) => $i[4])), $ddGroups));
+                                $ddTop = array_slice($ddGroups, 0, 2, true);
+                                $ddBottom = array_slice($ddGroups, 2, null, true);
+                                $ddLink = fn ($i) => '<a href="'.e(route($i[0])).'" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm whitespace-nowrap '.(request()->routeIs(...$i[1]) ? 'is-active' : 'text-slate-600 hover:bg-slate-50').'"><i data-lucide="'.$i[2].'" class="h-4 w-4 shrink-0"></i> '.e($i[3]).'</a>';
+                            @endphp
+                            <div class="grid gap-x-1.5 {{ count($ddTop) > 1 ? 'sm:grid-cols-2' : '' }}">
+                                @foreach ($ddTop as $title => $items)
+                                    <div>
+                                        <div class="px-3 pb-1 pt-1.5 text-[11px] font-bold text-slate-400">{{ $title }}</div>
+                                        @foreach ($items as $i){!! $ddLink($i) !!}@endforeach
+                                    </div>
+                                @endforeach
+                            </div>
+                            @foreach ($ddBottom as $title => $items)
+                                <div class="tb-dd-sep my-1.5 border-t border-slate-100"></div>
+                                <div class="px-3 pb-1 pt-0.5 text-[11px] font-bold text-slate-400">{{ $title }}</div>
+                                <div class="grid gap-x-1.5 sm:grid-cols-2">
+                                    @foreach ($items as $i){!! $ddLink($i) !!}@endforeach
+                                </div>
+                            @endforeach
                         @endif
+                        </div>
                     </div>
                 </div>
                 @endif
