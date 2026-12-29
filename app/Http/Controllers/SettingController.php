@@ -207,7 +207,7 @@ class SettingController extends Controller
     public function modules()
     {
         abort_unless(current_employee()?->is_admin, 403, 'ليس لديك صلاحية للوصول لهذه الصفحة.');
-        abort_unless(ui_v2() && current_workspace(), 404);
+        abort_unless(current_workspace(), 404);
 
         $workspace = current_workspace();
         $modules = collect(\App\Support\WorkspaceModules::all())->map(fn (array $def, string $key) => $def + [
@@ -223,7 +223,7 @@ class SettingController extends Controller
     public function toggleModule(Request $request, string $module)
     {
         abort_unless(current_employee()?->is_admin, 403, 'ليس لديك صلاحية للوصول لهذه الصفحة.');
-        abort_unless(ui_v2() && current_workspace() && \App\Support\WorkspaceModules::exists($module), 404);
+        abort_unless(current_workspace() && \App\Support\WorkspaceModules::exists($module), 404);
 
         $on = $request->boolean('on');
         $error = \App\Support\WorkspaceModules::toggle(current_workspace(), $module, $on);

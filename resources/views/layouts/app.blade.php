@@ -195,6 +195,9 @@
                                 @if (current_employee_can_route('settings.features'))
                                 <a href="{{ route('settings.features') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.features*') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="sliders-horizontal" class="h-4 w-4"></i> المميزات</a>
                                 @endif
+                                @if (current_workspace())
+                                <a href="{{ route('settings.modules') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.modules*') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="layers" class="h-4 w-4"></i> الوحدات</a>
+                                @endif
                                 @if (current_employee_can_route('settings.backups'))
                                 <a href="{{ route('settings.backups') }}" class="tb-dd-link flex items-center gap-2 rounded-xl px-3 py-2 text-sm {{ request()->routeIs('settings.backups*') ? 'is-active' : 'text-slate-600 hover:bg-slate-50' }}"><i data-lucide="database" class="h-4 w-4"></i> النسخ الاحتياطي</a>
                                 @endif
