@@ -56,7 +56,7 @@ class WeightSalesLineTaxTest extends TestCase
     private function save(array $lines, string $taxMode = 'exclusive'): SalesInvoice
     {
         $this->actingAs($this->admin())->post(route('sales-invoices.store'), [
-            'customer_type' => 'walk_in', 'walk_in_name' => 'عميل', 'tax_mode' => $taxMode, 'lines' => $lines,
+            'customer_type' => 'walk_in', 'payment_method' => 'cash', 'cash_account_id' => \App\Models\CashAccount::firstOrCreate(['name' => 'صندوق الاختبار'], ['type' => 'cash', 'opening_balance' => 0, 'is_active' => true])->id, 'walk_in_name' => 'عميل', 'tax_mode' => $taxMode, 'lines' => $lines,
         ])->assertSessionHasNoErrors();
 
         return SalesInvoice::with('lines')->firstOrFail();

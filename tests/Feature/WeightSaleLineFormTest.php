@@ -61,7 +61,7 @@ class WeightSaleLineFormTest extends TestCase
     private function payload(Warehouse $w, ProductCategory $c, array $line = []): array
     {
         return [
-            'customer_type' => 'walk_in', 'walk_in_name' => 'عميل', 'tax_mode' => 'none',
+            'customer_type' => 'walk_in', 'payment_method' => 'cash', 'cash_account_id' => \App\Models\CashAccount::firstOrCreate(['name' => 'صندوق الاختبار'], ['type' => 'cash', 'opening_balance' => 0, 'is_active' => true])->id, 'walk_in_name' => 'عميل', 'tax_mode' => 'none',
             'lines' => [array_replace(['line_type' => 'weight_pool', 'product_category_id' => $c->id, 'warehouse_id' => $w->id,
                 'weight_g' => 10, 'gold_price_per_gram' => 300, 'manufacturing_fee' => 999], $line)],
         ];

@@ -16,7 +16,7 @@
             'walk_in_national_address' => $invoice->walk_in_national_address, 'walk_in_tax_number' => $invoice->walk_in_tax_number, 'walk_in_commercial_register' => $invoice->walk_in_commercial_register,
             'walk_in_identity_type' => $invoice->walk_in_identity_type, 'walk_in_identity_number' => $invoice->walk_in_identity_number, 'walk_in_nationality_country_id' => $invoice->walk_in_nationality_country_id,
             'notes' => $invoice->notes, 'tax_mode' => $invoice->tax_mode, 'payment_mode' => $splits ? 'split' : 'single', 'payment_splits' => $splits,
-            'payment_method' => $invoice->payment_method, 'cash_account_id' => $invoice->cash_account_id, 'card_type_id' => $invoice->card_type_id, 'card_label' => $invoice->card_label,
+            'payment_method' => $invoice->payment_method ?: ($invoice->customer_id && ! $splits ? 'credit' : null), 'cash_account_id' => $invoice->cash_account_id, 'card_type_id' => $invoice->card_type_id, 'card_label' => $invoice->card_label,
             'lines' => $oldLines,
         ], fn ($v) => $v !== null && $v !== ''));
     }

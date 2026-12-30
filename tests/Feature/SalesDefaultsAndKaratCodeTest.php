@@ -56,7 +56,7 @@ class SalesDefaultsAndKaratCodeTest extends TestCase
         $admin = $this->admin();
 
         $this->actingAs($admin)->post(route('sales-invoices.store'), [
-            'customer_type' => 'walk_in', 'walk_in_name' => 'عميل', 'tax_mode' => 'none',
+            'customer_type' => 'walk_in', 'payment_method' => 'cash', 'cash_account_id' => \App\Models\CashAccount::firstOrCreate(['name' => 'صندوق الاختبار'], ['type' => 'cash', 'opening_balance' => 0, 'is_active' => true])->id, 'walk_in_name' => 'عميل', 'tax_mode' => 'none',
             'lines' => [['line_type' => 'weight_pool', 'product_category_id' => $category->id, 'warehouse_id' => $warehouse->id,
                 'weight_g' => 10, 'gold_price_per_gram' => 300, 'manufacturing_fee' => 0]],
         ])->assertSessionHasNoErrors();

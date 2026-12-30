@@ -11,7 +11,7 @@
     ][$salesInvoice->status];
 
     $taxModeLabel = ['none' => 'بدون ضريبة', 'exclusive' => 'ضريبة 15% غير شامل', 'inclusive' => 'ضريبة 15% شامل', 'mixed' => 'حسب عيار كل سطر'][$salesInvoice->tax_mode] ?? $salesInvoice->tax_mode;
-    $paymentMethodLabel = ['cash' => 'نقدًا', 'transfer' => 'تحويل بنكي', 'card' => 'شبكة'][$salesInvoice->payment_method] ?? '—';
+    $paymentMethodLabel = ['cash' => 'نقدًا', 'transfer' => 'تحويل بنكي', 'card' => 'شبكة'][$salesInvoice->payment_method] ?? ($salesInvoice->customer_id && empty($salesInvoice->payment_allocations) ? 'آجل' : '—');
 
     $itemStatusBadge = [
         'in_stock' => 'bg-emerald-50 text-[#16856B]',

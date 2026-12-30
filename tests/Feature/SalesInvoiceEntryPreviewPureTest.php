@@ -97,6 +97,9 @@ class SalesInvoiceEntryPreviewPureTest extends TestCase
 
     private function walkIn(array $lines, array $extra = []): array
     {
+        // طريقة الدفع إلزامية: نقدي بصندوق الاختبار ما لم يمرّر الاختبار دفعته (يُنشأ الصندوق عند الحاجة فقط).
+        $extra += isset($extra['payment_method']) || ($extra['payment_mode'] ?? null) === 'split' ? [] : ['payment_method' => 'cash', 'cash_account_id' => \App\Models\CashAccount::query()->value('id') ?? $this->cash()->id];
+
         return $extra + [
             'customer_type' => 'walk_in', 'walk_in_name' => 'عميل نقدي', 'walk_in_phone' => '0501234567',
             'tax_mode' => 'exclusive', 'payment_mode' => 'single', 'lines' => $lines,
@@ -208,7 +211,7 @@ class SalesInvoiceEntryPreviewPureTest extends TestCase
         $customer = Customer::create(['name' => 'عميل آجل', 'phone' => '0500000001']);
         app(PartyAccountProvisioningService::class)->customerAccountId($customer);
         $item = $this->item('P-CREDIT');
-        $payload = ['customer_type' => 'registered', 'party_id' => $customer->id, 'tax_mode' => 'exclusive', 'payment_mode' => 'single', 'lines' => [['jewelry_item_id' => $item->id, 'unit_price' => 150]]];
+        $payload = ['customer_type' => 'registered', 'payment_method' => 'credit', 'party_id' => $customer->id, 'tax_mode' => 'exclusive', 'payment_mode' => 'single', 'lines' => [['jewelry_item_id' => $item->id, 'unit_price' => 150]]];
         $real = $this->assertPreviewEqualsRealPosting($payload);
         $this->assertSame($customer->fresh()->accounting_account_id, $real[0][0]);
     }
@@ -220,7 +223,7 @@ class SalesInvoiceEntryPreviewPureTest extends TestCase
         $customer->forceFill(['accounting_account_id' => null])->saveQuietly();
         $this->assertNull($customer->accounting_account_id);
         $item = $this->item('P-NEWCUST');
-        $payload = ['customer_type' => 'registered', 'party_id' => $customer->id, 'tax_mode' => 'exclusive', 'payment_mode' => 'single', 'lines' => [['jewelry_item_id' => $item->id, 'unit_price' => 150]]];
+        $payload = ['customer_type' => 'registered', 'payment_method' => 'credit', 'party_id' => $customer->id, 'tax_mode' => 'exclusive', 'payment_mode' => 'single', 'lines' => [['jewelry_item_id' => $item->id, 'unit_price' => 150]]];
 
         $preview = $this->previewPure($payload);
         $this->assertNull($preview[0][0], 'حساب العميل غير المنشأ يظهر كحساب نائب.');

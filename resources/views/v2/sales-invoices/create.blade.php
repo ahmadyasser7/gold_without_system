@@ -270,7 +270,7 @@
                         <button type="button" data-m="cash" aria-pressed="false">نقدي</button>
                         <button type="button" data-m="card" aria-pressed="false">شبكة</button>
                         <button type="button" data-m="transfer" aria-pressed="false">تحويل</button>
-                        <button type="button" data-m="credit" aria-pressed="true">آجل</button>
+                        <button type="button" data-m="credit" aria-pressed="false">آجل</button>
                         <button type="button" data-m="mixed" aria-pressed="false">مختلط</button>
                     </div>
                 </div>
@@ -349,7 +349,7 @@ var q = $('d-search'), dd = $('d-results'), act = -1, results = [];
 var catById = {}; CFG.cats.forEach(function (c) { catById[c.id] = c; });
 var whDef = CFG.warehouses.length ? CFG.warehouses[0].id : 0;
 
-function mode() { return $('paySeg').querySelector('[aria-pressed=true]').dataset.m; }
+function mode() { var b = $('paySeg').querySelector('[aria-pressed=true]'); return b ? b.dataset.m : ''; } /* طريقة الدفع إلزامية: لا اختيار افتراضي */
 function taxMode() { return $('d-tax').value; }
 function lineTaxMode(l) { // مساحة «وزن»: ضريبة سطر الذهب تلقائية من العيار
   if (l.t === 'w' && CFG.weightWs) { var c = catById[l.cat]; return c && parseInt(c.karat, 10) === 24 ? 'none' : 'inclusive'; }
@@ -546,7 +546,7 @@ function defaultAcct(method) {
 function setMode(m) {
   $('paySeg').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === $('paySeg').querySelector('[data-m=' + m + ']')); });
   $('mixBox').hidden = m !== 'mixed'; $('acctBox').hidden = !(m === 'cash' || m === 'card' || m === 'transfer'); $('cardBox').hidden = m !== 'card';
-  $('h-pmode').value = m === 'mixed' ? 'split' : 'single'; $('h-pmethod').value = (m === 'cash' || m === 'card' || m === 'transfer') ? m : '';
+  $('h-pmode').value = m === 'mixed' ? 'split' : 'single'; $('h-pmethod').value = (m === 'cash' || m === 'card' || m === 'transfer' || m === 'credit') ? m : '';
   $('d-acct').name = (m === 'cash' || m === 'card' || m === 'transfer') ? 'cash_account_id' : ''; $('d-card').name = m === 'card' ? (CFG.cardFees ? 'card_type_id' : 'card_label') : '';
   if (m === 'cash' || m === 'card' || m === 'transfer') { if (!$('d-acct').value) $('d-acct').value = defaultAcct(m); $('d-acct').dispatchEvent(new Event('change')); }
   if (m === 'mixed') renderMix();
@@ -679,6 +679,8 @@ function validate() {
   if (!L.length) { er.push('أضف قطعة واحدة على الأقل للفاتورة قبل الحفظ.'); first = first || q; }
   L.forEach(function (l, i) { if (l.t === 'w' && !(l.q > 0)) { er.push('أدخل وزن سطر الذهب رقم ' + (i + 1)); first = first || document.querySelector('#tbLines tr[data-i="' + i + '"] [data-f=q]'); } });
   var m = mode();
+  if (!m) bad($('paySeg').querySelector('button'), 'اختر طريقة الدفع: نقدي أو شبكة أو تحويل أو آجل أو مختلط.');
+  if (m === 'credit' && kind === 'cash' && round2(total() - depVal()) > 0.01) bad($('paySeg').querySelector('[data-m=credit]'), 'العميل النقدي لا يُباع له آجل — اختر نقدي أو شبكة أو تحويل أو مختلط.');
   if (m === 'mixed') { var d = round2(total() - depVal() - mixSum()); if (L.length && Math.abs(d) > 0.01) bad(document.querySelector('.mxa') || $('mixBox'), 'مجموع مبالغ الدفع (' + f(mixSum()) + ') لازم يساوي المطلوب (' + f(total() - depVal()) + ').'); }
   else if (m === 'cash' || m === 'card' || m === 'transfer') { if (!$('d-acct').value) bad($('d-acct'), 'اختر الحساب المستلم.'); if (m === 'card' && !$('d-card').value) bad($('d-card'), 'اختر نوع البطاقة.'); }
   if (er.length) { $('banner').innerHTML = '<div class="erp-banner erp-banner--alert" role="alert"><i data-ic="info" data-s="18"></i><p><b>تعذّر الحفظ.</b> ' + esc(er[0]) + (er.length > 1 ? ' <small>(+' + (er.length - 1) + ' أخرى)</small>' : '') + '</p></div>'; ghyIcons($('banner')); if (first) first.focus(); }

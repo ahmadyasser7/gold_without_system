@@ -285,7 +285,7 @@ class SalesReturnV2Test extends TestCase
         app(PartyAccountProvisioningService::class)->customerAccountId($customer);
         // فاتورة آجلة: بلا دفع
         $this->actingAs($this->admin)->post(route('sales-invoices.store'), [
-            'customer_type' => 'registered', 'party_id' => $customer->id, 'tax_mode' => 'exclusive', 'payment_mode' => 'single',
+            'customer_type' => 'registered', 'payment_method' => 'credit', 'party_id' => $customer->id, 'tax_mode' => 'exclusive', 'payment_mode' => 'single',
             'lines' => [['jewelry_item_id' => $a->id, 'unit_price' => 150]], 'post_after_save' => '1',
         ])->assertSessionHasNoErrors();
         $invoice = SalesInvoice::latest('id')->firstOrFail()->load('lines');

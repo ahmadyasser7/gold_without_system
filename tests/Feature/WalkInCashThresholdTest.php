@@ -88,7 +88,7 @@ class WalkInCashThresholdTest extends TestCase
     private function payload(int $itemId): array
     {
         return [
-            'customer_type' => 'walk_in',
+            'customer_type' => 'walk_in', 'payment_method' => 'cash', 'cash_account_id' => \App\Models\CashAccount::firstOrCreate(['name' => 'صندوق الاختبار'], ['type' => 'cash', 'opening_balance' => 0, 'is_active' => true])->id,
             'party_id' => null,
             'walk_in_name' => 'زبون نقدي',
             'walk_in_phone' => '0501234567',

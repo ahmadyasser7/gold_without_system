@@ -1009,7 +1009,10 @@ class SalesInvoiceController extends Controller
             'customer_reservation_id' => ['nullable', 'integer', TenantRule::exists('customer_reservations')],
             'deposit_applied' => ['nullable', 'numeric', 'min:0'],
             'payment_mode' => ['nullable', 'in:single,split'],
-            'payment_method' => ['nullable', 'in:cash,transfer,card'],
+            // طريقة الدفع إلزامية (قرار المالك 2026-12-30): نقدي/شبكة/تحويل/مختلط، أو «آجل» صريح (credit) للعميل المسجّل — لا حفظ بدون تحديد.
+            'payment_method' => ['nullable', 'in:cash,transfer,card,credit', Rule::requiredIf(fn () => $request->input('payment_mode', 'single') !== 'split'
+                // التحويل الداخلي من عرض سعر ينشئ مسودة قد تبقى بلا دفعة (لا صندوق افتراضي)؛ تُحدَّد عند تعديلها.
+                && ! $request->attributes->has('price_quote'))],
             'cash_account_id' => ['nullable', TenantRule::exists('cash_accounts'), 'required_if:payment_method,cash,transfer,card'],
             'card_type_id' => ['nullable', TenantRule::exists('card_types')],
             'card_label' => ['nullable', Rule::in(self::CARD_LABELS)],
@@ -1036,6 +1039,7 @@ class SalesInvoiceController extends Controller
         ], [
             'lines.required' => 'أضف قطعة واحدة على الأقل للفاتورة قبل الحفظ.',
             'lines.min' => 'أضف قطعة واحدة على الأقل للفاتورة قبل الحفظ.',
+            'payment_method.required' => 'اختر طريقة الدفع: نقدي أو شبكة أو تحويل أو مختلط أو آجل.',
         ]);
 
         // نفس نمط PurchaseInvoiceController::validated(): تعبئة line_type الافتراضي (serialized
@@ -1439,6 +1443,17 @@ class SalesInvoiceController extends Controller
         $feesOn = Setting::current()->card_fees_enabled;
 
         if (($validated['payment_mode'] ?? 'single') !== 'split' || empty($validated['payment_splits'])) {
+            // «آجل» اختيار صريح للبيع على حساب العميل المسجّل؛ يُخزَّن كما كان (payment_method = null) فلا يتغير الترحيل ولا التقارير.
+            if (($validated['payment_method'] ?? null) === 'credit') {
+                if (($validated['customer_type'] ?? null) === 'walk_in' && $total > 0.01) {
+                    throw ValidationException::withMessages([
+                        'payment_method' => 'العميل النقدي لا يُباع له آجل — اختر نقدي أو شبكة أو تحويل أو مختلط.',
+                    ]);
+                }
+                $validated['payment_method'] = null;
+                $validated['cash_account_id'] = null;
+            }
+
             if ($total > 0.01 && ! empty($validated['customer_reservation_id'])
                 && ($validated['customer_type'] ?? null) === 'walk_in' && empty($validated['payment_method'])) {
                 throw ValidationException::withMessages([

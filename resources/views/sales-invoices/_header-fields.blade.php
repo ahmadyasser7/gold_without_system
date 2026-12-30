@@ -13,6 +13,11 @@
     $paymentMethodLabels = current_workspace_is_no_stock()
         ? ['cash' => 'نقدًا', 'card' => 'شبكة', 'transfer' => 'تحويل بنكي']
         : ['cash' => 'نقدًا', 'transfer' => 'تحويل بنكي', 'card' => 'شبكة'];
+    // طريقة الدفع إلزامية، و«آجل» خيار صريح (على حساب العميل المسجّل). مسودة قديمة بلا طريقة لعميل مسجّل = آجل.
+    $paymentMethodLabels['credit'] = 'آجل (على حساب العميل)';
+    $selectedPaymentMethod = (string) old('payment_method', isset($invoice)
+        ? ($invoice->payment_method ?: ($invoice->customer_id && empty($invoice->payment_allocations) ? 'credit' : ''))
+        : '');
     $walkInHasTaxNumber = (bool) old('walk_in_has_tax_number', $invoice->walk_in_has_tax_number ?? false);
     $walkInTaxFieldsVisible = old('customer_type', $existingCustomerType) === 'walk_in' && $walkInHasTaxNumber;
 @endphp
@@ -229,11 +234,16 @@
             </div>
 
             <div id="payment-single-panel" class="grid grid-cols-1 gap-4 sm:col-span-2 sm:grid-cols-2 {{ $paymentMode === 'split' ? 'hidden' : '' }}">
-                <x-search-select name="payment_method" id="payment-method-select" label="طريقة الدفع (اختياري)"
-                    :selected="old('payment_method', $invoice->payment_method ?? '')"
+                <div>
+                <x-search-select name="payment_method" id="payment-method-select" label="طريقة الدفع *"
+                    :selected="$selectedPaymentMethod"
                     :options="collect($paymentMethodLabels)->map(fn ($label, $id) => ['id' => $id, 'label' => $label])->values()->all()"
-                    placeholder="— بدون تحديد —" searchPlaceholder="ابحث..." />
-                <div id="cash-account-field" class="{{ old('payment_method', $invoice->payment_method ?? '') !== '' ? '' : 'hidden' }}">
+                    placeholder="— اختر طريقة الدفع —" searchPlaceholder="ابحث..." />
+                @error('payment_method')
+                    <p class="mt-1.5 text-xs font-semibold text-red-600">{{ $message }}</p>
+                @enderror
+                </div>
+                <div id="cash-account-field" class="{{ in_array($selectedPaymentMethod, ['', 'credit'], true) ? 'hidden' : '' }}">
                     <x-search-select name="cash_account_id" id="sales-cash-account-select" label="الحساب المستلم"
                         :selected="old('cash_account_id', $invoice->cash_account_id ?? '')"
                         :options="$cashAccounts->map(fn ($ca) => ['id' => $ca->id, 'label' => $ca->name])"
@@ -528,7 +538,7 @@
 
     cashAccountField.addEventListener('change', function () { if (!applyingPaymentDefault) cashAccountWasChanged = true; });
     paymentMethod.addEventListener('change', function () {
-        cashField.classList.toggle('hidden', !paymentMethod.value);
+        cashField.classList.toggle('hidden', !paymentMethod.value || paymentMethod.value === 'credit');
         cardTypeField.classList.toggle('hidden', paymentMethod.value !== 'card');
         cashAccountWasChanged = false;
         applySinglePaymentDefault(true);
