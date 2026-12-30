@@ -29,8 +29,12 @@ class SupplierNationalAddressTest extends TestCase
         $html = $this->get(route('suppliers.index'))->assertOk()->getContent();
         $this->assertStringContainsString('data-testid="supplier-national-address"', $html);
         foreach (['name="building_no"', 'name="street"', 'name="district"', 'name="city"', 'name="postal_code"', 'name="additional_no"', 'name="short_address"', 'name="country"'] as $field) {
-            $this->assertStringContainsString($field, $html);
+            // مرتين: نافذة الإضافة + نافذة التعديل
+            $this->assertSame(2, substr_count($html, $field), $field);
         }
+        $this->assertStringNotContainsString('id="edit_party_address"', $html);
+        $this->assertStringContainsString('max-w-5xl', $html);
+        $this->assertStringContainsString('lg:grid-cols-4', $html);
 
         $this->post(route('suppliers.store'), [
             'name' => 'مورد الذهب', 'building_no' => '1234', 'street' => 'شارع الملك فهد', 'district' => 'العليا',
@@ -41,6 +45,11 @@ class SupplierNationalAddressTest extends TestCase
         $this->assertSame(['1234', 'شارع الملك فهد', 'العليا', 'الرياض', '12345', '5678', 'RRRD1234'], [$s->building_no, $s->street, $s->district, $s->city, $s->postal_code, $s->additional_no, $s->short_address]);
 
         $this->get(route('suppliers.edit', $s))->assertOk()->assertSee('value="العليا"', false)->assertSee('value="RRRD1234"', false);
+
+        // زر التعديل بالقائمة يمرّر أعمدة المورد (بدون بادئة address_) لنافذة التعديل
+        $this->get(route('suppliers.index'))->assertOk()
+            ->assertSee('data-address-district="العليا"', false)
+            ->assertSee('data-address-short-address="RRRD1234"', false);
 
         // مورد قديم بعنوان نصي فقط: يظهر تنبيه العنوان السابق، والتعديل لا يمسح العنوان القديم
         $old = Supplier::create(['name' => 'مورد قديم', 'address' => 'جدة - حي الروضة']);

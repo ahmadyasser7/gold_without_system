@@ -344,13 +344,14 @@
                                             data-commercial-register="{{ e($customer->commercial_register) }}"
                                             data-tax-number="{{ e($customer->tax_number) }}"
                                             data-address="{{ e($customer->address) }}"
-                                            data-address-country="{{ e($customer->address_country) }}"
-                                            data-address-city="{{ e($customer->address_city) }}"
-                                            data-address-district="{{ e($customer->address_district) }}"
-                                            data-address-street="{{ e($customer->address_street) }}"
-                                            data-address-building-no="{{ e($customer->address_building_no) }}"
-                                            data-address-additional-no="{{ e($customer->address_additional_no) }}"
-                                            data-address-postal-code="{{ e($customer->address_postal_code) }}"
+                                            data-address-country="{{ e($customer->{($isSupplier ? '' : 'address_').'country'}) }}"
+                                            data-address-city="{{ e($customer->{($isSupplier ? '' : 'address_').'city'}) }}"
+                                            data-address-district="{{ e($customer->{($isSupplier ? '' : 'address_').'district'}) }}"
+                                            data-address-street="{{ e($customer->{($isSupplier ? '' : 'address_').'street'}) }}"
+                                            data-address-building-no="{{ e($customer->{($isSupplier ? '' : 'address_').'building_no'}) }}"
+                                            data-address-additional-no="{{ e($customer->{($isSupplier ? '' : 'address_').'additional_no'}) }}"
+                                            data-address-postal-code="{{ e($customer->{($isSupplier ? '' : 'address_').'postal_code'}) }}"
+                                            data-address-short-address="{{ $isSupplier ? e($customer->short_address) : '' }}"
                                             data-notes="{{ e($customer->notes) }}"
                                             title="تعديل {{ $party['singular'] }}"
                                             class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]">
@@ -480,13 +481,14 @@
                                             data-commercial-register="{{ e($customer->commercial_register) }}"
                                             data-tax-number="{{ e($customer->tax_number) }}"
                                             data-address="{{ e($customer->address) }}"
-                                            data-address-country="{{ e($customer->address_country) }}"
-                                            data-address-city="{{ e($customer->address_city) }}"
-                                            data-address-district="{{ e($customer->address_district) }}"
-                                            data-address-street="{{ e($customer->address_street) }}"
-                                            data-address-building-no="{{ e($customer->address_building_no) }}"
-                                            data-address-additional-no="{{ e($customer->address_additional_no) }}"
-                                            data-address-postal-code="{{ e($customer->address_postal_code) }}"
+                                            data-address-country="{{ e($customer->{($isSupplier ? '' : 'address_').'country'}) }}"
+                                            data-address-city="{{ e($customer->{($isSupplier ? '' : 'address_').'city'}) }}"
+                                            data-address-district="{{ e($customer->{($isSupplier ? '' : 'address_').'district'}) }}"
+                                            data-address-street="{{ e($customer->{($isSupplier ? '' : 'address_').'street'}) }}"
+                                            data-address-building-no="{{ e($customer->{($isSupplier ? '' : 'address_').'building_no'}) }}"
+                                            data-address-additional-no="{{ e($customer->{($isSupplier ? '' : 'address_').'additional_no'}) }}"
+                                            data-address-postal-code="{{ e($customer->{($isSupplier ? '' : 'address_').'postal_code'}) }}"
+                                            data-address-short-address="{{ $isSupplier ? e($customer->short_address) : '' }}"
                                             data-notes="{{ e($customer->notes) }}"
                                             class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-[#A8B0BB]/50 hover:text-[#7F1D2D]"
                                             title="تعديل {{ $party['singular'] }}">
@@ -524,7 +526,7 @@
     </section>
 </div>
 
-<dialog id="customerCreateModal" class="customer-dialog m-auto w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl" @if($errors->any()) data-open-on-load @endif>
+<dialog id="customerCreateModal" class="customer-dialog m-auto w-[calc(100%-2rem)] {{ $isSupplier ? 'max-w-5xl' : 'max-w-2xl' }} overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl" @if($errors->any()) data-open-on-load @endif>
     <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4 sm:px-6">
         <div class="flex items-center gap-3">
             <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
@@ -547,7 +549,7 @@
     </form>
 </dialog>
 
-<dialog id="partyEditModal" class="customer-dialog m-auto w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl">
+<dialog id="partyEditModal" class="customer-dialog m-auto w-[calc(100%-2rem)] {{ $isSupplier ? 'max-w-5xl' : 'max-w-2xl' }} overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl">
     <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4 sm:px-6">
         <div class="flex items-center gap-3">
             <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
@@ -569,9 +571,10 @@
         @method('PUT')
         @php
             $editFieldClass = 'w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#A8B0BB] focus:bg-white focus:ring-4 focus:ring-[#A8B0BB]/10';
+            $editWide = $isSupplier ? 'sm:col-span-2 lg:col-span-4' : 'sm:col-span-2';
         @endphp
-        <div class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
-            <div class="sm:col-span-2">
+        <div class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2 {{ $isSupplier ? 'lg:grid-cols-4' : '' }}">
+            <div class="{{ $editWide }}">
                 <label for="edit_party_name" class="mb-1.5 block text-sm font-semibold text-slate-700">
                     اسم {{ $party['singular'] }} <span class="text-red-500">*</span>
                 </label>
@@ -612,11 +615,27 @@
             </div>
 
             @if ($isSupplier)
-            <div class="sm:col-span-2">
-                <label for="edit_party_address" class="mb-1.5 block text-sm font-semibold text-slate-700">العنوان</label>
-                <input id="edit_party_address" type="text" name="address" data-party-edit-field="address"
+            <div class="{{ $editWide }}">
+                <div class="mt-1 flex items-center gap-2 border-t border-slate-100 pt-4">
+                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="map-pin" class="h-4 w-4"></i></span>
+                    <p class="text-sm font-bold text-slate-700">العنوان الوطني</p>
+                    <span class="text-[11px] text-slate-400">— اختياري، ويظهر في المستندات والفواتير</span>
+                </div>
+                <p class="mt-2 hidden rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800" data-party-edit-legacy></p>
+            </div>
+            @foreach ([
+                ['country', 'addressCountry', 'الدولة', false], ['city', 'addressCity', 'المدينة', false],
+                ['district', 'addressDistrict', 'الحي', false], ['street', 'addressStreet', 'الشارع', false],
+                ['building_no', 'addressBuildingNo', 'رقم المبنى', true], ['additional_no', 'addressAdditionalNo', 'الرقم الإضافي', true],
+                ['postal_code', 'addressPostalCode', 'الرمز البريدي', true], ['short_address', 'addressShortAddress', 'العنوان المختصر', true],
+            ] as [$supField, $supKey, $supLabel, $supLtr])
+            <div>
+                <label for="edit_party_{{ $supField }}" class="mb-1.5 block text-sm font-semibold text-slate-700">{{ $supLabel }}</label>
+                <input id="edit_party_{{ $supField }}" type="text" name="{{ $supField }}" data-party-edit-field="{{ $supKey }}"
+                    @if ($supLtr) dir="ltr" @endif @if (in_array($supField, ['building_no', 'additional_no', 'postal_code'], true)) inputmode="numeric" @endif
                     class="{{ $editFieldClass }}">
             </div>
+            @endforeach
             @else
             <div class="sm:col-span-2">
                 <p class="text-sm font-semibold text-slate-700">العنوان</p>
@@ -652,7 +671,7 @@
             </div>
             @endif
 
-            <div class="sm:col-span-2">
+            <div class="{{ $editWide }}">
                 <label for="edit_party_notes" class="mb-1.5 block text-sm font-semibold text-slate-700">ملاحظات</label>
                 <textarea id="edit_party_notes" name="notes" rows="3" data-party-edit-field="notes"
                     class="{{ $editFieldClass }} resize-none"></textarea>
@@ -927,12 +946,12 @@
             setField('commercialRegister', button.dataset.commercialRegister);
             setField('taxNumber', button.dataset.taxNumber);
             setField('address', button.dataset.address);
-            ['addressCountry', 'addressCity', 'addressDistrict', 'addressStreet', 'addressBuildingNo', 'addressAdditionalNo', 'addressPostalCode'].forEach(function (key) {
+            ['addressCountry', 'addressCity', 'addressDistrict', 'addressStreet', 'addressBuildingNo', 'addressAdditionalNo', 'addressPostalCode', 'addressShortAddress'].forEach(function (key) {
                 setField(key, button.dataset[key]);
             });
             var legacy = modal.querySelector('[data-party-edit-legacy]');
             if (legacy) {
-                var hasParts = ['addressCountry', 'addressCity', 'addressDistrict', 'addressStreet', 'addressBuildingNo', 'addressAdditionalNo', 'addressPostalCode'].some(function (key) { return button.dataset[key]; });
+                var hasParts = ['addressCountry', 'addressCity', 'addressDistrict', 'addressStreet', 'addressBuildingNo', 'addressAdditionalNo', 'addressPostalCode', 'addressShortAddress'].some(function (key) { return button.dataset[key]; });
                 var show = !hasParts && button.dataset.address;
                 legacy.textContent = show ? 'العنوان السابق: ' + button.dataset.address + ' — أدخل العنوان المفصّل ليحلّ محله.' : '';
                 legacy.classList.toggle('hidden', !show);

@@ -5,10 +5,12 @@
     $indexRoute = $isSupplierForm ? 'suppliers.index' : 'customers.index';
     $fieldClass = 'w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#A8B0BB] focus:bg-white focus:ring-4 focus:ring-[#A8B0BB]/10';
     $errorClass = 'border-red-300 bg-red-50/50 focus:border-red-400 focus:ring-red-100';
+    // نموذج المورد أعرض: 4 أعمدة على الشاشات الكبيرة (نافذة max-w-5xl)
+    $wideSpan = $isSupplierForm ? 'sm:col-span-2 lg:col-span-4' : 'sm:col-span-2';
 @endphp
 
-<div class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
-    <div class="sm:col-span-2">
+<div class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2 {{ $isSupplierForm ? 'lg:grid-cols-4' : '' }}">
+    <div class="{{ $wideSpan }}">
         <label for="{{ $isModal ? 'new_' : '' }}customer_name" class="mb-1.5 block text-sm font-semibold text-slate-700">
             اسم {{ $partyName }} <span class="text-red-500">*</span>
         </label>
@@ -74,7 +76,7 @@
         ];
         $supplierHasParts = collect(array_column($supplierAddressParts, 0))->reject(fn ($f) => $f === 'country')->contains(fn ($f) => filled($customer->{$f} ?? null));
     @endphp
-    <div class="sm:col-span-2" data-testid="supplier-national-address">
+    <div class="{{ $wideSpan }}" data-testid="supplier-national-address">
         <div class="mt-1 flex items-center gap-2 border-t border-slate-100 pt-4">
             <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="map-pin" class="h-4 w-4"></i></span>
             <p class="text-sm font-bold text-slate-700">العنوان الوطني</p>
@@ -127,7 +129,7 @@
     @endforeach
     @endif
 
-    <div class="sm:col-span-2">
+    <div class="{{ $wideSpan }}">
         <label for="{{ $isModal ? 'new_' : '' }}customer_notes" class="mb-1.5 block text-sm font-semibold text-slate-700">ملاحظات</label>
         <textarea id="{{ $isModal ? 'new_' : '' }}customer_notes" name="notes" rows="3"
             placeholder="أي معلومات إضافية عن {{ $partyName }}..."
