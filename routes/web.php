@@ -273,6 +273,10 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::get('/reports/scrap', [\App\Http\Controllers\ScrapReportController::class, 'index'])->name('reports.scrap');
     Route::get('/reports/scrap/export', [\App\Http\Controllers\ScrapReportController::class, 'export'])->name('reports.scrap.export');
     Route::get('/reports/scrap/print', [\App\Http\Controllers\ScrapReportController::class, 'print'])->name('reports.scrap.print');
+    // الإقرار الضريبي بخانات نموذج زاتكا — وحدة «الإقرار الضريبي» (وزن بدون مخزون)
+    Route::get('/reports/vat-return', [\App\Http\Controllers\VatReturnController::class, 'index'])->name('reports.vat-return');
+    Route::get('/reports/vat-return/export', [\App\Http\Controllers\VatReturnController::class, 'export'])->name('reports.vat-return.export');
+    Route::get('/reports/vat-return/print', [\App\Http\Controllers\VatReturnController::class, 'print'])->name('reports.vat-return.print');
     Route::get('/reports/vat-purchases-detail', [VatDetailReportController::class, 'purchases'])->name('reports.vat-purchases-detail');
     Route::get('/reports/vat-purchases-detail/export', [VatDetailReportController::class, 'purchasesExport'])->name('reports.vat-purchases-detail.export');
     Route::get('/reports/vat-purchases-detail/print', [VatDetailReportController::class, 'purchasesPrint'])->name('reports.vat-purchases-detail.print');

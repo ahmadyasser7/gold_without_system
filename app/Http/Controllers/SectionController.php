@@ -101,6 +101,7 @@ class SectionController extends Controller
         'reports.vat-purchases-detail' => 'تفاصيل ضريبة المشتريات فاتورة بفاتورة',
         'reports.gold-sales' => 'مبيعات الصفرية والمشغول وطرق الدفع',
         'reports.scrap' => 'الذهب المستعمل المشترى من العملاء',
+        'reports.vat-return' => 'إقرار ضريبة القيمة المضافة بخانات زاتكا',
         'reports.daily-activity' => 'كل ما تم في يوم واحد',
         'reports.daily-position' => 'الموقف اليومي للصناديق والمخزون',
         'reports.walk-in-patterns' => 'رصد العملاء النقديين المتكررين',

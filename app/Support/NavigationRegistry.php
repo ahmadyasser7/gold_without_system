@@ -88,6 +88,7 @@ class NavigationRegistry
                 self::item('vat_purchases_detail_report', 'كشف ضريبة المشتريات التفصيلي', 'shopping-cart', 'reports.vat-purchases-detail', ['reports.vat-purchases-detail']),
                 self::item('gold_sales_report', 'تقارير المبيعات', 'bar-chart-3', 'reports.gold-sales', ['reports.gold-sales*']),
                 self::item('scrap_report', 'تقرير الكسر', 'scale', 'reports.scrap', ['reports.scrap*']),
+                self::item('vat_return', 'الإقرار الضريبي', 'landmark', 'reports.vat-return', ['reports.vat-return*']),
                 self::item('daily_activity', 'تقرير اليوم', 'calendar-days', 'reports.daily-activity', ['reports.daily-activity*']),
                 self::item('daily_position', 'تقرير الموقف اليومي', 'chart-no-axes-combined', 'reports.daily-position', ['reports.daily-position']),
                 self::item('walk_in_patterns_report', 'أنماط الزبائن النقديين المتكررة', 'history', 'reports.walk-in-patterns', ['reports.walk-in-patterns']),

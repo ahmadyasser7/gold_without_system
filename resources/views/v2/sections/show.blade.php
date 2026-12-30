@@ -45,7 +45,7 @@
         'reports.consignment' => 'upload', 'reports.purchases' => 'cart', 'reports.sales-profit' => 'trend', 'reports.inventory' => 'box', 'reports.offer-vouchers' => 'tag', 'reports.stock-balances' => 'layers',
         'reports.item-movements' => 'history', 'reports.stock-turnover' => 'trend', 'reports.daily-closing.index' => 'lock', 'reports.aging' => 'hourglass', 'reports.exhibitions' => 'building',
         'reports.commissions' => 'percent', 'reports.weight-balances' => 'scale', 'reports.weight-purchases' => 'cart', 'reports.weight-sales' => 'trend', 'reports.weight-offers' => 'tag',
-        'reports.gold-weight' => 'scale', 'reports.vat' => 'percent', 'reports.vat-sales-detail' => 'report', 'reports.vat-purchases-detail' => 'report', 'reports.gold-sales' => 'chart', 'reports.scrap' => 'scale', 'reports.daily-activity' => 'calendar',
+        'reports.gold-weight' => 'scale', 'reports.vat' => 'percent', 'reports.vat-sales-detail' => 'report', 'reports.vat-purchases-detail' => 'report', 'reports.gold-sales' => 'chart', 'reports.scrap' => 'scale', 'reports.vat-return' => 'percent', 'reports.daily-activity' => 'calendar',
         'reports.daily-position' => 'chart', 'reports.walk-in-patterns' => 'history', 'employees.reports' => 'chart', 'payroll-runs.index' => 'payroll', 'employees.index' => 'id', 'roles.index' => 'ushield',
         'employees.advances' => 'wallet', 'employee-statement' => 'report', 'settings.payroll-accounts' => 'calc', 'exhibitions.index' => 'store', 'ecommerce.index' => 'globe',
         'settings.general' => 'gear', 'settings.navigation' => 'list', 'settings.numbering' => 'calc', 'settings.sales-defaults' => 'cash', 'settings.printing' => 'printer', 'settings.card-types.index' => 'card',

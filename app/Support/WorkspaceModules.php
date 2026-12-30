@@ -114,6 +114,16 @@ final class WorkspaceModules
             'print' => ['scrap_report'],
             'features' => [],
         ],
+        'vat_return' => [
+            'label' => 'الإقرار الضريبي', 'icon' => 'landmark', 'native' => 'none', 'kinds' => ['weight_no_stock'], 'requires' => [],
+            'desc' => 'إقرار ضريبة القيمة المضافة بخانات نموذج زاتكا: المبيعات الأساسية والصفرية ومرتجعاتها، والمشتريات والمصروفات بضريبتها، وصافي الضريبة المستحقة، مع مطابقة حسابات الضريبة.',
+            'note' => 'تقرير قراءة فقط: لا ينشئ قيودًا. يُراجَع قبل التقديم في بوابة زاتكا.',
+            'accounts' => [],
+            'routes' => ['reports.vat-return'],
+            'numbering' => [],
+            'print' => ['vat_return'],
+            'features' => [],
+        ],
         'expenses' => [
             'label' => 'المصروفات', 'icon' => 'receipt', 'native' => 'none', 'kinds' => ['weight_no_stock'], 'requires' => [],
             'desc' => 'تسجيل مصروفات المحل (إيجار، كهرباء، رواتب يومية…) من الصندوق على حساب مصروفات، مع ضريبة المدخلات إن وُجدت. تظهر في قسم «الحسابات».',
