@@ -60,15 +60,41 @@
     </div>
 
     @if ($isSupplierForm)
-    <div class="sm:col-span-2">
-        <label for="{{ $isModal ? 'new_' : '' }}customer_address" class="mb-1.5 block text-sm font-semibold text-slate-700">
-            العنوان
-        </label>
-        <input id="{{ $isModal ? 'new_' : '' }}customer_address" type="text" name="address"
-            value="{{ old('address', $customer->address ?? '') }}"
-            placeholder="المدينة، الحي، الشارع" class="{{ $fieldClass }} @error('address') {{ $errorClass }} @enderror">
-        @error('address') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+    @php
+        // العنوان الوطني للمورد (نفس أعمدة نموذج V2: building_no/street/district/city/postal_code/additional_no/short_address/country)
+        $supplierAddressParts = [
+            ['country', 'الدولة', 'السعودية'],
+            ['city', 'المدينة', 'الرياض'],
+            ['district', 'الحي', 'الملك فهد'],
+            ['street', 'الشارع', 'شارع الملك فهد'],
+            ['building_no', 'رقم المبنى', '1234'],
+            ['additional_no', 'الرقم الإضافي', '5678'],
+            ['postal_code', 'الرمز البريدي', '12345'],
+            ['short_address', 'العنوان المختصر', 'RRRD1234'],
+        ];
+        $supplierHasParts = collect(array_column($supplierAddressParts, 0))->reject(fn ($f) => $f === 'country')->contains(fn ($f) => filled($customer->{$f} ?? null));
+    @endphp
+    <div class="sm:col-span-2" data-testid="supplier-national-address">
+        <div class="mt-1 flex items-center gap-2 border-t border-slate-100 pt-4">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="map-pin" class="h-4 w-4"></i></span>
+            <p class="text-sm font-bold text-slate-700">العنوان الوطني</p>
+            <span class="text-[11px] text-slate-400">— اختياري، ويظهر في المستندات والفواتير</span>
+        </div>
+        @if (! empty($customer->address) && ! $supplierHasParts)
+            <p class="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">العنوان السابق: {{ $customer->address }} — أدخل العنوان المفصّل أدناه ليحلّ محله.</p>
+        @endif
     </div>
+    @foreach ($supplierAddressParts as [$field, $label, $placeholder])
+        <div>
+            <label for="{{ $isModal ? 'new_' : '' }}supplier_{{ $field }}" class="mb-1.5 block text-sm font-semibold text-slate-700">{{ $label }}</label>
+            <input id="{{ $isModal ? 'new_' : '' }}supplier_{{ $field }}" type="text" name="{{ $field }}"
+                value="{{ old($field, $customer->{$field} ?? ($field === 'country' && empty($customer?->id) ? 'السعودية' : '')) }}"
+                @if (in_array($field, ['building_no', 'additional_no', 'postal_code'], true)) inputmode="numeric" dir="ltr" @endif
+                @if ($field === 'short_address') dir="ltr" @endif
+                placeholder="{{ $placeholder }}" class="{{ $fieldClass }} @error($field) {{ $errorClass }} @enderror">
+            @error($field) <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+        </div>
+    @endforeach
 
     @else
     @php
