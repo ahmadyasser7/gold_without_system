@@ -16,8 +16,8 @@
                 <i data-lucide="settings" class="h-4 w-4"></i>
                 إعدادات النظام
             </div>
-            <h1 class="text-2xl font-extrabold tracking-tight sm:text-[1.75rem]">الربط مع زاتكا (المرحلة الثانية)</h1>
-            <p class="mt-1.5 max-w-2xl text-sm leading-6 text-white/65">مساحة العمل «{{ current_workspace()->name }}» جهاز مستقل لدى هيئة الزكاة: شهادته وعدّاد فواتيره خاصان بها، ورمز OTP يُولَّد من بوابة فاتورة لهذا الجهاز وحده.</p>
+            <h1 class="text-2xl font-extrabold tracking-tight sm:text-[1.75rem]">الربط مع زاتكا</h1>
+            <p class="mt-1.5 max-w-2xl text-sm leading-6 text-white/65">المرحلة الأولى (الإصدار: رمز QR على الفواتير) والمرحلة الثانية (الربط والإرسال للهيئة) تُشغَّل كل واحدة منهما بشكل منفصل لمساحة العمل «{{ current_workspace()->name }}».</p>
         </div>
     </section>
 
@@ -29,6 +29,63 @@
     @if (session('error'))
         <div class="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">{{ session('error') }}</div>
     @endif
+
+    {{-- المرحلتان منفصلتان: تاب لكل مرحلة، ولكل واحدة تشغيلها الخاص --}}
+    @php
+        $phaseTabs = [
+            1 => ['qr-code', 'المرحلة الأولى', 'الإصدار — رمز QR بترميز الهيئة على الفواتير', $phaseOne['enabled'] ? 'مفعّلة' : 'موقوفة', $phaseOne['enabled']],
+            2 => ['shield-check', 'المرحلة الثانية', 'الربط مع زاتكا وإرسال الفواتير للهيئة', $zatca?->statusLabel() ?? 'غير مفعّلة', (bool) $zatca?->is_active],
+        ];
+    @endphp
+    <nav class="grid grid-cols-1 gap-3 sm:grid-cols-2" data-testid="zatca-phase-tabs">
+        @foreach ($phaseTabs as $no => [$tabIcon, $tabTitle, $tabDesc, $tabStatus, $tabOn])
+            <a href="{{ route('settings.zatca', ['phase' => $no]) }}" data-zatca-phase-tab="{{ $no }}" @if ($phase === $no) aria-current="page" @endif
+                class="group flex items-center gap-3 rounded-2xl border bg-white p-4 shadow-sm transition {{ $phase === $no ? 'border-[#7F1D2D] ring-4 ring-[#7F1D2D]/10' : 'border-slate-200/80 hover:border-slate-300' }}">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl {{ $phase === $no ? 'bg-[#7F1D2D] text-white' : 'bg-[#7F1D2D]/[0.08] text-[#7F1D2D]' }}"><i data-lucide="{{ $tabIcon }}" class="h-5 w-5"></i></span>
+                <span class="min-w-0 flex-1">
+                    <span class="block text-sm font-extrabold text-slate-800">{{ $tabTitle }}</span>
+                    <span class="mt-0.5 block truncate text-xs text-slate-500">{{ $tabDesc }}</span>
+                </span>
+                <span class="shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-bold {{ $tabOn ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500' }}">{{ $tabStatus }}</span>
+            </a>
+        @endforeach
+    </nav>
+
+    @if ($phase === 1)
+    {{-- المرحلة الأولى: الإصدار (رمز QR) — لا يرسل شيئًا للهيئة --}}
+    <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm" data-testid="zatca-phase-one">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="max-w-2xl">
+                <h2 class="flex items-center gap-2 text-sm font-bold text-slate-800">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="qr-code" class="h-4 w-4"></i></span>
+                    المرحلة الأولى — الإصدار والحفظ
+                </h2>
+                <p class="mt-2 text-xs leading-6 text-slate-500">عند التشغيل تُطبع فواتير البيع ومرتجعاتها برمز QR بترميز الهيئة (TLV): اسم البائع، الرقم الضريبي، وقت الإصدار، الإجمالي شامل الضريبة، ومبلغ الضريبة. لا يُرسل أي شيء للهيئة في هذه المرحلة، ولا تحتاج ربطًا ولا OTP.</p>
+            </div>
+            <form method="POST" action="{{ route('settings.zatca.phase-one.toggle') }}">
+                @csrf
+                <button type="submit" role="switch" aria-checked="{{ $phaseOne['enabled'] ? 'true' : 'false' }}" data-testid="zatca-phase-one-toggle"
+                    class="inline-flex items-center gap-3 rounded-xl border px-4 py-2.5 text-xs font-bold transition {{ $phaseOne['enabled'] ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50' }}">
+                    <span class="relative inline-flex h-5 w-9 shrink-0 rounded-full transition {{ $phaseOne['enabled'] ? 'bg-emerald-500' : 'bg-slate-300' }}">
+                        <span class="absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all {{ $phaseOne['enabled'] ? 'right-0.5' : 'right-[1.125rem]' }}"></span>
+                    </span>
+                    {{ $phaseOne['enabled'] ? 'مفعّلة — اضغط للإيقاف' : 'موقوفة — اضغط للتشغيل' }}
+                </button>
+            </form>
+        </div>
+
+        <dl class="mt-4 grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
+            <div class="rounded-xl bg-slate-50 px-3 py-2"><dt class="text-slate-400">اسم البائع في الرمز</dt><dd class="mt-0.5 font-bold text-slate-700">{{ $phaseOne['seller'] ?: '—' }}</dd></div>
+            <div class="rounded-xl bg-slate-50 px-3 py-2"><dt class="text-slate-400">الرقم الضريبي في الرمز</dt><dd class="mt-0.5 font-mono font-bold text-slate-700" dir="ltr">{{ $phaseOne['vat'] ?: '—' }}</dd></div>
+            <div class="rounded-xl bg-slate-50 px-3 py-2"><dt class="text-slate-400">يُطبع على</dt><dd class="mt-0.5 font-bold text-slate-700">فواتير البيع ومرتجعات البيع</dd></div>
+        </dl>
+
+        @if ($phaseOne['enabled'] && ($phaseOne['seller'] === '' || $phaseOne['vat'] === ''))
+            <p class="mt-3 flex items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800"><i data-lucide="circle-alert" class="h-4 w-4 shrink-0"></i> أكمل اسم الشركة والرقم الضريبي في «البيانات العامة» — بدونهما يُطبع الرمز النصي العادي بدل رمز الهيئة.</p>
+        @endif
+        <p class="mt-3 flex items-center gap-2 text-[11px] text-slate-400"><i data-lucide="info" class="h-3.5 w-3.5 shrink-0"></i> المرحلة الثانية مستقلة: الفاتورة التي تُرسل لزاتكا يُطبع عليها رمز الهيئة الصادر من زاتكا دائمًا، سواء كانت المرحلة الأولى مفعّلة أو موقوفة.</p>
+    </section>
+    @else
 
     {{-- الحالة الحالية --}}
     <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
@@ -158,11 +215,13 @@
         <h2 class="mb-3 text-sm font-bold text-slate-800">نتيجة آخر ربط</h2>
         <ol id="zatca-steps" class="space-y-2 text-sm"></ol>
     </section>
+    @endif
 </div>
 
 <script>
 (() => {
     const form = document.getElementById('zatca-onboard-form');
+    if (!form) return; // تاب المرحلة الأولى: لا نموذج ربط
     const btn = document.getElementById('zatca-onboard-btn');
     const msg = document.getElementById('zatca-onboard-msg');
     const card = document.getElementById('zatca-steps-card');

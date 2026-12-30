@@ -18,6 +18,11 @@ class DocumentPhaseOneQr
         $zatca = WorkspaceZatcaSetting::forWorkspace($workspaceId);
         $setting = Setting::current();
 
+        // المرحلة الأولى موقوفة من «إعدادات زاتكا» → الرمز النصي القديم. (رمز المرحلة الثانية zatca_qr يُطبع بمعزل عن هذا.)
+        if (! $setting->zatcaPhaseOneEnabled()) {
+            return null;
+        }
+
         $seller = trim((string) ($zatca?->org_name_ar ?: $setting->company_name ?: $zatca?->org_name_en ?: $setting->company_name_en));
         $vat = trim((string) ($zatca?->vat_number ?: $setting->tax_number));
 

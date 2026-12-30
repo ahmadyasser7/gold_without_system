@@ -853,6 +853,7 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::put('/settings/zatca', [\App\Http\Controllers\ZatcaSettingsController::class, 'update'])->name('settings.zatca.update');
     Route::post('/settings/zatca/quick-onboard', [\App\Http\Controllers\ZatcaSettingsController::class, 'quickOnboard'])->name('settings.zatca.quick-onboard');
     Route::post('/settings/zatca/toggle', [\App\Http\Controllers\ZatcaSettingsController::class, 'toggle'])->name('settings.zatca.toggle');
+    Route::post('/settings/zatca/phase-one/toggle', [\App\Http\Controllers\ZatcaSettingsController::class, 'togglePhaseOne'])->name('settings.zatca.phase-one.toggle');
     Route::post('/settings/zatca/reset', [\App\Http\Controllers\ZatcaSettingsController::class, 'reset'])->name('settings.zatca.reset');
     Route::get('/reports/zatca', [\App\Http\Controllers\ZatcaReportController::class, 'index'])->name('reports.zatca');
     Route::post('/reports/zatca/retry', [\App\Http\Controllers\ZatcaReportController::class, 'retry'])->name('reports.zatca.retry');

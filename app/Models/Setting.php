@@ -46,6 +46,7 @@ class Setting extends Model
         'default_cash_account_id',
         'default_transfer_account_id',
         'default_card_account_id',
+        'zatca_phase_one_enabled',
     ];
 
     protected function casts(): array
@@ -64,7 +65,14 @@ class Setting extends Model
             'navigation_config' => 'array',
             'document_edit_features' => 'array',
             'card_fees_enabled' => 'boolean',
+            'zatca_phase_one_enabled' => 'boolean',
         ];
+    }
+
+    /** المرحلة الأولى من زاتكا (رمز QR بترميز الهيئة) مفعّلة؟ مستقلة عن المرحلة الثانية. null (سجل غير محفوظ) = مفعّلة. */
+    public function zatcaPhaseOneEnabled(): bool
+    {
+        return $this->zatca_phase_one_enabled !== false;
     }
 
     public static function current(): self

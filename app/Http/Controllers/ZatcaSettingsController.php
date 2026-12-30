@@ -47,7 +47,28 @@ class ZatcaSettingsController extends Controller
 
         $certificate = $zatca?->parseCertificateInfo();
 
-        return view('settings.zatca', compact('zatca', 'form', 'certificate'));
+        // المرحلتان منفصلتان: تاب لكل مرحلة بتشغيل مستقل (?phase=1 الإصدار و QR، ?phase=2 الربط والإرسال).
+        $phase = request()->query('phase') === '2' ? 2 : 1;
+        $phaseOne = [
+            'enabled' => $general->zatcaPhaseOneEnabled(),
+            'seller' => trim((string) ($zatca?->org_name_ar ?: $general->company_name ?: $zatca?->org_name_en ?: $general->company_name_en)),
+            'vat' => trim((string) ($zatca?->vat_number ?: $general->tax_number)),
+        ];
+
+        return view('settings.zatca', compact('zatca', 'form', 'certificate', 'phase', 'phaseOne'));
+    }
+
+    /** تشغيل/إيقاف المرحلة الأولى (رمز QR بترميز الهيئة على فواتير البيع ومرتجعاتها) — لا يمس المرحلة الثانية. */
+    public function togglePhaseOne()
+    {
+        $this->authorizeAdmin();
+
+        $setting = Setting::current();
+        $setting->update(['zatca_phase_one_enabled' => ! $setting->zatcaPhaseOneEnabled()]);
+
+        return redirect()->route('settings.zatca', ['phase' => 1])->with('status', $setting->zatcaPhaseOneEnabled()
+            ? 'تم تشغيل المرحلة الأولى: تُطبع الفواتير برمز QR بترميز الهيئة.'
+            : 'تم إيقاف المرحلة الأولى: لن يُطبع رمز الهيئة على الفواتير غير المرسلة لزاتكا.');
     }
 
     /** ربط سريع: كل الخطوات الست بطلب واحد، وتُعاد نتيجة كل خطوة. AJAX → JSON. */
