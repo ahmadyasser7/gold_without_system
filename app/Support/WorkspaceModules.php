@@ -17,7 +17,11 @@ use App\Models\Workspace;
 final class WorkspaceModules
 {
     /**
-     * native: 'stock' = أصلية لمساحات القطع/الوزن/الرئيسية، 'no_stock' = أصلية لـ«وزن بدون مخزون».
+     * native: 'stock' = أصلية لمساحات القطع/الوزن/الرئيسية، 'no_stock' = أصلية لـ«وزن بدون مخزون»،
+     *         'none' = إضافة اختيارية: مطفأة افتراضيًا في كل الأنواع ولا تظهر إلا إذا فعّلها مدير المساحة.
+     * kinds (اختياري): أنواع المساحات التي تُعرض فيها الوحدة أصلًا: 'pieces' | 'weight' | 'weight_no_stock' | 'main'.
+     *        غيابه = كل الأنواع. لإتاحة وحدة لنوع آخر لاحقًا يكفي إضافة اسم النوع هنا (لا شيء آخر يتغير).
+     *        نوع غير مذكور: الوحدة لا تظهر في «الوحدات» ولا تُفعَّل، وصفحاتها وقوائمها وطباعتها مخفية تمامًا.
      * routes: بادئات أسماء الراوتات. numbering/print/features: مفاتيح ترقيم المستندات وبادئات أنواع الطباعة ومفاتيح المميزات المرتبطة.
      * requires: وحدات لازمة (تُفعَّل معها). accounts: أكواد حسابات لازمة في شجرة المساحة قبل التفعيل.
      */
@@ -90,6 +94,36 @@ final class WorkspaceModules
             'print' => [],
             'features' => [],
         ],
+        'sales_reports' => [
+            'label' => 'تقارير المبيعات', 'icon' => 'bar-chart-3', 'native' => 'none', 'kinds' => ['weight_no_stock'], 'requires' => [],
+            'desc' => 'مبيعات الصفرية (عيار 24 بلا ضريبة) ومبيعات المشغول (الخاضعة للضريبة) والمبيعات حسب طريقة الدفع: نقدًا وشبكة وتحويل وآجل.',
+            'note' => 'تقرير قراءة فقط: لا ينشئ قيودًا ولا يغيّر أي رصيد.',
+            'accounts' => [],
+            'routes' => ['reports.gold-sales'],
+            'numbering' => [],
+            'print' => ['gold_sales_report'],
+            'features' => [],
+        ],
+        'scrap_report' => [
+            'label' => 'تقرير الكسر', 'icon' => 'scale', 'native' => 'none', 'kinds' => ['weight_no_stock'], 'requires' => [],
+            'desc' => 'الذهب المستعمل المشترى من العملاء عبر سندات الشراء: البائع وهويته والعيار والوزن والمبلغ وسعر الجرام، مع إجمالي كل عيار ومكافئ عيار 24.',
+            'note' => 'تقرير قراءة فقط من سندات الشراء: لا ينشئ قيودًا ولا يغيّر أي رصيد.',
+            'accounts' => [],
+            'routes' => ['reports.scrap'],
+            'numbering' => [],
+            'print' => ['scrap_report'],
+            'features' => [],
+        ],
+        'expenses' => [
+            'label' => 'المصروفات', 'icon' => 'receipt', 'native' => 'none', 'kinds' => ['weight_no_stock'], 'requires' => [],
+            'desc' => 'تسجيل مصروفات المحل (إيجار، كهرباء، رواتب يومية…) من الصندوق على حساب مصروفات، مع ضريبة المدخلات إن وُجدت. تظهر في قسم «الحسابات».',
+            'note' => 'كل مصروف مُرحّل ينشئ قيدًا: مدين المصروف والضريبة / دائن الصندوق. الإلغاء بعد الترحيل بقيد عكسي.',
+            'accounts' => ['12110001'],
+            'routes' => ['accounting.expenses.'],
+            'numbering' => ['expense'],
+            'print' => [],
+            'features' => [],
+        ],
         'price_quotes' => [
             'label' => 'عروض الأسعار', 'icon' => 'tags', 'native' => 'no_stock', 'requires' => [],
             'desc' => 'عروض أسعار بالوزن تتحول لاحقًا إلى فاتورة بيع، ومرتجعاتها.',
@@ -107,6 +141,36 @@ final class WorkspaceModules
         return self::MODULES;
     }
 
+    /** الوحدات المعروضة لنوع المساحة (صفحة الإعدادات › الوحدات). */
+    public static function offeredFor(?Workspace $workspace = null): array
+    {
+        $workspace ??= current_workspace();
+
+        return array_filter(self::MODULES, fn (array $def, string $key) => self::offered($key, $workspace), ARRAY_FILTER_USE_BOTH);
+    }
+
+    /** هل الوحدة متاحة أصلًا لهذا النوع من المساحات؟ (وحدة خاصة بنوع آخر لا تُعرض ولا تُفعَّل). */
+    public static function offered(string $key, ?Workspace $workspace = null): bool
+    {
+        $kinds = self::MODULES[$key]['kinds'] ?? null;
+        if ($kinds === null) {
+            return true;
+        }
+        $workspace ??= current_workspace();
+
+        return in_array(self::kindOf($workspace), $kinds, true);
+    }
+
+    /** نوع المساحة كما تقرؤه «kinds»: main أو نوعها الفرعي (pieces | weight | weight_no_stock). */
+    public static function kindOf(?Workspace $workspace): ?string
+    {
+        if (! $workspace) {
+            return null;
+        }
+
+        return $workspace->isMain() ? 'main' : ((string) $workspace->sub_kind ?: 'pieces');
+    }
+
     public static function exists(string $key): bool
     {
         return isset(self::MODULES[$key]);
@@ -118,6 +182,9 @@ final class WorkspaceModules
         $def = self::MODULES[$key] ?? null;
         if (! $def) {
             return true;
+        }
+        if ($def['native'] === 'none') {
+            return false;
         }
         $workspace ??= current_workspace();
         $noStock = $workspace?->isNoStockKind() ?? false;
@@ -131,6 +198,9 @@ final class WorkspaceModules
             return true;
         }
         $workspace ??= current_workspace();
+        if (! self::offered($key, $workspace)) {
+            return false;
+        }
         if (self::isNative($key, $workspace)) {
             return true;
         }
@@ -246,6 +316,9 @@ final class WorkspaceModules
         $def = self::MODULES[$key] ?? null;
         if (! $def) {
             return 'وحدة غير معروفة.';
+        }
+        if (! self::offered($key, $workspace)) {
+            return 'هذه الوحدة غير متاحة لنوع مساحة العمل هذه.';
         }
         if (self::isNative($key, $workspace)) {
             return 'هذه الوحدة أساسية لنوع المساحة ولا يمكن إطفاؤها.';

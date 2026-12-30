@@ -27,6 +27,7 @@ class DocumentNumberingKeys
         'المحاسبة والصناديق' => [
             'journal_entry' => ['قيد محاسبي', 'JE'],
             'cash_transfer' => ['تحويل بين صناديق', 'CT'],
+            'expense' => ['مصروف', 'EX'],
             'payment_voucher' => ['سند صرف', 'PV'],
             'receipt_voucher' => ['سند قبض', 'RV'],
             'opening_entry_customers' => ['رصيد افتتاحي عملاء', 'OBC'],

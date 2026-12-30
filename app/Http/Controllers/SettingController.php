@@ -210,7 +210,7 @@ class SettingController extends Controller
         abort_unless(current_workspace(), 404);
 
         $workspace = current_workspace();
-        $modules = collect(\App\Support\WorkspaceModules::all())->map(fn (array $def, string $key) => $def + [
+        $modules = collect(\App\Support\WorkspaceModules::offeredFor($workspace))->map(fn (array $def, string $key) => $def + [
             'key' => $key,
             'is_native' => \App\Support\WorkspaceModules::isNative($key, $workspace),
             'on' => \App\Support\WorkspaceModules::enabled($key, $workspace),

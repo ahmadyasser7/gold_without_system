@@ -97,6 +97,8 @@ class AccountingJournalEntry extends Model
             'receipt_voucher' => 'سند قبض',
             'payment_voucher' => 'سند صرف',
             'cash_transfer' => 'تحويل بين صناديق',
+            'expense' => 'مصروف',
+            'expense_reversal' => 'إلغاء مصروف',
             'purchase_invoice' => 'فاتورة شراء',
             'purchase_return' => 'مرتجع شراء',
             'sales_invoice' => 'فاتورة بيع',

@@ -434,7 +434,7 @@ class PrintTemplateController extends Controller
 
         if (PrintDocumentTypes::isReport($type)) {
             // كشفا الضريبة التفصيليان (14 عمودًا) لا يتّسعان لـA4 عمودي → A4 أفقي دائمًا.
-            if (in_array($type, ['vat_sales_detail_report', 'vat_purchases_detail_report'], true)) {
+            if (in_array($type, ['vat_sales_detail_report', 'vat_purchases_detail_report', 'gold_sales_report', 'gold_sales_report_payments', 'scrap_report'], true)) {
                 return ['page_size' => 'A4_landscape', 'page_width' => 297, 'page_height' => 210];
             }
 

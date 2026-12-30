@@ -63,6 +63,7 @@ class NavigationRegistry
                 self::item('receipt_vouchers', 'سندات القبض', 'arrow-down-to-line', 'accounting.receipt-vouchers.index', ['accounting.receipt-vouchers.*']),
                 self::item('payment_vouchers', 'سندات الصرف', 'arrow-up-from-line', 'accounting.payment-vouchers.index', ['accounting.payment-vouchers.*']),
                 self::item('cash_transfers', 'التحويل بين الصناديق', 'arrow-left-right', 'accounting.cash-transfers.index', ['accounting.cash-transfers.*']),
+                self::item('expenses', 'المصروفات', 'receipt', 'accounting.expenses.index', ['accounting.expenses.*']),
             ]),
             'reports' => self::group('التقارير', 'bar-chart-3', null, [], [
                 self::item('consignment_report', 'تقرير سندات الأمانة', 'clipboard-list', 'reports.consignment', ['reports.consignment'], [], 'pieces'),
@@ -85,6 +86,8 @@ class NavigationRegistry
                 self::item('vat_report', 'تقرير ضريبة القيمة المضافة', 'percent', 'reports.vat', ['reports.vat']),
                 self::item('vat_sales_detail_report', 'كشف ضريبة المبيعات التفصيلي', 'receipt', 'reports.vat-sales-detail', ['reports.vat-sales-detail']),
                 self::item('vat_purchases_detail_report', 'كشف ضريبة المشتريات التفصيلي', 'shopping-cart', 'reports.vat-purchases-detail', ['reports.vat-purchases-detail']),
+                self::item('gold_sales_report', 'تقارير المبيعات', 'bar-chart-3', 'reports.gold-sales', ['reports.gold-sales*']),
+                self::item('scrap_report', 'تقرير الكسر', 'scale', 'reports.scrap', ['reports.scrap*']),
                 self::item('daily_activity', 'تقرير اليوم', 'calendar-days', 'reports.daily-activity', ['reports.daily-activity*']),
                 self::item('daily_position', 'تقرير الموقف اليومي', 'chart-no-axes-combined', 'reports.daily-position', ['reports.daily-position']),
                 self::item('walk_in_patterns_report', 'أنماط الزبائن النقديين المتكررة', 'history', 'reports.walk-in-patterns', ['reports.walk-in-patterns']),

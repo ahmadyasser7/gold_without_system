@@ -265,6 +265,14 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::get('/reports/vat-sales-detail', [VatDetailReportController::class, 'sales'])->name('reports.vat-sales-detail');
     Route::get('/reports/vat-sales-detail/export', [VatDetailReportController::class, 'salesExport'])->name('reports.vat-sales-detail.export');
     Route::get('/reports/vat-sales-detail/print', [VatDetailReportController::class, 'salesPrint'])->name('reports.vat-sales-detail.print');
+    // تقارير المبيعات: الصفرية / المشغول / نقد وشبكة — وحدة «تقارير المبيعات» (وزن بدون مخزون، تُفعَّل من الإعدادات › الوحدات)
+    Route::get('/reports/gold-sales', [\App\Http\Controllers\GoldSalesReportController::class, 'index'])->name('reports.gold-sales');
+    Route::get('/reports/gold-sales/export', [\App\Http\Controllers\GoldSalesReportController::class, 'export'])->name('reports.gold-sales.export');
+    Route::get('/reports/gold-sales/print', [\App\Http\Controllers\GoldSalesReportController::class, 'print'])->name('reports.gold-sales.print');
+    // تقرير الكسر: الذهب المستعمل المشترى من العملاء (سندات الشراء) — وحدة «تقرير الكسر» (وزن بدون مخزون)
+    Route::get('/reports/scrap', [\App\Http\Controllers\ScrapReportController::class, 'index'])->name('reports.scrap');
+    Route::get('/reports/scrap/export', [\App\Http\Controllers\ScrapReportController::class, 'export'])->name('reports.scrap.export');
+    Route::get('/reports/scrap/print', [\App\Http\Controllers\ScrapReportController::class, 'print'])->name('reports.scrap.print');
     Route::get('/reports/vat-purchases-detail', [VatDetailReportController::class, 'purchases'])->name('reports.vat-purchases-detail');
     Route::get('/reports/vat-purchases-detail/export', [VatDetailReportController::class, 'purchasesExport'])->name('reports.vat-purchases-detail.export');
     Route::get('/reports/vat-purchases-detail/print', [VatDetailReportController::class, 'purchasesPrint'])->name('reports.vat-purchases-detail.print');
@@ -473,6 +481,11 @@ Route::middleware(['auth', 'workspace', 'subscription', 'page-permission', 'no-s
     Route::post('/accounting/cash-transfers', [CashTransferController::class, 'store'])->name('accounting.cash-transfers.store');
     Route::patch('/accounting/cash-transfers/{cashTransfer}/post', [CashTransferController::class, 'post'])->name('accounting.cash-transfers.post');
     Route::patch('/accounting/cash-transfers/{cashTransfer}/cancel', [CashTransferController::class, 'cancel'])->name('accounting.cash-transfers.cancel');
+    // المصروفات — وحدة «المصروفات» (وزن بدون مخزون، تُفعَّل من الإعدادات › الوحدات)
+    Route::get('/accounting/expenses', [\App\Http\Controllers\ExpenseController::class, 'index'])->name('accounting.expenses.index');
+    Route::post('/accounting/expenses', [\App\Http\Controllers\ExpenseController::class, 'store'])->name('accounting.expenses.store');
+    Route::patch('/accounting/expenses/{expense}/post', [\App\Http\Controllers\ExpenseController::class, 'post'])->name('accounting.expenses.post');
+    Route::patch('/accounting/expenses/{expense}/cancel', [\App\Http\Controllers\ExpenseController::class, 'cancel'])->name('accounting.expenses.cancel');
 
     // الأصول الثابتة
     Route::get('/assets', [AssetController::class, 'index'])->name('assets.index');

@@ -77,6 +77,7 @@ return [
         'main_accounting_chart' => ['label' => 'شجرة الحسابات المجمعة', 'group' => 'accounting', 'prefixes' => ['main.accounting.chart']],
         'accounting_cash_accounts' => ['label' => 'الصناديق النقدية', 'group' => 'accounting', 'prefixes' => ['accounting.cash-accounts.']],
         'accounting_cash_transfers' => ['label' => 'تحويل بين الصناديق', 'group' => 'accounting', 'prefixes' => ['accounting.cash-transfers.']],
+        'accounting_expenses' => ['label' => 'المصروفات', 'group' => 'accounting', 'prefixes' => ['accounting.expenses.']],
         'accounting_journal_entries' => ['label' => 'القيود اليومية', 'group' => 'accounting', 'prefixes' => ['accounting.journal-entries.']],
         'accounting_payment_vouchers' => ['label' => 'سندات الصرف', 'group' => 'accounting', 'prefixes' => ['accounting.payment-vouchers.']],
         'accounting_receipt_vouchers' => ['label' => 'سندات القبض', 'group' => 'accounting', 'prefixes' => ['accounting.receipt-vouchers.']],
