@@ -16,7 +16,7 @@ class ExpensePostingService
 {
     public const VAT_ACCOUNT_CODE = '12110001';
 
-    public const EXPENSE_TYPES = ['expense', 'other_expense', 'cost_of_sales'];
+    public const EXPENSE_TYPES = ['expense', 'other_expense'];
 
     public function __construct(
         private AccountingPostingService $posting,
