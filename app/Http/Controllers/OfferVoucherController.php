@@ -260,7 +260,7 @@ class OfferVoucherController extends Controller
 
         $afterSave = $request->boolean('print_after_save') ? 'offer-vouchers.print' : 'offer-vouchers.show';
 
-        if (! empty($validated['post_immediately'])) {
+        if (! empty($validated['post_immediately']) || \App\Support\DocumentEditFeatures::skipDraft('offer_voucher')) {
             try {
                 $postingService->postOfferVoucher($voucher->refresh());
 
@@ -427,7 +427,13 @@ class OfferVoucherController extends Controller
             $offerVoucher->lines()->whereIn('id', $oldLineIds)->delete();
         });
 
-        $response = redirect()->route('offer-vouchers.show', $offerVoucher)->with('status', 'تم تحديث سند العرض.');
+        // «تخطي المسودة» (من المميزات): يُرحَّل بعد التعديل مباشرة؛ تعذّر الترحيل يُبقيه مسودة مع السبب.
+        $skip = \App\Support\DocumentEditFeatures::postIfSkipping('offer_voucher', fn () => $postingService->postOfferVoucher($offerVoucher->refresh()), fn ($e) => $this->missingSetupMessage($e));
+        $response = redirect()->route('offer-vouchers.show', $offerVoucher)->with(...match (true) {
+            $skip === null => ['status', 'تم تحديث سند العرض.'],
+            $skip['posted'] => ['status', 'تم تحديث سند العرض وترحيله.'],
+            default => ['error', 'تم حفظ التعديل والسند ما زال مسودة؛ تعذّر الترحيل: '.$skip['error']],
+        });
         if ($warnings) {
             $response->with('warning', implode(' ', $warnings));
         }

@@ -219,7 +219,7 @@ class PriceQuoteController extends Controller
             return $quote;
         });
 
-        $redirect = redirect()->route('price-quotes.show', $quote)->with('status', 'تم حفظ عرض السعر رقم '.$quote->quote_no);
+        $redirect = redirect()->route('price-quotes.show', $quote)->with('status', 'تم حفظ عرض السعر رقم '.$quote->quote_no.($this->postIfSkippingDraft($quote) ? ' وترحيله' : ''));
 
         // واجهة V2 تحفظ بـfetch: النجاح JSON فيه الوجهة (رسالة الحالة بالجلسة للصفحة التالية)، وأخطاء التحقق 422 JSON تلقائيًا.
         return $request->expectsJson() ? response()->json(['redirect' => $redirect->getTargetUrl()]) : $redirect;
@@ -362,7 +362,7 @@ class PriceQuoteController extends Controller
             );
         });
 
-        $redirect = redirect()->route('price-quotes.show', $priceQuote)->with('status', 'تم تعديل عرض السعر رقم '.$priceQuote->quote_no);
+        $redirect = redirect()->route('price-quotes.show', $priceQuote)->with('status', 'تم تعديل عرض السعر رقم '.$priceQuote->quote_no.($this->postIfSkippingDraft($priceQuote) ? ' وترحيله' : ''));
 
         return $request->expectsJson() ? response()->json(['redirect' => $redirect->getTargetUrl()]) : $redirect;
     }
@@ -536,6 +536,18 @@ class PriceQuoteController extends Controller
         $accountId = Setting::paymentDefaults($allowed)[$method] ?? null;
 
         return $accountId ? ['payment_method' => $method, 'cash_account_id' => $accountId] : [];
+    }
+
+    /** «تخطي المسودة» (من المميزات): يُرحَّل العرض بعد حفظه مباشرة — حالة فقط مثل markPosted. */
+    private function postIfSkippingDraft(PriceQuote $quote): bool
+    {
+        if ($quote->posted_at || ! \Illuminate\Support\Facades\Schema::hasColumn('price_quotes', 'posted_at') || ! \App\Support\DocumentEditFeatures::skipDraft('price_quote')) {
+            return false;
+        }
+        $quote->forceFill(['posted_at' => now(), 'posted_by_employee_id' => current_employee()?->id])->save();
+        ActivityLogger::log('posted', $quote, 'ترحيل عرض السعر '.$quote->quote_no);
+
+        return true;
     }
 
     /** «ترحيل» العرض: حالة فقط (مسودة ← مُرحَّل) — لا قيد ولا أثر محاسبي ولا منع للتعديل. */

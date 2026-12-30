@@ -4,7 +4,8 @@
 @php
     use App\Support\V2SettingsData as S;
     $favTitle = 'المميزات';
-    $editFeatures = collect($featureDefs)->reject(fn ($d) => in_array($d[0], ['display', 'cash'], true));
+    $editFeatures = collect($featureDefs)->reject(fn ($d) => in_array($d[0], ['display', 'cash', 'posting'], true));
+    $postingFeatures = collect($featureDefs)->filter(fn ($d) => $d[0] === 'posting');
     $cashFeatures = collect($featureDefs)->filter(fn ($d) => $d[0] === 'cash');
     $displayFeatures = collect($featureDefs)->filter(fn ($d) => $d[0] === 'display');
     $noStock = $noStockHidden ?? false; // «وزن بدون مخزون»: تُخفى البطاقات التي لا علاقة لها بالمساحة
@@ -37,6 +38,9 @@
 @if ($editFeatures->isNotEmpty())<section class="x-card"><h3>{!! S::ic('toggle') !!}تعديل مستندات الشراء والعرض<span class="sp"></span></h3>
 @foreach ($editFeatures as $key => $def){!! $row($key, $def) !!}@endforeach
 <div style="padding:5px 10px;background:#fafbfc;border-top:1px solid #e4e7ec" class="x-h">المفتاح يعني «السماح بالتعديل». المستند الملغى لا يُعدَّل أبدًا مهما كانت المفاتيح.</div></section>@endif
+@if ($postingFeatures->isNotEmpty())<section class="x-card" data-testid="skip-draft-features"><h3>{!! S::ic('toggle') !!}تخطي المسودة<span class="sp"></span></h3>
+@foreach ($postingFeatures as $key => $def){!! $row($key, $def) !!}@endforeach
+<div style="padding:5px 10px;background:#fafbfc;border-top:1px solid #e4e7ec" class="x-h">عند التفعيل «حفظ» يرحّل المستند مباشرة (يحتاج صلاحية الترحيل، وإلا يُحفظ مسودة). إن تعذّر الترحيل يبقى مسودة ويظهر السبب.</div></section>@endif
 <section class="x-card"><h3>{!! S::ic('eye') !!}{{ $noStock ? 'إظهار وإخفاء الحقول' : 'إظهار وإخفاء الحقول وتعديل التكلفة' }}<span class="sp"></span></h3>
 @foreach ($displayFeatures as $key => $def){!! $row($key, $def) !!}@endforeach</section>
 @if ($cashFeatures->isNotEmpty())<section class="x-card"><h3>{!! S::ic('toggle') !!}الصناديق<span class="sp"></span></h3>

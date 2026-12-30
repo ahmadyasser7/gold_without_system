@@ -296,7 +296,14 @@ class PurchaseReturnController extends Controller
             return $return;
         });
 
-        return redirect()->route('purchase-returns.show', $return)->with('status', 'تم حفظ المرتجع كمسودة رقم '.$return->return_no);
+        // «تخطي المسودة» (من المميزات): يُرحَّل بعد الحفظ مباشرة؛ تعذّر الترحيل يُبقيه مسودة مع السبب.
+        $skip = \App\Support\DocumentEditFeatures::postIfSkipping('purchase_return', fn () => app(PurchaseDocumentPostingService::class)->postPurchaseReturn($return->refresh()), fn ($e) => $this->missingSetupMessage($e));
+
+        return redirect()->route('purchase-returns.show', $return)->with(...match (true) {
+            $skip === null => ['status', 'تم حفظ المرتجع كمسودة رقم '.$return->return_no],
+            $skip['posted'] => ['status', 'تم حفظ المرتجع وترحيله رقم '.$return->return_no],
+            default => ['error', 'تم حفظ المرتجع كمسودة رقم '.$return->return_no.'، لكن تعذّر ترحيله: '.$skip['error']],
+        });
     }
 
     /**
@@ -515,7 +522,13 @@ class PurchaseReturnController extends Controller
             }
         });
 
-        return redirect()->route('purchase-returns.show', $purchaseReturn)->with('status', 'تم تحديث المرتجع.');
+        $skip = \App\Support\DocumentEditFeatures::postIfSkipping('purchase_return', fn () => $postingService->postPurchaseReturn($purchaseReturn->refresh()), fn ($e) => $this->missingSetupMessage($e));
+
+        return redirect()->route('purchase-returns.show', $purchaseReturn)->with(...match (true) {
+            $skip === null => ['status', 'تم تحديث المرتجع.'],
+            $skip['posted'] => ['status', 'تم تحديث المرتجع وترحيله.'],
+            default => ['error', 'تم حفظ التعديل والمرتجع ما زال مسودة؛ تعذّر الترحيل: '.$skip['error']],
+        });
     }
 
     /**

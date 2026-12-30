@@ -23,6 +23,16 @@ class DocumentEditFeatures
     public const FAMILY_DISPLAY = 'display';
     /** مفاتيح سلوك الصناديق (مثل السماح بالرصيد السالب). */
     public const FAMILY_CASH = 'cash';
+    /** «تخطي المسودة»: الحفظ يرحّل المستند مباشرة (لكل نوع مفتاحه؛ كلها معطّلة افتراضيًا = السلوك القائم). الحالة = نوع المستند. */
+    public const FAMILY_POSTING = 'posting';
+
+    /** نوع المستند => راوت ترحيله (صلاحية الموظف عليه مطلوبة، وإلا يبقى الحفظ مسودة كالمعتاد). */
+    public const SKIP_DRAFT_POST_ROUTES = [
+        'sales_invoice' => 'sales-invoices.post', 'sales_return' => 'sales-returns.post',
+        'price_quote' => 'price-quotes.post', 'quotation_return' => 'quotation-returns.post',
+        'purchase_invoice' => 'purchase-invoices.post', 'purchase_return' => 'purchase-returns.post',
+        'offer_voucher' => 'offer-vouchers.post', 'offer_return' => 'offer-returns.post',
+    ];
 
     /** المفتاح => [عائلة، حالة، الافتراضي، العنوان]. */
     public const FEATURES = [
@@ -35,6 +45,14 @@ class DocumentEditFeatures
         'name_equals_code' => [self::FAMILY_DISPLAY, 'name_equals_code', false, 'اسم القطعة = رقمها: إخفاء حقل «اسم القطعة» واعتماد رقم القطعة اسمًا لها'],
         'hide_existing_lines_on_edit' => [self::FAMILY_DISPLAY, 'hide_existing_lines', false, 'تعديل سند العرض/فاتورة الشراء: إخفاء القطع المسجّلة سابقًا وإظهار مربع قطعة جديدة فقط (القطع السابقة تبقى محفوظة في السند)'],
         'allow_negative_cash' => [self::FAMILY_CASH, 'allow_negative_cash', false, 'السماح بأن يصير رصيد الصندوق سالبًا: ترحيل سندات الصرف والمرتجعات والتحويلات بدون التحقق من كفاية رصيد الصندوق'],
+        'skip_draft_sales_invoice' => [self::FAMILY_POSTING, 'sales_invoice', false, 'فواتير البيع: تخطي المسودة — «حفظ» يرحّل الفاتورة مباشرة'],
+        'skip_draft_sales_return' => [self::FAMILY_POSTING, 'sales_return', false, 'مرتجعات البيع: تخطي المسودة — «حفظ» يرحّل المرتجع مباشرة'],
+        'skip_draft_price_quote' => [self::FAMILY_POSTING, 'price_quote', false, 'عروض الأسعار: تخطي المسودة — «حفظ» يرحّل العرض مباشرة'],
+        'skip_draft_quotation_return' => [self::FAMILY_POSTING, 'quotation_return', false, 'مرتجعات سندات الأمانة: تخطي المسودة — «حفظ» يرحّل المرتجع مباشرة'],
+        'skip_draft_purchase_invoice' => [self::FAMILY_POSTING, 'purchase_invoice', false, 'فواتير الشراء: تخطي المسودة — «حفظ» يرحّل الفاتورة مباشرة'],
+        'skip_draft_purchase_return' => [self::FAMILY_POSTING, 'purchase_return', false, 'مرتجعات الشراء: تخطي المسودة — «حفظ» يرحّل المرتجع مباشرة'],
+        'skip_draft_offer_voucher' => [self::FAMILY_POSTING, 'offer_voucher', false, 'سندات العرض: تخطي المسودة — «حفظ» يرحّل السند مباشرة'],
+        'skip_draft_offer_return' => [self::FAMILY_POSTING, 'offer_return', false, 'مرتجعات سندات العرض: تخطي المسودة — «حفظ» يرحّل المرتجع مباشرة'],
         'hide_manufacturing_fee' => [self::FAMILY_DISPLAY, 'hide_manufacturing_fee', false, 'إخفاء حقل «المصنعية» في فاتورة البيع بالتصميم الجديد (يُخفى افتراضيًا في مساحة «وزن بدون مخزون»)'],
     ];
 
@@ -99,6 +117,41 @@ class DocumentEditFeatures
     public static function allowNegativeCash(): bool
     {
         return (bool) (self::all()['allow_negative_cash'] ?? false);
+    }
+
+    /**
+     * «تخطي المسودة» لهذا النوع: المفتاح مفعّل والموظف يملك صلاحية الترحيل. بدون الصلاحية يبقى الحفظ مسودة كالمعتاد.
+     * إن تعذّر الترحيل (رصيد صندوق، حساب ناقص...) يبقى المستند مسودة ويظهر السبب — لا تضيع البيانات.
+     */
+    /**
+     * «تخطي المسودة» بعد حفظ مستند: إن كانت مفعّلة للنوع (ومع صلاحية الترحيل) يُشغَّل الترحيل.
+     * يرجع null إن لم تُفعَّل؛ وإلا ['posted' => bool, 'error' => ?string]. فشل الترحيل يُبقي المستند مسودة.
+     */
+    public static function postIfSkipping(string $type, callable $post, ?callable $explainMissing = null): ?array
+    {
+        if (! self::skipDraft($type)) {
+            return null;
+        }
+        try {
+            $post();
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return ['posted' => false, 'error' => (string) collect($e->errors())->flatten()->first()];
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return ['posted' => false, 'error' => $explainMissing ? $explainMissing($e) : 'تعذّر الترحيل: سجل مطلوب غير موجود.'];
+        }
+
+        return ['posted' => true, 'error' => null];
+    }
+
+    public static function skipDraft(string $type): bool
+    {
+        $route = self::SKIP_DRAFT_POST_ROUTES[$type] ?? null;
+        if ($route === null || ! (self::all()['skip_draft_'.$type] ?? false)) {
+            return false;
+        }
+
+        return (bool) current_employee()?->is_admin
+            || app(\App\Services\PagePermissionService::class)->canAccessRoute(current_employee(), $route);
     }
 
     public static function hideExistingLinesOnEdit(): bool

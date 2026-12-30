@@ -442,6 +442,10 @@ class PostedPurchaseInvoiceEditTest extends TestCase
         $this->assertSame([
             'purchase_posted_edit' => true, 'purchase_draft_edit' => true, 'offer_posted_edit' => true, 'offer_draft_edit' => true,
             'show_additional_cost' => true, 'item_cost_editable' => true, 'name_equals_code' => false, 'hide_existing_lines_on_edit' => false,
+            'allow_negative_cash' => false,
+            'skip_draft_sales_invoice' => false, 'skip_draft_sales_return' => false, 'skip_draft_price_quote' => false, 'skip_draft_quotation_return' => false,
+            'skip_draft_purchase_invoice' => false, 'skip_draft_purchase_return' => false, 'skip_draft_offer_voucher' => false, 'skip_draft_offer_return' => false,
+            'hide_manufacturing_fee' => false,
         ], \App\Support\DocumentEditFeatures::all());
         $this->openEditPage($invoice)->assertOk();
     }

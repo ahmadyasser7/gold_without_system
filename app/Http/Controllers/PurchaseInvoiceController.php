@@ -367,7 +367,7 @@ class PurchaseInvoiceController extends Controller
 
         $afterSave = $request->boolean('print_after_save') ? 'purchase-invoices.print' : 'purchase-invoices.show';
 
-        if (! empty($validated['post_immediately'])) {
+        if (! empty($validated['post_immediately']) || \App\Support\DocumentEditFeatures::skipDraft('purchase_invoice')) {
             try {
                 $postingService->postPurchaseInvoice($invoice->refresh());
 
@@ -509,7 +509,14 @@ class PurchaseInvoiceController extends Controller
             $purchaseInvoice->lines()->whereIn('id', $oldLineIds)->delete();
         });
 
-        return $this->storeResponse($request, redirect()->route('purchase-invoices.show', $purchaseInvoice)->with('status', 'تم تحديث الفاتورة.'));
+        // «تخطي المسودة» (من المميزات): تُرحَّل بعد التعديل مباشرة؛ تعذّر الترحيل يُبقيها مسودة مع السبب.
+        $skip = \App\Support\DocumentEditFeatures::postIfSkipping('purchase_invoice', fn () => $postingService->postPurchaseInvoice($purchaseInvoice->refresh()), fn ($e) => $this->missingSetupMessage($e));
+
+        return $this->storeResponse($request, redirect()->route('purchase-invoices.show', $purchaseInvoice)->with(...match (true) {
+            $skip === null => ['status', 'تم تحديث الفاتورة.'],
+            $skip['posted'] => ['status', 'تم تحديث الفاتورة وترحيلها.'],
+            default => ['error', 'تم حفظ التعديل والفاتورة ما زالت مسودة؛ تعذّر الترحيل: '.$skip['error']],
+        }));
     }
 
     /**

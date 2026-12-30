@@ -4,7 +4,8 @@
 
 @section('content')
 @php
-    $editFeatures = collect($featureDefs)->reject(fn ($d) => in_array($d[0], ['display', 'cash'], true));
+    $editFeatures = collect($featureDefs)->reject(fn ($d) => in_array($d[0], ['display', 'cash', 'posting'], true));
+    $postingFeatures = collect($featureDefs)->filter(fn ($d) => $d[0] === 'posting');
     $displayFeatures = collect($featureDefs)->filter(fn ($d) => in_array($d[0], ['display', 'cash'], true));
     $switchTrack = "h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-[#7F1D2D] peer-focus-visible:ring-4 peer-focus-visible:ring-[#7F1D2D]/20 after:absolute after:start-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-all after:content-[''] peer-checked:after:translate-x-[-1.25rem]";
 @endphp
@@ -53,6 +54,34 @@
                 @endforeach
             </ul>
         </section>
+
+        @if ($postingFeatures->isNotEmpty())
+        <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm" data-testid="skip-draft-features">
+            <h2 class="mb-1 flex items-center gap-2 text-sm font-bold text-slate-800">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="sliders-horizontal" class="h-4 w-4"></i></span>
+                تخطي المسودة
+            </h2>
+            <p class="mb-4 text-xs leading-6 text-slate-500">
+                عند تفعيل نوع، زر «حفظ» يحفظ المستند ويرحّله مباشرة بدل حفظه مسودة. يحتاج الموظف صلاحية الترحيل على هذا النوع؛ بدونها يُحفظ مسودة كالمعتاد.
+                إن تعذّر الترحيل (نقص رصيد أو صندوق غير مُعدّ…) يبقى المستند مسودة ويظهر السبب. كل المفاتيح معطّلة افتراضيًا.
+            </p>
+            <ul class="divide-y divide-slate-100">
+                @foreach ($postingFeatures as $key => $def)
+                    <li class="flex items-center justify-between gap-4 py-3.5">
+                        <label for="feature-{{ $key }}" class="min-w-0 flex-1 cursor-pointer">
+                            <span class="block text-sm font-bold text-slate-800">{{ $def[3] }}</span>
+                            <span class="mt-0.5 block text-xs text-slate-400">الافتراضي: {{ $def[2] ? 'مفعّل' : 'معطّل' }}</span>
+                        </label>
+                        <input type="hidden" name="{{ $key }}" value="0">
+                        <label class="relative inline-flex shrink-0 cursor-pointer items-center">
+                            <input type="checkbox" id="feature-{{ $key }}" name="{{ $key }}" value="1" class="peer sr-only" @checked($features[$key] ?? $def[2])>
+                            <span class="{{ $switchTrack }}"></span>
+                        </label>
+                    </li>
+                @endforeach
+            </ul>
+        </section>
+        @endif
 
         <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
             <h2 class="mb-1 flex items-center gap-2 text-sm font-bold text-slate-800">

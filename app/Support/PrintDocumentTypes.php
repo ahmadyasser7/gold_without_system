@@ -355,8 +355,8 @@ class PrintDocumentTypes
             'items_table' => $family === 'invoices',
             'voucher_fields' => $family === 'vouchers',
             'report_columns' => self::isReport($type),
-            'payment_method' => $type === 'sales_invoice',
-            'mixed_payment' => $type === 'sales_invoice',
+            'payment_method' => self::usesSalesLayout($type),
+            'mixed_payment' => self::usesSalesLayout($type),
             'inventory_fields' => $family === 'inventory',
             'financial_fields' => $family === 'financial',
         ];

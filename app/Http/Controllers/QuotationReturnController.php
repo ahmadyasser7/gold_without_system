@@ -309,7 +309,7 @@ class QuotationReturnController extends Controller
         $redirect = redirect()->route('quotation-returns.show', $return)->with('status', 'تم حفظ مرتجع سند الأمانة كمسودة رقم '.$return->return_no);
 
         // «حفظ وترحيل» (V2): بعد الحفظ يُرحَّل مباشرة بنفس منطق الترحيل؛ تعذّر الترحيل يُبقي المسودة مع رسالة الخطأ.
-        if ($request->boolean('post_after_save') && app(\App\Services\PagePermissionService::class)->canAccessRoute(current_employee(), 'quotation-returns.post')) {
+        if (($request->boolean('post_after_save') || \App\Support\DocumentEditFeatures::skipDraft('quotation_return')) && app(\App\Services\PagePermissionService::class)->canAccessRoute(current_employee(), 'quotation-returns.post')) {
             try {
                 app(SalesDocumentPostingService::class)->postQuotationReturn($return->refresh());
                 $return->update(['posted_by_employee_id' => current_employee()?->id]);
@@ -427,7 +427,7 @@ class QuotationReturnController extends Controller
 
         $redirect = redirect()->route('quotation-returns.show', $quotationReturn)->with('status', 'تم تحديث المرتجع.');
 
-        if ($request->boolean('post_after_save') && app(\App\Services\PagePermissionService::class)->canAccessRoute(current_employee(), 'quotation-returns.post')) {
+        if (($request->boolean('post_after_save') || \App\Support\DocumentEditFeatures::skipDraft('quotation_return')) && app(\App\Services\PagePermissionService::class)->canAccessRoute(current_employee(), 'quotation-returns.post')) {
             try {
                 app(SalesDocumentPostingService::class)->postQuotationReturn($quotationReturn->refresh());
                 $quotationReturn->update(['posted_by_employee_id' => current_employee()?->id]);

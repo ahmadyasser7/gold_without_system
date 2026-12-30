@@ -85,4 +85,20 @@ class NoStockCheckoutDialogTest extends TestCase
 
         $this->assertSame('مشتري', PriceQuote::firstOrFail()->walk_in_name);
     }
+
+    public function test_price_quote_template_editor_has_the_same_payment_options_as_the_sales_invoice(): void
+    {
+        $options = [];
+        foreach (['sales_invoice', 'price_quote'] as $type) {
+            $template = \App\Models\PrintTemplate::create(['name' => $type, 'document_type' => $type, 'is_default' => true, 'config' => []]);
+            $html = $this->get(route('print-templates.edit', $template))->assertOk()->getContent();
+            preg_match_all('/name="config\[(show_[a-z_]+|hide_[a-z_]+)\]"/', $html, $m);
+            $options[$type] = array_unique($m[1]);
+        }
+
+        foreach (['show_payment_method', 'show_payment_breakdown', 'show_payment_total', 'show_payment_remaining', 'hide_zero_payment_methods'] as $key) {
+            $this->assertContains($key, $options['price_quote'], $key);
+        }
+        $this->assertSame([], array_values(array_diff($options['sales_invoice'], $options['price_quote'], ['show_commission_rows'])));
+    }
 }

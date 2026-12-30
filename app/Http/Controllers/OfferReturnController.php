@@ -333,7 +333,7 @@ class OfferReturnController extends Controller
         $redirect = redirect()->route('offer-returns.show', $return)->with('status', 'تم حفظ مرتجع سند العرض كمسودة رقم '.$return->return_no);
 
         // حفظ وترحيل (V2): تُحفظ المسودة أولًا ثم تُرحَّل؛ فشل الترحيل يترك المسودة ويعرض السبب في صفحة المرتجع.
-        if ($request->boolean('post_immediately') && current_employee_can_route('offer-returns.post')) {
+        if (($request->boolean('post_immediately') || \App\Support\DocumentEditFeatures::skipDraft('offer_return')) && current_employee_can_route('offer-returns.post')) {
             try {
                 app(PurchaseDocumentPostingService::class)->postOfferReturn($return->refresh());
                 $redirect = redirect()->route('offer-returns.show', $return)->with('status', 'تم حفظ مرتجع سند العرض وترحيله — '.$return->return_no);
@@ -552,7 +552,14 @@ class OfferReturnController extends Controller
             return response()->json(['redirect' => route('offer-returns.show', $offerReturn)]);
         }
 
-        return redirect()->route('offer-returns.show', $offerReturn)->with('status', 'تم تحديث المرتجع.');
+        // «تخطي المسودة» (من المميزات): يُرحَّل بعد التعديل مباشرة؛ تعذّر الترحيل يُبقيه مسودة مع السبب.
+        $skip = \App\Support\DocumentEditFeatures::postIfSkipping('offer_return', fn () => $postingService->postOfferReturn($offerReturn->refresh()), fn ($e) => $this->missingSetupMessage($e));
+
+        return redirect()->route('offer-returns.show', $offerReturn)->with(...match (true) {
+            $skip === null => ['status', 'تم تحديث المرتجع.'],
+            $skip['posted'] => ['status', 'تم تحديث المرتجع وترحيله.'],
+            default => ['error', 'تم حفظ التعديل والمرتجع ما زال مسودة؛ تعذّر الترحيل: '.$skip['error']],
+        });
     }
 
     /**

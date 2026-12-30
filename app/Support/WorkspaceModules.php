@@ -49,7 +49,7 @@ final class WorkspaceModules
             'routes' => ['purchase-invoices.', 'purchase-returns.', 'reports.purchases', 'reports.weight-purchases', 'reports.vat-purchases-detail'],
             'numbering' => ['purchase_invoice', 'purchase_return'],
             'print' => ['purchase_invoice', 'purchase_return', 'purchases_report', 'vat_purchases_detail_report', 'weight_purchases_report'],
-            'features' => ['purchase_posted_edit', 'purchase_draft_edit'],
+            'features' => ['purchase_posted_edit', 'purchase_draft_edit', 'skip_draft_purchase_invoice', 'skip_draft_purchase_return'],
         ],
         'offers' => [
             'label' => 'سندات العرض والأمانة', 'icon' => 'gift', 'native' => 'stock', 'requires' => ['inventory'],
@@ -62,7 +62,7 @@ final class WorkspaceModules
             ],
             'numbering' => ['offer_voucher', 'offer_return', 'customer_payout', 'quotation', 'quotation_return'],
             'print' => ['offer_voucher', 'offer_return', 'customer_payout', 'quotation', 'consignment_report', 'offer_vouchers_report', 'weight_offers_report'],
-            'features' => ['offer_posted_edit', 'offer_draft_edit'],
+            'features' => ['offer_posted_edit', 'offer_draft_edit', 'skip_draft_offer_voucher', 'skip_draft_offer_return', 'skip_draft_quotation_return'],
         ],
         'reservations' => [
             'label' => 'حجوزات العربون', 'icon' => 'calendar-days', 'native' => 'stock', 'requires' => ['inventory'],
@@ -142,7 +142,7 @@ final class WorkspaceModules
             'routes' => ['price-quotes.', 'price-quote-returns.'],
             'numbering' => ['price_quote', 'price_quote_return'],
             'print' => ['price_quote'],
-            'features' => [],
+            'features' => ['skip_draft_price_quote'],
         ],
     ];
 

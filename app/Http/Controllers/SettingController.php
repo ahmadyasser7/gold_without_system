@@ -191,10 +191,9 @@ class SettingController extends Controller
         }
         // «وزن بدون مخزون»: لا فواتير شراء ولا سندات عرض ولا قطع مفردة ولا متغيرات ولها مستودع ثابت واحد، فتُخفى المميزات المتعلقة بها (واجهة V2).
         $hiddenFeatures = ui_v2() ? array_filter(array_keys($featureDefs), fn (string $k) => \App\Support\WorkspaceModules::featureHidden($k)) : [];
-        $noStockHidden = $hiddenFeatures !== [];
-        if ($noStockHidden) {
-            $featureDefs = array_diff_key($featureDefs, array_flip($hiddenFeatures));
-        }
+        // مفاتيح «تخطي المسودة» تتبع وحدة مستندها (عروض الأسعار مخفية في مساحات القطع مثلًا) ولا تغيّر تخطيط الصفحة.
+        $noStockHidden = array_filter($hiddenFeatures, fn (string $k) => ! str_starts_with($k, 'skip_draft_')) !== [];
+        $featureDefs = array_diff_key($featureDefs, array_flip($hiddenFeatures));
         $variantDefinitions = \App\Models\ProductVariantDefinition::where('is_active', true)->orderBy('sort_order')->get();
         $pinnedVariantIds = DocumentEditFeatures::pinnedVariantIds();
         $inventoryWarehouses = \App\Models\Warehouse::where('type', 'inventory')->orderBy('name')->get(['id', 'name']);

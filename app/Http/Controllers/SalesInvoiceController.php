@@ -676,7 +676,7 @@ class SalesInvoiceController extends Controller
     private function postAfterSave(Request $request, SalesInvoice $invoice, \Illuminate\Http\RedirectResponse $response): \Illuminate\Http\RedirectResponse
     {
         // قرار المالك 2026-12-22: «حفظ وترحيل» لكل المساحات (كان لمساحة «وزن بدون مخزون» فقط) بنفس منطق الترحيل والصلاحيات.
-        if (! $request->boolean('post_after_save')) {
+        if (! $request->boolean('post_after_save') && ($request->attributes->has('price_quote') || ! \App\Support\DocumentEditFeatures::skipDraft('sales_invoice'))) {
             return $response;
         }
         if (! app(\App\Services\PagePermissionService::class)->canAccessRoute(current_employee(), 'sales-invoices.post')) {

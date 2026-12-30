@@ -423,7 +423,7 @@ class SalesReturnController extends Controller
      */
     private function postAfterSave(Request $request, SalesReturn $return, \Illuminate\Http\RedirectResponse $response): \Illuminate\Http\RedirectResponse
     {
-        if (! $request->boolean('post_after_save')) {
+        if (! $request->boolean('post_after_save') && ! \App\Support\DocumentEditFeatures::skipDraft('sales_return')) {
             return $response;
         }
         if (! current_employee_can_route('sales-returns.post')) {
@@ -728,7 +728,10 @@ class SalesReturnController extends Controller
             }
         });
 
-        return $this->storeResponse($request, redirect()->route('sales-returns.show', $salesReturn)->with('status', 'تم تحديث المرتجع.'));
+        $response = redirect()->route('sales-returns.show', $salesReturn)->with('status', 'تم تحديث المرتجع.');
+
+        // «تخطي المسودة» (من المميزات): يُرحَّل بعد التعديل مباشرة.
+        return $this->storeResponse($request, \App\Support\DocumentEditFeatures::skipDraft('sales_return') ? $this->postAfterSave($request, $salesReturn, $response) : $response);
     }
 
     /** تصحيح مرتجع مُرحَّل: التاريخ والملاحظات فقط (قرار المالك: مسموح ما لم يعتمد عليه مستند لاحق). */
