@@ -93,6 +93,10 @@
           @endif
           <span class="dv-sep" aria-hidden="true"></span>
           <a class="ui-btn ui-btn--soft dv-b" id="bPrint" href="{{ route('sales-returns.print', $ret) }}" target="_blank" title="طباعة المرتجع (Ctrl+P)">طباعة <kbd class="dv-k" dir="ltr">Ctrl+P</kbd></a>
+          @php($zs = $ret->status === 'posted' ? \App\Models\WorkspaceZatcaSetting::forWorkspace((int) current_workspace()->id) : null)
+          @if ($zs && $zs->canSubmit() && ! in_array($ret->zatca_status, ['reported', 'cleared'], true) && ! $zs->excludes($ret))
+            <form method="POST" action="{{ route('reports.zatca.retry') }}" style="display:inline" onsubmit="return confirm('إرسال هذا المرتجع إلى هيئة الزكاة الآن؟');">@csrf<input type="hidden" name="type" value="return"><input type="hidden" name="id" value="{{ $ret->id }}"><button type="submit" class="ui-btn ui-btn--primary dv-b" id="bZatca" title="إرسال المرتجع إلى هيئة الزكاة والضريبة">إرسال للهيئة</button></form>
+          @endif
           @if ($showEntry)
             <div class="p2e-menu" id="moreW"><button type="button" class="ui-btn ui-btn--soft dv-b" id="bMore" aria-haspopup="menu" aria-expanded="false">المزيد <i data-ic="chev-down" data-s="12" data-w="2"></i></button>
               <div class="p2e-menu__list" id="moreM" role="menu" aria-label="المزيد" hidden>

@@ -22,7 +22,7 @@ class WorkspaceZatcaSetting extends Model
         'compliance_request_id', 'compliance_csid', 'compliance_secret',
         'production_csid', 'production_secret',
         'last_compliance_test_at', 'compliance_checks_passed_at', 'compliance_check_results',
-        'last_onboarding_steps', 'onboarded_at', 'icv_counter', 'pih', 'submit_from',
+        'last_onboarding_steps', 'onboarded_at', 'icv_counter', 'pih', 'submit_from', 'submit_mode',
     ];
 
     protected $hidden = ['private_key', 'compliance_secret', 'production_secret'];
@@ -47,6 +47,15 @@ class WorkspaceZatcaSetting extends Model
     public static function forWorkspace(int $workspaceId): ?self
     {
         return static::withoutGlobalScopes()->where('workspace_id', $workspaceId)->first();
+    }
+
+    /** ساعات من وقت إصدار المستند يبدأ بعدها الإرسال التلقائي في الوضع اليدوي (الهيئة تشترط الإبلاغ خلال 24 ساعة، فنرسل قبلها بساعة). */
+    public const MANUAL_AUTO_AFTER_HOURS = 23;
+
+    /** الوضع اليدوي: لا إرسال عند الترحيل، الزر أو الجدولة المتأخرة فقط. */
+    public function isManual(): bool
+    {
+        return $this->submit_mode === 'manual';
     }
 
     /** هل المساحة مفعّلة للإرسال (مفعّل + شهادة وسر كاملان)؟ */

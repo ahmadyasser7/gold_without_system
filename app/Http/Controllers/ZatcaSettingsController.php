@@ -142,6 +142,25 @@ class ZatcaSettingsController extends Controller
         return back()->with('status', 'تم حفظ تاريخ بدء الإرسال.');
     }
 
+    /** وضع الإرسال: تلقائي عند الترحيل، أو يدوي (زر بالمستند + إرسال تلقائي قبل انتهاء 24 ساعة بساعة). */
+    public function setMode(Request $request)
+    {
+        $this->authorizeAdmin();
+
+        $validated = $request->validate(['submit_mode' => ['required', 'in:auto,manual']]);
+        $zatca = $this->setting();
+
+        if (! $zatca) {
+            return back()->with('error', 'لا يوجد ربط لهذه المساحة بعد.');
+        }
+
+        $zatca->update(['submit_mode' => $validated['submit_mode']]);
+
+        return back()->with('status', $validated['submit_mode'] === 'manual'
+            ? 'وضع الإرسال: يدوي — تُرسل الفاتورة بزر «إرسال للهيئة»، وتلقائيًا بعد 23 ساعة من إصدارها إن لم تُرسل.'
+            : 'وضع الإرسال: تلقائي — تُرسل الفاتورة فور ترحيلها.');
+    }
+
     /** إيقاف/استئناف الإرسال دون مسح الشهادة. */
     public function toggle()
     {

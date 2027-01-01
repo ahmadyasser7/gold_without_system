@@ -117,6 +117,17 @@
                         </button>
                     </form>
                 @endif
+                <form method="POST" action="{{ route('settings.zatca.mode') }}" class="flex flex-wrap items-end gap-2">
+                    @csrf
+                    <div>
+                        <label class="mb-1 block text-[11px] font-semibold text-slate-500">وضع الإرسال</label>
+                        <select name="submit_mode" class="{{ $field }} !py-2 text-xs">
+                            <option value="auto" @selected(($zatca->submit_mode ?? 'auto') === 'auto')>تلقائي — فور الترحيل</option>
+                            <option value="manual" @selected(($zatca->submit_mode ?? 'auto') === 'manual')>يدوي — زر إرسال + تلقائي بعد 23 ساعة</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="rounded-xl bg-slate-800 px-4 py-2 text-xs font-bold text-white hover:bg-slate-700">حفظ</button>
+                </form>
                 <form method="POST" action="{{ route('settings.zatca.update') }}" class="flex flex-wrap items-end gap-2">
                     @csrf @method('PUT')
                     <div>

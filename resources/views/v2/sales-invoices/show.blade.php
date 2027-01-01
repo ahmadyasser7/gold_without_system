@@ -130,6 +130,10 @@ html.v2-framed .gk-root.cmp-framed .pv2 .cmp-shell{height:auto!important;flex:1 
           @endif
           <span class="dv-sep" aria-hidden="true"></span>
           <a class="ui-btn ui-btn--soft dv-b" id="bPrint" href="{{ route('sales-invoices.print', $inv) }}" target="_blank" title="طباعة الفاتورة (Ctrl+P)">طباعة <kbd class="dv-k" dir="ltr">Ctrl+P</kbd></a>
+          @php($zs = $posted ? \App\Models\WorkspaceZatcaSetting::forWorkspace((int) current_workspace()->id) : null)
+          @if ($zs && $zs->canSubmit() && ! in_array($inv->zatca_status, ['reported', 'cleared'], true) && ! $zs->excludes($inv))
+            <form method="POST" action="{{ route('reports.zatca.retry') }}" style="display:inline" onsubmit="return confirm('إرسال هذه الفاتورة إلى هيئة الزكاة الآن؟');">@csrf<input type="hidden" name="type" value="invoice"><input type="hidden" name="id" value="{{ $inv->id }}"><button type="submit" class="ui-btn ui-btn--primary dv-b" id="bZatca" title="إرسال الفاتورة إلى هيئة الزكاة والضريبة">إرسال للهيئة</button></form>
+          @endif
           @if ($canConvert || ($canJournal && $posted))
             <div class="p2e-menu" id="moreW"><button type="button" class="ui-btn ui-btn--soft dv-b" id="bMore" aria-haspopup="menu" aria-expanded="false">المزيد <i data-ic="chev-down" data-s="12" data-w="2"></i></button>
               <div class="p2e-menu__list" id="moreM" role="menu" aria-label="المزيد" hidden>
@@ -312,7 +316,10 @@ html.v2-framed .gk-root.cmp-framed .pv2 .cmp-shell{height:auto!important;flex:1 
             <div><dt>الرقم التسلسلي (ICV)</dt><dd class="p3-later">{{ $inv->zatca_icv ?? ($posted ? 'يُعطى عند الإرسال' : '—') }}</dd></div>
             <div><dt>المعرّف الفريد (UUID)</dt><dd class="p3-later">{{ $inv->zatca_uuid ?? ($posted ? 'يُعطى عند الإرسال' : '—') }}</dd></div>
             <div><dt>وقت الإصدار</dt><dd class="p3-later">{{ $posted ? $fmtDt($inv->posted_at) : '—' }}</dd></div>
-            <div><dt>حالة الإرسال</dt><dd class="p3-later">{{ $inv->zatca_status ?? 'غير مفعّل بعد' }}</dd></div>
+            <div><dt>حالة الإرسال</dt><dd class="p3-later">{{ $inv->zatca_status ?? (($zs ?? null)?->canSubmit() ? 'لم تُرسل بعد' : 'غير مفعّل بعد') }}</dd></div>
+            @if (($zs ?? null)?->canSubmit() && $zs->isManual() && $posted && ! in_array($inv->zatca_status, ['reported', 'cleared'], true))
+            <div><dt>الإرسال التلقائي</dt><dd class="p3-later">{{ $fmtDt(\Illuminate\Support\Carbon::parse($inv->posted_at)->addHours(\App\Models\WorkspaceZatcaSetting::MANUAL_AUTO_AFTER_HOURS)) }}</dd></div>
+            @endif
           </dl></div>
       </section>
 

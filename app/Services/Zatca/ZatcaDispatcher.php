@@ -24,6 +24,11 @@ class ZatcaDispatcher
                 return;
             }
 
+            // الوضع اليدوي: لا إرسال ولا علامة pending عند الترحيل. يُرسل المستند بزر «إرسال للهيئة»، أو تلقائيًا قبل انقضاء 24 ساعة بساعة (zatca:auto-submit).
+            if ($setting->isManual()) {
+                return;
+            }
+
             app(ZatcaSubmissionService::class)->markQueued($doc);
 
             $type = $doc instanceof SalesReturn ? 'return' : 'invoice';

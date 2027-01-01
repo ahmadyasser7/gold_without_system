@@ -66,13 +66,18 @@ class AutoSubmitZatcaDocuments extends Command
 
         $from = $setting->submit_from;
 
+        // الوضع اليدوي: لا يُرسل تلقائيًا إلا ما مضى على إصداره 23 ساعة فأكثر (قبل نهاية مهلة الـ24 ساعة بساعة).
+        $deadline = $setting->isManual() ? now()->subHours(WorkspaceZatcaSetting::MANUAL_AUTO_AFTER_HOURS) : null;
+
         $invoices = SalesInvoice::query()->tap($waiting)
             ->when($from, fn ($q) => $q->where('posted_at', '>=', $from))
+            ->when($deadline, fn ($q) => $q->where('posted_at', '<=', $deadline))
             ->orderBy('posted_at')->limit($limit)->get(['id', 'invoice_no', 'posted_at'])
             ->map(fn ($d) => ['invoice', $d->id, $d->invoice_no, $d->posted_at]);
 
         $returns = SalesReturn::query()->tap($waiting)
             ->when($from, fn ($q) => $q->where('posted_at', '>=', $from))
+            ->when($deadline, fn ($q) => $q->where('posted_at', '<=', $deadline))
             ->orderBy('posted_at')->limit($limit)->get(['id', 'return_no', 'posted_at'])
             ->map(fn ($d) => ['return', $d->id, $d->return_no, $d->posted_at]);
 
