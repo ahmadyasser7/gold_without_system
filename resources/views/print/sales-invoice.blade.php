@@ -226,8 +226,9 @@
         .summary-before-tax { grid-column: 1; grid-row: 1; }
         .summary-margin { grid-column: 3; grid-row: 2; }
         .summary-commission-tax { grid-column: 2; grid-row: 2; }
-        .summary-total-tax { grid-column: 1; grid-row: 2; }
-        .summary-grand-total { grid-column: 1; grid-row: 3; min-height: 8mm; font-size: 1.08em; }
+        /* الإجمالي بعد الضريبة ثم مبلغ الضريبة بعده (طلب جناء) */
+        .summary-grand-total { grid-column: 1; grid-row: 2; min-height: 8mm; font-size: 1.08em; }
+        .summary-total-tax { grid-column: 1; grid-row: 3; }
         /* بدون عمولة: الإجماليات الثلاثة عمود واحد، والمبلغ كتابةً على اليمين يشغل الصفين العلويين */
         .invoice-summary.no-commission .summary-words { grid-row: 1 / 3; align-self: stretch; }
         .invoice-summary.has-gross-weight.no-commission .summary-words { grid-row: 1; }
