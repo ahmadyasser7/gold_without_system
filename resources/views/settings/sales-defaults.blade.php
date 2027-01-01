@@ -23,6 +23,11 @@
         <div class="grid gap-4 p-5 lg:grid-cols-3">
             <x-search-select name="default_cash_account_id" label="عند الدفع نقدًا" :selected="old('default_cash_account_id',$paymentDefaults->default_cash_account_id)" :options="$cashOptionsGeneral" placeholder="بدون حساب افتراضي..." />
             <x-search-select name="default_transfer_account_id" label="عند التحويل البنكي" :selected="old('default_transfer_account_id',$paymentDefaults->default_transfer_account_id)" :options="$cashOptionsGeneral" placeholder="بدون حساب افتراضي..." />
+            @if (current_workspace_is_no_stock())
+            @php $dt = in_array($paymentDefaults->sales_default_tax_mode, ['inclusive', 'exclusive'], true) ? $paymentDefaults->sales_default_tax_mode : 'inclusive'; @endphp
+            <div><label class="mb-1.5 block text-xs font-semibold text-slate-600">طريقة الضريبة الافتراضية في فاتورة البيع</label>
+                <select name="sales_default_tax_mode" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><option value="inclusive" @selected($dt === 'inclusive')>شامل الضريبة</option><option value="exclusive" @selected($dt === 'exclusive')>مضافة للقيمة (+15%)</option></select></div>
+            @endif
             <x-search-select name="default_card_account_id" label="عند الدفع بالشبكة" :selected="old('default_card_account_id',$paymentDefaults->default_card_account_id)" :options="$cashOptionsGeneral" placeholder="بدون حساب افتراضي..." />
         </div>
         <div class="flex justify-end border-t border-slate-100 px-5 py-3"><button class="inline-flex items-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-extrabold text-white hover:bg-[#19304E]"><i data-lucide="save" class="h-4 w-4"></i>حفظ الافتراضيات العامة</button></div>

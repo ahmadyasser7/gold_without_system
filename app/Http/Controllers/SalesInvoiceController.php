@@ -1372,7 +1372,16 @@ class SalesInvoiceController extends Controller
 
         $karat = (int) ProductCategory::whereKey($lineData['product_category_id'] ?? 0)->value('karat');
 
-        return $karat === 24 ? 'none' : 'inclusive';
+        if ($karat === 24) {
+            return 'none';
+        }
+
+        // الوزن بدون مخزون: المستخدم يختار «شامل الضريبة» أو «مضافة للقيمة» لباقي العيارات (الافتراضي شامل).
+        if (current_workspace_is_no_stock() && $invoiceMode === 'exclusive') {
+            return 'exclusive';
+        }
+
+        return 'inclusive';
     }
 
     /** وضع الفاتورة العام: وضع أسطرها إن توحّد، وإلا «mixed» (مساحات الوزن فقط؛ غيرها كما اختار المستخدم). */

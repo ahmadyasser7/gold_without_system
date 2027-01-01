@@ -38,6 +38,7 @@
 <form id="fPay" style="display:none" method="POST" action="{{ route('settings.payment-defaults.update') }}" novalidate>@csrf @method('PUT')</form>
 <section class="x-card"><h3>{!! S::ic('wallet') !!}حسابات الاستلام الافتراضية لكل طريقة دفع (عامة)<span class="sp"></span></h3><div class="x-pad"><div class="x-g" style="--c:3">
 @foreach ($PAY as [$n, $l])<div class="x-f"><label class="x-l">{{ $l }}</label>{!! $cashSel($n, old($n, $paymentDefaults->{$n}), 'بدون حساب افتراضي...', 'fPay') !!}</div>@endforeach
+@if (current_workspace_is_no_stock())@php $dt = in_array($paymentDefaults->sales_default_tax_mode, ['inclusive', 'exclusive'], true) ? $paymentDefaults->sales_default_tax_mode : 'inclusive'; @endphp<div class="x-f"><label class="x-l">طريقة الضريبة الافتراضية في فاتورة البيع</label><select class="x-i" name="sales_default_tax_mode" form="fPay"><option value="inclusive" @selected($dt === 'inclusive')>شامل الضريبة</option><option value="exclusive" @selected($dt === 'exclusive')>مضافة للقيمة (+15%)</option></select></div>@endif
 </div><p class="x-h">تُستخدم في فواتير البيع وسندات القبض والصرف تلقائيًا عند اختيار طريقة الدفع.</p></div></section>
 <form id="sform" method="POST" action="{{ route('settings.sales-defaults.update') }}" class="x-main" novalidate>
 @csrf

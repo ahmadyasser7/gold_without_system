@@ -20,6 +20,9 @@
     }
     $settings = \App\Models\Setting::current();
     $defaultTax = in_array($settings->sales_default_tax_mode, ['none', 'exclusive', 'inclusive'], true) ? $settings->sales_default_tax_mode : 'exclusive';
+    if ($noStock) { // الوزن بدون مخزون: شامل أو مضافة فقط (الافتراضي شامل)، وعيار 24 بدون ضريبة دائمًا
+        $defaultTax = in_array($settings->sales_default_tax_mode, ['exclusive', 'inclusive'], true) ? $settings->sales_default_tax_mode : 'inclusive';
+    }
     $oldTax = old('tax_mode', $defaultTax);
     $identityLabels = \App\Support\IdentityTypes::labels();
     $canPost = current_employee_can_route('sales-invoices.post');
@@ -197,11 +200,11 @@
             </div>
 
             <div class="p3e-grid fsa-more">
-                <div class="ui-field fsa-m-s"><label for="d-tax" class="ui-field__label">نوع الضريبة</label>
+                <div class="ui-field fsa-m-s"><label for="d-tax" class="ui-field__label">{{ $noStock ? 'طريقة الضريبة (غير عيار 24)' : 'نوع الضريبة' }}</label>
                     <div class="ui-field__control"><select id="d-tax" name="tax_mode" class="ui-input ease">
-                        <option value="inclusive" @selected($oldTax === 'inclusive')>شاملة الضريبة (15%)</option>
-                        <option value="exclusive" @selected($oldTax === 'exclusive')>غير شاملة (15%)</option>
-                        <option value="none" @selected($oldTax === 'none')>بدون ضريبة</option>
+                        <option value="inclusive" @selected($oldTax === 'inclusive' || ($noStock && $oldTax === 'none'))>شاملة الضريبة (15%)</option>
+                        <option value="exclusive" @selected($oldTax === 'exclusive')>{{ $noStock ? 'مضافة للقيمة (+15%)' : 'غير شاملة (15%)' }}</option>
+                        @unless ($noStock)<option value="none" @selected($oldTax === 'none')>بدون ضريبة</option>@endunless
                     </select></div></div>
                 <div class="fsa-m-w"><div class="ui-field p3k-ph"><label for="d-note" class="ui-field__label">ملاحظات (اختياري)</label>
                     <div class="ui-field__control p3k-ph__ctl"><input id="d-note" name="notes" class="ui-input ease" autocomplete="off" maxlength="2000" value="{{ old('notes') }}"></div></div></div>
@@ -352,7 +355,7 @@ var whDef = CFG.warehouses.length ? CFG.warehouses[0].id : 0;
 function mode() { var b = $('paySeg').querySelector('[aria-pressed=true]'); return b ? b.dataset.m : ''; } /* طريقة الدفع إلزامية: لا اختيار افتراضي */
 function taxMode() { return $('d-tax').value; }
 function lineTaxMode(l) { // مساحة «وزن»: ضريبة سطر الذهب تلقائية من العيار
-  if (l.t === 'w' && CFG.weightWs) { var c = catById[l.cat]; return c && parseInt(c.karat, 10) === 24 ? 'none' : 'inclusive'; }
+  if (l.t === 'w' && CFG.weightWs) { var c = catById[l.cat]; if (c && parseInt(c.karat, 10) === 24) return 'none'; return (CFG.noStock && taxMode() === 'exclusive') ? 'exclusive' : 'inclusive'; }
   return taxMode();
 }
 function calc(l) { // نفس SalesLineTaxCalculator (تقدير للعرض؛ الخادم هو المرجع)

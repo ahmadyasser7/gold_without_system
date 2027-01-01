@@ -130,7 +130,12 @@ class WarehouseController extends Controller
             'default_cash_account_id' => ['nullable', $cashRule],
             'default_transfer_account_id' => ['nullable', $cashRule],
             'default_card_account_id' => ['nullable', $cashRule],
+            'sales_default_tax_mode' => ['nullable', 'in:inclusive,exclusive'],
         ]);
+
+        if (! empty($validated['sales_default_tax_mode'])) {
+            Setting::current()->update(['sales_default_tax_mode' => $validated['sales_default_tax_mode']]);
+        }
 
         Setting::current()->update([
             'default_cash_account_id' => $validated['default_cash_account_id'] ?? null,

@@ -3,6 +3,19 @@
     // مساحة «وزن»: ضريبة أسطر الذهب بالوزن تلقائية من العيار (24 بدون ضريبة، وغيره شامل) — لا اختيار للمستخدم.
     // وضع الفاتورة العام قد يكون «mixed» فيُستبدل هنا بوضع القطع المفردة (إن وُجدت) لتبقى أزرار الوضع صالحة.
     $autoTaxWorkspace = current_workspace_is_weight();
+    // الوزن بدون مخزون: اختيار «شامل الضريبة» / «مضافة للقيمة» لغير عيار 24 (الافتراضي من إعدادات المبيعات).
+    $nsTax = current_workspace_is_no_stock();
+    if ($nsTax) {
+        $nsDefault = \App\Models\Setting::current()->sales_default_tax_mode;
+        $taxMode = in_array($nsDefault, ['inclusive', 'exclusive'], true) ? $nsDefault : 'inclusive';
+        if (isset($invoice)) {
+            $existingMode = $invoice->lines->where('line_type', 'weight_pool')->pluck('tax_mode')->first(fn ($m) => in_array($m, ['inclusive', 'exclusive'], true));
+            $taxMode = $existingMode ?: $taxMode;
+        }
+        if (in_array(old('tax_mode'), ['inclusive', 'exclusive'], true)) {
+            $taxMode = old('tax_mode');
+        }
+    }
     if ($taxMode === 'mixed') {
         $taxMode = (isset($invoice) ? $invoice->lines->where('line_type', '!=', 'weight_pool')->first()?->tax_mode : null) ?: 'none';
     }
@@ -24,16 +37,16 @@
         <div class="space-y-3 px-5 py-4">
             @if ($autoTaxWorkspace)
                 <div class="rounded-xl bg-slate-50 px-3 py-2.5 text-[11px] leading-5 text-slate-500" id="summary-auto-tax-note">
-                    <span class="font-bold text-slate-600">الضريبة تلقائية حسب العيار:</span>
-                    ذهب عيار 24 «بدون ضريبة»، وباقي العيارات (18 / 21 / 22…) «شامل الضريبة».
+                    <span class="font-bold text-slate-600">{{ $nsTax ? 'ذهب عيار 24 «بدون ضريبة» دائمًا.' : 'الضريبة تلقائية حسب العيار:' }}</span>
+                    {{ $nsTax ? 'أما باقي العيارات (18 / 21 / 22…) فحسب اختيارك أدناه.' : 'ذهب عيار 24 «بدون ضريبة»، وباقي العيارات (18 / 21 / 22…) «شامل الضريبة».' }}
                 </div>
             @endif
-            <div id="summary-tax-mode-box" @if ($autoTaxWorkspace) class="hidden" @endif>
-                <label class="mb-1.5 block text-xs font-semibold text-slate-600">{{ $autoTaxWorkspace ? 'وضع الضريبة (للقطع المفردة)' : 'وضع الضريبة' }}</label>
+            <div id="summary-tax-mode-box" @if ($autoTaxWorkspace && ! $nsTax) class="hidden" @endif>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-600">{{ $nsTax ? 'طريقة الضريبة (غير عيار 24)' : ($autoTaxWorkspace ? 'وضع الضريبة (للقطع المفردة)' : 'وضع الضريبة') }}</label>
                 <input type="hidden" name="tax_mode" id="summary-tax-mode" value="{{ old('tax_mode', $taxMode) }}">
-                <div class="grid grid-cols-3 gap-2">
-                    <button type="button" data-tax-mode-btn="none" class="tax-mode-btn rounded-xl border px-2 py-2 text-[11px] font-bold transition {{ old('tax_mode', $taxMode) === 'none' ? 'border-[#1E3A5F] bg-[#1E3A5F] text-[#CDD3DA]' : 'border-slate-200 text-slate-500 hover:bg-slate-50' }}">بدون ضريبة</button>
-                    <button type="button" data-tax-mode-btn="exclusive" class="tax-mode-btn rounded-xl border px-2 py-2 text-[11px] font-bold transition {{ old('tax_mode', $taxMode) === 'exclusive' ? 'border-[#1E3A5F] bg-[#1E3A5F] text-[#CDD3DA]' : 'border-slate-200 text-slate-500 hover:bg-slate-50' }}">+ ضريبة 15%</button>
+                <div class="grid {{ $nsTax ? 'grid-cols-2' : 'grid-cols-3' }} gap-2">
+                    @unless ($nsTax)<button type="button" data-tax-mode-btn="none" class="tax-mode-btn rounded-xl border px-2 py-2 text-[11px] font-bold transition {{ old('tax_mode', $taxMode) === 'none' ? 'border-[#1E3A5F] bg-[#1E3A5F] text-[#CDD3DA]' : 'border-slate-200 text-slate-500 hover:bg-slate-50' }}">بدون ضريبة</button>@endunless
+                    <button type="button" data-tax-mode-btn="exclusive" class="tax-mode-btn rounded-xl border px-2 py-2 text-[11px] font-bold transition {{ old('tax_mode', $taxMode) === 'exclusive' ? 'border-[#1E3A5F] bg-[#1E3A5F] text-[#CDD3DA]' : 'border-slate-200 text-slate-500 hover:bg-slate-50' }}">{{ $nsTax ? 'مضافة للقيمة (+15%)' : '+ ضريبة 15%' }}</button>
                     <button type="button" data-tax-mode-btn="inclusive" class="tax-mode-btn rounded-xl border px-2 py-2 text-[11px] font-bold transition {{ old('tax_mode', $taxMode) === 'inclusive' ? 'border-[#1E3A5F] bg-[#1E3A5F] text-[#CDD3DA]' : 'border-slate-200 text-slate-500 hover:bg-slate-50' }}">شامل الضريبة</button>
                 </div>
             </div>
@@ -100,6 +113,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var taxRow = document.getElementById('summary-tax-row');
     var taxModeBox = document.getElementById('summary-tax-mode-box');
     var autoTax = {{ $autoTaxWorkspace ? 'true' : 'false' }};
+    var nsTax = {{ $nsTax ? 'true' : 'false' }};
     if (!root || root.dataset.summaryBound === '1') return;
     root.dataset.summaryBound = '1';
 
@@ -160,7 +174,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (payableOutput) payableOutput.textContent = Math.max(0, total - (depositInput ? (parseFloat(depositInput.value) || 0) : 0)).toFixed(2);
         if (taxRow) taxRow.classList.toggle('hidden', rows.length ? allNone : mode === 'none');
         // مساحة الوزن: يظهر اختيار وضع الضريبة فقط حين توجد قطع مفردة بالفاتورة (أسطر الوزن تلقائية).
-        if (autoTax && taxModeBox) taxModeBox.classList.toggle('hidden', !hasPieces);
+        if (autoTax && !nsTax && taxModeBox) taxModeBox.classList.toggle('hidden', !hasPieces);
 
         document.dispatchEvent(new CustomEvent('invoice-total:changed', { detail: { subtotal: subtotal, tax: tax, total: total } }));
     }
@@ -168,6 +182,15 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('[data-tax-mode-btn]').forEach(function (btn) {
         btn.addEventListener('click', function () {
             taxModeHidden.value = btn.dataset.taxModeBtn;
+            if (nsTax) { // أسطر الوزن غير عيار 24 تتبع الاختيار الجديد
+                document.querySelectorAll('[data-sale-weight-pool-picker] tr[data-row]').forEach(function (row) {
+                    if (row.dataset.taxMode && row.dataset.taxMode !== 'none') {
+                        row.dataset.taxMode = taxModeHidden.value;
+                        var note = row.querySelector('[data-wp-tax-note]');
+                        if (note) note.textContent = taxModeHidden.value === 'exclusive' ? 'مضافة للقيمة' : 'شامل الضريبة';
+                    }
+                });
+            }
             document.querySelectorAll('[data-tax-mode-btn]').forEach(function (b) {
                 var active = b === btn;
                 b.classList.toggle('border-[#1E3A5F]', active);

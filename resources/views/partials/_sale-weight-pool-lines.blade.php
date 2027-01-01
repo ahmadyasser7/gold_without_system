@@ -468,9 +468,11 @@
             tr.dataset.condition = 'new';
             // مساحة «وزن»: ضريبة السطر تلقائية من العيار (24 بدون ضريبة، غيره شامل الضريبة) ولا يختارها المستخدم.
             var autoTax = root.dataset.autoTax === '1';
-            var lineTaxMode = autoTax ? ((category && parseInt(category.karat, 10) === 24) ? 'none' : 'inclusive') : '';
+            var nsSel = document.getElementById('summary-tax-mode');
+            var nsChosen = (root.dataset.noStock === '1' && nsSel && nsSel.value === 'exclusive') ? 'exclusive' : 'inclusive';
+            var lineTaxMode = autoTax ? ((category && parseInt(category.karat, 10) === 24) ? 'none' : nsChosen) : '';
             if (lineTaxMode) tr.dataset.taxMode = lineTaxMode;
-            var taxNote = lineTaxMode ? '<div class="mt-0.5 text-[10px] font-semibold text-slate-400">' + (lineTaxMode === 'none' ? 'بدون ضريبة' : 'شامل الضريبة') + '</div>' : '';
+            var taxNote = lineTaxMode ? '<div data-wp-tax-note class="mt-0.5 text-[10px] font-semibold text-slate-400">' + (lineTaxMode === 'none' ? 'بدون ضريبة' : (lineTaxMode === 'exclusive' ? 'مضافة للقيمة' : 'شامل الضريبة')) + '</div>' : '';
             tr.innerHTML =
                 '<td class="px-4 py-3">' +
                     '<input type="hidden" name="lines[' + key + '][line_type]" value="weight_pool">' +
