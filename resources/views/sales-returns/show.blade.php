@@ -135,7 +135,7 @@
                         <i data-lucide="printer" class="h-3.5 w-3.5"></i>
                         طباعة
                     </a>
-                    @php($zs = $salesReturn->status === 'posted' ? \App\Models\WorkspaceZatcaSetting::forWorkspace((int) current_workspace()->id) : null)
+                    @php $zs = $salesReturn->status === 'posted' ? \App\Models\WorkspaceZatcaSetting::forWorkspace((int) current_workspace()->id) : null; @endphp
                     @if ($zs && $zs->canSubmit() && ! in_array($salesReturn->zatca_status, ['reported', 'cleared'], true) && ! $zs->excludes($salesReturn))
                         <form method="POST" action="{{ route('reports.zatca.retry') }}" onsubmit="return confirm('إرسال هذا المرتجع إلى هيئة الزكاة الآن؟');" class="inline">@csrf<input type="hidden" name="type" value="return"><input type="hidden" name="id" value="{{ $salesReturn->id }}">
                             <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300/40 bg-emerald-500/20 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-500/30"><i data-lucide="send" class="h-3.5 w-3.5"></i>إرسال للهيئة</button>

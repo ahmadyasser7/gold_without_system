@@ -130,7 +130,7 @@ html.v2-framed .gk-root.cmp-framed .pv2 .cmp-shell{height:auto!important;flex:1 
           @endif
           <span class="dv-sep" aria-hidden="true"></span>
           <a class="ui-btn ui-btn--soft dv-b" id="bPrint" href="{{ route('sales-invoices.print', $inv) }}" target="_blank" title="طباعة الفاتورة (Ctrl+P)">طباعة <kbd class="dv-k" dir="ltr">Ctrl+P</kbd></a>
-          @php($zs = $posted ? \App\Models\WorkspaceZatcaSetting::forWorkspace((int) current_workspace()->id) : null)
+          @php $zs = $posted ? \App\Models\WorkspaceZatcaSetting::forWorkspace((int) current_workspace()->id) : null; @endphp
           @if ($zs && $zs->canSubmit() && ! in_array($inv->zatca_status, ['reported', 'cleared'], true) && ! $zs->excludes($inv))
             <form method="POST" action="{{ route('reports.zatca.retry') }}" style="display:inline" onsubmit="return confirm('إرسال هذه الفاتورة إلى هيئة الزكاة الآن؟');">@csrf<input type="hidden" name="type" value="invoice"><input type="hidden" name="id" value="{{ $inv->id }}"><button type="submit" class="ui-btn ui-btn--primary dv-b" id="bZatca" title="إرسال الفاتورة إلى هيئة الزكاة والضريبة">إرسال للهيئة</button></form>
           @endif
