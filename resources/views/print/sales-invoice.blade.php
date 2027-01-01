@@ -328,6 +328,8 @@
                     <tr class="line-row">
                         @foreach ($salesColumns as $col)
                             @php
+                                // الوزن بدون مخزون: سعر الجرام والقيمة في السطر قبل الضريبة (الضريبة تظهر في الإجماليات أسفل الفاتورة)
+                                $lineNet = (float) $line->line_total - (($line->tax_mode ?? null) === 'exclusive' ? 0.0 : (float) $line->line_tax);
                                 $cell = match ($col['key']) {
                                     'item_code' => $isWeightLine ? ($line->category?->karat ?: 'وزن') : ($item?->item_code ?: '—'),
                                     'description' => $isWeightLine ? (filled($line->description) ? $line->description : ($line->category?->name ?: 'ذهب بالوزن')) : ($item?->name ?: ($item?->category?->name ?: 'قطعة مجوهرات')),
@@ -340,11 +342,11 @@
                                     'qty' => $isWeightLine ? '1' : '1',
                                     'unit_price' => number_format((float) $line->unit_price, 2),
                                     'gold_price' => ($noStock ?? false)
-                                        ? ((float) ($isWeightLine ? $line->weight_g : $item?->weight_g) > 0 ? number_format((float) $line->line_total / (float) ($isWeightLine ? $line->weight_g : $item?->weight_g), 2) : '—')
+                                        ? ((float) ($isWeightLine ? $line->weight_g : $item?->weight_g) > 0 ? number_format($lineNet / (float) ($isWeightLine ? $line->weight_g : $item?->weight_g), 2) : '—')
                                         : (filled($line->gold_price_per_gram) ? number_format((float) $line->gold_price_per_gram, 2) : '—'),
                                     'making_fee' => filled($line->manufacturing_fee) ? number_format((float) $line->manufacturing_fee, 2) : '—',
                                     'line_tax' => number_format((float) $line->line_tax, 2),
-                                    default => number_format((float) $line->line_total, 2),
+                                    default => number_format(($noStock ?? false) ? $lineNet : (float) $line->line_total, 2),
                                 };
                                 $cellClass = match ($col['key']) {
                                     'description', 'category' => 'description-cell',
