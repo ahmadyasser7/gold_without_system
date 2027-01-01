@@ -665,6 +665,8 @@ class PriceQuoteController extends Controller
                 'stones_weight_g' => $line->stones_weight_g,
                 'line_total' => $line->price,
                 'unit_price' => $line->price,
+                'line_tax' => $line->line_tax,
+                'tax_mode' => $line->tax_mode,
                 'qty' => 1,
             ]);
             $invoiceLine->setRelation('category', $line->category);
