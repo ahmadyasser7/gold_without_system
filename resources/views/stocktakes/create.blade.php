@@ -11,11 +11,11 @@
 
     <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
         <a href="{{ route('stocktakes.create') }}"
-            class="rounded-lg px-4 py-2 text-xs font-bold transition {{ $mode === 'manual' ? 'bg-[#7F1D2D] text-white' : 'text-slate-500 hover:bg-slate-50' }}">
+            class="rounded-lg px-4 py-2 text-xs font-bold transition {{ $mode === 'manual' ? 'bg-[#1E3A5F] text-white' : 'text-slate-500 hover:bg-slate-50' }}">
             إضافة قطع للجرد
         </a>
         <a href="{{ route('stocktakes.create', ['mode' => 'checklist']) }}"
-            class="rounded-lg px-4 py-2 text-xs font-bold transition {{ $mode === 'checklist' ? 'bg-[#7F1D2D] text-white' : 'text-slate-500 hover:bg-slate-50' }}">
+            class="rounded-lg px-4 py-2 text-xs font-bold transition {{ $mode === 'checklist' ? 'bg-[#1E3A5F] text-white' : 'text-slate-500 hover:bg-slate-50' }}">
             جرد بقائمة كل القطع
         </a>
     </div>

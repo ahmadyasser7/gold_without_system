@@ -19,7 +19,7 @@
         'sent' => ['label' => 'مُرسل', 'class' => 'bg-sky-50 text-sky-700 ring-sky-100', 'dot' => 'bg-sky-500'],
         'approved' => ['label' => 'موافَق عليه', 'class' => 'bg-emerald-50 text-[#16856B] ring-emerald-100', 'dot' => 'bg-emerald-500'],
         'expired' => ['label' => 'منتهي', 'class' => 'bg-slate-100 text-slate-500 ring-slate-200', 'dot' => 'bg-slate-400'],
-        'converted' => ['label' => 'مُحوَّل لفاتورة', 'class' => 'bg-[#7F1D2D]/10 text-[#7F1D2D] ring-[#7F1D2D]/15', 'dot' => 'bg-[#7F1D2D]'],
+        'converted' => ['label' => 'مُحوَّل لفاتورة', 'class' => 'bg-[#1E3A5F]/10 text-[#1E3A5F] ring-[#1E3A5F]/15', 'dot' => 'bg-[#1E3A5F]'],
         'canceled' => ['label' => 'ملغى', 'class' => 'bg-red-50 text-red-600 ring-red-100', 'dot' => 'bg-red-400'],
     ];
     $hasActiveFilters = $search !== '' || $status !== 'all' || $selectedQuotations->isNotEmpty();
@@ -28,7 +28,7 @@
 <div class="mx-auto max-w-[1600px]">
     <div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-3">
         <aside class="space-y-5 lg:col-span-1">
-            <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)]" data-onboarding-id="quotations-hero">
+            <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)]" data-onboarding-id="quotations-hero">
                 <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
                 <div class="pointer-events-none absolute bottom-0 left-10 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -41,8 +41,8 @@
                     <p class="mt-1.5 text-sm leading-6 text-white/65">احجز قطعًا لعميل مع تثبيت سعر الذهب، ثم حوّلها لفاتورة بيع أو ألغِها.</p>
 
                     <a href="{{ route('quotations.create') }}"
-                        class="group mt-4 inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15">
-                        <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#5B1520]/10 transition group-hover:rotate-90">
+                        class="group mt-4 inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15">
+                        <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#162A44]/10 transition group-hover:rotate-90">
                             <i data-lucide="plus" class="h-4 w-4"></i>
                         </span>
                         سند أمانة جديد
@@ -84,7 +84,7 @@
 
             <section class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5" data-onboarding-id="quotations-filters">
                 <div class="mb-4 flex items-center gap-2">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                         <i data-lucide="sliders-horizontal" class="h-4 w-4"></i>
                     </span>
                     <div>
@@ -120,7 +120,7 @@
 
                     <div class="flex gap-2 pt-1">
                         <button type="submit"
-                            class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+                            class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                             <i data-lucide="filter" class="h-4 w-4"></i>
                             تطبيق
                         </button>
@@ -137,7 +137,7 @@
 
         <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm lg:col-span-2" data-onboarding-id="quotations-table">
             <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                     <i data-lucide="list" class="h-4 w-4"></i>
                 </span>
                 <div>
@@ -172,7 +172,7 @@
                             <tr class="group transition hover:bg-[#A8B0BB]/[0.035]">
                                 <td class="px-5 py-4">
                                     <div class="flex items-center gap-2.5">
-                                        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                                        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                                             <i data-lucide="shield-check" class="h-4 w-4"></i>
                                         </span>
                                         <span class="font-mono text-xs font-bold text-slate-700">{{ $q->quotation_no }}</span>
@@ -181,7 +181,7 @@
                                 <td class="px-5 py-4 text-xs text-slate-500">{{ $q->created_at?->format('Y/m/d') ?? '—' }}</td>
                                 <td class="px-5 py-4">
                                     <div class="flex items-center gap-2.5">
-                                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#7F1D2D] to-[#400F17] text-xs font-extrabold text-[#D1D6DD]">
+                                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30] text-xs font-extrabold text-[#D1D6DD]">
                                             {{ mb_substr($q->customer->name, 0, 1) }}
                                         </span>
                                         <span class="font-bold text-slate-700">{{ $q->customer->name }}</span>
@@ -214,12 +214,12 @@
                                     <h3 class="mt-4 font-bold text-slate-700">{{ $hasActiveFilters ? 'لا توجد نتائج مطابقة' : 'لا توجد سندات أمانة بعد' }}</h3>
                                     <p class="mt-1 text-xs text-slate-400">{{ $hasActiveFilters ? 'جرّب تغيير معايير البحث أو إعادة تعيين الفلاتر.' : 'ابدأ بإنشاء أول سند أمانة.' }}</p>
                                     @if ($hasActiveFilters)
-                                        <a href="{{ route('quotations.index') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#7F1D2D] hover:underline">
+                                        <a href="{{ route('quotations.index') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E3A5F] hover:underline">
                                             <i data-lucide="rotate-ccw" class="h-4 w-4"></i>
                                             إعادة تعيين الفلاتر
                                         </a>
                                     @else
-                                        <a href="{{ route('quotations.create') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#7F1D2D] hover:underline">
+                                        <a href="{{ route('quotations.create') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E3A5F] hover:underline">
                                             <i data-lucide="plus" class="h-4 w-4"></i>
                                             إنشاء سند أمانة جديد
                                         </a>

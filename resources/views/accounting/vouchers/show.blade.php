@@ -38,7 +38,7 @@
 
 @section('content')
 <div class="mx-auto max-w-5xl space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-6 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)]">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-6 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)]">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -80,7 +80,7 @@
                     </form>
                 @endif
                 @if ($voucher->status !== 'canceled' && ! $isReturned && ! $returnedReceipt)
-                    <a href="{{ route($indexRoute, ['edit' => $voucher->id]) }}" class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#5B1520] transition hover:bg-[#C3C9D1]">
+                    <a href="{{ route($indexRoute, ['edit' => $voucher->id]) }}" class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#162A44] transition hover:bg-[#C3C9D1]">
                         <i data-lucide="pencil" class="h-4 w-4"></i> تعديل السند
                     </a>
                 @endif

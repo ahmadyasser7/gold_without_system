@@ -29,7 +29,7 @@
                 سند مرتجع جديد
             </a>
             @if ($exhibition->status !== 'closed')
-                <a href="{{ route('exhibitions.vouchers.transfer.create', $exhibition) }}" data-open-voucher-modal class="inline-flex items-center gap-1.5 rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#681825]">
+                <a href="{{ route('exhibitions.vouchers.transfer.create', $exhibition) }}" data-open-voucher-modal class="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#19304E]">
                     <i data-lucide="plus" class="h-3.5 w-3.5"></i>
                     سند جديد
                 </a>
@@ -60,7 +60,7 @@
 
     <div class="flex flex-wrap gap-2 text-xs font-bold">
         @php
-            $chip = fn (bool $active) => 'rounded-full border px-3.5 py-1.5 transition '.($active ? 'border-[#7F1D2D] bg-[#7F1D2D] text-white' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50');
+            $chip = fn (bool $active) => 'rounded-full border px-3.5 py-1.5 transition '.($active ? 'border-[#1E3A5F] bg-[#1E3A5F] text-white' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50');
             $chips = [
                 [null, 'الكل', $counts->sum()],
                 ['transfer', 'نقل قبل المعرض', $counts['transfer'] ?? 0],
@@ -100,7 +100,7 @@
                             <td class="px-5 py-4 text-xs text-slate-500">{{ $voucher->createdBy?->name ?? '—' }}</td>
                             <td class="px-5 py-4">
                                 <div class="flex flex-wrap items-center gap-3">
-                                    <a href="{{ route('exhibitions.vouchers.show', [$exhibition, $voucher]) }}" class="text-xs font-bold text-[#7F1D2D] hover:underline">عرض التفاصيل</a>
+                                    <a href="{{ route('exhibitions.vouchers.show', [$exhibition, $voucher]) }}" class="text-xs font-bold text-[#1E3A5F] hover:underline">عرض التفاصيل</a>
                                     <div data-print-menu>
                                         <button type="button" data-print-menu-btn class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-600 transition hover:bg-slate-50">
                                             <i data-lucide="printer" class="h-3.5 w-3.5"></i>

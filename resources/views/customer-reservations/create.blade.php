@@ -28,7 +28,7 @@
             <div class="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
                 <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                     <div class="flex items-center gap-3 border-b border-slate-100 bg-slate-50/60 px-5 py-4">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="user" class="h-4 w-4"></i></span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="user" class="h-4 w-4"></i></span>
                         <div><h2 class="text-sm font-bold text-slate-800">بيانات العميل واستلام العربون</h2><p class="text-[11px] text-slate-400">نفس البحث السريع المستخدم في فاتورة البيع</p></div>
                     </div>
                     <div class="space-y-4 p-5">
@@ -36,8 +36,8 @@
                             <label class="mb-1.5 block text-xs font-semibold text-slate-600">نوع العميل</label>
                             <input type="hidden" name="customer_type" id="reservation-customer-type" value="{{ $customerType }}">
                             <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
-                                <button type="button" data-reservation-customer-type="registered" class="rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $customerType === 'registered' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500' }}"><i data-lucide="user-check" class="me-1 inline h-3.5 w-3.5"></i>عميل مسجل</button>
-                                <button type="button" data-reservation-customer-type="walk_in" class="rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $customerType === 'walk_in' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500' }}"><i data-lucide="store" class="me-1 inline h-3.5 w-3.5"></i>عميل نقدي</button>
+                                <button type="button" data-reservation-customer-type="registered" class="rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $customerType === 'registered' ? 'bg-[#1E3A5F] text-[#CDD3DA] shadow-sm' : 'text-slate-500' }}"><i data-lucide="user-check" class="me-1 inline h-3.5 w-3.5"></i>عميل مسجل</button>
+                                <button type="button" data-reservation-customer-type="walk_in" class="rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $customerType === 'walk_in' ? 'bg-[#1E3A5F] text-[#CDD3DA] shadow-sm' : 'text-slate-500' }}"><i data-lucide="store" class="me-1 inline h-3.5 w-3.5"></i>عميل نقدي</button>
                             </div>
                         </div>
 
@@ -60,8 +60,8 @@
                                 <div><p class="text-xs font-bold text-slate-700">طريقة استلام العربون</p><p class="text-[11px] text-slate-400">دفعة واحدة أو توزيع العربون على أكثر من وسيلة</p></div>
                                 <input type="hidden" name="payment_mode" id="reservation-payment-mode" value="{{ $paymentMode }}">
                                 <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1">
-                                    <button type="button" data-reservation-payment-mode="single" class="rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $paymentMode === 'single' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500' }}"><i data-lucide="credit-card" class="me-1 inline h-3.5 w-3.5"></i>دفع مفرد</button>
-                                    <button type="button" data-reservation-payment-mode="split" class="rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $paymentMode === 'split' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500' }}"><i data-lucide="wallet-cards" class="me-1 inline h-3.5 w-3.5"></i>دفع مختلط</button>
+                                    <button type="button" data-reservation-payment-mode="single" class="rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $paymentMode === 'single' ? 'bg-[#1E3A5F] text-[#CDD3DA] shadow-sm' : 'text-slate-500' }}"><i data-lucide="credit-card" class="me-1 inline h-3.5 w-3.5"></i>دفع مفرد</button>
+                                    <button type="button" data-reservation-payment-mode="split" class="rounded-lg px-3.5 py-2 text-xs font-bold transition {{ $paymentMode === 'split' ? 'bg-[#1E3A5F] text-[#CDD3DA] shadow-sm' : 'text-slate-500' }}"><i data-lucide="wallet-cards" class="me-1 inline h-3.5 w-3.5"></i>دفع مختلط</button>
                                 </div>
                             </div>
 
@@ -74,7 +74,7 @@
                             </div>
 
                             <div id="reservation-split-payment" class="{{ $paymentMode === 'split' ? '' : 'hidden' }}">
-                                <div class="mb-2 flex items-center justify-between gap-3"><p class="text-xs font-semibold text-slate-600">وسائل الدفع — يجب أن يساوي مجموعها مبلغ العربون</p><button type="button" id="reservation-add-split" class="inline-flex items-center gap-1 text-xs font-bold text-[#7F1D2D]"><i data-lucide="plus" class="h-3.5 w-3.5"></i>إضافة وسيلة</button></div>
+                                <div class="mb-2 flex items-center justify-between gap-3"><p class="text-xs font-semibold text-slate-600">وسائل الدفع — يجب أن يساوي مجموعها مبلغ العربون</p><button type="button" id="reservation-add-split" class="inline-flex items-center gap-1 text-xs font-bold text-[#1E3A5F]"><i data-lucide="plus" class="h-3.5 w-3.5"></i>إضافة وسيلة</button></div>
                                 <div id="reservation-split-status" class="mb-2 hidden rounded-lg px-3 py-2 text-xs font-bold"></div>
                                 <div id="reservation-split-rows" class="space-y-2">
                                     @foreach ($existingSplits as $splitIndex => $split)
@@ -104,7 +104,7 @@
                         </div>
                         <div><label class="mb-1.5 block text-xs font-semibold text-slate-600">الحجز حتى</label><input type="datetime-local" name="expires_at" value="{{ old('expires_at', now()->addDays(3)->format('Y-m-d\TH:i')) }}" class="{{ $field }}" required></div>
                         <div class="rounded-xl bg-amber-50 p-3 text-[11px] leading-5 text-amber-800"><i data-lucide="info" class="me-1 inline h-3.5 w-3.5"></i>سعر الوحدة في بطاقة القطعة هو السعر المتفق عليه، ويجب ألا يتجاوز العربون هذا السعر.</div>
-                        <button id="reservation-submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#681825] disabled:cursor-not-allowed disabled:opacity-50"><i data-lucide="calendar-check" class="h-4 w-4"></i>حجز القطعة واستلام العربون</button>
+                        <button id="reservation-submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-3 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#19304E] disabled:cursor-not-allowed disabled:opacity-50"><i data-lucide="calendar-check" class="h-4 w-4"></i>حجز القطعة واستلام العربون</button>
                         <a href="{{ route('customer-reservations.index') }}" class="block text-center text-xs font-bold text-slate-500">إلغاء والعودة</a>
                     </div>
                 </aside>
@@ -112,7 +112,7 @@
 
             <section class="relative overflow-visible rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                 <div class="flex items-center gap-3 rounded-t-2xl border-b border-slate-100 bg-slate-50/60 px-5 py-4">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="gem" class="h-4 w-4"></i></span>
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="gem" class="h-4 w-4"></i></span>
                     <div><h2 class="text-sm font-bold text-slate-800">القطعة المحجوزة</h2><p class="text-[11px] text-slate-400">ابحث بالكود أو الرقم الإضافي أو الموديل — الحجز يقبل قطعة واحدة</p></div>
                 </div>
                 @include('partials._sale-item-picker', ['initialItems' => $initialItems, 'maxItems' => 1, 'pickerLabel' => 'اختر القطعة المتوفرة المراد حجزها'])
@@ -134,7 +134,7 @@
             walkIn.classList.toggle('hidden', type !== 'walk_in');
             document.querySelectorAll('[data-reservation-customer-type]').forEach(function (candidate) {
                 var active = candidate === button;
-                candidate.classList.toggle('bg-[#7F1D2D]', active);
+                candidate.classList.toggle('bg-[#1E3A5F]', active);
                 candidate.classList.toggle('text-[#CDD3DA]', active);
                 candidate.classList.toggle('shadow-sm', active);
                 candidate.classList.toggle('text-slate-500', !active);
@@ -250,7 +250,7 @@
         splitPanel.querySelectorAll('[name]').forEach(function (field) { field.disabled = mode !== 'split'; });
         document.querySelectorAll('[data-reservation-payment-mode]').forEach(function (button) {
             var active = button.dataset.reservationPaymentMode === mode;
-            button.classList.toggle('bg-[#7F1D2D]', active);
+            button.classList.toggle('bg-[#1E3A5F]', active);
             button.classList.toggle('text-[#CDD3DA]', active);
             button.classList.toggle('shadow-sm', active);
             button.classList.toggle('text-slate-500', !active);

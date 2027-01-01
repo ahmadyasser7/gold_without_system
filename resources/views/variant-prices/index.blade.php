@@ -16,7 +16,7 @@
     $percent = $summary['total'] > 0 ? round(($summary['priced'] / $summary['total']) * 100) : 0;
 @endphp
 <div class="mx-auto max-w-[1300px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7" data-onboarding-id="variant-prices-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7" data-onboarding-id="variant-prices-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -39,7 +39,7 @@
             <div class="lg:sticky lg:top-24 lg:space-y-4">
                 <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
                     <div class="flex items-center gap-3">
-                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.08] text-[#7F1D2D]">
+                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.08] text-[#1E3A5F]">
                             <i data-lucide="sliders-horizontal" class="h-5 w-5"></i>
                         </span>
                         <div>
@@ -51,10 +51,10 @@
                     <div class="mt-5 border-t border-slate-100 pt-4">
                         <div class="mb-1.5 flex items-center justify-between text-xs font-bold text-slate-600">
                             <span>مكتمل التسعير</span>
-                            <span class="text-[#7F1D2D]">{{ $summary['priced'] }} / {{ $summary['total'] }}</span>
+                            <span class="text-[#1E3A5F]">{{ $summary['priced'] }} / {{ $summary['total'] }}</span>
                         </div>
                         <div class="h-2 overflow-hidden rounded-full bg-slate-100">
-                            <div class="h-full rounded-full bg-gradient-to-l from-[#7F1D2D] to-[#A8B0BB]" style="width: {{ $percent }}%"></div>
+                            <div class="h-full rounded-full bg-gradient-to-l from-[#1E3A5F] to-[#A8B0BB]" style="width: {{ $percent }}%"></div>
                         </div>
                     </div>
 
@@ -65,7 +65,7 @@
                 </div>
 
                 @if ($definitions->isNotEmpty())
-                    <button type="submit" class="mt-4 hidden w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-3 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5 lg:flex">
+                    <button type="submit" class="mt-4 hidden w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-5 py-3 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(30,58,95,.18)] transition hover:-translate-y-0.5 lg:flex">
                         <i data-lucide="save" class="h-4 w-4"></i>
                         حفظ الأسعار
                     </button>
@@ -84,7 +84,7 @@
                     @foreach ($definitions as $def)
                         @php $hasPrice = isset($prices[$def->id]) && $prices[$def->id] !== null; @endphp
                         <div class="flex flex-wrap items-center gap-3 px-5 py-3.5 transition hover:bg-[#A8B0BB]/[0.035] sm:flex-nowrap">
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#7F1D2D] to-[#400F17] text-[#D1D6DD] shadow-sm">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30] text-[#D1D6DD] shadow-sm">
                                 <i data-lucide="diamond" class="h-[17px] w-[17px]"></i>
                             </span>
 
@@ -111,7 +111,7 @@
                 </div>
 
                 <div class="border-t border-slate-100 px-5 py-4 lg:hidden">
-                    <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-3 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5">
+                    <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-5 py-3 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(30,58,95,.18)] transition hover:-translate-y-0.5">
                         <i data-lucide="save" class="h-4 w-4"></i>
                         حفظ الأسعار
                     </button>

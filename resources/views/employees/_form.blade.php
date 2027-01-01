@@ -97,7 +97,7 @@
                 الحساب مفعّل
             </span>
             <input type="hidden" name="is_active" value="0">
-            <input type="checkbox" name="is_active" value="1" class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]"
+            <input type="checkbox" name="is_active" value="1" class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]"
                 {{ old('is_active', $employee->is_active ?? true) ? 'checked' : '' }}>
         </label>
     </div>
@@ -147,7 +147,7 @@
                 <span class="text-sm font-semibold text-slate-700">التأمينات الاجتماعية (GOSI)</span>
                 <input type="hidden" name="gosi_enabled" value="0">
                 <input type="checkbox" id="gosi_enabled" name="gosi_enabled" value="1" onchange="toggleEmployeePayrollFields()"
-                    class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]" {{ $gosiEnabled ? 'checked' : '' }}>
+                    class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]" {{ $gosiEnabled ? 'checked' : '' }}>
             </label>
             <div id="gosi-fields" class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2" style="display: {{ $gosiEnabled ? 'grid' : 'none' }};">
                 <div>
@@ -168,7 +168,7 @@
                 <span class="text-sm font-semibold text-slate-700">تأمين طبي</span>
                 <input type="hidden" name="medical_insurance_enabled" value="0">
                 <input type="checkbox" id="medical_insurance_enabled" name="medical_insurance_enabled" value="1" onchange="toggleEmployeePayrollFields()"
-                    class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]" {{ $medicalEnabled ? 'checked' : '' }}>
+                    class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]" {{ $medicalEnabled ? 'checked' : '' }}>
             </label>
             <p class="mt-1 text-[11px] text-slate-400">مصروف تتحمّله الشركة بالكامل — ما يؤثر على صافي راتب الموظف.</p>
             <div id="medical-fields" class="mt-3" style="display: {{ $medicalEnabled ? 'block' : 'none' }};">
@@ -193,7 +193,7 @@
             </span>
             <input type="hidden" name="commission_enabled" value="0">
             <input type="checkbox" id="commission_enabled" name="commission_enabled" value="1" onchange="toggleCommissionFields()"
-                class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]" {{ $commissionEnabled ? 'checked' : '' }}>
+                class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]" {{ $commissionEnabled ? 'checked' : '' }}>
         </label>
         <p class="mt-1.5 text-[11px] text-slate-400">تُحتسب تلقائيًا وتُحفظ كسجل عمولة عند ترحيل فاتورة بيع محدد فيها هذا الموظف كبائع.</p>
 
@@ -245,7 +245,7 @@
                             value="{{ old('commission_variant_rates.'.$definition->id, $existingRate) }}" class="{{ $field }}">
                     </div>
                 @empty
-                    <p class="sm:col-span-2 text-[11px] text-slate-400">لا توجد متغيرات أحجار رقمية معرّفة بعد — أضفها من صفحة <a href="{{ route('variant-definitions.index') }}" class="font-semibold text-[#7F1D2D] hover:underline">تعريفات المتغيرات</a>.</p>
+                    <p class="sm:col-span-2 text-[11px] text-slate-400">لا توجد متغيرات أحجار رقمية معرّفة بعد — أضفها من صفحة <a href="{{ route('variant-definitions.index') }}" class="font-semibold text-[#1E3A5F] hover:underline">تعريفات المتغيرات</a>.</p>
                 @endforelse
             </div>
         </div>

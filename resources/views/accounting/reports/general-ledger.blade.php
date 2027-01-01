@@ -4,13 +4,13 @@
 
 @section('content')
 <div class="mx-auto max-w-[1400px] space-y-5 print:max-w-none print:space-y-3">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7 print:rounded-none print:bg-none print:bg-white print:px-0 print:py-3 print:text-[#7F1D2D] print:shadow-none">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7 print:rounded-none print:bg-none print:bg-white print:px-0 print:py-3 print:text-[#1E3A5F] print:shadow-none">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035] print:hidden"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl print:hidden"></div>
 
         <div class="relative flex flex-wrap items-start justify-between gap-4">
             <div>
-                <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2] print:text-[#7F1D2D]">
+                <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2] print:text-[#1E3A5F]">
                     <i data-lucide="book-open" class="h-4 w-4"></i>
                     الحسابات
                 </div>
@@ -57,7 +57,7 @@
                 <div id="selectedAccountChips" class="mt-2 flex flex-wrap gap-1.5 {{ $ledgers->isEmpty() ? 'hidden' : '' }}">
                     @foreach ($ledgers as $ledger)
                         <button type="button" data-remove-account="{{ $ledger['account']->id }}"
-                            class="inline-flex items-center gap-1.5 rounded-lg border border-[#7F1D2D]/10 bg-[#7F1D2D]/[0.06] px-2.5 py-1.5 text-xs font-semibold text-[#7F1D2D] transition hover:bg-red-50">
+                            class="inline-flex items-center gap-1.5 rounded-lg border border-[#1E3A5F]/10 bg-[#1E3A5F]/[0.06] px-2.5 py-1.5 text-xs font-semibold text-[#1E3A5F] transition hover:bg-red-50">
                             <span>{{ $ledger['account']->code }} — {{ $ledger['account']->name_ar }}</span>
                             <i data-lucide="x" class="h-3.5 w-3.5"></i>
                         </button>
@@ -102,7 +102,7 @@
             </div>
 
             <div class="flex gap-2">
-                <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15 md:flex-none">
+                <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15 md:flex-none">
                     <i data-lucide="filter" class="h-4 w-4"></i>
                     عرض
                 </button>
@@ -173,7 +173,7 @@
         <section class="mt-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm print:break-inside-avoid print:border print:shadow-none" data-testid="gl-grand-totals">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-4">
                 <div class="flex items-center gap-3">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D] print:hidden"><i data-lucide="calculator" class="h-4 w-4"></i></span>
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F] print:hidden"><i data-lucide="calculator" class="h-4 w-4"></i></span>
                     <div>
                         <h2 class="font-bold text-slate-800">إجماليات المدين والدائن</h2>
                         <p class="mt-0.5 text-xs text-slate-400">
@@ -292,7 +292,7 @@
             var chip = document.createElement('button');
             chip.type = 'button';
             chip.dataset.removeAccount = String(account.id);
-            chip.className = 'inline-flex items-center gap-1.5 rounded-lg border border-[#7F1D2D]/10 bg-[#7F1D2D]/[0.06] px-2.5 py-1.5 text-xs font-semibold text-[#7F1D2D] transition hover:bg-red-50';
+            chip.className = 'inline-flex items-center gap-1.5 rounded-lg border border-[#1E3A5F]/10 bg-[#1E3A5F]/[0.06] px-2.5 py-1.5 text-xs font-semibold text-[#1E3A5F] transition hover:bg-red-50';
 
             var label = document.createElement('span');
             label.textContent = account.code + ' — ' + account.name;
@@ -354,7 +354,7 @@
                 option.role = 'option';
                 option.disabled = isSelected;
                 option.className = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-right transition ' +
-                    (isSelected ? 'cursor-default bg-slate-50 opacity-55' : 'hover:bg-[#7F1D2D]/[0.055]');
+                    (isSelected ? 'cursor-default bg-slate-50 opacity-55' : 'hover:bg-[#1E3A5F]/[0.055]');
 
                 var codeBadge = document.createElement('span');
                 codeBadge.className = 'shrink-0 rounded-lg bg-slate-100 px-2 py-1 font-mono text-[10px] font-bold text-slate-600';

@@ -34,10 +34,10 @@
 
             <a href="{{ route('dashboard') }}" class="flex shrink-0 items-center gap-2.5">
                 <span class="flex h-[38px] w-[38px] items-center justify-center rounded-[11px]"
-                    style="background: linear-gradient(135deg, #7F1D2D, #5B1520);">
+                    style="background: linear-gradient(135deg, #1E3A5F, #162A44);">
                     <i data-lucide="gem" class="h-[18px] w-[18px] text-[#A8B0BB]"></i>
                 </span>
-                <span class="hidden text-[0.95rem] font-extrabold text-[#7F1D2D] sm:inline">{{ config('app.name') }}</span>
+                <span class="hidden text-[0.95rem] font-extrabold text-[#1E3A5F] sm:inline">{{ config('app.name') }}</span>
             </a>
 
             @if ($workspaceList->isNotEmpty())
@@ -79,7 +79,7 @@
             @endif
 
             <a href="{{ route('releases') }}" title="سجل الإصدارات"
-                class="hidden shrink-0 items-center rounded-md border border-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-400 transition hover:border-[#A8B0BB] hover:text-[#7F1D2D] sm:inline-flex">
+                class="hidden shrink-0 items-center rounded-md border border-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-400 transition hover:border-[#A8B0BB] hover:text-[#1E3A5F] sm:inline-flex">
                 v{{ \App\Support\ReleaseNotes::current() }}
             </a>
 
@@ -95,7 +95,7 @@
             <div class="mr-auto flex items-center gap-2">
                 <div class="tb-dropdown relative">
                     <button type="button" data-dd-toggle title="الإشعارات"
-                        class="relative flex h-10 w-10 items-center justify-center rounded-[10px] border {{ $headerAlerts->isNotEmpty() ? 'border-[#A8B0BB] bg-[#A8B0BB]/10 text-[#7F1D2D]' : 'border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100' }}">
+                        class="relative flex h-10 w-10 items-center justify-center rounded-[10px] border {{ $headerAlerts->isNotEmpty() ? 'border-[#A8B0BB] bg-[#A8B0BB]/10 text-[#1E3A5F]' : 'border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100' }}">
                         <i data-lucide="bell" class="h-[18px] w-[18px]"></i>
                         @if ($headerAlerts->isNotEmpty())
                             <span class="absolute -left-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">{{ $headerAlerts->sum('count') }}</span>
@@ -129,7 +129,7 @@
                 @if ($gearVisible)
                 <div class="tb-dropdown relative">
                     <button type="button" data-dd-toggle title="{{ $isMainWorkspace ? 'إعدادات الإدارة العامة' : 'الإعدادات' }}"
-                        class="flex h-10 w-10 items-center justify-center rounded-[10px] border {{ $settingsActive ? 'border-[#A8B0BB] bg-[#A8B0BB]/10 text-[#7F1D2D]' : 'border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100' }}">
+                        class="flex h-10 w-10 items-center justify-center rounded-[10px] border {{ $settingsActive ? 'border-[#A8B0BB] bg-[#A8B0BB]/10 text-[#1E3A5F]' : 'border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100' }}">
                         <i data-lucide="settings" class="h-[18px] w-[18px]"></i>
                     </button>
 
@@ -209,12 +209,12 @@
                 <div class="tb-dropdown relative">
                     <button type="button" data-dd-toggle
                         class="flex items-center gap-2 rounded-[10px] px-2 py-1.5 hover:bg-slate-50">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 text-xs font-bold text-[#7F1D2D]"
+                        <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 text-xs font-bold text-[#1E3A5F]"
                             style="border-color:#A8B0BB; background:#f1f5f9;">
                             {{ mb_substr(current_workspace()?->name ?? current_employee()?->name ?? auth()->user()->name, 0, 1) }}
                         </span>
                         <span class="hidden text-right sm:block">
-                            <span class="block text-sm font-bold text-[#7F1D2D]">{{ workspace_display_name() }}</span>
+                            <span class="block text-sm font-bold text-[#1E3A5F]">{{ workspace_display_name() }}</span>
                             <span class="block text-xs text-slate-500">{{ current_employee()?->email ?? auth()->user()->email }}</span>
                         </span>
                         <i data-lucide="chevron-down" class="tb-nav-arrow h-4 w-4 text-slate-400"></i>
@@ -238,27 +238,27 @@
         @if ($workspaceList->firstWhere('id', $currentWorkspaceId)?->isMain())
             <nav id="mainNav" class="hidden h-[54px] items-center gap-1 overflow-x-auto px-4 md:px-7 xl:flex">
                 <a href="{{ route('dashboard') }}"
-                    class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('dashboard') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                    class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('dashboard') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                     <i data-lucide="layout-dashboard" class="h-[17px] w-[17px]"></i>
                     <span>الإدارة العامة</span>
                 </a>
                 <a href="{{ route('main.accounting.chart') }}"
-                    class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('main.accounting.chart') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                    class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('main.accounting.chart') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                     <i data-lucide="list-tree" class="h-[17px] w-[17px]"></i>
                     <span>شجرة الحسابات المجمعة</span>
                 </a>
                 <a href="{{ route('main.reports.index') }}"
-                    class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('main.reports.*') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                    class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('main.reports.*') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                     <i data-lucide="git-branch" class="h-[17px] w-[17px]"></i>
                     <span>تقارير الفروع</span>
                 </a>
                 <a href="{{ route('main.shops.index') }}"
-                    class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('main.shops.*') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                    class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('main.shops.*') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                     <i data-lucide="store" class="h-[17px] w-[17px]"></i>
                     <span>المحلات والأفرع</span>
                 </a>
                 <a href="{{ route('main.employees.reports') }}"
-                    class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('main.employees.reports', 'main.employees.reports.print') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                    class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('main.employees.reports', 'main.employees.reports.print') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                     <i data-lucide="users-round" class="h-[17px] w-[17px]"></i>
                     <span>تقارير الموظفين</span>
                 </a>
@@ -296,7 +296,7 @@
         @if (false)
         <nav id="legacyMainNav" class="hidden h-[54px] items-center gap-1 overflow-x-auto px-4 md:px-7 xl:flex">
             <a href="{{ route('dashboard') }}" title="الرئيسية"
-                class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('dashboard') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('dashboard') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                 <i data-lucide="layout-grid" class="h-[17px] w-[17px]"></i>
                 <span>الرئيسية</span>
             </a>
@@ -306,7 +306,7 @@
             @endphp
             <div class="tb-dropdown relative shrink-0">
                 <button type="button" data-dd-toggle title="العملاء والموردون"
-                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $partiesActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $partiesActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                     <i data-lucide="contact" class="h-[17px] w-[17px]"></i>
                     <span>العملاء والموردون</span>
                     <i data-lucide="chevron-down" class="tb-nav-arrow h-4 w-4"></i>
@@ -328,7 +328,7 @@
             @endphp
             <div class="tb-dropdown relative shrink-0">
                 <button type="button" data-dd-toggle title="المخزون"
-                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $inventoryActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $inventoryActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                     <i data-lucide="boxes" class="h-[17px] w-[17px]"></i>
                     <span>المخزون</span>
                     <i data-lucide="chevron-down" class="tb-nav-arrow h-4 w-4"></i>
@@ -351,7 +351,7 @@
             @endphp
             <div class="tb-dropdown relative shrink-0">
                 <button type="button" data-dd-toggle title="المشتريات"
-                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $purchasesActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $purchasesActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                     <i data-lucide="shopping-cart" class="h-[17px] w-[17px]"></i>
                     <span>المشتريات</span>
                     <i data-lucide="chevron-down" class="tb-nav-arrow h-4 w-4"></i>
@@ -376,7 +376,7 @@
             @endphp
             <div class="tb-dropdown relative shrink-0">
                 <button type="button" data-dd-toggle title="المبيعات"
-                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $salesActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $salesActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                     <i data-lucide="receipt" class="h-[17px] w-[17px]"></i>
                     <span>المبيعات</span>
                     <i data-lucide="chevron-down" class="tb-nav-arrow h-4 w-4"></i>
@@ -393,13 +393,13 @@
             </div>
 
             <a href="{{ route('exhibitions.index') }}" title="المعارض"
-                class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('exhibitions.*', 'exhibition-sales.*', 'exhibition-returns.*', 'exhibition-suppliers.*') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('exhibitions.*', 'exhibition-sales.*', 'exhibition-returns.*', 'exhibition-suppliers.*') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                 <i data-lucide="building-2" class="h-[17px] w-[17px]"></i>
                 <span>المعارض</span>
             </a>
 
             <a href="{{ route('ecommerce.index') }}" title="المتجر الإلكتروني"
-                class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('ecommerce.*') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('ecommerce.*') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                 <i data-lucide="store" class="h-[17px] w-[17px]"></i>
                 <span>المتجر الإلكتروني</span>
             </a>
@@ -410,7 +410,7 @@
             @endphp
             <div class="tb-dropdown relative shrink-0">
                 <button type="button" data-dd-toggle title="شجرة ودفتر المحاسبة"
-                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $accountingTreeActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $accountingTreeActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                     <i data-lucide="list-tree" class="h-[17px] w-[17px]"></i>
                     <span>شجرة ودفتر المحاسبة</span>
                     <i data-lucide="chevron-down" class="tb-nav-arrow h-4 w-4"></i>
@@ -433,7 +433,7 @@
             @endphp
             <div class="tb-dropdown relative shrink-0">
                 <button type="button" data-dd-toggle title="الحسابات"
-                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $accountingActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $accountingActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                     <i data-lucide="landmark" class="h-[17px] w-[17px]"></i>
                     <span>الحسابات</span>
                     <i data-lucide="chevron-down" class="tb-nav-arrow h-4 w-4"></i>
@@ -448,7 +448,7 @@
             </div>
 
             <a href="{{ route('assets.index') }}" title="الأصول"
-                class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('assets.*') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                class="tb-nav-item flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ request()->routeIs('assets.*') ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                 <i data-lucide="briefcase" class="h-[17px] w-[17px]"></i>
                 <span>الأصول</span>
             </a>
@@ -458,7 +458,7 @@
             @endphp
             <div class="tb-dropdown relative shrink-0">
                 <button type="button" data-dd-toggle title="التقارير"
-                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $reportsActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $reportsActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                     <i data-lucide="bar-chart-3" class="h-[17px] w-[17px]"></i>
                     <span>التقارير</span>
                     <i data-lucide="chevron-down" class="tb-nav-arrow h-4 w-4"></i>
@@ -488,7 +488,7 @@
             @endphp
             <div class="tb-dropdown relative shrink-0">
                 <button type="button" data-dd-toggle title="الموظفون"
-                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $employeesActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]' }}">
+                    class="tb-nav-item flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold {{ $employeesActive ? 'is-active' : 'text-slate-600 hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]' }}">
                     <i data-lucide="users" class="h-[17px] w-[17px]"></i>
                     <span>الموظفون</span>
                     <i data-lucide="chevron-down" class="tb-nav-arrow h-4 w-4"></i>

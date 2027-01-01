@@ -42,16 +42,16 @@
                     <label class="mb-1.5 block text-xs font-semibold text-slate-600">المرحلة</label>
                     <input type="hidden" name="stage" id="stage-hidden" value="{{ old('stage', $stage) }}">
                     <div class="inline-flex w-full rounded-xl border border-slate-200 bg-slate-50 p-1">
-                        <button type="button" data-stage-btn="departure" class="stage-btn flex-1 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ old('stage', $stage) === 'departure' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">خروج (تصدير مؤقت)</button>
-                        <button type="button" data-stage-btn="return" class="stage-btn flex-1 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ old('stage', $stage) === 'return' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">رجوع</button>
+                        <button type="button" data-stage-btn="departure" class="stage-btn flex-1 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ old('stage', $stage) === 'departure' ? 'bg-[#1E3A5F] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">خروج (تصدير مؤقت)</button>
+                        <button type="button" data-stage-btn="return" class="stage-btn flex-1 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ old('stage', $stage) === 'return' ? 'bg-[#1E3A5F] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">رجوع</button>
                     </div>
                 </div>
                 <div>
                     <label class="mb-1.5 block text-xs font-semibold text-slate-600">الجهة</label>
                     <input type="hidden" name="letter_type" id="type-hidden" value="{{ old('letter_type', $letterType) }}">
                     <div class="inline-flex w-full rounded-xl border border-slate-200 bg-slate-50 p-1">
-                        <button type="button" data-type-btn="customs" class="type-btn flex-1 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ old('letter_type', $letterType) === 'customs' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">جمارك</button>
-                        <button type="button" data-type-btn="investigations" class="type-btn flex-1 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ old('letter_type', $letterType) === 'investigations' ? 'bg-[#7F1D2D] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">مباحث</button>
+                        <button type="button" data-type-btn="customs" class="type-btn flex-1 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ old('letter_type', $letterType) === 'customs' ? 'bg-[#1E3A5F] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">جمارك</button>
+                        <button type="button" data-type-btn="investigations" class="type-btn flex-1 rounded-lg px-3.5 py-2 text-xs font-bold transition {{ old('letter_type', $letterType) === 'investigations' ? 'bg-[#1E3A5F] text-[#CDD3DA] shadow-sm' : 'text-slate-500 hover:bg-slate-100' }}">مباحث</button>
                     </div>
                 </div>
                 <div class="sm:col-span-2">
@@ -177,7 +177,7 @@
         </div>
 
         <div class="flex justify-end" data-onboarding-id="exhibition-letter-create-actions">
-            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-6 py-3 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(127,29,45,.24)]">
+            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-6 py-3 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(30,58,95,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(30,58,95,.24)]">
                 <i data-lucide="file-plus-2" class="h-4 w-4"></i>
                 إنشاء الخطاب (مسودة)
             </button>
@@ -206,7 +206,7 @@
             stageHidden.value = btn.dataset.stageBtn;
             document.querySelectorAll('.stage-btn').forEach(function (b) {
                 var active = b === btn;
-                b.classList.toggle('bg-[#7F1D2D]', active);
+                b.classList.toggle('bg-[#1E3A5F]', active);
                 b.classList.toggle('text-[#CDD3DA]', active);
                 b.classList.toggle('shadow-sm', active);
                 b.classList.toggle('text-slate-500', !active);
@@ -220,7 +220,7 @@
             typeHidden.value = btn.dataset.typeBtn;
             document.querySelectorAll('.type-btn').forEach(function (b) {
                 var active = b === btn;
-                b.classList.toggle('bg-[#7F1D2D]', active);
+                b.classList.toggle('bg-[#1E3A5F]', active);
                 b.classList.toggle('text-[#CDD3DA]', active);
                 b.classList.toggle('shadow-sm', active);
                 b.classList.toggle('text-slate-500', !active);

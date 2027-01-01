@@ -13,13 +13,13 @@
 @endphp
 
 <div class="mx-auto max-w-[1500px] space-y-5 print:max-w-none print:space-y-3">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7 print:rounded-none print:bg-none print:bg-white print:px-0 print:py-3 print:text-[#7F1D2D] print:shadow-none">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7 print:rounded-none print:bg-none print:bg-white print:px-0 print:py-3 print:text-[#1E3A5F] print:shadow-none">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035] print:hidden"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl print:hidden"></div>
 
         <div class="relative flex flex-wrap items-start justify-between gap-4">
             <div>
-                <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2] print:text-[#7F1D2D]">
+                <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2] print:text-[#1E3A5F]">
                     <i data-lucide="landmark" class="h-4 w-4"></i>
                     الحسابات
                 </div>
@@ -31,7 +31,7 @@
 
     @if ($rootAccounts->isEmpty())
         <section class="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
-            <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+            <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                 <i data-lucide="scale" class="h-7 w-7"></i>
             </span>
             <h3 class="mt-4 font-bold text-slate-700">لا توجد حسابات لها حركة خلال هذي الفترة</h3>
@@ -41,7 +41,7 @@
             <aside class="space-y-5 print:hidden">
                 <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
                     <h2 class="mb-4 flex items-center gap-2 text-sm font-bold text-slate-800">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="list-filter" class="h-4 w-4"></i></span>
+                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="list-filter" class="h-4 w-4"></i></span>
                         الفترة الزمنية
                     </h2>
                     <form method="GET" class="space-y-3">
@@ -54,7 +54,7 @@
                             <input type="date" name="to" value="{{ $to }}" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-700 outline-none transition focus:border-[#A8B0BB] focus:bg-white focus:ring-4 focus:ring-[#A8B0BB]/10">
                         </div>
                         <div class="flex items-center gap-2 pt-1">
-                            <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+                            <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                                 <i data-lucide="filter" class="h-4 w-4"></i>
                                 تحديث
                             </button>
@@ -69,7 +69,7 @@
 
                 <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
                     <h2 class="mb-4 flex items-center gap-2 text-sm font-bold text-slate-800">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="scale" class="h-4 w-4"></i></span>
+                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="scale" class="h-4 w-4"></i></span>
                         الإجماليات
                     </h2>
                     <div class="space-y-3">
@@ -119,7 +119,7 @@
             <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm print:border print:shadow-none" data-report-tabs>
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4 print:hidden">
                     <div class="flex items-center gap-2">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="scale" class="h-4 w-4"></i></span>
+                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="scale" class="h-4 w-4"></i></span>
                         <h2 class="text-sm font-bold text-slate-800">أرصدة الحسابات</h2>
                     </div>
                     <div class="flex items-center gap-2">
@@ -179,8 +179,8 @@
                             <div class="flex shrink-0 items-center gap-6 text-sm">
                                 <span class="w-28 text-left font-extrabold text-slate-800">{{ $summaryBalance['debit'] > 0 ? number_format($summaryBalance['debit'], 2) : '—' }}</span>
                                 <span class="w-28 text-left font-extrabold text-slate-800">{{ $summaryBalance['credit'] > 0 ? number_format($summaryBalance['credit'], 2) : '—' }}</span>
-                                <span class="w-28 text-left font-extrabold text-[#7F1D2D]">{{ $summaryNet > 0 ? number_format($summaryNet, 2) : '—' }}</span>
-                                <span class="w-28 text-left font-extrabold text-[#7F1D2D]">{{ $summaryNet < 0 ? number_format(-$summaryNet, 2) : '—' }}</span>
+                                <span class="w-28 text-left font-extrabold text-[#1E3A5F]">{{ $summaryNet > 0 ? number_format($summaryNet, 2) : '—' }}</span>
+                                <span class="w-28 text-left font-extrabold text-[#1E3A5F]">{{ $summaryNet < 0 ? number_format(-$summaryNet, 2) : '—' }}</span>
                             </div>
                         </div>
                     @endforeach
@@ -224,7 +224,7 @@
                                                 <td class="px-4 py-3 text-left font-semibold text-slate-700">{{ number_format($row['debit'], 2) }}</td>
                                                 <td class="px-4 py-3 text-left font-semibold text-slate-700">{{ number_format($row['credit'], 2) }}</td>
                                                 <td class="px-4 py-3 text-left font-extrabold {{ $row['impact'] < 0 ? 'text-red-700' : 'text-amber-700' }}">{{ number_format($row['impact'], 2) }}</td>
-                                                <td class="px-4 py-3 text-left"><a href="{{ route('accounting.reports.general-ledger', ['account_id' => [$row['id']], 'from' => $from, 'to' => $to]) }}" class="inline-flex items-center gap-1 text-xs font-bold text-[#7F1D2D] hover:underline">كشف الحساب <i data-lucide="arrow-up-left" class="h-3.5 w-3.5"></i></a></td>
+                                                <td class="px-4 py-3 text-left"><a href="{{ route('accounting.reports.general-ledger', ['account_id' => [$row['id']], 'from' => $from, 'to' => $to]) }}" class="inline-flex items-center gap-1 text-xs font-bold text-[#1E3A5F] hover:underline">كشف الحساب <i data-lucide="arrow-up-left" class="h-3.5 w-3.5"></i></a></td>
                                             </tr>
                                         @endforeach
                                     </tbody>
@@ -252,7 +252,7 @@
                                                 <td class="px-4 py-3 text-left font-semibold text-slate-700">{{ number_format($entry['debit'], 2) }}</td>
                                                 <td class="px-4 py-3 text-left font-semibold text-slate-700">{{ number_format($entry['credit'], 2) }}</td>
                                                 <td class="px-4 py-3 text-left font-extrabold text-red-700">{{ number_format($entry['difference'], 2) }}</td>
-                                                <td class="px-4 py-3 text-left"><a href="{{ route('accounting.journal-entries.show', $entry['id']) }}" class="inline-flex items-center gap-1 text-xs font-bold text-[#7F1D2D] hover:underline">عرض القيد <i data-lucide="arrow-up-left" class="h-3.5 w-3.5"></i></a></td>
+                                                <td class="px-4 py-3 text-left"><a href="{{ route('accounting.journal-entries.show', $entry['id']) }}" class="inline-flex items-center gap-1 text-xs font-bold text-[#1E3A5F] hover:underline">عرض القيد <i data-lucide="arrow-up-left" class="h-3.5 w-3.5"></i></a></td>
                                             </tr>
                                         @endforeach
                                     </tbody>

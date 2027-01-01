@@ -56,13 +56,13 @@
             <span class="font-bold text-slate-700">ترحيل المصنعية: </span>
             @if ($scrap->fee_payment_type === 'cash' && $scrap->feePaymentVoucher)
                 سند صرف
-                <a href="{{ route('accounting.payment-vouchers.show', $scrap->feePaymentVoucher) }}" class="font-bold text-[#7F1D2D] hover:underline">{{ $scrap->feePaymentVoucher->voucher_no }}</a>
+                <a href="{{ route('accounting.payment-vouchers.show', $scrap->feePaymentVoucher) }}" class="font-bold text-[#1E3A5F] hover:underline">{{ $scrap->feePaymentVoucher->voucher_no }}</a>
                 (مدين مخزون الذهب / دائن الصندوق أو البنك)
             @elseif ($scrap->fee_payment_type === 'supplier')
                 آجل على المورد <span class="font-bold text-slate-800">{{ $scrap->feeSupplier->name ?? '—' }}</span>
                 (مدين مخزون الذهب / دائن المورد)
                 @if ($scrap->fee_journal_entry_id)
-                    — <a href="{{ route('accounting.journal-entries.show', $scrap->fee_journal_entry_id) }}" class="font-bold text-[#7F1D2D] hover:underline">القيد</a>
+                    — <a href="{{ route('accounting.journal-entries.show', $scrap->fee_journal_entry_id) }}" class="font-bold text-[#1E3A5F] hover:underline">القيد</a>
                 @endif
             @else
                 مُضافة لتكلفة عيار 24 بدون قيد (عملية قبل تفعيل ترحيل المصنعية).

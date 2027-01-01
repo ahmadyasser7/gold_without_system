@@ -72,7 +72,7 @@
     }
 </style>
 <div class="mx-auto max-w-[1600px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
         <div class="relative flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -122,7 +122,7 @@
                     @foreach ($branches as $branch)
                         <label class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-bold text-slate-700 transition hover:bg-white">
                             <input type="checkbox" name="branch_ids[]" value="{{ $branch->id }}" @checked(in_array((int) $branch->id, $selectedBranchIds, true))
-                                class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#7F1D2D]">
+                                class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#1E3A5F]">
                             <span>{{ $branch->name }}</span>
                         </label>
                     @endforeach
@@ -181,7 +181,7 @@
                 </select>
             </div>
             <div class="grid grid-cols-[1fr_auto] items-center gap-2">
-                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-[#681825]">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-[#19304E]">
                     <i data-lucide="filter" class="h-4 w-4"></i>
                     تطبيق
                 </button>
@@ -214,7 +214,7 @@
         </div>
         <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
             <p class="text-xs font-bold text-slate-500">الصافي</p>
-            <p class="mt-1 text-lg font-extrabold {{ $summary['net'] < 0 ? 'text-red-700' : 'text-[#7F1D2D]' }}">{{ number_format($summary['net'], 2) }}</p>
+            <p class="mt-1 text-lg font-extrabold {{ $summary['net'] < 0 ? 'text-red-700' : 'text-[#1E3A5F]' }}">{{ number_format($summary['net'], 2) }}</p>
         </div>
     </div>
 
@@ -290,7 +290,7 @@
                                         <td class="px-5 py-3 text-sm font-extrabold text-slate-800">إجماليات ميزان المراجعة</td>
                                         <td class="px-4 py-3 text-left text-sm font-extrabold text-slate-900">{{ number_format($trialBalanceDebitTotal, 2) }}</td>
                                         <td class="px-4 py-3 text-left text-sm font-extrabold text-slate-900">{{ number_format($trialBalanceCreditTotal, 2) }}</td>
-                                        <td class="px-5 py-3 text-left text-sm font-extrabold {{ abs($trialBalanceDifference) > 0.01 ? 'text-red-600' : 'text-[#7F1D2D]' }}">{{ number_format($trialBalanceDifference, 2) }}</td>
+                                        <td class="px-5 py-3 text-left text-sm font-extrabold {{ abs($trialBalanceDifference) > 0.01 ? 'text-red-600' : 'text-[#1E3A5F]' }}">{{ number_format($trialBalanceDifference, 2) }}</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -355,7 +355,7 @@
                                 </div>
                                 <div class="rounded-xl bg-slate-50 p-4">
                                     <p class="text-xs font-bold text-slate-500">صافي الربح</p>
-                                    <p class="mt-1 text-lg font-extrabold text-[#7F1D2D]">{{ number_format($financialStatements['income_statement']['totals']['net_profit'], 2) }}</p>
+                                    <p class="mt-1 text-lg font-extrabold text-[#1E3A5F]">{{ number_format($financialStatements['income_statement']['totals']['net_profit'], 2) }}</p>
                                 </div>
                             </div>
                         @endif
@@ -406,7 +406,7 @@
                             </td>
                             <td class="px-4 py-3.5 text-left text-sm font-semibold text-slate-700">{{ number_format($account['debit'], 2) }}</td>
                             <td class="px-4 py-3.5 text-left text-sm font-semibold text-slate-700">{{ number_format($account['credit'], 2) }}</td>
-                            <td class="px-5 py-3.5 text-left text-sm font-extrabold {{ $account['net'] < 0 ? 'text-red-700' : 'text-[#7F1D2D]' }}">{{ number_format($account['net'], 2) }}</td>
+                            <td class="px-5 py-3.5 text-left text-sm font-extrabold {{ $account['net'] < 0 ? 'text-red-700' : 'text-[#1E3A5F]' }}">{{ number_format($account['net'], 2) }}</td>
                         </tr>
                     @empty
                         <tr>
@@ -430,7 +430,7 @@
 <dialog id="mainPrintOptionsModal" class="m-auto max-h-[calc(100dvh-2rem)] w-[min(680px,calc(100%-2rem))] overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl backdrop:bg-slate-900/45">
     <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
         <div class="flex items-center gap-4">
-            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#7F1D2D] text-white shadow-md">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#1E3A5F] text-white shadow-md">
                 <i data-lucide="printer" class="h-6 w-6"></i>
             </span>
             <div>
@@ -439,12 +439,12 @@
             </div>
         </div>
         <div class="flex items-center gap-2">
-            <button type="submit" form="mainPrintOptionsForm" class="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-4 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#681825]">
+            <button type="submit" form="mainPrintOptionsForm" class="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#19304E]">
                 <i data-lucide="printer" class="h-4 w-4"></i>
                 طباعة
             </button>
             <a href="{{ route('settings.printing') }}" title="تخصيص الطباعة"
-                class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-50 hover:text-[#7F1D2D]">
+                class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-50 hover:text-[#1E3A5F]">
                 <i data-lucide="settings-2" class="h-4 w-4"></i>
             </a>
             <button type="button" data-main-print-options-close class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-50">
@@ -461,7 +461,7 @@
                 '3' => ['title' => 'حسابات أربع أرقام', 'description' => 'المستوى الثالث فقط — كود أربع أرقام', 'icon' => 'grid-2x2'],
                 '4' => ['title' => 'الحسابات التفصيلية', 'description' => 'المستوى الرابع فقط — الحسابات التفصيلية', 'icon' => 'list'],
             ] as $value => $option)
-                <label class="flex min-h-[72px] cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5 transition hover:border-[#7F1D2D]/40 has-[:checked]:border-[#7F1D2D] has-[:checked]:bg-emerald-50/40">
+                <label class="flex min-h-[72px] cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5 transition hover:border-[#1E3A5F]/40 has-[:checked]:border-[#1E3A5F] has-[:checked]:bg-emerald-50/40">
                     <input type="radio" name="account_level_scope" value="{{ $value }}" @checked(($filters['account_level_scope'] ?? 'all') === $value) class="h-5 w-5 border-slate-300 text-blue-600 focus:ring-blue-500">
                     <i data-lucide="{{ $option['icon'] }}" class="h-4 w-4 text-slate-500"></i>
                     <span class="min-w-0 flex-1">
@@ -486,7 +486,7 @@
                 @foreach ($branches as $branch)
                     <label class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-bold text-slate-700 transition hover:bg-white">
                         <input type="checkbox" name="branch_ids[]" value="{{ $branch->id }}" @checked(in_array((int) $branch->id, $selectedBranchIds, true))
-                            class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#7F1D2D]">
+                            class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#1E3A5F]">
                         <span>{{ $branch->name }}</span>
                     </label>
                 @endforeach
@@ -545,7 +545,7 @@
                 </select>
             </div>
         </div>
-        <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-4 py-3 text-base font-extrabold text-white transition hover:bg-[#681825]">
+        <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-3 text-base font-extrabold text-white transition hover:bg-[#19304E]">
             <i data-lucide="printer" class="h-5 w-5"></i>
             طباعة
         </button>

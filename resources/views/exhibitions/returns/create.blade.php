@@ -58,7 +58,7 @@
                 </section>
 
                 <section data-onboarding-id="exhibition-return-create-actions" class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
-                    <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:bg-[#681825]">
+                    <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(30,58,95,.18)] transition hover:bg-[#19304E]">
                         <i data-lucide="save" class="h-4 w-4"></i>
                         حفظ المرتجع
                     </button>
@@ -71,7 +71,7 @@
 
             <section data-onboarding-id="exhibition-return-create-lines" class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm lg:col-span-2">
                 <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="gem" class="h-4 w-4"></i></span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="gem" class="h-4 w-4"></i></span>
                     <h2 class="text-sm font-bold text-slate-800">قطع الفاتورة</h2>
                 </div>
                 <div class="overflow-x-auto">
@@ -91,7 +91,7 @@
                                 @if ($availableQty > 0)
                                     <tr>
                                         <td class="px-4 py-3">
-                                            <input type="checkbox" data-line-toggle data-line-id="{{ $line->id }}" class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+                                            <input type="checkbox" data-line-toggle data-line-id="{{ $line->id }}" class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]">
                                         </td>
                                         <td class="px-3 py-3">
                                             <p class="font-bold text-slate-800">{{ $line->exhibitionProduct->name }}</p>

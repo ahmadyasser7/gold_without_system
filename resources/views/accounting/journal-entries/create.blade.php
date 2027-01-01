@@ -5,7 +5,7 @@
 @section('content')
 @php($initialLines = old('lines', []))
 <div class="mx-auto max-w-[1100px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -50,7 +50,7 @@
 
         <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                     <i data-lucide="file-text" class="h-4 w-4"></i>
                 </span>
                 <h2 class="text-sm font-bold text-slate-800">بيانات القيد</h2>
@@ -72,7 +72,7 @@
         <section class="mt-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="flex items-center justify-between gap-2 border-b border-slate-100 px-5 py-4">
                 <div class="flex items-center gap-2">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                         <i data-lucide="book-text" class="h-4 w-4"></i>
                     </span>
                     <h2 class="text-sm font-bold text-slate-800">أسطر القيد</h2>
@@ -103,7 +103,7 @@
 
             <div class="border-t border-slate-100 px-5 py-3.5">
                 <button type="button" id="je-add-line"
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:border-[#A8B0BB] hover:text-[#7F1D2D]">
+                    class="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:border-[#A8B0BB] hover:text-[#1E3A5F]">
                     <i data-lucide="plus" class="h-3.5 w-3.5"></i>
                     إضافة سطر
                 </button>
@@ -113,7 +113,7 @@
         <div class="mt-5 flex items-center justify-end gap-2">
             <a href="{{ route('accounting.journal-entries.index') }}" class="rounded-xl px-4 py-2.5 text-sm font-bold text-slate-500 transition hover:bg-slate-100">إلغاء</a>
             <button type="submit" id="je-save-balanced"
-                class="inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15 disabled:cursor-not-allowed disabled:opacity-40">
+                class="inline-flex items-center gap-2 rounded-xl bg-[#1E3A5F] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15 disabled:cursor-not-allowed disabled:opacity-40">
                 <i data-lucide="save" class="h-4 w-4"></i>
                 حفظ كمسودة
             </button>
@@ -128,7 +128,7 @@
     <div class="relative w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl">
         <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
             <div class="flex items-center gap-2.5">
-                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                     <i data-lucide="file-spreadsheet" class="h-4 w-4"></i>
                 </span>
                 <h2 class="font-bold text-slate-800">استيراد أسطر قيد من إكسل</h2>
@@ -141,12 +141,12 @@
         <form method="POST" action="{{ route('accounting.journal-entries.import.upload') }}" enctype="multipart/form-data" class="space-y-4 px-5 py-5">
             @csrf
 
-            <a href="{{ route('accounting.journal-entries.import.template') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#7F1D2D] hover:underline">
+            <a href="{{ route('accounting.journal-entries.import.template') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E3A5F] hover:underline">
                 <i data-lucide="download" class="h-3.5 w-3.5"></i>
                 تحميل قالب فارغ بالأعمدة الصحيحة
             </a>
 
-            <label class="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/70 px-4 py-6 text-center text-xs font-semibold text-slate-500 transition hover:border-[#A8B0BB] hover:text-[#7F1D2D]">
+            <label class="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/70 px-4 py-6 text-center text-xs font-semibold text-slate-500 transition hover:border-[#A8B0BB] hover:text-[#1E3A5F]">
                 <i data-lucide="cloud-upload" class="h-6 w-6"></i>
                 <span data-je-import-file-label>اضغط لاختيار ملف الإكسل</span>
                 <input type="file" name="excel_file" accept=".xlsx,.xls" required class="hidden" data-je-import-file-input>
@@ -154,7 +154,7 @@
 
             <p class="text-[11px] leading-5 text-slate-400">"كود الحساب" لازم يطابق كود حساب موجود بدليل الحسابات ويقبل الترحيل اليدوي. الأسطر الصالحة تُعبّى تلقائيًا بنموذج القيد أعلاه — راجعها وأضف سطر الموازنة قبل الحفظ.</p>
 
-            <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(127,29,45,.23)] transition hover:-translate-y-0.5">
+            <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(30,58,95,.23)] transition hover:-translate-y-0.5">
                 <i data-lucide="upload" class="h-4 w-4"></i>
                 رفع وتعبئة النموذج
             </button>

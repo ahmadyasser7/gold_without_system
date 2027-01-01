@@ -7,7 +7,7 @@
     $field = 'w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#A8B0BB] focus:bg-white focus:ring-4 focus:ring-[#A8B0BB]/10';
 @endphp
 <div class="mx-auto max-w-[1100px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -32,7 +32,7 @@
         @csrf
         @method('PUT')
         <h2 class="mb-4 flex items-center gap-2 text-sm font-bold text-slate-800">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="key-round" class="h-4 w-4"></i></span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="key-round" class="h-4 w-4"></i></span>
             مفاتيح الربط
         </h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -60,7 +60,7 @@
             لأسباب أمنية، المفاتيح المحفوظة لا تُعرض هنا كاملة — اترك الحقل فاضي إذا ما تبي تغيّر المفتاح الحالي.
         </p>
         <div class="mt-4 flex justify-end">
-            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#1E3A5F] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                 <i data-lucide="save" class="h-4 w-4"></i>
                 حفظ المفاتيح
             </button>
@@ -69,7 +69,7 @@
 
     <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
         <h2 class="mb-4 flex items-center gap-2 text-sm font-bold text-slate-800">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="coins" class="h-4 w-4"></i></span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="coins" class="h-4 w-4"></i></span>
             استهلاك API التقديري
         </h2>
 
@@ -126,7 +126,7 @@
 
     <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
         <h2 class="mb-1 flex items-center gap-2 text-sm font-bold text-slate-800">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="image" class="h-4 w-4"></i></span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="image" class="h-4 w-4"></i></span>
             صور الموديل حسب الصنف
         </h2>
         <p class="mb-4 text-xs text-slate-400">صورة "قالب" ثابتة لكل صنف (مثلًا: يد للخواتم، أذن للحلقان) — تُستخدم كمرجع أساسي (اليد/الخلفية/الإضاءة) عند توليد أي صورة لقطعة من هذا الصنف. أي صنف جديد يُنشأ لاحقًا يظهر هنا تلقائيًا.</p>
@@ -149,7 +149,7 @@
                         <form method="POST" action="{{ route('settings.ai-image-generation.category-model-image', $category) }}" enctype="multipart/form-data" class="flex items-center gap-2">
                             @csrf
                             <input type="file" name="model_image" accept="image/*" required class="flex-1 text-xs">
-                            <button type="submit" class="shrink-0 rounded-lg bg-[#7F1D2D] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#681825]">
+                            <button type="submit" class="shrink-0 rounded-lg bg-[#1E3A5F] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#19304E]">
                                 {{ $category->model_image ? 'استبدال' : 'رفع' }}
                             </button>
                         </form>

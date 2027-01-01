@@ -20,7 +20,7 @@
 @endphp
 
 <div class="mx-auto max-w-[1600px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7" data-onboarding-id="weight-stocktakes-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7" data-onboarding-id="weight-stocktakes-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -108,7 +108,7 @@
                                 class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm text-slate-800 outline-none focus:border-[#A8B0BB] focus:bg-white focus:ring-4 focus:ring-[#A8B0BB]/10">
                         </div>
                         <button type="submit" data-weight-stocktake-submit
-                            class="inline-flex items-center gap-2 self-end rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+                            class="inline-flex items-center gap-2 self-end rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                             <i data-lucide="save" class="h-4 w-4"></i>
                             حفظ جلسة الجرد
                         </button>
@@ -185,7 +185,7 @@
                             <td class="px-5 py-4 text-slate-600">{{ $session->createdByEmployee->name ?? '—' }}</td>
                             <td class="px-5 py-4">
                                 <a href="{{ route('weight-stocktakes.show', $session) }}"
-                                    title="فتح الجلسة" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]">
+                                    title="فتح الجلسة" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]">
                                     <i data-lucide="arrow-left" class="h-[17px] w-[17px]"></i>
                                 </a>
                             </td>

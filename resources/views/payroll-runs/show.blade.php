@@ -15,7 +15,7 @@
 @endphp
 
 <div class="mx-auto max-w-[1400px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -78,9 +78,9 @@
             <p class="text-xs font-medium text-slate-500">إجمالي الخصومات الأخرى</p>
             <p class="mt-1 text-lg font-extrabold text-slate-800" data-total-other>{{ number_format($totalOther, 2) }}</p>
         </div>
-        <div class="rounded-2xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.04] p-4 shadow-sm">
-            <p class="text-xs font-medium text-[#7F1D2D]/70">صافي المستحق للموظفين</p>
-            <p class="mt-1 text-lg font-extrabold text-[#7F1D2D]" data-total-net>{{ number_format($totalNet, 2) }}</p>
+        <div class="rounded-2xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.04] p-4 shadow-sm">
+            <p class="text-xs font-medium text-[#1E3A5F]/70">صافي المستحق للموظفين</p>
+            <p class="mt-1 text-lg font-extrabold text-[#1E3A5F]" data-total-net>{{ number_format($totalNet, 2) }}</p>
         </div>
     </section>
 
@@ -90,7 +90,7 @@
 
         <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                     <i data-lucide="users" class="h-4 w-4"></i>
                 </span>
                 <div>
@@ -161,7 +161,7 @@
                                         {{ number_format($line->other_deduction, 2) }}
                                     @endif
                                 </td>
-                                <td class="px-4 py-3.5 font-bold {{ (float) $line->net_amount < 0 ? 'text-red-600' : 'text-[#7F1D2D]' }}" data-net-cell>{{ number_format($line->net_amount, 2) }}</td>
+                                <td class="px-4 py-3.5 font-bold {{ (float) $line->net_amount < 0 ? 'text-red-600' : 'text-[#1E3A5F]' }}" data-net-cell>{{ number_format($line->net_amount, 2) }}</td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -181,15 +181,15 @@
     </form>
 
     @if ($isDraft)
-        <section class="flex items-center justify-between gap-4 rounded-2xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.04] px-5 py-4">
+        <section class="flex items-center justify-between gap-4 rounded-2xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.04] px-5 py-4">
             <div>
-                <h3 class="font-bold text-[#7F1D2D]">اعتماد وترحيل المسيّر</h3>
-                <p class="mt-0.5 text-xs text-[#7F1D2D]/70">يُنشئ قيد محاسبي واحد ويُقفل المسيّر نهائيًا — لا يمكن التراجع بعدها. احفظ التعديلات أولًا.</p>
+                <h3 class="font-bold text-[#1E3A5F]">اعتماد وترحيل المسيّر</h3>
+                <p class="mt-0.5 text-xs text-[#1E3A5F]/70">يُنشئ قيد محاسبي واحد ويُقفل المسيّر نهائيًا — لا يمكن التراجع بعدها. احفظ التعديلات أولًا.</p>
             </div>
             <form method="POST" action="{{ route('payroll-runs.post', $payrollRun) }}" data-confirm="اعتماد وترحيل هذا المسيّر؟ هذا الإجراء نهائي.">
                 @csrf
                 @method('PATCH')
-                <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-6 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5">
+                <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-6 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(30,58,95,.18)] transition hover:-translate-y-0.5">
                     <i data-lucide="check-circle" class="h-4 w-4"></i>
                     اعتماد وترحيل
                 </button>
@@ -244,7 +244,7 @@
                 if (netCell) {
                     netCell.textContent = formatNumber(net);
                     netCell.classList.toggle('text-red-600', net < 0);
-                    netCell.classList.toggle('text-[#7F1D2D]', net >= 0);
+                    netCell.classList.toggle('text-[#1E3A5F]', net >= 0);
                 }
                 if (net < 0) anyNegative = true;
                 sums.net += net;

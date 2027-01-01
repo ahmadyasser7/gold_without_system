@@ -12,7 +12,7 @@
             .'<span class="min-w-0 text-[13px] font-bold leading-5 text-slate-700">'.$label.'</span>'
             .'<span class="relative inline-flex shrink-0 items-center"><input type="hidden" name="config['.$key.']" value="0">'
             .'<input type="checkbox" name="config['.$key.']" value="1" data-preview-field '.($checked ? 'checked' : '').' class="peer sr-only">'
-            .'<span class="h-6 w-11 rounded-full bg-slate-200 transition peer-checked:bg-[#7F1D2D] peer-focus:ring-4 peer-focus:ring-[#A8B0BB]/25"></span>'
+            .'<span class="h-6 w-11 rounded-full bg-slate-200 transition peer-checked:bg-[#1E3A5F] peer-focus:ring-4 peer-focus:ring-[#A8B0BB]/25"></span>'
             .'<span class="pointer-events-none absolute right-1 h-4 w-4 rounded-full bg-white shadow-sm transition peer-checked:translate-x-[-20px]"></span></span>'
             .'</label>';
     };
@@ -122,7 +122,7 @@
                 $section = function ($icon, $title, $bodyHtml, $description = '') {
                     return '<section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm" data-collapse-section>'
                         .'<button type="button" data-collapse-toggle class="flex w-full items-center gap-3 px-5 py-4 text-right transition hover:bg-slate-50">'
-                            .'<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="'.$icon.'" class="h-[18px] w-[18px]"></i></span>'
+                            .'<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="'.$icon.'" class="h-[18px] w-[18px]"></i></span>'
                             .'<span class="min-w-0 flex-1"><span class="block text-sm font-extrabold text-slate-800">'.$title.'</span>'
                             .($description !== '' ? '<span class="mt-0.5 block text-[11px] font-medium leading-5 text-slate-400">'.$description.'</span>' : '').'</span>'
                             .'<i data-lucide="chevron-down" class="h-4 w-4 shrink-0 text-slate-400 transition-transform" data-collapse-chevron style="transform: rotate(-180deg)"></i>'
@@ -135,7 +135,7 @@
 
                 $settingsGroup = function ($icon, $title, $description, $bodyHtml) {
                     return '<div class="rounded-2xl border border-slate-200 bg-slate-50/55 p-3.5">'
-                        .'<div class="mb-3 flex items-start gap-2.5"><span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#7F1D2D] shadow-sm"><i data-lucide="'.$icon.'" class="h-4 w-4"></i></span>'
+                        .'<div class="mb-3 flex items-start gap-2.5"><span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#1E3A5F] shadow-sm"><i data-lucide="'.$icon.'" class="h-4 w-4"></i></span>'
                         .'<div><p class="text-xs font-extrabold text-slate-700">'.$title.'</p><p class="mt-0.5 text-[10px] leading-4 text-slate-400">'.$description.'</p></div></div>'
                         .'<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">'.$bodyHtml.'</div></div>';
                 };
@@ -152,7 +152,7 @@
                             <span class="text-sm font-semibold text-slate-700">تعيين كافتراضية</span>
                             <span>
                                 <input type="hidden" name="is_default" value="0">
-                                <input type="checkbox" name="is_default" value="1" '.(old('is_default', $printTemplate->is_default ?? false) ? 'checked' : '').' class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+                                <input type="checkbox" name="is_default" value="1" '.(old('is_default', $printTemplate->is_default ?? false) ? 'checked' : '').' class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]">
                             </span>
                         </label>
                     </div>
@@ -308,7 +308,7 @@
             @if (($isReport || in_array($type, ['sales_invoice', 'price_quote'], true)) && ! empty($availableColumns))
                 <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm" data-collapse-section>
                     <button type="button" data-collapse-toggle class="flex w-full items-center gap-2 px-5 py-4 text-right hover:bg-slate-50">
-                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="columns-3" class="h-4 w-4"></i></span>
+                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="columns-3" class="h-4 w-4"></i></span>
                         <span class="flex-1 text-sm font-bold text-slate-800">أعمدة {{ \App\Support\PrintDocumentTypes::label($type) }}</span>
                         <i data-lucide="chevron-down" class="h-4 w-4 shrink-0 rotate-180 text-slate-400 transition-transform" data-collapse-chevron></i>
                     </button>
@@ -323,7 +323,7 @@
                                             <input type="hidden" data-column-key name="config[report_columns][{{ $index }}][key]" value="{{ $column['key'] }}">
                                             <input type="hidden" name="config[report_columns][{{ $index }}][visible]" value="0">
                                             <label class="flex items-center gap-2">
-                                                <input type="checkbox" name="config[report_columns][{{ $index }}][visible]" value="1" data-preview-field @checked($column['visible'] ?? true) class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D]">
+                                                <input type="checkbox" name="config[report_columns][{{ $index }}][visible]" value="1" data-preview-field @checked($column['visible'] ?? true) class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F]">
                                                 <input type="text" name="config[report_columns][{{ $index }}][label]" value="{{ $column['label'] }}" maxlength="80" data-preview-field class="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-700">
                                             </label>
                                         </div>
@@ -519,7 +519,7 @@
                 'حجم الورق واتجاهه والمسافات المحيطة بالمحتوى.') !!}
 
             <div class="flex justify-end">
-                <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+                <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#1E3A5F] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                     <i data-lucide="save" class="h-4 w-4"></i>
                     حفظ التصميم
                 </button>
@@ -536,7 +536,7 @@
                     <iframe data-preview-frame class="h-[calc(100vh-190px)] w-full bg-white" title="معاينة التصميم"></iframe>
                     <div data-preview-loading class="pointer-events-none absolute inset-0 flex items-center justify-center bg-white/70 opacity-0 backdrop-blur-[1px] transition-opacity duration-200">
                         <div class="flex flex-col items-center gap-3">
-                            <span class="h-9 w-9 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#7F1D2D]"></span>
+                            <span class="h-9 w-9 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#1E3A5F]"></span>
                             <span class="text-xs font-bold text-slate-500">جارِ تحديث المعاينة...</span>
                         </div>
                     </div>

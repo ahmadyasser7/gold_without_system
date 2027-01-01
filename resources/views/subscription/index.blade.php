@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="mx-auto max-w-lg space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -20,7 +20,7 @@
 
     <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
         <div class="flex flex-col items-center gap-4 px-6 py-8 text-center">
-            <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7F1D2D] to-[#400F17] text-[#D1D6DD] shadow-sm">
+            <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30] text-[#D1D6DD] shadow-sm">
                 <i data-lucide="gem" class="h-7 w-7"></i>
             </span>
 

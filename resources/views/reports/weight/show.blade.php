@@ -27,10 +27,10 @@
 
 <div class="mx-auto max-w-[1200px] space-y-5 print:max-w-none print:space-y-3">
     {{-- رصيد الأوزان: بلا overflow-hidden كي لا تُقصّ قائمة الطباعة المنسدلة --}}
-    <section class="relative {{ $report === 'balances' ? 'z-10' : 'overflow-hidden' }} rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7 print:rounded-none print:bg-none print:bg-white print:px-0 print:py-3 print:text-[#7F1D2D] print:shadow-none">
+    <section class="relative {{ $report === 'balances' ? 'z-10' : 'overflow-hidden' }} rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7 print:rounded-none print:bg-none print:bg-white print:px-0 print:py-3 print:text-[#1E3A5F] print:shadow-none">
         <div class="relative flex flex-wrap items-start justify-between gap-4">
             <div>
-                <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2] print:text-[#7F1D2D]">
+                <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2] print:text-[#1E3A5F]">
                     <i data-lucide="{{ $meta['icon'] }}" class="h-4 w-4"></i>
                     تقارير الأوزان
                 </div>
@@ -58,11 +58,11 @@
                             </summary>
                             <div class="absolute end-0 z-20 mt-2 w-56 overflow-hidden rounded-xl border border-slate-200 bg-white text-right shadow-lg">
                                 <a href="{{ route($routeBase.'.print', array_merge(request()->query(), ['mode' => 'summary'])) }}" target="_blank" class="flex items-center gap-2 px-4 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-50">
-                                    <i data-lucide="list" class="h-4 w-4 text-[#7F1D2D]"></i>
+                                    <i data-lucide="list" class="h-4 w-4 text-[#1E3A5F]"></i>
                                     إجمالي
                                 </a>
                                 <a href="{{ route($routeBase.'.print', array_merge(request()->query(), ['mode' => 'detailed'])) }}" target="_blank" class="flex items-center gap-2 border-t border-slate-100 px-4 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-50">
-                                    <i data-lucide="list-tree" class="h-4 w-4 text-[#7F1D2D]"></i>
+                                    <i data-lucide="list-tree" class="h-4 w-4 text-[#1E3A5F]"></i>
                                     تفصيلي
                                     <span class="text-[11px] font-semibold text-slate-400">(الحركات والأرصدة الافتتاحية)</span>
                                 </a>
@@ -76,7 +76,7 @@
                         </a>
                     @endif
                     <a href="{{ route($routeBase.'.export', request()->query()) }}"
-                        class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
+                        class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
                         <i data-lucide="file-spreadsheet" class="h-4 w-4"></i>
                         تصدير Excel
                     </a>
@@ -97,7 +97,7 @@
                     <input type="date" name="date_to" value="{{ $filters['date_to'] }}" class="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-700 outline-none transition focus:border-[#A8B0BB] focus:bg-white focus:ring-4 focus:ring-[#A8B0BB]/10">
                 </div>
                 <div class="flex gap-2">
-                    <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                         <i data-lucide="filter" class="h-4 w-4"></i>
                         تطبيق
                     </button>

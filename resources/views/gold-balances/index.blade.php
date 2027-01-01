@@ -14,7 +14,7 @@
 @endpush
 
 <div class="mx-auto max-w-[1600px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7" data-onboarding-id="gold-balances-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7" data-onboarding-id="gold-balances-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -62,7 +62,7 @@
 
     <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm" data-onboarding-id="gold-balances-table">
         <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                 <i data-lucide="coins" class="h-4 w-4"></i>
             </span>
             <h2 class="text-sm font-bold text-slate-800">جدول الأرصدة</h2>
@@ -102,7 +102,7 @@
                                 <td class="px-5 py-3.5 font-semibold text-[#16856B] tabular-nums">{{ number_format((float) $balance->total_cost, 2) }}</td>
                                 <td class="px-5 py-3.5 text-left">
                                     <a href="{{ route('gold-balances.show', $balance) }}" title="سجل الحركة"
-                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]">
+                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]">
                                         <i data-lucide="arrow-left" class="h-[17px] w-[17px]"></i>
                                     </a>
                                 </td>

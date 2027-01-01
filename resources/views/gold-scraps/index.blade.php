@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="mx-auto max-w-[1400px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -16,7 +16,7 @@
                 <p class="mt-1.5 max-w-xl text-sm leading-6 text-white/65">حوّل وزنًا من عيار 18 أو 21 أو 22 إلى عيار 24 — يُخصم من العيار المصدر ويُضاف لرصيد 24، وفرق العيار يُحسب تلقائيًا.</p>
             </div>
             <a href="{{ route('gold-scraps.create') }}"
-                class="inline-flex items-center gap-2 self-start rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-[#7F1D2D] shadow-sm transition hover:bg-[#F7F8FA] sm:self-auto">
+                class="inline-flex items-center gap-2 self-start rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-[#1E3A5F] shadow-sm transition hover:bg-[#F7F8FA] sm:self-auto">
                 <i data-lucide="plus" class="h-4 w-4"></i>
                 إتلاف جديد
             </a>
@@ -62,7 +62,7 @@
                             <td class="px-5 py-4 text-slate-600">{{ $scrap->createdByEmployee->name ?? '—' }}</td>
                             <td class="px-5 py-4">
                                 <a href="{{ route('gold-scraps.show', $scrap) }}" title="فتح"
-                                    class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]">
+                                    class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]">
                                     <i data-lucide="arrow-left" class="h-[17px] w-[17px]"></i>
                                 </a>
                             </td>

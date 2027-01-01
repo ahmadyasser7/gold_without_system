@@ -58,7 +58,7 @@
                         <span class="text-slate-500">القطع المختارة</span>
                         <span class="font-extrabold text-slate-800" id="selected-count">0</span>
                     </div>
-                    <button type="submit" id="submit-btn" disabled class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:bg-[#681825] disabled:cursor-not-allowed disabled:opacity-40">
+                    <button type="submit" id="submit-btn" disabled class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(30,58,95,.18)] transition hover:bg-[#19304E] disabled:cursor-not-allowed disabled:opacity-40">
                         <i data-lucide="save" class="h-4 w-4"></i>
                         حفظ المرتجع
                     </button>
@@ -67,7 +67,7 @@
 
             <section data-onboarding-id="exhibition-bulk-return-create-products" class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm lg:col-span-2">
                 <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="gem" class="h-4 w-4"></i></span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="gem" class="h-4 w-4"></i></span>
                     <h2 class="text-sm font-bold text-slate-800">قطع المورد المتوفرة</h2>
                 </div>
                 <div id="products-box" class="px-5 py-16 text-center">
@@ -118,8 +118,8 @@
 
                 var rows = products.map(function (p) {
                     return '<label class="flex items-center gap-3 border-b border-slate-100 px-5 py-3 text-sm transition hover:bg-slate-50">' +
-                        '<input type="checkbox" name="exhibition_product_ids[]" value="' + p.id + '" class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">' +
-                        '<span class="font-mono text-xs font-bold text-[#7F1D2D]">' + p.item_code + '</span>' +
+                        '<input type="checkbox" name="exhibition_product_ids[]" value="' + p.id + '" class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]">' +
+                        '<span class="font-mono text-xs font-bold text-[#1E3A5F]">' + p.item_code + '</span>' +
                         '<span class="flex-1 font-bold text-slate-700">' + p.name + '</span>' +
                         '<span class="text-xs text-slate-500">' + (p.karat ? p.karat + ' عيار' : '') + '</span>' +
                         '<span class="text-xs font-bold text-slate-700">' + Number(p.cost_price).toFixed(2) + '</span>' +

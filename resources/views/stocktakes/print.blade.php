@@ -29,22 +29,22 @@
         .seg { display: flex; gap: 6px; }
         .seg label { flex: 1; text-align: center; padding: 7px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
         .seg input { display: none; }
-        .seg input:checked + span { color: #7F1D2D; }
-        .seg label:has(input:checked) { background: #ecfdf5; border-color: #7F1D2D; color: #7F1D2D; }
+        .seg input:checked + span { color: #1E3A5F; }
+        .seg label:has(input:checked) { background: #ecfdf5; border-color: #1E3A5F; color: #1E3A5F; }
         .btn { display: block; width: 100%; padding: 11px; border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; text-align: center; text-decoration: none; }
-        .btn-print { background: #7F1D2D; color: #fff; margin-top: 14px; }
+        .btn-print { background: #1E3A5F; color: #fff; margin-top: 14px; }
         .btn-light { background: #f3f4f6; color: #374151; margin-top: 8px; }
         .stage { flex: 1; overflow: auto; display: flex; justify-content: center; }
         .paper { background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,.15); padding: 12mm; min-height: 100px; }
-        .hdr { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 2px solid #7F1D2D; padding-bottom: 8px; margin-bottom: 10px; }
+        .hdr { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 2px solid #1E3A5F; padding-bottom: 8px; margin-bottom: 10px; }
         .hdr img { max-height: 54px; max-width: 120px; object-fit: contain; }
         .hdr .co { font-weight: 800; font-size: 1.25em; }
         .doc-title { text-align: center; font-weight: 800; font-size: 1.35em; margin: 6px 0; }
         .doc-sub { text-align: center; color: #4b5563; margin-bottom: 8px; white-space: pre-line; }
         .meta { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: .92em; margin-bottom: 8px; }
-        .meta b { color: #7F1D2D; }
+        .meta b { color: #1E3A5F; }
         table.data { width: 100%; border-collapse: collapse; }
-        table.data th { background: #7F1D2D; color: #fff; padding: 5px 6px; text-align: right; font-weight: 700; border: 1px solid #7F1D2D; }
+        table.data th { background: #1E3A5F; color: #fff; padding: 5px 6px; text-align: right; font-weight: 700; border: 1px solid #1E3A5F; }
         table.data td { padding: 4px 6px; border: 1px solid #d1d5db; vertical-align: middle; }
         table.data tr { break-inside: avoid; }
         table.data thead { display: table-header-group; }

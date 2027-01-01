@@ -12,7 +12,7 @@
     $money = fn ($v) => number_format((float) $v, 2);
 @endphp
 <div class="mx-auto max-w-[1600px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -27,7 +27,7 @@
                 <a href="{{ route('supplier-statement') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white/85 transition hover:bg-white/15">
                     <i data-lucide="receipt" class="h-3.5 w-3.5"></i> الحركات المالية
                 </a>
-                <span class="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-[#7F1D2D]">
+                <span class="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-[#1E3A5F]">
                     <i data-lucide="gem" class="h-3.5 w-3.5"></i> القطع المسجلة
                 </span>
                 @if ($pickedSuppliers->isNotEmpty() || $all)
@@ -42,7 +42,7 @@
 
     <section class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
         <div class="mb-4 flex items-center gap-2">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="sliders-horizontal" class="h-4 w-4"></i></span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="sliders-horizontal" class="h-4 w-4"></i></span>
             <div>
                 <h2 class="text-sm font-bold text-slate-800">بحث وتصفية</h2>
                 <p class="text-[11px] text-slate-400">اختر المورد ثم صفِّ القطع حسب المستند والحالة والفترة</p>
@@ -97,12 +97,12 @@
             <div class="flex flex-wrap items-center justify-between gap-3 md:col-span-4">
                 <label class="flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-600">
                     <input type="checkbox" name="hide_empty" value="1" @checked($hideEmpty)
-                        class="h-3.5 w-3.5 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+                        class="h-3.5 w-3.5 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]">
                     إخفاء الموردين بدون قطع مطابقة
                     <span class="font-normal text-slate-400">(يُفعَّل تلقائيًا مع «كل الموردين» وأي تصفية على الحالة أو السداد)</span>
                 </label>
                 <div class="flex gap-2">
-                    <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                         <i data-lucide="filter" class="h-4 w-4"></i> عرض القطع
                     </button>
                     @if ($hasFilters)
@@ -117,7 +117,7 @@
     </section>
 
     @if ($all)
-        <div class="flex items-center gap-2 rounded-2xl border border-[#7F1D2D]/10 bg-[#7F1D2D]/[0.04] px-4 py-3 text-xs font-bold text-[#7F1D2D]">
+        <div class="flex items-center gap-2 rounded-2xl border border-[#1E3A5F]/10 bg-[#1E3A5F]/[0.04] px-4 py-3 text-xs font-bold text-[#1E3A5F]">
             <i data-lucide="users-round" class="h-4 w-4"></i>
             {{ $hideEmpty ? 'الموردين الذين لديهم قطع مطابقة للتصفية: ' : 'كل الموردين: ' }}{{ $statements->count() }}
         </div>
@@ -132,7 +132,7 @@
         <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm" data-supplier-items="{{ $supplier->id }}">
             <div class="flex flex-col gap-4 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex items-center gap-3">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#7F1D2D] to-[#400F17] text-sm font-extrabold text-[#D1D6DD] shadow-sm">{{ mb_substr($supplier->name, 0, 1) }}</span>
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30] text-sm font-extrabold text-[#D1D6DD] shadow-sm">{{ mb_substr($supplier->name, 0, 1) }}</span>
                     <div>
                         <h2 class="font-bold text-slate-800">{{ $supplier->name }}</h2>
                         <p class="mt-0.5 text-xs text-slate-400">رقم المورد: {{ $supplier->number }}@if ($supplier->phone) — {{ $supplier->phone }}@endif</p>
@@ -171,7 +171,7 @@
                                 <tr>
                                     <td class="px-4 py-3 text-slate-600">{{ $row['date'] ?? '—' }}</td>
                                     <td class="px-4 py-3"><span class="text-xs font-bold text-slate-500">{{ $row['doc_type'] }}</span><span class="block font-mono text-xs text-slate-700">{{ $row['doc_no'] }}</span></td>
-                                    <td class="px-4 py-3 font-mono text-xs font-bold text-[#7F1D2D]">{{ $row['item_code'] }}</td>
+                                    <td class="px-4 py-3 font-mono text-xs font-bold text-[#1E3A5F]">{{ $row['item_code'] }}</td>
                                     <td class="px-4 py-3 text-slate-700">{{ $row['item_name'] ?: '—' }}</td>
                                     <td class="px-4 py-3 text-slate-600">{{ $row['karat'] ?: '—' }}</td>
                                     <td class="px-4 py-3 text-slate-600">{{ $row['weight_g'] > 0 ? number_format($row['weight_g'], 3) : '—' }}</td>

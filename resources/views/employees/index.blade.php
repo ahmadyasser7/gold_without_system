@@ -17,7 +17,7 @@
     $inactiveCount = $employees->count() - $activeCount;
 @endphp
 <div class="mx-auto max-w-[1600px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7" data-onboarding-id="employees-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7" data-onboarding-id="employees-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -32,8 +32,8 @@
             </div>
 
             <a href="{{ route('employees.create') }}"
-                class="group inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15 sm:self-auto">
-                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#5B1520]/10 transition group-hover:rotate-90">
+                class="group inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15 sm:self-auto">
+                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#162A44]/10 transition group-hover:rotate-90">
                     <i data-lucide="plus" class="h-4 w-4"></i>
                 </span>
                 إضافة موظف جديد
@@ -61,12 +61,12 @@
             </div>
         </div>
         <div class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#7F1D2D]">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#1E3A5F]">
                 <i data-lucide="user-x" class="h-5 w-5"></i>
             </span>
             <div>
                 <p class="text-xs font-medium text-slate-500">معطّل</p>
-                <p class="mt-0.5 text-xl font-extrabold text-[#7F1D2D]">{{ number_format($inactiveCount) }}</p>
+                <p class="mt-0.5 text-xl font-extrabold text-[#1E3A5F]">{{ number_format($inactiveCount) }}</p>
             </div>
         </div>
     </section>
@@ -98,7 +98,7 @@
                         <tr class="group transition hover:bg-[#A8B0BB]/[0.035]">
                             <td class="px-5 py-4">
                                 <div class="flex items-center gap-3">
-                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#7F1D2D] to-[#400F17] text-[#D1D6DD] shadow-sm">
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30] text-[#D1D6DD] shadow-sm">
                                         {{ mb_substr($employee->name, 0, 1) }}
                                     </span>
                                     <div class="min-w-0"><p class="font-bold text-slate-800">@if (filled($employee->employee_code))<span class="me-1.5 inline-block rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-bold text-slate-600" dir="ltr">{{ $employee->employee_code }}</span>@endif{{ $employee->name }}</p>
@@ -129,12 +129,12 @@
                             <td class="px-5 py-4">
                                 <div class="flex items-center gap-1">
                                     <a href="{{ route('employees.edit', $employee) }}"
-                                        title="تعديل الموظف" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]">
+                                        title="تعديل الموظف" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]">
                                         <i data-lucide="pencil" class="h-[17px] w-[17px]"></i>
                                     </a>
                                     @if (current_employee()?->is_admin)
                                         <a href="{{ route('employees.access.edit', $employee) }}"
-                                            title="الصلاحيات" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]">
+                                            title="الصلاحيات" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]">
                                             <i data-lucide="shield-check" class="h-[17px] w-[17px]"></i>
                                         </a>
                                     @endif
@@ -158,7 +158,7 @@
                                 </span>
                                 <h3 class="mt-4 font-bold text-slate-700">لا يوجد موظفون بعد</h3>
                                 <p class="mt-1 text-xs text-slate-400">أضف أول موظف للبدء في إدارة فريقك.</p>
-                                <a href="{{ route('employees.create') }}" class="mt-4 inline-block text-sm font-bold text-[#7F1D2D] hover:underline">إضافة موظف جديد</a>
+                                <a href="{{ route('employees.create') }}" class="mt-4 inline-block text-sm font-bold text-[#1E3A5F] hover:underline">إضافة موظف جديد</a>
                             </td>
                         </tr>
                     @endforelse

@@ -7,10 +7,10 @@
     $editFeatures = collect($featureDefs)->reject(fn ($d) => in_array($d[0], ['display', 'cash', 'posting'], true));
     $postingFeatures = collect($featureDefs)->filter(fn ($d) => $d[0] === 'posting');
     $displayFeatures = collect($featureDefs)->filter(fn ($d) => in_array($d[0], ['display', 'cash'], true));
-    $switchTrack = "h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-[#7F1D2D] peer-focus-visible:ring-4 peer-focus-visible:ring-[#7F1D2D]/20 after:absolute after:start-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-all after:content-[''] peer-checked:after:translate-x-[-1.25rem]";
+    $switchTrack = "h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-[#1E3A5F] peer-focus-visible:ring-4 peer-focus-visible:ring-[#1E3A5F]/20 after:absolute after:start-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-all after:content-[''] peer-checked:after:translate-x-[-1.25rem]";
 @endphp
 <div class="mx-auto max-w-[1100px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -30,7 +30,7 @@
 
         <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
             <h2 class="mb-1 flex items-center gap-2 text-sm font-bold text-slate-800">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="sliders-horizontal" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="sliders-horizontal" class="h-4 w-4"></i></span>
                 تعديل مستندات الشراء والعرض
             </h2>
             <p class="mb-4 text-xs leading-6 text-slate-500">
@@ -58,7 +58,7 @@
         @if ($postingFeatures->isNotEmpty())
         <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm" data-testid="skip-draft-features">
             <h2 class="mb-1 flex items-center gap-2 text-sm font-bold text-slate-800">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="sliders-horizontal" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="sliders-horizontal" class="h-4 w-4"></i></span>
                 تخطي المسودة
             </h2>
             <p class="mb-4 text-xs leading-6 text-slate-500">
@@ -85,7 +85,7 @@
 
         <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
             <h2 class="mb-1 flex items-center gap-2 text-sm font-bold text-slate-800">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="eye" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="eye" class="h-4 w-4"></i></span>
                 إظهار وإخفاء الحقول وتعديل التكلفة
             </h2>
             <p class="mb-4 text-xs leading-6 text-slate-500">التحكم بالحقول الظاهرة في نماذج الإدخال. إخفاء الحقل لا يحذف قيمه المحفوظة سابقًا في المستندات. تعديل التكلفة من شاشة القطعة لا يُنشئ قيدًا محاسبيًا.</p>
@@ -108,7 +108,7 @@
 
         <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm" data-testid="default-weight-warehouse">
             <h2 class="mb-1 flex items-center gap-2 text-sm font-bold text-slate-800">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="warehouse" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="warehouse" class="h-4 w-4"></i></span>
                 مستودع الذهب الافتراضي
             </h2>
             <p class="mb-4 text-xs leading-6 text-slate-500">يُختار مسبقًا في حقل «المستودع» لأسطر الذهب بالوزن في فاتورة البيع وسند العرض وفاتورة الشراء، ويمكن تغييره من السطر. اتركه فارغًا لإلغاء الافتراضي.</p>
@@ -126,7 +126,7 @@
 
         <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
             <h2 class="mb-1 flex items-center gap-2 text-sm font-bold text-slate-800">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="tag" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="tag" class="h-4 w-4"></i></span>
                 تثبيت المتغيرات الديناميكية
             </h2>
             <p class="mb-4 text-xs leading-6 text-slate-500">المتغيرات المحددة هنا تظهر تلقائيًا في كل بند جديد من فاتورة الشراء وسند العرض، فتكتب القيمة فقط دون «إضافة متغير». الصف الفارغ لا يُحفظ.</p>
@@ -136,8 +136,8 @@
             @else
                 <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($variantDefinitions as $vd)
-                        <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 has-[:checked]:border-[#7F1D2D]/40 has-[:checked]:bg-[#7F1D2D]/[0.04]">
-                            <input type="checkbox" name="pinned_variant_ids[]" value="{{ $vd->id }}" class="h-4 w-4 accent-[#7F1D2D]" @checked(in_array($vd->id, $pinnedVariantIds, true))>
+                        <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 has-[:checked]:border-[#1E3A5F]/40 has-[:checked]:bg-[#1E3A5F]/[0.04]">
+                            <input type="checkbox" name="pinned_variant_ids[]" value="{{ $vd->id }}" class="h-4 w-4 accent-[#1E3A5F]" @checked(in_array($vd->id, $pinnedVariantIds, true))>
                             {{ $vd->name }}
                         </label>
                     @endforeach
@@ -146,7 +146,7 @@
         </section>
 
         <div class="flex justify-end">
-            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#1E3A5F] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                 <i data-lucide="save" class="h-4 w-4"></i>
                 حفظ المميزات
             </button>

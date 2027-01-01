@@ -46,7 +46,7 @@
                 @endforeach
             </select>
         </div>
-        <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl bg-[#7F1D2D] px-4 py-2 text-sm font-bold text-white hover:bg-[#681825]">
+        <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-4 py-2 text-sm font-bold text-white hover:bg-[#19304E]">
             <i data-lucide="filter" class="h-4 w-4"></i> تصفية
         </button>
         <a href="{{ route('stocktakes.show', $stocktake) }}" class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-slate-500 hover:bg-slate-50">مسح</a>

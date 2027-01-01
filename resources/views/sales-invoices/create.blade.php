@@ -28,7 +28,7 @@
             <div class="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
                 <div class="relative min-w-0 overflow-visible rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                 <div class="flex flex-wrap items-center gap-3 rounded-t-2xl border-b border-slate-100 bg-slate-50/60 px-5 py-4">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.08] text-[#7F1D2D]">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.08] text-[#1E3A5F]">
                         <i data-lucide="gem" class="h-4 w-4"></i>
                     </span>
                     <div class="min-w-0 flex-1">
@@ -37,7 +37,7 @@
                     </div>
                     @unless (current_workspace_is_no_stock())
                     <button type="button" data-open-sales-invoice-import-modal
-                        class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-[#7F1D2D] transition hover:bg-[#7F1D2D]/[0.05]">
+                        class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-[#1E3A5F] transition hover:bg-[#1E3A5F]/[0.05]">
                         <i data-lucide="file-spreadsheet" class="h-3.5 w-3.5"></i>
                         استيراد من إكسل
                     </button>
@@ -64,7 +64,7 @@
 
             <div class="relative overflow-visible rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                 <div class="flex flex-wrap items-center gap-3 rounded-t-2xl border-b border-slate-100 bg-slate-50/60 px-5 py-4">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.08] text-[#7F1D2D]">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.08] text-[#1E3A5F]">
                         <i data-lucide="gem" class="h-4 w-4"></i>
                     </span>
                     <div class="min-w-0 flex-1">
@@ -73,7 +73,7 @@
                     </div>
                     @unless (current_workspace_is_no_stock())
                     <button type="button" data-open-sales-invoice-import-modal
-                        class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-[#7F1D2D] transition hover:bg-[#7F1D2D]/[0.05]">
+                        class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-[#1E3A5F] transition hover:bg-[#1E3A5F]/[0.05]">
                         <i data-lucide="file-spreadsheet" class="h-3.5 w-3.5"></i>
                         استيراد من إكسل
                     </button>
@@ -88,9 +88,9 @@
 </div>
 
 <dialog id="salesInvoiceImportModal" class="customer-dialog m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl">
-    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4">
+    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#1E3A5F]/[0.055] to-white px-5 py-4">
         <div class="flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#A8B0BB] shadow-sm">
                 <i data-lucide="file-spreadsheet" class="h-5 w-5"></i>
             </span>
             <div>
@@ -114,20 +114,20 @@
                 {{-- grid-cols-2 بدون breakpoint مقصود: زرّان قصار جوّا مودال max-w-md، آمن حتى بأضيق شاشة --}}
                 <div class="grid grid-cols-2 gap-2">
                     <button type="button" data-identifier-type-btn="item_code"
-                        class="identifier-type-btn rounded-xl border border-[#7F1D2D] bg-[#7F1D2D] px-3 py-2 text-xs font-bold text-[#CDD3DA] transition">كود القطعة</button>
+                        class="identifier-type-btn rounded-xl border border-[#1E3A5F] bg-[#1E3A5F] px-3 py-2 text-xs font-bold text-[#CDD3DA] transition">كود القطعة</button>
                     <button type="button" data-identifier-type-btn="extra_number"
                         class="identifier-type-btn rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-500 transition hover:bg-slate-50">الرقم الإضافي</button>
                 </div>
             </div>
 
             @if (current_employee_can_route('sales-invoices.import.template'))
-            <a href="{{ route('sales-invoices.import.template', ['identifier_type' => 'item_code']) }}" data-import-template-link class="inline-flex items-center gap-1.5 text-xs font-bold text-[#7F1D2D] hover:underline">
+            <a href="{{ route('sales-invoices.import.template', ['identifier_type' => 'item_code']) }}" data-import-template-link class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E3A5F] hover:underline">
                 <i data-lucide="download" class="h-3.5 w-3.5"></i>
                 تحميل قالب فارغ بالأعمدة الصحيحة
             </a>
             @endif
 
-            <label class="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/70 px-4 py-6 text-center text-xs font-semibold text-slate-500 transition hover:border-[#A8B0BB] hover:text-[#7F1D2D]">
+            <label class="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/70 px-4 py-6 text-center text-xs font-semibold text-slate-500 transition hover:border-[#A8B0BB] hover:text-[#1E3A5F]">
                 <i data-lucide="cloud-upload" class="h-6 w-6"></i>
                 <span data-excel-file-label>اضغط لاختيار ملف الإكسل</span>
                 <input type="file" name="excel_file" accept=".xlsx,.xls" required class="hidden" data-excel-file-input>
@@ -135,7 +135,7 @@
 
             <p class="text-[11px] leading-5 text-slate-400">اختر أعلاه هل تعرّف القطع بالملف بكود القطعة أو الرقم الإضافي، وحمّل القالب المطابق. القيمة إجبارية ولازم تطابق قطعة متوفرة بالمخزون بالضبط. عمود "سعر الوحدة" اختياري — لو تُرك فاضي يُستخدم سعر البيع المسجّل. أي قطعة غير موجودة أو غير متوفرة يتم تجاهلها مع بيان السبب بعد الرفع.</p>
 
-            <button type="submit" data-import-submit class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(127,29,45,.23)] transition hover:-translate-y-0.5">
+            <button type="submit" data-import-submit class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(30,58,95,.23)] transition hover:-translate-y-0.5">
                 <i data-lucide="upload" class="h-4 w-4"></i>
                 رفع ومعاينة القطع
             </button>
@@ -143,7 +143,7 @@
 
         <div data-import-loading class="pointer-events-none absolute inset-0 hidden items-center justify-center rounded-b-2xl bg-white/85 opacity-0 backdrop-blur-[1px] transition-opacity duration-200">
             <div class="flex flex-col items-center gap-3">
-                <span class="h-9 w-9 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#7F1D2D]"></span>
+                <span class="h-9 w-9 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#1E3A5F]"></span>
                 <span class="text-xs font-bold text-slate-500">جارِ رفع الملف ومعالجته...</span>
             </div>
         </div>
@@ -212,8 +212,8 @@
                     if (identifierTypeField) identifierTypeField.value = type;
                     identifierTypeBtns.forEach(function (b) {
                         var active = b === btn;
-                        b.classList.toggle('border-[#7F1D2D]', active);
-                        b.classList.toggle('bg-[#7F1D2D]', active);
+                        b.classList.toggle('border-[#1E3A5F]', active);
+                        b.classList.toggle('bg-[#1E3A5F]', active);
                         b.classList.toggle('text-[#CDD3DA]', active);
                         b.classList.toggle('border-slate-200', !active);
                         b.classList.toggle('text-slate-500', !active);

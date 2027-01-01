@@ -13,7 +13,7 @@
 </script>
 @endpush
 <div class="mx-auto max-w-[1400px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7" data-onboarding-id="cash-accounts-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7" data-onboarding-id="cash-accounts-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -27,8 +27,8 @@
                 <p class="mt-1.5 max-w-xl text-sm leading-6 text-white/65">إدارة الصناديق النقدية والحسابات البنكية وربطها بشجرة الحسابات ومراقبة أرصدتها.</p>
             </div>
             <a href="{{ route('accounting.cash-accounts.create') }}"
-                class="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15">
-                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#5B1520]/10 transition group-hover:rotate-90">
+                class="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15">
+                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#162A44]/10 transition group-hover:rotate-90">
                     <i data-lucide="plus" class="h-4 w-4"></i>
                 </span>
                 إضافة صندوق
@@ -111,7 +111,7 @@
                 </div>
 
                 <div class="border-t border-slate-100 px-5 py-3">
-                    <a href="{{ route('accounting.cash-accounts.edit', $account) }}" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#7F1D2D] hover:underline">
+                    <a href="{{ route('accounting.cash-accounts.edit', $account) }}" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E3A5F] hover:underline">
                         <i data-lucide="pencil" class="h-3.5 w-3.5"></i>
                         تعديل
                     </a>
@@ -125,7 +125,7 @@
                     </span>
                     <h3 class="mt-4 font-bold text-slate-700">لا توجد صناديق بعد</h3>
                     <p class="mt-1 text-xs text-slate-400">ابدأ بإضافة أول صندوق نقدي أو حساب بنكي.</p>
-                    <a href="{{ route('accounting.cash-accounts.create') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#7F1D2D] hover:underline">
+                    <a href="{{ route('accounting.cash-accounts.create') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E3A5F] hover:underline">
                         <i data-lucide="plus" class="h-4 w-4"></i>
                         إضافة صندوق
                     </a>

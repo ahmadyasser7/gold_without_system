@@ -22,7 +22,7 @@
     @endif
 
     <div class="flex justify-end" data-onboarding-id="exhibition-letters-new">
-        <a href="{{ route('exhibitions.letters.create', $exhibition) }}" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5">
+        <a href="{{ route('exhibitions.letters.create', $exhibition) }}" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(30,58,95,.18)] transition hover:-translate-y-0.5">
             <i data-lucide="file-plus-2" class="h-4 w-4"></i>
             خطاب جديد
         </a>
@@ -44,7 +44,7 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($letters as $letter)
                         <tr class="cursor-pointer transition hover:bg-[#A8B0BB]/[0.035]" onclick="location.href='{{ route('exhibitions.letters.show', $letter) }}'">
-                            <td class="px-5 py-3.5 font-mono text-xs font-bold text-[#7F1D2D]">{{ $letter->letter_no }}</td>
+                            <td class="px-5 py-3.5 font-mono text-xs font-bold text-[#1E3A5F]">{{ $letter->letter_no }}</td>
                             <td class="px-5 py-3.5 text-xs text-slate-600">{{ $letter->stageLabel() }}</td>
                             <td class="px-5 py-3.5 text-xs text-slate-600">{{ $letter->typeLabel() }}</td>
                             <td class="px-5 py-3.5 text-xs text-slate-600">{{ $letter->port_name }}</td>

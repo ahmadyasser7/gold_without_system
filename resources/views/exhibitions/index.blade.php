@@ -28,7 +28,7 @@
 @endphp
 
 <div class="mx-auto max-w-[1300px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7" data-onboarding-id="exhibitions-list-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7" data-onboarding-id="exhibitions-list-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -49,7 +49,7 @@
             </div>
 
             <div class="flex shrink-0 flex-wrap items-center gap-2">
-                <a href="{{ route('exhibitions.create') }}" class="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15">
+                <a href="{{ route('exhibitions.create') }}" class="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15">
                     <i data-lucide="plus" class="h-4 w-4"></i>
                     معرض جديد
                 </a>
@@ -69,7 +69,7 @@
                 <div class="flex flex-wrap items-center gap-1.5" id="statusFilters" role="tablist" aria-label="فلترة حسب الحالة">
                     @foreach ($filterTabs as $key => $label)
                         <button type="button" data-status-filter="{{ $key }}" role="tab" aria-selected="{{ $key === 'all' ? 'true' : 'false' }}"
-                            class="status-filter-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition {{ $key === 'all' ? 'bg-[#7F1D2D] text-white shadow-sm' : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50' }}">
+                            class="status-filter-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition {{ $key === 'all' ? 'bg-[#1E3A5F] text-white shadow-sm' : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50' }}">
                             {{ $label }}
                             <span class="rounded-full px-1.5 py-0.5 text-[10px] font-bold {{ $key === 'all' ? 'bg-white/20' : 'bg-slate-100 text-slate-500' }}">{{ $counts[$key] }}</span>
                         </button>
@@ -88,7 +88,7 @@
                    class="exhibition-card group flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-[#A8B0BB]/50 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-[#A8B0BB]/15">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex min-w-0 items-start gap-3">
-                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                                 <i data-lucide="building-2" class="h-5 w-5"></i>
                             </span>
                             <div class="min-w-0">
@@ -116,7 +116,7 @@
                     </div>
                     <div class="mt-1 flex items-center justify-between border-t border-slate-100 pt-3">
                         <span class="text-[11px] font-semibold text-slate-400">{{ $exhibition->relativeStatusLabel() }}</span>
-                        <span class="inline-flex items-center gap-1 text-xs font-bold text-[#7F1D2D] transition group-hover:gap-1.5">
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-[#1E3A5F] transition group-hover:gap-1.5">
                             التفاصيل <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
                         </span>
                     </div>
@@ -165,7 +165,7 @@
     function setActiveButton(activeKey) {
         filterButtons.forEach(function (btn) {
             var isActive = btn.getAttribute('data-status-filter') === activeKey;
-            btn.classList.toggle('bg-[#7F1D2D]', isActive);
+            btn.classList.toggle('bg-[#1E3A5F]', isActive);
             btn.classList.toggle('text-white', isActive);
             btn.classList.toggle('shadow-sm', isActive);
             btn.classList.toggle('border', !isActive);

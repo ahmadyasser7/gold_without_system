@@ -58,7 +58,7 @@
                                         <td class="px-5 py-3 font-semibold text-slate-700">
                                             <label class="flex items-center gap-2.5">
                                                 <input type="checkbox" data-row-toggle
-                                                    class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]"
+                                                    class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]"
                                                     title="تحديد كل صلاحيات هذي الصفحة">
                                                 {{ $page['label'] }}
                                             </label>
@@ -66,7 +66,7 @@
                                         @foreach ($actions as $actionKey => $actionLabel)
                                             <td class="px-3 py-3 text-center">
                                                 <input type="checkbox" name="pages[{{ $page['key'] }}][]" value="{{ $actionKey }}" data-row-checkbox
-                                                    class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]"
+                                                    class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]"
                                                     {{ in_array($actionKey, $pageActions[$page['key']] ?? [], true) ? 'checked' : '' }}>
                                             </td>
                                         @endforeach
@@ -81,7 +81,7 @@
 
         <div class="flex items-center justify-end gap-3">
             <a href="{{ route('roles.index') }}" class="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">إلغاء</a>
-            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(127,29,45,.24)]">
+            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(30,58,95,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(30,58,95,.24)]">
                 <i data-lucide="save" class="h-4 w-4"></i>
                 حفظ الصلاحيات
             </button>

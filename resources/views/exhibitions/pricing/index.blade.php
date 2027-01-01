@@ -63,7 +63,7 @@
                             <tr>
                                 <td class="px-4 py-2.5"><input type="checkbox" name="product_ids[]" value="{{ $product->id }}" class="product-checkbox h-4 w-4 rounded border-slate-300"></td>
                                 <td class="px-4 py-2.5">
-                                    <span class="font-mono text-xs font-bold text-[#7F1D2D]">{{ $product->item_code }}</span>
+                                    <span class="font-mono text-xs font-bold text-[#1E3A5F]">{{ $product->item_code }}</span>
                                     <span class="text-xs text-slate-500">{{ $product->name }}</span>
                                 </td>
                                 <td class="px-4 py-2.5 text-xs text-slate-500">{{ $product->category->name ?? '—' }}</td>
@@ -109,7 +109,7 @@
                 </div>
                 <div class="mt-4 flex items-center justify-between">
                     <span id="selected-count" class="text-xs text-slate-500">0 قطعة محددة</span>
-                    <button type="submit" data-confirm="تطبيق التسعير الجديد على القطع المحددة؟" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-6 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5">
+                    <button type="submit" data-confirm="تطبيق التسعير الجديد على القطع المحددة؟" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-6 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(30,58,95,.18)] transition hover:-translate-y-0.5">
                         <i data-lucide="tags" class="h-4 w-4"></i>
                         تطبيق التسعير
                     </button>

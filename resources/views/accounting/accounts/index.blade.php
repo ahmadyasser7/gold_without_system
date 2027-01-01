@@ -14,7 +14,7 @@
 </script>
 @endpush
 <div class="mx-auto max-w-[1300px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7" data-onboarding-id="coa-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7" data-onboarding-id="coa-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -30,8 +30,8 @@
 
             @if (! $isEmpty)
                 <button type="button" data-open-account-modal
-                    class="group inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15 sm:self-auto">
-                    <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#5B1520]/10 transition group-hover:rotate-90">
+                    class="group inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15 sm:self-auto">
+                    <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#162A44]/10 transition group-hover:rotate-90">
                         <i data-lucide="plus" class="h-4 w-4"></i>
                     </span>
                     إضافة حساب
@@ -55,14 +55,14 @@
 
     @if ($isEmpty)
         <section class="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
-            <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+            <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                 <i data-lucide="landmark" class="h-7 w-7"></i>
             </span>
             <h3 class="mt-4 font-bold text-slate-700">شجرة الحسابات فاضية</h3>
             <p class="mx-auto mt-1 max-w-sm text-xs text-slate-400">تقدر تبدأ بالقالب الافتراضي المُعدّ لمحل مجوهرات، ويتضمن كل الحسابات الأساسية اللي يحتاجها النظام.</p>
             <form method="POST" action="{{ route('accounting.accounts.initialize') }}" class="mt-5">
                 @csrf
-                <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5">
+                <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(30,58,95,.18)] transition hover:-translate-y-0.5">
                     <i data-lucide="sparkles" class="h-4 w-4"></i>
                     تهيئة الشجرة الافتراضية
                 </button>
@@ -76,7 +76,7 @@
             <aside class="space-y-5">
                 <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm" data-onboarding-id="coa-stats">
                     <h2 class="mb-4 flex items-center gap-2 text-sm font-bold text-slate-800">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="chart-no-axes-combined" class="h-4 w-4"></i></span>
+                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="chart-no-axes-combined" class="h-4 w-4"></i></span>
                         ملخص الحسابات
                     </h2>
                     <div class="space-y-3">
@@ -108,11 +108,11 @@
                                 <p class="mt-0.5 text-lg font-extrabold text-slate-800">{{ number_format($stats['active']) }}</p>
                             </div>
                         </div>
-                        <div class="flex items-center gap-3 rounded-xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.04] p-3">
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D] text-[#D1D6DD]"><i data-lucide="pencil" class="h-[18px] w-[18px]"></i></span>
+                        <div class="flex items-center gap-3 rounded-xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.04] p-3">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F] text-[#D1D6DD]"><i data-lucide="pencil" class="h-[18px] w-[18px]"></i></span>
                             <div>
                                 <p class="text-xs font-medium text-slate-500">حسابات مخصّصة</p>
-                                <p class="mt-0.5 text-lg font-extrabold text-[#7F1D2D]">{{ number_format($stats['custom']) }}</p>
+                                <p class="mt-0.5 text-lg font-extrabold text-[#1E3A5F]">{{ number_format($stats['custom']) }}</p>
                             </div>
                         </div>
                     </div>
@@ -120,7 +120,7 @@
 
                 <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm" data-onboarding-id="coa-filters">
                     <h2 class="mb-4 flex items-center gap-2 text-sm font-bold text-slate-800">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="list-filter" class="h-4 w-4"></i></span>
+                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="list-filter" class="h-4 w-4"></i></span>
                         تصفية الشجرة
                     </h2>
                     <form method="GET" class="space-y-3">
@@ -145,7 +145,7 @@
                                 placeholder="كل الحالات" searchPlaceholder="ابحث..." />
                         </div>
                         <div class="flex items-center gap-2 pt-1">
-                            <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+                            <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                                 <i data-lucide="search-check" class="h-4 w-4"></i>
                                 عرض النتائج
                             </button>
@@ -163,7 +163,7 @@
             <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm" data-onboarding-id="coa-tree">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
                     <div class="flex items-center gap-2">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="folder-tree" class="h-4 w-4"></i></span>
+                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="folder-tree" class="h-4 w-4"></i></span>
                         <h2 class="text-sm font-bold text-slate-800">شجرة الحسابات</h2>
                     </div>
                     <div class="flex items-center gap-2">
@@ -194,9 +194,9 @@
 </div>
 
 <dialog id="accountCreateModal" class="customer-dialog m-auto w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl" @if($errors->any() && ! old('_edit_account_id')) data-open-on-load @endif>
-    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4 sm:px-6">
+    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#1E3A5F]/[0.055] to-white px-5 py-4 sm:px-6">
         <div class="flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#A8B0BB] shadow-sm">
                 <i data-lucide="plus" class="h-5 w-5"></i>
             </span>
             <div>
@@ -243,11 +243,11 @@
         <div>
             <label class="mb-1.5 block text-xs font-semibold text-slate-600">الاتجاه الطبيعي</label>
             <div class="grid grid-cols-2 gap-2">
-                <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-bold text-slate-600 transition has-[:checked]:border-[#7F1D2D] has-[:checked]:bg-[#7F1D2D] has-[:checked]:text-[#CDD3DA]">
+                <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-bold text-slate-600 transition has-[:checked]:border-[#1E3A5F] has-[:checked]:bg-[#1E3A5F] has-[:checked]:text-[#CDD3DA]">
                     <input type="radio" name="normal_balance" value="debit" class="hidden" @checked(old('normal_balance', 'debit') === 'debit')>
                     مدين
                 </label>
-                <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-bold text-slate-600 transition has-[:checked]:border-[#7F1D2D] has-[:checked]:bg-[#7F1D2D] has-[:checked]:text-[#CDD3DA]">
+                <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-bold text-slate-600 transition has-[:checked]:border-[#1E3A5F] has-[:checked]:bg-[#1E3A5F] has-[:checked]:text-[#CDD3DA]">
                     <input type="radio" name="normal_balance" value="credit" class="hidden" @checked(old('normal_balance') === 'credit')>
                     دائن
                 </label>
@@ -256,17 +256,17 @@
 
         <div class="flex flex-col gap-2 rounded-xl bg-slate-50 p-3.5">
             <label class="flex items-center gap-2 text-sm text-slate-600">
-                <input type="checkbox" name="is_group" id="is-group" value="1" class="rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]" @checked(old('is_group'))>
+                <input type="checkbox" name="is_group" id="is-group" value="1" class="rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]" @checked(old('is_group'))>
                 حساب "مجموعة" (لا يقبل ترحيل مباشر)
             </label>
             <label id="manual-wrap" class="flex items-center gap-2 text-sm text-slate-600">
-                <input type="checkbox" name="allow_manual_entries" value="1" checked class="rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+                <input type="checkbox" name="allow_manual_entries" value="1" checked class="rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]">
                 يقبل قيود يدوية
             </label>
         </div>
 
         <div class="flex items-center gap-2 pt-1">
-            <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+            <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                 حفظ
             </button>
             <button type="button" data-close-account-modal class="inline-flex items-center justify-center rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-600 transition hover:bg-slate-50">
@@ -277,9 +277,9 @@
 </dialog>
 
 <dialog id="accountEditModal" class="customer-dialog m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl" @if($errors->any() && old('_edit_account_id')) data-open-on-load @endif>
-    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4 sm:px-6">
+    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#1E3A5F]/[0.055] to-white px-5 py-4 sm:px-6">
         <div class="flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#A8B0BB] shadow-sm">
                 <i data-lucide="pencil" class="h-5 w-5"></i>
             </span>
             <h2 class="text-lg font-extrabold text-slate-800">تعديل حساب</h2>
@@ -304,16 +304,16 @@
         </div>
         <div id="edit-flags-wrap" class="flex flex-col gap-2 rounded-xl bg-slate-50 p-3.5">
             <label class="flex items-center gap-2 text-sm text-slate-600">
-                <input type="checkbox" name="is_active" id="edit-active" value="1" class="rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]" @checked(old('is_active', $editingAccount->is_active ?? true))>
+                <input type="checkbox" name="is_active" id="edit-active" value="1" class="rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]" @checked(old('is_active', $editingAccount->is_active ?? true))>
                 مفعّل
             </label>
             <label id="edit-manual-wrap" class="flex items-center gap-2 text-sm text-slate-600" style="display: {{ ($editingAccount->is_group ?? false) ? 'none' : 'flex' }}">
-                <input type="checkbox" name="allow_manual_entries" id="edit-manual" value="1" class="rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]" @checked(old('allow_manual_entries', $editingAccount->allow_manual_entries ?? true))>
+                <input type="checkbox" name="allow_manual_entries" id="edit-manual" value="1" class="rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]" @checked(old('allow_manual_entries', $editingAccount->allow_manual_entries ?? true))>
                 يقبل قيود يدوية
             </label>
         </div>
         <div class="flex items-center gap-2 pt-1">
-            <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+            <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                 حفظ
             </button>
             <button type="button" data-close-edit-modal class="inline-flex items-center justify-center rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-600 transition hover:bg-slate-50">

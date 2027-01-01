@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="mx-auto max-w-[1100px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
 
         <div class="relative">
@@ -93,7 +93,7 @@
 
         <div class="mt-5 flex items-center gap-2">
             <button type="submit"
-                class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                 <i data-lucide="lock" class="h-4 w-4"></i>
                 {{ $existingClosing?->isReopened() ? 'إقفال الشهر مرة أخرى' : 'تأكيد إقفال الشهر' }}
             </button>

@@ -22,7 +22,7 @@
 @endphp
 
 <div class="mx-auto max-w-[1300px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -85,7 +85,7 @@
                         <form method="POST" action="{{ route('sales-invoices.post', $salesInvoice) }}" data-confirm="ترحيل الفاتورة سيُخرج القطع من المخزون ويرحّل القيد المحاسبي، ولا يمكن التراجع إلا عبر مرتجع. متابعة؟">
                             @csrf
                             @method('PATCH')
-                            <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-xs font-extrabold text-[#5B1520] shadow-[0_8px_20px_rgba(168,176,187,.25)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
+                            <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-xs font-extrabold text-[#162A44] shadow-[0_8px_20px_rgba(168,176,187,.25)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
                                 <i data-lucide="check-circle" class="h-3.5 w-3.5"></i>
                                 ترحيل الفاتورة
                             </button>
@@ -179,13 +179,13 @@
                     <p class="mt-0.5 text-lg font-extrabold text-amber-700">{{ number_format($salesInvoice->tax, 2) }}</p>
                 </div>
             </div>
-            <div class="flex items-center gap-3 rounded-2xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.04] p-4 shadow-sm">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#D1D6DD]">
+            <div class="flex items-center gap-3 rounded-2xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.04] p-4 shadow-sm">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#D1D6DD]">
                     <i data-lucide="wallet" class="h-5 w-5"></i>
                 </span>
                 <div>
                     <p class="text-xs font-medium text-slate-500">الإجمالي</p>
-                    <p class="mt-0.5 text-lg font-extrabold text-[#7F1D2D]">{{ number_format($salesInvoice->total, 2) }} <span class="text-[10px] font-semibold">ر.س</span></p>
+                    <p class="mt-0.5 text-lg font-extrabold text-[#1E3A5F]">{{ number_format($salesInvoice->total, 2) }} <span class="text-[10px] font-semibold">ر.س</span></p>
                 </div>
             </div>
             @if((float)$salesInvoice->deposit_applied > 0)
@@ -198,7 +198,7 @@
 
         <section class="rounded-2xl border border-slate-200/80 bg-white shadow-sm lg:col-span-2">
             <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                     <i data-lucide="file-text" class="h-4 w-4"></i>
                 </span>
                 <h2 class="text-sm font-bold text-slate-800">معلومات الفاتورة</h2>
@@ -207,7 +207,7 @@
                 <div>
                     <p class="text-xs font-medium text-slate-500">العميل</p>
                     <div class="mt-1.5 inline-flex items-center gap-2 rounded-lg bg-slate-50 py-1.5 pe-3 ps-1.5">
-                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#7F1D2D] to-[#400F17] text-[10px] font-extrabold text-[#D1D6DD]">
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30] text-[10px] font-extrabold text-[#D1D6DD]">
                             {{ mb_substr($salesInvoice->partyName(), 0, 1) }}
                         </span>
                         <span class="text-sm font-bold text-slate-800">{{ $salesInvoice->partyName() }}</span>
@@ -265,7 +265,7 @@
                                         ({{ $allocation['card_label'] }})
                                     @endif
                                     :
-                                    <span class="text-[#7F1D2D]">{{ number_format($allocation['amount'], 2) }}</span>
+                                    <span class="text-[#1E3A5F]">{{ number_format($allocation['amount'], 2) }}</span>
                                 </p>
                             @endforeach
                         </div>
@@ -295,7 +295,7 @@
 
     <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
         <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                 <i data-lucide="gem" class="h-4 w-4"></i>
             </span>
             <h2 class="text-sm font-bold text-slate-800">بنود الفاتورة</h2>
@@ -352,7 +352,7 @@
                         @else
                             <tr class="transition hover:bg-[#A8B0BB]/[0.035]">
                                 <td class="px-5 py-3.5">
-                                    <a href="{{ route('items.show', $line->jewelryItem) }}" class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-[#7F1D2D] transition hover:bg-[#7F1D2D]/10">{{ $line->jewelryItem->item_code }}</a>
+                                    <a href="{{ route('items.show', $line->jewelryItem) }}" class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-[#1E3A5F] transition hover:bg-[#1E3A5F]/10">{{ $line->jewelryItem->item_code }}</a>
                                 </td>
                                 <td class="px-5 py-3.5">
                                     <p class="font-bold text-slate-800">{{ $line->jewelryItem->name ?: $line->jewelryItem->category->name }}</p>
@@ -382,7 +382,7 @@
     @if ($salesInvoice->journalEntry)
         <section id="journal-entry" class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                     <i data-lucide="book-open" class="h-4 w-4"></i>
                 </span>
                 <h2 class="text-sm font-bold text-slate-800">القيد المحاسبي {{ $salesInvoice->journalEntry->entry_no }}</h2>

@@ -8,14 +8,14 @@
     $methods = \App\Services\DailyActivityReportService::METHOD_LABELS;
     $fmt = fn ($n) => number_format((float) $n, 2);
     $icons = ['opening' => 'calendar-clock', 'receipts' => 'arrow-down-left', 'payments' => 'arrow-up-right', 'closing' => 'wallet'];
-    $colors = ['opening' => 'text-slate-800', 'receipts' => 'text-emerald-700', 'payments' => 'text-rose-700', 'closing' => 'text-[#7F1D2D]'];
+    $colors = ['opening' => 'text-slate-800', 'receipts' => 'text-emerald-700', 'payments' => 'text-rose-700', 'closing' => 'text-[#1E3A5F]'];
     $cards = collect(\App\Services\DailyActivityReportService::summaryCards($report))->map(fn ($card) => $card + [
         'icon' => $icons[$card['key']],
         'color' => $card['key'] === 'closing' && $card['value'] < 0 ? 'text-rose-700' : $colors[$card['key']],
     ])->all();
 @endphp
 <div class="mx-auto max-w-[1400px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2]">
             <i data-lucide="calendar-days" class="h-4 w-4"></i>
             التقارير
@@ -31,7 +31,7 @@
                 <input type="date" name="date" value="{{ $report['date'] }}" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-700 outline-none transition focus:border-[#A8B0BB] focus:bg-white">
             </div>
             <div class="flex flex-wrap gap-2">
-                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                     <i data-lucide="filter" class="h-4 w-4"></i> عرض
                 </button>
                 <button type="submit" formaction="{{ route('reports.daily-activity.print') }}" formtarget="_blank" title="طباعة"
@@ -73,7 +73,7 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($report['sales'] as $x)
                         <tr>
-                            <td class="px-4 py-2.5 font-semibold"><a class="text-[#7F1D2D] hover:underline" href="{{ route('sales-invoices.show', $x) }}">{{ $x->invoice_no }}</a></td>
+                            <td class="px-4 py-2.5 font-semibold"><a class="text-[#1E3A5F] hover:underline" href="{{ route('sales-invoices.show', $x) }}">{{ $x->invoice_no }}</a></td>
                             <td class="px-4 py-2.5">{{ $x->partyName() }}</td>
                             <td class="px-4 py-2.5">{{ $x->report_payment['label'] }}@if ($x->report_payment['detail'])<span class="block text-[11px] text-slate-500">{{ $x->report_payment['detail'] }}</span>@endif</td>
                             <td class="px-4 py-2.5 text-xs text-slate-600">{{ $x->report_box }}</td>
@@ -117,7 +117,7 @@
                     <tbody class="divide-y divide-slate-100">
                         @forelse ($report['purchases'] as $x)
                             <tr>
-                                <td class="px-4 py-2.5 font-semibold"><a class="text-[#7F1D2D] hover:underline" href="{{ route('purchase-invoices.show', $x) }}">{{ $x->invoice_no }}</a></td>
+                                <td class="px-4 py-2.5 font-semibold"><a class="text-[#1E3A5F] hover:underline" href="{{ route('purchase-invoices.show', $x) }}">{{ $x->invoice_no }}</a></td>
                                 <td class="px-4 py-2.5">{{ $x->partyName() }}</td>
                             <td class="px-4 py-2.5">{{ $x->report_payment['label'] }}@if ($x->report_payment['detail'])<span class="block text-[11px] text-slate-500">{{ $x->report_payment['detail'] }}</span>@endif</td>
                                 <td class="px-4 py-2.5 text-xs text-slate-600">{{ $x->report_box }}</td>
@@ -172,7 +172,7 @@
                                 <tr>
                                     <td class="px-4 py-2.5 font-semibold">
                                         @if (\Illuminate\Support\Facades\Route::has($sec['route']))
-                                            <a class="text-[#7F1D2D] hover:underline" href="{{ route($sec['route'], $x) }}">{{ $x->voucher_no }}</a>
+                                            <a class="text-[#1E3A5F] hover:underline" href="{{ route($sec['route'], $x) }}">{{ $x->voucher_no }}</a>
                                         @else
                                             {{ $x->voucher_no }}
                                         @endif

@@ -9,7 +9,7 @@
         : ($selectedBranches->count() === 1 ? $selectedBranches->first()->name : number_format($selectedBranches->count()).' فروع محددة');
 @endphp
 <div class="mx-auto max-w-[1600px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
         <div class="relative">
@@ -34,7 +34,7 @@
                     <p class="mt-1 text-xs font-semibold text-slate-400">اترك كل الفروع بدون تحديد لعرضها جميعا.</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-[#681825]">
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-[#19304E]">
                         <i data-lucide="filter" class="h-4 w-4"></i>
                         تطبيق
                     </button>
@@ -50,7 +50,7 @@
                 @foreach ($branches as $branch)
                     <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-700 transition hover:border-[#A8B0BB] hover:bg-white">
                         <input type="checkbox" name="branch_ids[]" value="{{ $branch->id }}" @checked(in_array((int) $branch->id, $selectedBranchIds, true))
-                            class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#7F1D2D]">
+                            class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#1E3A5F]">
                         <span>{{ $branch->name }}</span>
                     </label>
                 @endforeach
@@ -116,7 +116,7 @@
                 </span>
                 <p class="text-sm font-bold text-slate-700">ما فيه فروع بعد</p>
                 <p class="max-w-xs text-xs text-slate-400">أنشئ أول مساحة عمل فرعية عشان تبدأ تشوف إحصائياتها هنا.</p>
-                <a href="{{ route('workspaces.choose') }}" class="mt-1 inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+                <a href="{{ route('workspaces.choose') }}" class="mt-1 inline-flex items-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                     <i data-lucide="plus" class="h-4 w-4"></i>
                     إنشاء مساحة عمل فرعية
                 </a>
@@ -142,7 +142,7 @@
                             <tr class="transition hover:bg-[#A8B0BB]/[0.035]">
                                 <td class="px-5 py-3.5">
                                     <span class="flex items-center gap-2.5">
-                                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#7F1D2D] to-[#400F17] text-xs font-extrabold text-[#D1D6DD]">
+                                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30] text-xs font-extrabold text-[#D1D6DD]">
                                             {{ mb_substr($row['workspace']->name, 0, 1) }}
                                         </span>
                                         <span class="text-sm font-bold text-slate-800">{{ $row['workspace']->name }}</span>

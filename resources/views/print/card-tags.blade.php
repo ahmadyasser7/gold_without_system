@@ -43,7 +43,7 @@
             justify-content: space-between;
             gap: 14px;
             padding: 16px 24px;
-            background: linear-gradient(to left, #7F1D2D, #400F17);
+            background: linear-gradient(to left, #1E3A5F, #0F1D30);
             color: #fff;
             box-shadow: 0 4px 16px rgba(67,9,16,.18);
         }
@@ -60,7 +60,7 @@
         .btn-print {
             display: inline-flex; align-items: center; gap: 8px;
             padding: 10px 20px; border-radius: 10px; border: none; cursor: pointer;
-            background: #A8B0BB; color: #400F17;
+            background: #A8B0BB; color: #0F1D30;
             font-family: inherit; font-size: 13px; font-weight: 800;
             box-shadow: 0 8px 20px rgba(168,176,187,.28);
         }

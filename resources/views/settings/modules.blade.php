@@ -17,10 +17,10 @@
 <div class="mx-auto max-w-[1200px] space-y-5" data-modules-page>
     {{-- الرأس --}}
     <section class="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-        <div class="h-1.5 bg-gradient-to-l from-[#7F1D2D] via-[#8E2032] to-[#5B1520]"></div>
+        <div class="h-1.5 bg-gradient-to-l from-[#1E3A5F] via-[#22416A] to-[#162A44]"></div>
         <div class="flex flex-wrap items-center justify-between gap-5 px-5 py-5 sm:px-7">
             <div class="flex min-w-0 items-center gap-4">
-                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7F1D2D] to-[#400F17] text-white shadow-[0_10px_24px_rgba(127,29,45,.22)]">
+                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30] text-white shadow-[0_10px_24px_rgba(30,58,95,.22)]">
                     <i data-lucide="layers" class="h-7 w-7"></i>
                 </span>
                 <div class="min-w-0">
@@ -30,7 +30,7 @@
                     <h1 class="mt-0.5 text-2xl font-extrabold tracking-tight text-slate-800">وحدات النظام</h1>
                     <p class="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">
                         <span>مساحة «{{ $workspace->name }}»</span>
-                        @if ($kind)<span class="rounded-full bg-[#7F1D2D]/[0.07] px-2.5 py-0.5 text-[11px] font-bold text-[#7F1D2D]">نوعها: {{ $kind }}</span>@endif
+                        @if ($kind)<span class="rounded-full bg-[#1E3A5F]/[0.07] px-2.5 py-0.5 text-[11px] font-bold text-[#1E3A5F]">نوعها: {{ $kind }}</span>@endif
                     </p>
                 </div>
             </div>
@@ -43,9 +43,9 @@
                     <div class="text-xl font-extrabold tabular-nums text-slate-700">{{ $nOff }}</div>
                     <div class="mt-0.5 text-[11px] font-semibold text-slate-500">متاحة للتفعيل</div>
                 </div>
-                <div class="min-w-[92px] rounded-xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.04] px-4 py-2.5">
-                    <div class="text-xl font-extrabold tabular-nums text-[#7F1D2D]">{{ $native->count() }}</div>
-                    <div class="mt-0.5 text-[11px] font-semibold text-[#7F1D2D]/80">أساسية</div>
+                <div class="min-w-[92px] rounded-xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.04] px-4 py-2.5">
+                    <div class="text-xl font-extrabold tabular-nums text-[#1E3A5F]">{{ $native->count() }}</div>
+                    <div class="mt-0.5 text-[11px] font-semibold text-[#1E3A5F]/80">أساسية</div>
                 </div>
             </div>
         </div>
@@ -63,7 +63,7 @@
         <div class="inline-flex flex-wrap gap-1 rounded-2xl border border-slate-200/80 bg-white p-1 shadow-sm" role="tablist" aria-label="تصفية الوحدات">
             @foreach (['all' => ['الكل', $mods->count()], 'on' => ['المفعّلة', $nOn], 'off' => ['غير المفعّلة', $nOff], 'native' => ['الأساسية', $native->count()]] as $k => [$label, $count])
                 <button type="button" data-mod-filter="{{ $k }}" aria-pressed="{{ $k === 'all' ? 'true' : 'false' }}"
-                    class="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-bold transition {{ $k === 'all' ? 'bg-[#7F1D2D] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50' }}">
+                    class="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-bold transition {{ $k === 'all' ? 'bg-[#1E3A5F] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50' }}">
                     {{ $label }}
                     <span data-mod-count class="rounded-full px-1.5 text-[11px] tabular-nums {{ $k === 'all' ? 'bg-white/20' : 'bg-slate-100 text-slate-500' }}">{{ $count }}</span>
                 </button>
@@ -88,10 +88,10 @@
                     @foreach ($optional as $m)
                         @php $isExtra = ($m['native'] ?? null) === 'none'; @endphp
                         <article data-module="{{ $m['key'] }}" data-state="{{ $m['on'] ? 'on' : 'off' }}" data-search="{{ $m['label'].' '.$m['desc'] }}"
-                            class="group relative flex flex-col rounded-2xl border bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md {{ $m['on'] ? 'border-[#7F1D2D]/30 ring-1 ring-[#7F1D2D]/10' : 'border-slate-200/80' }}">
-                            @if ($m['on'])<span class="absolute inset-y-4 right-0 w-1 rounded-l-full bg-[#7F1D2D]"></span>@endif
+                            class="group relative flex flex-col rounded-2xl border bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md {{ $m['on'] ? 'border-[#1E3A5F]/30 ring-1 ring-[#1E3A5F]/10' : 'border-slate-200/80' }}">
+                            @if ($m['on'])<span class="absolute inset-y-4 right-0 w-1 rounded-l-full bg-[#1E3A5F]"></span>@endif
                             <div class="flex items-start gap-4">
-                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition {{ $m['on'] ? 'bg-[#7F1D2D] text-white shadow-[0_8px_18px_rgba(127,29,45,.2)]' : 'bg-slate-100 text-slate-500 group-hover:bg-[#7F1D2D]/[0.08] group-hover:text-[#7F1D2D]' }}">
+                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition {{ $m['on'] ? 'bg-[#1E3A5F] text-white shadow-[0_8px_18px_rgba(30,58,95,.2)]' : 'bg-slate-100 text-slate-500 group-hover:bg-[#1E3A5F]/[0.08] group-hover:text-[#1E3A5F]' }}">
                                     <i data-lucide="{{ $m['icon'] }}" class="h-6 w-6"></i>
                                 </span>
                                 <div class="min-w-0 flex-1">
@@ -108,7 +108,7 @@
                                     @csrf
                                     <input type="hidden" name="on" value="{{ $m['on'] ? 0 : 1 }}">
                                     <button type="submit" role="switch" aria-checked="{{ $m['on'] ? 'true' : 'false' }}" title="{{ $m['on'] ? 'إطفاء' : 'تفعيل' }}"
-                                        class="relative inline-flex h-7 w-12 items-center rounded-full transition focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15 {{ $m['on'] ? 'bg-[#7F1D2D]' : 'bg-slate-300 hover:bg-slate-400' }}">
+                                        class="relative inline-flex h-7 w-12 items-center rounded-full transition focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15 {{ $m['on'] ? 'bg-[#1E3A5F]' : 'bg-slate-300 hover:bg-slate-400' }}">
                                         <span class="sr-only">{{ $m['on'] ? 'إطفاء' : 'تفعيل' }} {{ $m['label'] }}</span>
                                         <span class="absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all {{ $m['on'] ? 'left-1' : 'left-6' }}"></span>
                                     </button>
@@ -156,7 +156,7 @@
                     @foreach ($native as $m)
                         <article data-module="{{ $m['key'] }}" data-state="native" data-search="{{ $m['label'].' '.$m['desc'] }}" title="{{ $m['desc'] }}"
                             class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-sm">
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="{{ $m['icon'] }}" class="h-5 w-5"></i></span>
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="{{ $m['icon'] }}" class="h-5 w-5"></i></span>
                             <div class="min-w-0 flex-1">
                                 <h3 class="truncate text-sm font-bold text-slate-800">{{ $m['label'] }}</h3>
                                 <p class="truncate text-[11px] text-slate-400">{{ $m['desc'] }}</p>
@@ -174,8 +174,8 @@
         </div>
     </div>
 
-    <div class="flex items-start gap-3 rounded-2xl border border-[#7F1D2D]/10 bg-[#7F1D2D]/[0.03] px-5 py-4 text-xs leading-6 text-slate-600">
-        <i data-lucide="shield-check" class="mt-0.5 h-4 w-4 shrink-0 text-[#7F1D2D]"></i>
+    <div class="flex items-start gap-3 rounded-2xl border border-[#1E3A5F]/10 bg-[#1E3A5F]/[0.03] px-5 py-4 text-xs leading-6 text-slate-600">
+        <i data-lucide="shield-check" class="mt-0.5 h-4 w-4 shrink-0 text-[#1E3A5F]"></i>
         <p>إطفاء وحدة <b>يخفي صفحاتها وقوائمها فقط ولا يحذف بياناتها</b>، وتعود كما هي عند إعادة التفعيل. تفعيل وحدة يفعّل معها ما تحتاجه تلقائيًا ويتأكد من وجود حساباتها في شجرة الحسابات.</p>
     </div>
 </div>
@@ -189,7 +189,7 @@
         var search = page.querySelector('[data-mod-search]');
         var empty = page.querySelector('[data-mod-empty]');
         var filter = 'all';
-        var on = 'bg-[#7F1D2D] text-white shadow-sm'.split(' '), off = 'text-slate-600 hover:bg-slate-50'.split(' ');
+        var on = 'bg-[#1E3A5F] text-white shadow-sm'.split(' '), off = 'text-slate-600 hover:bg-slate-50'.split(' ');
 
         function apply() {
             var q = (search.value || '').trim().toLowerCase(), shown = 0;

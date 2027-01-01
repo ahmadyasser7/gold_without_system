@@ -56,7 +56,7 @@
                     @endforeach
                 </select>
             </div>
-            <noscript><button type="submit" class="rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-xs font-bold text-white">عرض</button></noscript>
+            <noscript><button type="submit" class="rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-xs font-bold text-white">عرض</button></noscript>
         </form>
     @endif
 
@@ -143,7 +143,7 @@
                             <textarea name="notes" rows="2" class="{{ $field }}">{{ old('notes') }}</textarea>
                         </div>
                     </div>
-                    <h2 class="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800"><i data-lucide="calculator" class="h-4 w-4 text-[#7F1D2D]"></i> الملخص</h2>
+                    <h2 class="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800"><i data-lucide="calculator" class="h-4 w-4 text-[#1E3A5F]"></i> الملخص</h2>
                     <div class="space-y-2 text-sm" data-onboarding-id="exhibition-voucher-return-summary">
                         <div class="flex justify-between"><span class="text-slate-500">عدد القطع</span><b id="s-count">0</b></div>
                         <div class="flex justify-between"><span class="text-slate-500">إجمالي الوزن (جم)</span><b id="s-weight">0.000</b></div>
@@ -151,7 +151,7 @@
                         <div class="flex justify-between"><span class="text-slate-500">إجمالي سعر المعرض</span><b id="s-price">0.00</b></div>
                     </div>
                 </div>
-                <button type="submit" data-onboarding-id="exhibition-voucher-return-submit" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-3 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(127,29,45,.23)]">
+                <button type="submit" data-onboarding-id="exhibition-voucher-return-submit" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-5 py-3 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(30,58,95,.23)]">
                     <i data-lucide="{{ $isStocktake ? 'clipboard-check' : 'undo-2' }}" class="h-4 w-4"></i>
                     {{ $submitLabel }}
                 </button>

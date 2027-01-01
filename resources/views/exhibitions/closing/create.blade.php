@@ -50,7 +50,7 @@
         @else
             <section data-onboarding-id="exhibition-closing-create-products" class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                 <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="gem" class="h-4 w-4"></i></span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="gem" class="h-4 w-4"></i></span>
                     <h2 class="text-sm font-bold text-slate-800">القطع المتبقية ({{ $remainingProducts->count() }})</h2>
                 </div>
                 <div class="overflow-x-auto">
@@ -109,19 +109,19 @@
 
         <section data-onboarding-id="exhibition-closing-create-accounting" class="mt-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="book-text" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="book-text" class="h-4 w-4"></i></span>
                 <h2 class="text-sm font-bold text-slate-800">الترحيل المحاسبي</h2>
             </div>
             <div class="space-y-3 p-5">
                 <p class="text-xs leading-6 text-slate-500">كل مصاريف ومبيعات المعرض ما ترحّلت محاسبيًا لحد الآن. اختر الآن إذا تبي ترحّلها (كل مصروف/بيع بتاريخه الأصلي) وقت الإقفال، أو تخليها سجل داخلي بالمعرض بدون أي أثر بشجرة الحسابات.</p>
-                <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-3.5 transition hover:border-[#A8B0BB] has-[:checked]:border-[#7F1D2D] has-[:checked]:bg-[#7F1D2D]/[0.04]">
+                <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-3.5 transition hover:border-[#A8B0BB] has-[:checked]:border-[#1E3A5F] has-[:checked]:bg-[#1E3A5F]/[0.04]">
                     <input type="radio" name="post_accounting" value="1" class="mt-0.5" {{ old('post_accounting', '1') === '1' ? 'checked' : '' }}>
                     <span>
                         <span class="block text-sm font-bold text-slate-800">رحّل القيود المحاسبية الآن</span>
                         <span class="block text-xs text-slate-500">يُنشأ قيد لكل مصروف وكل عملية بيع/مرتجع بتاريخها الأصلي، وتنعكس بشجرة الحسابات والتقارير المالية.</span>
                     </span>
                 </label>
-                <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-3.5 transition hover:border-[#A8B0BB] has-[:checked]:border-[#7F1D2D] has-[:checked]:bg-[#7F1D2D]/[0.04]">
+                <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-3.5 transition hover:border-[#A8B0BB] has-[:checked]:border-[#1E3A5F] has-[:checked]:bg-[#1E3A5F]/[0.04]">
                     <input type="radio" name="post_accounting" value="0" class="mt-0.5" {{ old('post_accounting') === '0' ? 'checked' : '' }}>
                     <span>
                         <span class="block text-sm font-bold text-slate-800">إبقاء المعرض سجل داخلي فقط</span>
@@ -134,7 +134,7 @@
         @if ($cashBox && $cashBox->is_active)
             <section class="mt-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                 <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="banknote" class="h-4 w-4"></i></span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="banknote" class="h-4 w-4"></i></span>
                     <h2 class="text-sm font-bold text-slate-800">تسوية صندوق نقدية المعرض</h2>
                 </div>
                 <div class="space-y-3 p-5">

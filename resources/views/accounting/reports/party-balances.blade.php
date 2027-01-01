@@ -11,13 +11,13 @@
 @endphp
 
 <div class="mx-auto max-w-[1400px] space-y-5 print:max-w-none print:space-y-3">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7 print:rounded-none print:bg-none print:bg-white print:px-0 print:py-3 print:text-[#7F1D2D] print:shadow-none">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7 print:rounded-none print:bg-none print:bg-white print:px-0 print:py-3 print:text-[#1E3A5F] print:shadow-none">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035] print:hidden"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl print:hidden"></div>
 
         <div class="relative flex flex-wrap items-start justify-between gap-4">
             <div>
-                <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2] print:text-[#7F1D2D]">
+                <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2] print:text-[#1E3A5F]">
                     <i data-lucide="users-round" class="h-4 w-4"></i>
                     الحسابات
                 </div>
@@ -51,7 +51,7 @@
 
     <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm print:border print:shadow-none">
         <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4 print:hidden">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="users-round" class="h-4 w-4"></i></span>
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="users-round" class="h-4 w-4"></i></span>
             <h2 class="font-bold text-slate-800">قائمة الأرصدة</h2>
         </div>
         <div class="overflow-x-auto">

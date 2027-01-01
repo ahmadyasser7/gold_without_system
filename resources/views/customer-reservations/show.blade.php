@@ -57,7 +57,7 @@
 @endphp
 
 <div class="mx-auto max-w-[1300px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -90,7 +90,7 @@
 
                 <div class="flex flex-wrap items-center gap-2">
                     @if (! $canAct && $reservation->salesInvoice)
-                        <a href="{{ route('sales-invoices.show', $reservation->salesInvoice) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-xs font-extrabold text-[#5B1520] transition hover:bg-[#C3C9D1]">
+                        <a href="{{ route('sales-invoices.show', $reservation->salesInvoice) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-xs font-extrabold text-[#162A44] transition hover:bg-[#C3C9D1]">
                             <i data-lucide="receipt-text" class="h-3.5 w-3.5"></i>عرض فاتورة البيع
                         </a>
                     @endif
@@ -112,7 +112,7 @@
     <section id="reservation-actions" class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
         <div class="flex flex-col gap-4 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex items-center gap-3">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl {{ $isExpired ? 'bg-red-50 text-red-700' : 'bg-[#7F1D2D]/[0.07] text-[#7F1D2D]' }}">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl {{ $isExpired ? 'bg-red-50 text-red-700' : 'bg-[#1E3A5F]/[0.07] text-[#1E3A5F]' }}">
                     <i data-lucide="{{ $isExpired ? 'clock-alert' : 'timer' }}" class="h-5 w-5"></i>
                 </span>
                 <div>
@@ -123,14 +123,14 @@
 
             @if ($canAct)
                 <div class="flex flex-wrap gap-2">
-                    <a href="{{ route('sales-invoices.create', ['customer_reservation' => $reservation->id]) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#681825]">
+                    <a href="{{ route('sales-invoices.create', ['customer_reservation' => $reservation->id]) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#19304E]">
                         <i data-lucide="shopping-bag" class="h-3.5 w-3.5"></i>إصدار فاتورة بيع
                     </a>
                     <button type="button" data-reservation-panel-toggle="extend" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50">
                         <i data-lucide="calendar-plus" class="h-3.5 w-3.5"></i>تمديد الحجز
                     </button>
                     @if ($remainingPrice > 0)
-                        <button type="button" data-reservation-panel-toggle="payment" class="inline-flex items-center gap-1.5 rounded-xl border border-[#7F1D2D]/25 bg-[#7F1D2D]/[0.06] px-4 py-2.5 text-xs font-bold text-[#7F1D2D] transition hover:bg-[#7F1D2D]/10">
+                        <button type="button" data-reservation-panel-toggle="payment" class="inline-flex items-center gap-1.5 rounded-xl border border-[#1E3A5F]/25 bg-[#1E3A5F]/[0.06] px-4 py-2.5 text-xs font-bold text-[#1E3A5F] transition hover:bg-[#1E3A5F]/10">
                             <i data-lucide="plus-circle" class="h-3.5 w-3.5"></i>إضافة دفعة
                         </button>
                     @endif
@@ -149,7 +149,7 @@
             </div>
             <div class="mt-3 grid grid-cols-3 gap-3 text-xs">
                 <div><p class="text-slate-400">بداية الحجز</p><p class="mt-1 font-bold tabular-nums text-slate-700">{{ $reservation->created_at->format('Y/m/d H:i') }}</p></div>
-                <div class="text-center"><p class="text-slate-400">المدة المنقضية</p><p class="mt-1 font-extrabold {{ $isExpired ? 'text-red-700' : 'text-[#7F1D2D]' }}">{{ $progressPercent }}%</p></div>
+                <div class="text-center"><p class="text-slate-400">المدة المنقضية</p><p class="mt-1 font-extrabold {{ $isExpired ? 'text-red-700' : 'text-[#1E3A5F]' }}">{{ $progressPercent }}%</p></div>
                 <div class="text-left"><p class="text-slate-400">نهاية الحجز</p><p class="mt-1 font-bold tabular-nums {{ $isExpired ? 'text-red-700' : 'text-slate-700' }}">{{ $reservation->expires_at->format('Y/m/d H:i') }}</p></div>
             </div>
 
@@ -164,23 +164,23 @@
                 <div data-reservation-panel="extend" class="mt-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4 {{ $errors->has('expires_at') ? '' : 'hidden' }}">
                     <form method="POST" action="{{ route('customer-reservations.extend', $reservation) }}" class="flex flex-col gap-3 sm:flex-row sm:items-end">
                         @csrf @method('PATCH')
-                        <label class="min-w-0 flex-1"><span class="mb-1.5 block text-xs font-semibold text-slate-600">التاريخ والوقت الجديدان</span><input type="datetime-local" name="expires_at" value="{{ old('expires_at', $reservation->expires_at->format('Y-m-d\TH:i')) }}" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-[#7F1D2D] focus:ring-2 focus:ring-[#7F1D2D]/10" required></label>
+                        <label class="min-w-0 flex-1"><span class="mb-1.5 block text-xs font-semibold text-slate-600">التاريخ والوقت الجديدان</span><input type="datetime-local" name="expires_at" value="{{ old('expires_at', $reservation->expires_at->format('Y-m-d\TH:i')) }}" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/10" required></label>
                         <button class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-800 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-slate-700"><i data-lucide="clock-3" class="h-4 w-4"></i>حفظ التمديد</button>
                     </form>
                 </div>
 
                 @if ($remainingPrice > 0)
-                    <div data-reservation-panel="payment" class="mt-4 rounded-xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.03] p-4 {{ $errors->hasAny(['amount', 'cash_account_id', 'method', 'notes']) && old('_panel') === 'payment' ? '' : 'hidden' }}">
+                    <div data-reservation-panel="payment" class="mt-4 rounded-xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.03] p-4 {{ $errors->hasAny(['amount', 'cash_account_id', 'method', 'notes']) && old('_panel') === 'payment' ? '' : 'hidden' }}">
                         <form method="POST" action="{{ route('customer-reservations.payments.store', $reservation) }}" data-confirm="سيتم إنشاء سند قبض مستقل مُرحّل لهذه الدفعة. هل تريد المتابعة؟">
                             @csrf
                             <input type="hidden" name="_panel" value="payment">
                             <div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
-                                <label><span class="mb-1.5 block text-xs font-semibold text-slate-600">مبلغ الدفعة</span><input type="number" step="0.01" min="0.01" max="{{ $remainingPrice }}" name="amount" value="{{ old('_panel') === 'payment' ? old('amount') : '' }}" placeholder="حتى {{ number_format($remainingPrice, 2) }}" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#7F1D2D] focus:ring-2 focus:ring-[#7F1D2D]/10" required></label>
-                                <label><span class="mb-1.5 block text-xs font-semibold text-slate-600">الحساب المستلم</span><select name="cash_account_id" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#7F1D2D]" required>@foreach ($cashAccounts as $account)<option value="{{ $account->id }}" @selected((string) old('cash_account_id') === (string) $account->id)>{{ $account->name }}</option>@endforeach</select></label>
-                                <label><span class="mb-1.5 block text-xs font-semibold text-slate-600">طريقة الدفع</span><select name="method" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#7F1D2D]"><option value="cash" @selected(old('method') === 'cash')>نقدًا</option><option value="transfer" @selected(old('method') === 'transfer')>تحويل بنكي</option><option value="card" @selected(old('method') === 'card')>شبكة</option></select></label>
-                                <label><span class="mb-1.5 block text-xs font-semibold text-slate-600">ملاحظة (اختياري)</span><input name="notes" value="{{ old('_panel') === 'payment' ? old('notes') : '' }}" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#7F1D2D]"></label>
+                                <label><span class="mb-1.5 block text-xs font-semibold text-slate-600">مبلغ الدفعة</span><input type="number" step="0.01" min="0.01" max="{{ $remainingPrice }}" name="amount" value="{{ old('_panel') === 'payment' ? old('amount') : '' }}" placeholder="حتى {{ number_format($remainingPrice, 2) }}" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/10" required></label>
+                                <label><span class="mb-1.5 block text-xs font-semibold text-slate-600">الحساب المستلم</span><select name="cash_account_id" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#1E3A5F]" required>@foreach ($cashAccounts as $account)<option value="{{ $account->id }}" @selected((string) old('cash_account_id') === (string) $account->id)>{{ $account->name }}</option>@endforeach</select></label>
+                                <label><span class="mb-1.5 block text-xs font-semibold text-slate-600">طريقة الدفع</span><select name="method" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#1E3A5F]"><option value="cash" @selected(old('method') === 'cash')>نقدًا</option><option value="transfer" @selected(old('method') === 'transfer')>تحويل بنكي</option><option value="card" @selected(old('method') === 'card')>شبكة</option></select></label>
+                                <label><span class="mb-1.5 block text-xs font-semibold text-slate-600">ملاحظة (اختياري)</span><input name="notes" value="{{ old('_panel') === 'payment' ? old('notes') : '' }}" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#1E3A5F]"></label>
                             </div>
-                            <div class="mt-3 flex items-center justify-between gap-3"><p class="text-xs text-[#7F1D2D]">المتبقي على العميل: <span class="font-extrabold">{{ number_format($remainingPrice, 2) }} ر.س</span></p><button class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]"><i data-lucide="receipt" class="h-4 w-4"></i>حفظ الدفعة وإنشاء سند قبض</button></div>
+                            <div class="mt-3 flex items-center justify-between gap-3"><p class="text-xs text-[#1E3A5F]">المتبقي على العميل: <span class="font-extrabold">{{ number_format($remainingPrice, 2) }} ر.س</span></p><button class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]"><i data-lucide="receipt" class="h-4 w-4"></i>حفظ الدفعة وإنشاء سند قبض</button></div>
                         </form>
                     </div>
                 @endif
@@ -223,9 +223,9 @@
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-700"><i data-lucide="undo-2" class="h-5 w-5"></i></span>
                 <div><p class="text-xs font-medium text-slate-500">المبلغ المسترد</p><p class="mt-0.5 text-lg font-extrabold text-red-700">{{ number_format($reservation->deposit_refunded, 2) }} <span class="text-[10px] font-semibold">ر.س</span></p></div>
             </div>
-            <div class="flex items-center gap-3 rounded-2xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.04] p-4 shadow-sm">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#D1D6DD]"><i data-lucide="wallet" class="h-5 w-5"></i></span>
-                <div><p class="text-xs font-medium text-slate-500">رصيد العربون المتاح</p><p class="mt-0.5 text-lg font-extrabold text-[#7F1D2D]">{{ number_format($remainingDeposit, 2) }} <span class="text-[10px] font-semibold">ر.س</span></p></div>
+            <div class="flex items-center gap-3 rounded-2xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.04] p-4 shadow-sm">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#D1D6DD]"><i data-lucide="wallet" class="h-5 w-5"></i></span>
+                <div><p class="text-xs font-medium text-slate-500">رصيد العربون المتاح</p><p class="mt-0.5 text-lg font-extrabold text-[#1E3A5F]">{{ number_format($remainingDeposit, 2) }} <span class="text-[10px] font-semibold">ر.س</span></p></div>
             </div>
             <div class="flex items-center gap-3 rounded-2xl border border-amber-100 bg-amber-50/60 p-4 shadow-sm">
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700"><i data-lucide="hourglass" class="h-5 w-5"></i></span>
@@ -235,14 +235,14 @@
 
         <section class="rounded-2xl border border-slate-200/80 bg-white shadow-sm lg:col-span-2">
             <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="file-text" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="file-text" class="h-4 w-4"></i></span>
                 <h2 class="text-sm font-bold text-slate-800">معلومات الحجز</h2>
             </div>
             <div class="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
                     <p class="text-xs font-medium text-slate-500">العميل</p>
                     <div class="mt-1.5 inline-flex items-center gap-2 rounded-lg bg-slate-50 py-1.5 pe-3 ps-1.5">
-                        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#7F1D2D] to-[#400F17] text-[10px] font-extrabold text-[#D1D6DD]">{{ mb_substr($reservation->partyName(), 0, 1) }}</span>
+                        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30] text-[10px] font-extrabold text-[#D1D6DD]">{{ mb_substr($reservation->partyName(), 0, 1) }}</span>
                         <span class="text-sm font-bold text-slate-800">{{ $reservation->partyName() }}</span>
                     </div>
                 </div>
@@ -252,7 +252,7 @@
                 <div><p class="text-xs font-medium text-slate-500">نهاية مدة الحجز</p><p class="mt-1.5 text-sm font-bold {{ $isExpired ? 'text-red-700' : 'text-slate-800' }}">{{ $reservation->expires_at->format('Y/m/d h:i A') }}</p></div>
                 <div><p class="text-xs font-medium text-slate-500">طريقة الدفع</p><p class="mt-1.5 text-sm font-bold text-slate-800">{{ $isMixedPayment ? 'دفع مختلط' : ($methodLabels[$reservation->payment_method] ?? $reservation->payment_method) }}</p></div>
                 @if ($reservation->salesInvoice)
-                    <div><p class="text-xs font-medium text-slate-500">فاتورة البيع المرتبطة</p><a href="{{ route('sales-invoices.show', $reservation->salesInvoice) }}" class="mt-1.5 inline-flex items-center gap-1 text-sm font-bold text-[#7F1D2D] hover:underline">{{ $reservation->salesInvoice->invoice_no }}<i data-lucide="external-link" class="h-3.5 w-3.5"></i></a></div>
+                    <div><p class="text-xs font-medium text-slate-500">فاتورة البيع المرتبطة</p><a href="{{ route('sales-invoices.show', $reservation->salesInvoice) }}" class="mt-1.5 inline-flex items-center gap-1 text-sm font-bold text-[#1E3A5F] hover:underline">{{ $reservation->salesInvoice->invoice_no }}<i data-lucide="external-link" class="h-3.5 w-3.5"></i></a></div>
                 @endif
                 @if ($reservation->notes)
                     <div class="sm:col-span-2 lg:col-span-3"><p class="text-xs font-medium text-slate-500">ملاحظات</p><p class="mt-1.5 rounded-xl bg-slate-50 px-3.5 py-2.5 text-sm leading-6 text-slate-600">{{ $reservation->notes }}</p></div>
@@ -263,14 +263,14 @@
 
     <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
         <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="gem" class="h-4 w-4"></i></span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="gem" class="h-4 w-4"></i></span>
             <h2 class="text-sm font-bold text-slate-800">القطعة المحجوزة</h2><span class="text-xs font-semibold text-slate-400">(1 قطعة)</span>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full min-w-[760px] text-sm">
                 <thead class="bg-slate-50/80 text-right text-xs font-bold text-slate-500"><tr><th class="px-5 py-3.5">كود القطعة</th><th class="px-5 py-3.5">القطعة</th><th class="px-5 py-3.5">العيار / الوزن</th><th class="px-5 py-3.5">النوع</th><th class="px-5 py-3.5">السعر المتفق</th><th class="px-5 py-3.5">حالة القطعة</th></tr></thead>
                 <tbody><tr class="transition hover:bg-[#A8B0BB]/[0.035]">
-                    <td class="px-5 py-3.5"><a href="{{ route('items.show', $item) }}" class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-[#7F1D2D] transition hover:bg-[#7F1D2D]/10">{{ $item->item_code }}</a></td>
+                    <td class="px-5 py-3.5"><a href="{{ route('items.show', $item) }}" class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-[#1E3A5F] transition hover:bg-[#1E3A5F]/10">{{ $item->item_code }}</a></td>
                     <td class="px-5 py-3.5"><p class="font-bold text-slate-800">{{ $itemName }}</p><p class="text-[11px] text-slate-400">{{ $item->category?->name ?: '—' }}</p></td>
                     <td class="px-5 py-3.5 text-xs text-slate-600">{{ collect([$item->karat ? $item->karat.' عيار' : null, $item->weight_g ? $item->weight_g.' جم' : null])->filter()->implode(' / ') ?: '—' }}</td>
                     <td class="px-5 py-3.5"><span class="inline-flex rounded-lg px-2.5 py-1 text-xs font-bold {{ $item->condition === 'used' ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-slate-500' }}">{{ $item->condition === 'used' ? 'مستعمل' : 'جديد' }}</span></td>
@@ -283,7 +283,7 @@
 
     <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="landmark" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="landmark" class="h-4 w-4"></i></span>
                 <h2 class="text-sm font-bold text-slate-800">تفاصيل التحصيل</h2>
             </div>
             <div class="divide-y divide-slate-100">
@@ -292,20 +292,20 @@
                         @php($voucher = $receiptVouchers->get($allocation['receipt_voucher_id'] ?? null))
                         <div class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                             <div class="flex items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600"><i data-lucide="{{ ($allocation['method'] ?? '') === 'cash' ? 'banknote' : (($allocation['method'] ?? '') === 'card' ? 'credit-card' : 'landmark') }}" class="h-4 w-4"></i></span><div><p class="text-sm font-bold text-slate-800">{{ $methodLabels[$allocation['method']] ?? $allocation['method'] }}</p><p class="text-xs text-slate-500">{{ $voucher?->cashAccount?->name ?: 'الحساب المالي غير محدد' }}</p></div></div>
-                            <div class="flex flex-wrap items-center gap-2"><span class="font-extrabold text-[#7F1D2D]">{{ number_format($allocation['amount'], 2) }} ر.س</span>@if ($voucher)<a href="{{ route('accounting.receipt-vouchers.show', $voucher) }}" class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">{{ $voucher->voucher_no }}</a><a target="_blank" href="{{ route('accounting.receipt-vouchers.print', $voucher) }}" class="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:text-[#7F1D2D]" title="طباعة سند القبض"><i data-lucide="printer" class="h-3.5 w-3.5"></i></a>@endif</div>
+                            <div class="flex flex-wrap items-center gap-2"><span class="font-extrabold text-[#1E3A5F]">{{ number_format($allocation['amount'], 2) }} ر.س</span>@if ($voucher)<a href="{{ route('accounting.receipt-vouchers.show', $voucher) }}" class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">{{ $voucher->voucher_no }}</a><a target="_blank" href="{{ route('accounting.receipt-vouchers.print', $voucher) }}" class="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:text-[#1E3A5F]" title="طباعة سند القبض"><i data-lucide="printer" class="h-3.5 w-3.5"></i></a>@endif</div>
                         </div>
                     @endforeach
                 @else
                     @php($voucher = $receiptVouchers->get($reservation->receipt_voucher_id))
                     <div class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                         <div class="flex items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600"><i data-lucide="wallet-cards" class="h-4 w-4"></i></span><div><p class="text-sm font-bold text-slate-800">{{ $methodLabels[$reservation->payment_method] ?? $reservation->payment_method }}</p><p class="text-xs text-slate-500">{{ $voucher?->cashAccount?->name ?: $reservation->cashAccount?->name ?: '—' }}</p></div></div>
-                        <div class="flex flex-wrap items-center gap-2"><span class="font-extrabold text-[#7F1D2D]">{{ number_format($reservation->deposit_amount, 2) }} ر.س</span>@if ($voucher)<a href="{{ route('accounting.receipt-vouchers.show', $voucher) }}" class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">{{ $voucher->voucher_no }}</a><a target="_blank" href="{{ route('accounting.receipt-vouchers.print', $voucher) }}" class="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:text-[#7F1D2D]" title="طباعة سند القبض"><i data-lucide="printer" class="h-3.5 w-3.5"></i></a>@endif</div>
+                        <div class="flex flex-wrap items-center gap-2"><span class="font-extrabold text-[#1E3A5F]">{{ number_format($reservation->deposit_amount, 2) }} ر.س</span>@if ($voucher)<a href="{{ route('accounting.receipt-vouchers.show', $voucher) }}" class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">{{ $voucher->voucher_no }}</a><a target="_blank" href="{{ route('accounting.receipt-vouchers.print', $voucher) }}" class="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:text-[#1E3A5F]" title="طباعة سند القبض"><i data-lucide="printer" class="h-3.5 w-3.5"></i></a>@endif</div>
                     </div>
                 @endif
                 @foreach ($reservation->payments as $payment)
                     <div class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-                        <div class="flex items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="plus-circle" class="h-4 w-4"></i></span><div><p class="text-sm font-bold text-slate-800">دفعة إضافية — {{ $methodLabels[$payment->method] ?? $payment->method }}</p><p class="text-xs text-slate-500">{{ $payment->cashAccount?->name ?: '—' }} · {{ $payment->created_at->format('Y/m/d h:i A') }}@if ($payment->notes) · {{ $payment->notes }}@endif</p></div></div>
-                        <div class="flex flex-wrap items-center gap-2"><span class="font-extrabold text-[#7F1D2D]">{{ number_format($payment->amount, 2) }} ر.س</span>@if ($payment->receiptVoucher)<a href="{{ route('accounting.receipt-vouchers.show', $payment->receiptVoucher) }}" class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">{{ $payment->receiptVoucher->voucher_no }}</a><a target="_blank" href="{{ route('accounting.receipt-vouchers.print', $payment->receiptVoucher) }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-bold text-slate-500 hover:text-[#7F1D2D]" title="طباعة سند القبض"><i data-lucide="printer" class="h-3.5 w-3.5"></i>طباعة السند</a>@endif</div>
+                        <div class="flex items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="plus-circle" class="h-4 w-4"></i></span><div><p class="text-sm font-bold text-slate-800">دفعة إضافية — {{ $methodLabels[$payment->method] ?? $payment->method }}</p><p class="text-xs text-slate-500">{{ $payment->cashAccount?->name ?: '—' }} · {{ $payment->created_at->format('Y/m/d h:i A') }}@if ($payment->notes) · {{ $payment->notes }}@endif</p></div></div>
+                        <div class="flex flex-wrap items-center gap-2"><span class="font-extrabold text-[#1E3A5F]">{{ number_format($payment->amount, 2) }} ر.س</span>@if ($payment->receiptVoucher)<a href="{{ route('accounting.receipt-vouchers.show', $payment->receiptVoucher) }}" class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200">{{ $payment->receiptVoucher->voucher_no }}</a><a target="_blank" href="{{ route('accounting.receipt-vouchers.print', $payment->receiptVoucher) }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-bold text-slate-500 hover:text-[#1E3A5F]" title="طباعة سند القبض"><i data-lucide="printer" class="h-3.5 w-3.5"></i>طباعة السند</a>@endif</div>
                     </div>
                 @endforeach
                 <div class="flex flex-col gap-1 bg-slate-50/60 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
@@ -318,7 +318,7 @@
     @if ($reservation->refunds->isNotEmpty())
         <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-red-700"><i data-lucide="history" class="h-4 w-4"></i></span><h2 class="text-sm font-bold text-slate-800">عمليات الاسترداد</h2><span class="text-xs font-semibold text-slate-400">({{ $reservation->refunds->count() }})</span></div>
-            <div class="overflow-x-auto"><table class="w-full min-w-[700px] text-sm"><thead class="bg-slate-50/80 text-right text-xs font-bold text-slate-500"><tr><th class="px-5 py-3.5">التاريخ</th><th class="px-5 py-3.5">السبب</th><th class="px-5 py-3.5">الحساب المالي</th><th class="px-5 py-3.5">المبلغ</th><th class="px-5 py-3.5">سند الصرف</th></tr></thead><tbody class="divide-y divide-slate-100">@foreach ($reservation->refunds as $refund)<tr><td class="px-5 py-3.5 text-slate-600">{{ $refund->refunded_at->format('Y/m/d h:i A') }}</td><td class="px-5 py-3.5 font-semibold text-slate-800">{{ $refund->reason ?: 'استرداد عربون' }}</td><td class="px-5 py-3.5 text-slate-600">{{ $refund->cashAccount?->name ?: '—' }}</td><td class="px-5 py-3.5 font-extrabold text-red-700">{{ number_format($refund->amount, 2) }} ر.س</td><td class="px-5 py-3.5">@if ($refund->paymentVoucher)<a class="inline-flex items-center gap-1 font-bold text-[#7F1D2D] hover:underline" href="{{ route('accounting.payment-vouchers.show', $refund->paymentVoucher) }}">{{ $refund->paymentVoucher->voucher_no }}<i data-lucide="external-link" class="h-3.5 w-3.5"></i></a>@else — @endif</td></tr>@endforeach</tbody></table></div>
+            <div class="overflow-x-auto"><table class="w-full min-w-[700px] text-sm"><thead class="bg-slate-50/80 text-right text-xs font-bold text-slate-500"><tr><th class="px-5 py-3.5">التاريخ</th><th class="px-5 py-3.5">السبب</th><th class="px-5 py-3.5">الحساب المالي</th><th class="px-5 py-3.5">المبلغ</th><th class="px-5 py-3.5">سند الصرف</th></tr></thead><tbody class="divide-y divide-slate-100">@foreach ($reservation->refunds as $refund)<tr><td class="px-5 py-3.5 text-slate-600">{{ $refund->refunded_at->format('Y/m/d h:i A') }}</td><td class="px-5 py-3.5 font-semibold text-slate-800">{{ $refund->reason ?: 'استرداد عربون' }}</td><td class="px-5 py-3.5 text-slate-600">{{ $refund->cashAccount?->name ?: '—' }}</td><td class="px-5 py-3.5 font-extrabold text-red-700">{{ number_format($refund->amount, 2) }} ر.س</td><td class="px-5 py-3.5">@if ($refund->paymentVoucher)<a class="inline-flex items-center gap-1 font-bold text-[#1E3A5F] hover:underline" href="{{ route('accounting.payment-vouchers.show', $refund->paymentVoucher) }}">{{ $refund->paymentVoucher->voucher_no }}<i data-lucide="external-link" class="h-3.5 w-3.5"></i></a>@else — @endif</td></tr>@endforeach</tbody></table></div>
         </section>
     @endif
 </div>

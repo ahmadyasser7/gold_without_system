@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="mx-auto max-w-[1100px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -65,7 +65,7 @@
                 <input type="text" id="docRangeFrom" inputmode="numeric" autocomplete="off" class="w-24 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-center font-mono text-slate-700 outline-none focus:border-[#A8B0BB]">
                 <span class="font-semibold text-slate-500">إلى رقم</span>
                 <input type="text" id="docRangeTo" inputmode="numeric" autocomplete="off" class="w-24 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-center font-mono text-slate-700 outline-none focus:border-[#A8B0BB]">
-                <button type="button" id="docRangeBtn" class="rounded-lg bg-[#7F1D2D] px-3 py-1.5 font-extrabold text-white transition hover:bg-[#681825]">تحديد النطاق</button>
+                <button type="button" id="docRangeBtn" class="rounded-lg bg-[#1E3A5F] px-3 py-1.5 font-extrabold text-white transition hover:bg-[#19304E]">تحديد النطاق</button>
             </div>
             <div id="docMessage" class="hidden border-t border-slate-100 px-5 py-2.5 text-xs font-semibold leading-6"></div>
             <div id="docList" class="max-h-72 divide-y divide-slate-100 overflow-y-auto"></div>
@@ -73,11 +73,11 @@
                 <p class="text-sm text-slate-600">المحدد: <b id="docSelectedCount">0</b> مستند — <b id="docPiecesCount">0</b> قطعة</p>
                 <div class="flex flex-wrap items-center gap-3">
                     <label class="flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-slate-500">
-                        <input type="checkbox" id="docOnlyInStock" checked class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D]">
+                        <input type="checkbox" id="docOnlyInStock" checked class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F]">
                         المتاحة بالمخزون فقط
                     </label>
                     <button type="button" id="docAddBtn" disabled
-                        class="inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-4 py-2 text-sm font-extrabold text-white opacity-40 transition hover:bg-[#681825] disabled:cursor-not-allowed">
+                        class="inline-flex items-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-2 text-sm font-extrabold text-white opacity-40 transition hover:bg-[#19304E] disabled:cursor-not-allowed">
                         <i data-lucide="plus" class="h-4 w-4"></i> إضافة القطع إلى قائمة الطباعة
                     </button>
                 </div>
@@ -91,11 +91,11 @@
                     <p class="mt-0.5 text-xs text-slate-400"><span id="selectedCount">0</span> قطعة مضافة</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" id="printBtn" class="inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-extrabold text-white opacity-40 transition pointer-events-none hover:bg-[#681825]">
+                    <button type="button" id="printBtn" class="inline-flex items-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-extrabold text-white opacity-40 transition pointer-events-none hover:bg-[#19304E]">
                         <i data-lucide="printer" class="h-4 w-4"></i> طباعة الكروت
                     </button>
                     <button type="button" id="zplPrintBtn" disabled
-                        class="inline-flex items-center gap-2 rounded-xl border-2 border-[#7F1D2D] bg-white px-5 py-2.5 text-sm font-extrabold text-[#7F1D2D] opacity-40 transition hover:bg-[#7F1D2D]/5 disabled:cursor-not-allowed">
+                        class="inline-flex items-center gap-2 rounded-xl border-2 border-[#1E3A5F] bg-white px-5 py-2.5 text-sm font-extrabold text-[#1E3A5F] opacity-40 transition hover:bg-[#1E3A5F]/5 disabled:cursor-not-allowed">
                         <i data-lucide="zap" class="h-4 w-4"></i> طباعة مباشرة (Zebra)
                     </button>
                     <button type="button" id="clearListBtn" disabled
@@ -482,7 +482,7 @@
             var key = btn.getAttribute('data-doc-tab');
             var active = key === docTab;
             btn.querySelector('.doc-tab-count').textContent = '(' + (counts[key] || 0) + ')';
-            btn.classList.toggle('bg-[#7F1D2D]', active);
+            btn.classList.toggle('bg-[#1E3A5F]', active);
             btn.classList.toggle('text-white', active);
             btn.classList.toggle('bg-slate-100', !active);
             btn.classList.toggle('text-slate-600', !active);
@@ -512,13 +512,13 @@
             label.className = 'flex cursor-pointer items-center gap-3 px-5 py-2.5 transition hover:bg-slate-50';
             label.innerHTML =
                 '<span class="w-7 shrink-0 text-center font-mono text-xs font-bold text-slate-400">' + (index + 1) + '</span>' +
-                '<input type="checkbox" class="h-4 w-4 shrink-0 rounded border-slate-300 text-[#7F1D2D]"' + (chosenDocs[key] ? ' checked' : '') + '>' +
+                '<input type="checkbox" class="h-4 w-4 shrink-0 rounded border-slate-300 text-[#1E3A5F]"' + (chosenDocs[key] ? ' checked' : '') + '>' +
                 '<span class="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">' + escapeHtml(d.type_label) + '</span>' +
                 '<span class="min-w-0 flex-1">' +
                     '<span class="block truncate text-sm font-bold text-slate-800">' + escapeHtml(d.number) + ' — ' + escapeHtml(d.party || '—') + '</span>' +
                     '<span class="block text-[11px] text-slate-400">' + escapeHtml(d.date || '') + '</span>' +
                 '</span>' +
-                '<span class="shrink-0 rounded-lg bg-[#7F1D2D]/10 px-2.5 py-1 text-xs font-extrabold text-[#7F1D2D]">' + d.in_stock + ' قطعة' + unavailable + '</span>';
+                '<span class="shrink-0 rounded-lg bg-[#1E3A5F]/10 px-2.5 py-1 text-xs font-extrabold text-[#1E3A5F]">' + d.in_stock + ' قطعة' + unavailable + '</span>';
             label.querySelector('input').addEventListener('change', function (e) {
                 if (e.target.checked) { chosenDocs[key] = d; } else { delete chosenDocs[key]; }
                 refreshDocSummary();

@@ -78,7 +78,7 @@
     @endphp
     <div class="{{ $wideSpan }}" data-testid="supplier-national-address">
         <div class="mt-1 flex items-center gap-2 border-t border-slate-100 pt-4">
-            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="map-pin" class="h-4 w-4"></i></span>
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="map-pin" class="h-4 w-4"></i></span>
             <p class="text-sm font-bold text-slate-700">العنوان الوطني</p>
             <span class="text-[11px] text-slate-400">— اختياري، ويظهر في المستندات والفواتير</span>
         </div>
@@ -151,7 +151,7 @@
         </a>
     @endif
     <button type="submit"
-        class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(127,29,45,.24)] focus:outline-none focus:ring-4 focus:ring-[#A8B0BB]/20">
+        class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(30,58,95,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(30,58,95,.24)] focus:outline-none focus:ring-4 focus:ring-[#A8B0BB]/20">
         <i data-lucide="check" class="h-4 w-4"></i>
         {{ $isModal ? "حفظ {$partyName}" : 'حفظ التعديلات' }}
     </button>

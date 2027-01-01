@@ -4,13 +4,13 @@
 
 @section('content')
 @php
-    $field = 'mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-[#7F1D2D] focus:outline-none focus:ring-2 focus:ring-[#7F1D2D]/20';
+    $field = 'mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-[#1E3A5F] focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20';
     $statusLabels = ['paid' => ['مدفوعة', 'bg-emerald-100 text-emerald-900'], 'due' => ['مستحقة', 'bg-amber-100 text-amber-900'], 'upcoming' => ['قادمة', 'bg-slate-100 text-slate-700']];
     $linkedWorkspace = $branch->linked_workspace_id ? \App\Models\Workspace::find($branch->linked_workspace_id) : null;
 @endphp
 <div class="mx-auto max-w-5xl space-y-5">
     <div>
-        <a href="{{ route('main.shops.show', $shop) }}" class="text-sm font-bold text-[#7F1D2D]">→ مخطط {{ $shop->name }}</a>
+        <a href="{{ route('main.shops.show', $shop) }}" class="text-sm font-bold text-[#1E3A5F]">→ مخطط {{ $shop->name }}</a>
         <div class="mt-1 flex flex-wrap items-center gap-3">
             <h1 class="text-2xl font-extrabold text-slate-800">{{ $branch->name }}</h1>
             <span class="rounded-full px-3 py-1 text-xs font-bold {{ $branch->isRented() ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900' }}">{{ $branch->isRented() ? 'مؤجَّر' : 'مالك' }}</span>
@@ -47,7 +47,7 @@
                 <textarea id="notes" name="notes" rows="2" class="{{ $field }}">{{ old('notes', $lease?->notes) }}</textarea></div>
             <div class="flex items-center justify-between gap-3">
                 <p class="text-xs text-slate-500">حفظ العقد يولّد جدول الدفعات الشهرية. الدفعات المسددة لا تتغير. تسجيل فقط — لا قيود محاسبية.</p>
-                <button class="rounded-xl bg-[#7F1D2D] px-6 py-2.5 text-sm font-extrabold text-white hover:bg-[#5B1520]">{{ $lease ? 'حفظ العقد' : 'إنشاء العقد' }}</button>
+                <button class="rounded-xl bg-[#1E3A5F] px-6 py-2.5 text-sm font-extrabold text-white hover:bg-[#162A44]">{{ $lease ? 'حفظ العقد' : 'إنشاء العقد' }}</button>
             </div>
         </form>
 
@@ -77,7 +77,7 @@
                                         @else
                                             <form method="POST" action="{{ route('main.shops.payments.pay', [$shop, $branch, $payment]) }}" class="flex items-center gap-2">@csrf @method('PATCH')
                                                 <input type="date" name="paid_at" value="{{ today()->toDateString() }}" class="rounded-lg border border-slate-300 px-2 py-1 text-xs">
-                                                <button class="rounded-lg bg-[#7F1D2D] px-3 py-1.5 text-xs font-bold text-white">تسجيل دفعة</button>
+                                                <button class="rounded-lg bg-[#1E3A5F] px-3 py-1.5 text-xs font-bold text-white">تسجيل دفعة</button>
                                             </form>
                                         @endif
                                     </td>

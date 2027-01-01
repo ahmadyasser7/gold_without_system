@@ -114,9 +114,9 @@
 </div>
 
 <dialog id="exportColumnsModal" class="customer-dialog m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl">
-    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4 sm:px-6">
+    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#1E3A5F]/[0.055] to-white px-5 py-4 sm:px-6">
         <div class="flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#A8B0BB] shadow-sm">
                 <i data-lucide="file-down" class="h-5 w-5"></i>
             </span>
             <div>
@@ -137,14 +137,14 @@
 
         <div class="mb-3 flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-600">الأعمدة</span>
-            <button type="button" data-toggle-all-columns class="text-xs font-bold text-[#7F1D2D] hover:underline">تحديد الكل / إلغاء الكل</button>
+            <button type="button" data-toggle-all-columns class="text-xs font-bold text-[#1E3A5F] hover:underline">تحديد الكل / إلغاء الكل</button>
         </div>
 
         <div class="max-h-72 space-y-1 overflow-y-auto rounded-xl border border-slate-200 p-2">
             @foreach ($exportColumns as $key => $label)
                 <label class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-slate-700 transition hover:bg-slate-50">
                     <input type="checkbox" name="columns[]" value="{{ $key }}" data-export-column-checkbox
-                        class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]"
+                        class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]"
                         {{ in_array($key, $defaultExportColumns, true) ? 'checked' : '' }}>
                     <span>{{ $label }}</span>
                     @if ($key === 'duplicate_count')
@@ -158,7 +158,7 @@
                 @foreach ($dynamicVariantColumns as $key => $label)
                     <label class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-slate-700 transition hover:bg-slate-50">
                         <input type="checkbox" name="columns[]" value="{{ $key }}" data-export-column-checkbox
-                            class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+                            class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]">
                         <span>{{ $label }}</span>
                     </label>
                 @endforeach
@@ -167,7 +167,7 @@
 
         <div class="mt-4 flex items-center gap-2">
             <button type="submit" data-export-submit
-                class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] disabled:cursor-not-allowed disabled:opacity-40">
+                class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] disabled:cursor-not-allowed disabled:opacity-40">
                 <i data-lucide="download" class="h-4 w-4"></i>
                 تنزيل
             </button>

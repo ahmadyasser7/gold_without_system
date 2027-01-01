@@ -20,7 +20,7 @@
 <div class="mx-auto max-w-[1600px]">
     <div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-3">
         <aside class="space-y-5 lg:col-span-1">
-            <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)]">
+            <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)]">
                 <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
                 <div class="relative">
                     <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2]">
@@ -31,8 +31,8 @@
                     <p class="mt-1.5 text-sm leading-6 text-white/65">مصروفات المحل المدفوعة من الصندوق (إيجار، كهرباء، صيانة…) مع ضريبة المدخلات إن وُجدت.</p>
                     @if ($canNew)
                         <button type="button" data-open-expense-modal
-                            class="group mt-4 inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
-                            <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#5B1520]/10 transition group-hover:rotate-90">
+                            class="group mt-4 inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
+                            <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#162A44]/10 transition group-hover:rotate-90">
                                 <i data-lucide="plus" class="h-4 w-4"></i>
                             </span>
                             مصروف جديد
@@ -80,7 +80,7 @@
                         :options="[['id' => 'all', 'label' => 'كل الحالات'], ['id' => 'draft', 'label' => 'مسودة'], ['id' => 'posted', 'label' => 'مُرحّل'], ['id' => 'canceled', 'label' => 'ملغى']]"
                         placeholder="كل الحالات" searchPlaceholder="ابحث..." />
                     <div class="flex gap-2 pt-1">
-                        <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+                        <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                             <i data-lucide="filter" class="h-4 w-4"></i> تطبيق
                         </button>
                         @if ($hasActiveFilters)
@@ -95,7 +95,7 @@
 
         <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm lg:col-span-2">
             <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="list" class="h-4 w-4"></i></span>
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="list" class="h-4 w-4"></i></span>
                 <div>
                     <h2 class="font-bold text-slate-800">قائمة المصروفات</h2>
                     <p class="mt-0.5 text-xs text-slate-400">
@@ -162,7 +162,7 @@
                                     <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400"><i data-lucide="{{ $hasActiveFilters ? 'search-x' : 'receipt' }}" class="h-7 w-7"></i></span>
                                     <h3 class="mt-4 font-bold text-slate-700">{{ $hasActiveFilters ? 'لا توجد نتائج مطابقة' : 'لا توجد مصروفات بعد' }}</h3>
                                     @if (! $hasActiveFilters && $canNew)
-                                        <button type="button" data-open-expense-modal class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#7F1D2D] hover:underline"><i data-lucide="plus" class="h-4 w-4"></i> تسجيل أول مصروف</button>
+                                        <button type="button" data-open-expense-modal class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E3A5F] hover:underline"><i data-lucide="plus" class="h-4 w-4"></i> تسجيل أول مصروف</button>
                                     @endif
                                 </td>
                             </tr>
@@ -184,9 +184,9 @@
     <form method="POST" action="{{ route('accounting.expenses.store') }}" class="flex max-h-[calc(100vh-3rem)] flex-col" data-testid="expense-form">
         @csrf
         <input type="hidden" name="_form" value="expense">
-        <div class="flex shrink-0 items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4 sm:px-6">
+        <div class="flex shrink-0 items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#1E3A5F]/[0.055] to-white px-5 py-4 sm:px-6">
             <div class="flex items-center gap-3">
-                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm"><i data-lucide="receipt" class="h-5 w-5"></i></span>
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#A8B0BB] shadow-sm"><i data-lucide="receipt" class="h-5 w-5"></i></span>
                 <div>
                     <h2 class="text-lg font-extrabold text-slate-800">مصروف جديد</h2>
                     <p class="mt-0.5 text-xs text-slate-400">يُدفع من الصندوق ويُقيَّد على حساب المصروف</p>
@@ -230,7 +230,7 @@
             <div class="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 px-4 py-3 text-center text-xs" id="ex_preview">
                 <div><p class="text-slate-400">الصافي</p><p class="mt-0.5 font-extrabold tabular-nums text-slate-700" data-v="net">0.00</p></div>
                 <div><p class="text-slate-400">الضريبة</p><p class="mt-0.5 font-extrabold tabular-nums text-blue-700" data-v="vat">0.00</p></div>
-                <div><p class="text-slate-400">من الصندوق</p><p class="mt-0.5 font-extrabold tabular-nums text-[#7F1D2D]" data-v="total">0.00</p></div>
+                <div><p class="text-slate-400">من الصندوق</p><p class="mt-0.5 font-extrabold tabular-nums text-[#1E3A5F]" data-v="total">0.00</p></div>
             </div>
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div>
@@ -254,9 +254,9 @@
 
         <div class="flex shrink-0 items-center justify-end gap-3 border-t border-slate-100 bg-white px-5 py-4 sm:px-6">
             <button type="button" data-close-expense-modal class="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">إلغاء</button>
-            <button type="submit" class="rounded-xl border border-[#7F1D2D]/20 bg-white px-5 py-2.5 text-sm font-bold text-[#7F1D2D] transition hover:bg-[#7F1D2D]/5">حفظ كمسودة</button>
+            <button type="submit" class="rounded-xl border border-[#1E3A5F]/20 bg-white px-5 py-2.5 text-sm font-bold text-[#1E3A5F] transition hover:bg-[#1E3A5F]/5">حفظ كمسودة</button>
             @if ($canPost)
-                <button type="submit" name="post_now" value="1" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5">
+                <button type="submit" name="post_now" value="1" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(30,58,95,.18)] transition hover:-translate-y-0.5">
                     <i data-lucide="check" class="h-4 w-4"></i> حفظ وترحيل
                 </button>
             @endif

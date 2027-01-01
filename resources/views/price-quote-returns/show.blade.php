@@ -10,7 +10,7 @@
             <div>
                 <h1 class="text-lg font-extrabold text-slate-800">مرتجع عرض سعر {{ $return->return_no }}@if ($return->status === 'canceled') <span class="text-slate-400">(ملغى)</span>@endif</h1>
                 <p class="text-xs text-slate-400">{{ $return->priceQuote->partyName() }} — {{ $return->return_date->format('Y/m/d') }} — من العرض
-                    <a href="{{ route('price-quotes.show', $return->priceQuote) }}" class="font-bold text-[#7F1D2D] hover:underline">{{ $return->priceQuote->quote_no }}</a>@if ($return->notes) — {{ $return->notes }}@endif</p>
+                    <a href="{{ route('price-quotes.show', $return->priceQuote) }}" class="font-bold text-[#1E3A5F] hover:underline">{{ $return->priceQuote->quote_no }}</a>@if ($return->notes) — {{ $return->notes }}@endif</p>
             </div>
         </div>
         <div class="flex flex-wrap gap-2">

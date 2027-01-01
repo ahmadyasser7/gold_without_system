@@ -14,7 +14,7 @@
 </script>
 @endpush
 <div class="mx-auto max-w-[1000px] space-y-5">
-    <section data-onboarding-id="exhibition-closing-report-hero" class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section data-onboarding-id="exhibition-closing-report-hero" class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -61,9 +61,9 @@
                 <span class="text-sm text-slate-500">إجمالي مصاريف المعرض</span>
                 <span class="font-bold text-red-600">−{{ number_format($report->total_expenses, 2) }}</span>
             </div>
-            <div class="flex items-center justify-between bg-[#7F1D2D]/[0.04] px-6 py-5">
-                <span class="text-base font-extrabold text-[#7F1D2D]">صافي الربح</span>
-                <span class="text-2xl font-extrabold {{ $report->net_profit >= 0 ? 'text-[#7F1D2D]' : 'text-red-600' }}">{{ number_format($report->net_profit, 2) }} <small class="text-xs font-semibold text-slate-400">ر.س</small></span>
+            <div class="flex items-center justify-between bg-[#1E3A5F]/[0.04] px-6 py-5">
+                <span class="text-base font-extrabold text-[#1E3A5F]">صافي الربح</span>
+                <span class="text-2xl font-extrabold {{ $report->net_profit >= 0 ? 'text-[#1E3A5F]' : 'text-red-600' }}">{{ number_format($report->net_profit, 2) }} <small class="text-xs font-semibold text-slate-400">ر.س</small></span>
             </div>
         </div>
     </section>
@@ -91,7 +91,7 @@
         @php $cb = $report->snapshot['cash_box']; @endphp
         <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="banknote" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="banknote" class="h-4 w-4"></i></span>
                 <h2 class="text-sm font-bold text-slate-800">تسوية صندوق نقدية المعرض</h2>
             </div>
             <div class="grid grid-cols-2 gap-3 p-5 sm:grid-cols-4">
@@ -118,7 +118,7 @@
     @if (! empty($report->snapshot['expenses_by_category']))
         <section data-onboarding-id="exhibition-closing-report-expenses" class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="wallet" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="wallet" class="h-4 w-4"></i></span>
                 <h2 class="text-sm font-bold text-slate-800">المصاريف حسب التصنيف</h2>
             </div>
             <div class="divide-y divide-slate-100">

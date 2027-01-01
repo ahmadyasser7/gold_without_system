@@ -21,7 +21,7 @@
     ];
 @endphp
 <div class="mx-auto max-w-[1200px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7" data-onboarding-id="advances-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7" data-onboarding-id="advances-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -37,8 +37,8 @@
 
             @if ($advancesAccountId)
                 <button type="button" data-modal-open="quick-advance-modal" data-onboarding-id="advances-quick-add"
-                    class="group inline-flex shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15">
-                    <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#5B1520]/10 transition group-hover:rotate-90">
+                    class="group inline-flex shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15">
+                    <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#162A44]/10 transition group-hover:rotate-90">
                         <i data-lucide="plus" class="h-4 w-4"></i>
                     </span>
                     إضافة سلفة
@@ -53,7 +53,7 @@
 
     <section class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5" data-onboarding-id="advances-filters">
         <div class="mb-4 flex items-center gap-2">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                 <i data-lucide="sliders-horizontal" class="h-4 w-4"></i>
             </span>
             <div>
@@ -81,7 +81,7 @@
 
             <div class="flex gap-2">
                 <button type="submit"
-                    class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15 md:flex-none">
+                    class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15 md:flex-none">
                     <i data-lucide="filter" class="h-4 w-4"></i>
                     تطبيق
                 </button>
@@ -99,7 +99,7 @@
         <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm" data-onboarding-id="advances-table">
             <div class="flex flex-col gap-4 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex items-center gap-3">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#7F1D2D] to-[#400F17] text-sm font-extrabold text-[#D1D6DD] shadow-sm">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30] text-sm font-extrabold text-[#D1D6DD] shadow-sm">
                         {{ mb_substr($employee->name, 0, 1) }}
                     </span>
                     <div>
@@ -152,7 +152,7 @@
     @else
         <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm" data-onboarding-id="advances-table">
             <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                     <i data-lucide="list" class="h-4 w-4"></i>
                 </span>
                 <div>
@@ -178,9 +178,9 @@
                                 <td class="px-5 py-3.5 font-bold text-slate-700">{{ $row['employee']->name }}</td>
                                 <td class="px-5 py-3.5 text-slate-600">{{ $row['count'] }}</td>
                                 <td class="px-5 py-3.5 text-slate-600">{{ number_format($row['total_given'], 2) }}</td>
-                                <td class="px-5 py-3.5 font-bold {{ $row['balance'] > 0 ? 'text-[#7F1D2D]' : 'text-slate-400' }}">{{ number_format($row['balance'], 2) }}</td>
+                                <td class="px-5 py-3.5 font-bold {{ $row['balance'] > 0 ? 'text-[#1E3A5F]' : 'text-slate-400' }}">{{ number_format($row['balance'], 2) }}</td>
                                 <td class="px-5 py-3.5">
-                                    <a href="{{ route('employee-statement', ['employee_id' => $row['employee']->id]) }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#7F1D2D] hover:underline">
+                                    <a href="{{ route('employee-statement', ['employee_id' => $row['employee']->id]) }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E3A5F] hover:underline">
                                         عرض التفاصيل
                                         <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
                                     </a>
@@ -211,7 +211,7 @@
         <div class="relative w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl">
             <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
                 <div class="flex items-center gap-2.5">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                         <i data-lucide="hand-coins" class="h-4 w-4"></i>
                     </span>
                     <h2 class="font-bold text-slate-800">إضافة سلفة</h2>
@@ -260,7 +260,7 @@
                 <div class="flex items-center justify-end gap-2 border-t border-slate-100 pt-4">
                     <button type="button" data-modal-close class="rounded-xl px-4 py-2.5 text-sm font-bold text-slate-500 transition hover:bg-slate-100">إلغاء</button>
                     <button type="submit"
-                        class="inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+                        class="inline-flex items-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                         <i data-lucide="save" class="h-4 w-4"></i>
                         حفظ كمسودة
                     </button>

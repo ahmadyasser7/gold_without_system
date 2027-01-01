@@ -50,7 +50,7 @@
                             @if ($p['sales_returned'] > 0)<div class="text-[10px] text-slate-400">منه {{ number_format($p['sales_returned'], 3) }} رجع بمرتجع بيع</div>@endif
                         </td>
                         <td class="px-3 py-3 tabular-nums">{{ number_format($p['returned'], 3) }}</td>
-                        <td class="px-3 py-3 font-extrabold tabular-nums text-[#7F1D2D]">{{ number_format($p['remaining'], 3) }}</td>
+                        <td class="px-3 py-3 font-extrabold tabular-nums text-[#1E3A5F]">{{ number_format($p['remaining'], 3) }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -93,7 +93,7 @@
                 </div>
             @endif
             <div class="border-t border-slate-100 px-5 py-4">
-                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#5B1520]"><i data-lucide="receipt" class="h-4 w-4"></i> إنشاء فاتورة بيع (مسودة)</button>
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#162A44]"><i data-lucide="receipt" class="h-4 w-4"></i> إنشاء فاتورة بيع (مسودة)</button>
             </div>
         </form>
     @endif

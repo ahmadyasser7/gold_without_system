@@ -10,7 +10,7 @@
 @endphp
 
 <div class="mx-auto max-w-[1400px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -137,7 +137,7 @@
                         @foreach ($data['unbalanced_entry_rows'] as $entry)
                             <tr class="transition hover:bg-red-50/30">
                                 <td class="px-5 py-3.5">
-                                    <a href="{{ route('accounting.journal-entries.show', $entry['id']) }}" class="font-mono text-xs font-extrabold text-[#7F1D2D] hover:underline">{{ $entry['entry_no'] }}</a>
+                                    <a href="{{ route('accounting.journal-entries.show', $entry['id']) }}" class="font-mono text-xs font-extrabold text-[#1E3A5F] hover:underline">{{ $entry['entry_no'] }}</a>
                                     @if ($entry['description'])
                                         <p class="mt-1 max-w-xs truncate text-xs text-slate-400">{{ $entry['description'] }}</p>
                                     @endif
@@ -153,7 +153,7 @@
                                     <div class="flex justify-end gap-2">
                                         <a href="{{ route('accounting.journal-entries.show', $entry['id']) }}" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50">عرض</a>
                                         @if ($entry['is_manual_entry'])
-                                            <a href="{{ route('accounting.journal-entries.edit', $entry['id']) }}" class="inline-flex items-center gap-1 rounded-lg bg-[#7F1D2D] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#681825]">
+                                            <a href="{{ route('accounting.journal-entries.edit', $entry['id']) }}" class="inline-flex items-center gap-1 rounded-lg bg-[#1E3A5F] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#19304E]">
                                             <i data-lucide="pencil" class="h-3.5 w-3.5"></i>
                                             تعديل
                                             </a>
@@ -232,7 +232,7 @@
                     <tbody class="divide-y divide-slate-100">
                         @foreach ($data['approved_imbalance_exceptions'] as $entry)
                             <tr class="transition hover:bg-amber-50/30">
-                                <td class="px-5 py-3.5 font-mono text-xs font-extrabold text-[#7F1D2D]">{{ $entry['entry_no'] }}</td>
+                                <td class="px-5 py-3.5 font-mono text-xs font-extrabold text-[#1E3A5F]">{{ $entry['entry_no'] }}</td>
                                 <td class="px-5 py-3.5 text-xs font-bold text-slate-600">{{ $entry['entry_date']->format('Y/m/d') }}</td>
                                 <td class="px-5 py-3.5 text-xs text-slate-600">{{ number_format($entry['total_debit'], 2) }} / {{ number_format($entry['total_credit'], 2) }}</td>
                                 <td class="px-5 py-3.5 font-extrabold text-amber-800">{{ number_format($entry['difference'], 2) }}</td>

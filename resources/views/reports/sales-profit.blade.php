@@ -24,13 +24,13 @@
 @endphp
 
 <div class="mx-auto max-w-[1400px] space-y-5 print:max-w-none print:space-y-3">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7 print:rounded-none print:bg-none print:bg-white print:px-0 print:py-3 print:text-[#7F1D2D] print:shadow-none" data-onboarding-id="report-sales-profit-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7 print:rounded-none print:bg-none print:bg-white print:px-0 print:py-3 print:text-[#1E3A5F] print:shadow-none" data-onboarding-id="report-sales-profit-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035] print:hidden"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl print:hidden"></div>
 
         <div class="relative flex flex-wrap items-start justify-between gap-4">
             <div>
-                <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2] print:text-[#7F1D2D]">
+                <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2] print:text-[#1E3A5F]">
                     <i data-lucide="trending-up" class="h-4 w-4"></i>
                     تقارير النظام
                 </div>
@@ -64,7 +64,7 @@
                 <span class="text-[11px] font-bold text-white/50">تصدير التقرير</span>
                 <div class="flex items-center gap-2">
                     <button type="button" data-open-salesProfitPrintModal data-onboarding-id="report-sales-profit-print"
-                        class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
+                        class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
                         <i data-lucide="printer" class="h-4 w-4"></i>
                         طباعة أو تصدير
                     </button>
@@ -109,7 +109,7 @@
                 <input type="text" name="search" value="{{ $filters['search'] }}" placeholder="رقم الفاتورة أو اسم العميل..." class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-700 outline-none transition focus:border-[#A8B0BB] focus:bg-white focus:ring-4 focus:ring-[#A8B0BB]/10">
             </div>
             <div class="flex gap-2">
-                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                     <i data-lucide="filter" class="h-4 w-4"></i>
                     تطبيق
                 </button>
@@ -189,19 +189,19 @@
                         </div>
                         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-700 print:hidden"><i data-lucide="rotate-ccw" class="h-4 w-4"></i></span>
                     </div>
-                    <div class="flex items-start justify-between gap-2 rounded-2xl border border-[#A8B0BB]/40 bg-[#7F1D2D]/[0.04] p-4 shadow-sm print:border print:shadow-none">
+                    <div class="flex items-start justify-between gap-2 rounded-2xl border border-[#A8B0BB]/40 bg-[#1E3A5F]/[0.04] p-4 shadow-sm print:border print:shadow-none">
                         <div>
-                            <p class="text-xs font-medium text-[#7F1D2D]">صافي الربح</p>
-                            <p class="mt-1 text-lg font-extrabold text-[#7F1D2D]">{{ number_format($summary['net_profit'], 2) }} <small class="text-[11px] font-semibold text-[#7F1D2D]/50">ر.س</small></p>
+                            <p class="text-xs font-medium text-[#1E3A5F]">صافي الربح</p>
+                            <p class="mt-1 text-lg font-extrabold text-[#1E3A5F]">{{ number_format($summary['net_profit'], 2) }} <small class="text-[11px] font-semibold text-[#1E3A5F]/50">ر.س</small></p>
                         </div>
-                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D]/10 text-[#7F1D2D] print:hidden"><i data-lucide="badge-percent" class="h-4 w-4"></i></span>
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] print:hidden"><i data-lucide="badge-percent" class="h-4 w-4"></i></span>
                     </div>
                 </div>
             </section>
 
             <section data-report-panel="invoices" class="hidden overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm print:mt-3 print:block">
                 <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                         <i data-lucide="receipt" class="h-4 w-4"></i>
                     </span>
                     <h2 class="font-bold text-slate-800">الفواتير ({{ $data['rows']->count() }})</h2>
@@ -239,7 +239,7 @@
                                     </td>
                                     <td class="px-5 py-3.5 font-bold text-slate-700">{{ number_format($row['total'], 2) }}</td>
                                     <td class="px-5 py-3.5 font-bold text-[#16856B]">{{ number_format($row['gross_profit'], 2) }} <span class="text-[11px] font-normal text-slate-400">({{ $row['margin_percent'] }}%)</span></td>
-                                    <td class="px-5 py-3.5 font-bold {{ $row['net_profit'] >= 0 ? 'text-[#7F1D2D]' : 'text-red-600' }}">{{ number_format($row['net_profit'], 2) }}</td>
+                                    <td class="px-5 py-3.5 font-bold {{ $row['net_profit'] >= 0 ? 'text-[#1E3A5F]' : 'text-red-600' }}">{{ number_format($row['net_profit'], 2) }}</td>
                                 </tr>
                             @empty
                                 <tr><td colspan="10" class="px-6 py-12 text-center text-slate-400">لا توجد فواتير ضمن الفلترة الحالية.</td></tr>
@@ -251,7 +251,7 @@
 
             <section data-report-panel="daily" class="hidden overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm print:mt-3 print:block">
                 <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                         <i data-lucide="calendar-days" class="h-4 w-4"></i>
                     </span>
                     <h2 class="font-bold text-slate-800">الحركة اليومية</h2>
@@ -274,7 +274,7 @@
                                     <td class="px-5 py-3 text-slate-600">{{ $d['invoices_count'] }}</td>
                                     <td class="px-5 py-3 font-semibold text-slate-700">{{ number_format($d['subtotal'], 2) }}</td>
                                     <td class="px-5 py-3 font-semibold text-[#16856B]">{{ number_format($d['gross_profit'], 2) }}</td>
-                                    <td class="px-5 py-3 font-semibold text-[#7F1D2D]">{{ number_format($d['net_profit'], 2) }}</td>
+                                    <td class="px-5 py-3 font-semibold text-[#1E3A5F]">{{ number_format($d['net_profit'], 2) }}</td>
                                 </tr>
                             @empty
                                 <tr><td colspan="5" class="px-6 py-10 text-center text-slate-400">لا توجد بيانات.</td></tr>

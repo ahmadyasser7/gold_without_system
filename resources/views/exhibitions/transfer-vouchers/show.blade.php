@@ -38,7 +38,7 @@
                 <i data-lucide="printer" class="h-3.5 w-3.5"></i>
                 طباعة سند عادي
             </a>
-            <a href="{{ route('exhibitions.vouchers.print', [$exhibition, $voucher, 'style' => 'illustrated']) }}" target="_blank" class="inline-flex items-center gap-1.5 rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#681825]">
+            <a href="{{ route('exhibitions.vouchers.print', [$exhibition, $voucher, 'style' => 'illustrated']) }}" target="_blank" class="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#19304E]">
                 <i data-lucide="image" class="h-3.5 w-3.5"></i>
                 طباعة سند مصوّر
             </a>

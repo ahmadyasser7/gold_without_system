@@ -34,7 +34,7 @@
                 <option value="">— معاينة ببيانات وهمية —</option>
             </select>
             <span id="builderSaveStatus" class="text-xs font-semibold text-[#16856B] opacity-0 transition-opacity"></span>
-            <button type="button" id="saveLayoutBtn" class="inline-flex items-center gap-1.5 rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#681825]">
+            <button type="button" id="saveLayoutBtn" class="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#19304E]">
                 <i data-lucide="save" class="h-3.5 w-3.5"></i> حفظ التصميم
             </button>
         </div>
@@ -86,11 +86,11 @@
 
 <style>
     .cb-element { position: absolute; cursor: move; box-sizing: border-box; }
-    .cb-element.is-selected { outline: 1.5px dashed #7F1D2D; outline-offset: 1px; }
-    .cb-resize-handle { position: absolute; width: 9px; height: 9px; background: #7F1D2D; border: 1.5px solid #fff; border-radius: 3px; bottom: -5px; left: -5px; cursor: nwse-resize; z-index: 50; }
+    .cb-element.is-selected { outline: 1.5px dashed #1E3A5F; outline-offset: 1px; }
+    .cb-resize-handle { position: absolute; width: 9px; height: 9px; background: #1E3A5F; border: 1.5px solid #fff; border-radius: 3px; bottom: -5px; left: -5px; cursor: nwse-resize; z-index: 50; }
     .cb-layer-row { display: flex; align-items: center; gap: 6px; border-radius: 8px; padding: 6px 8px; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; }
     .cb-layer-row:hover { background: #f8fafc; }
-    .cb-layer-row.is-selected { background: rgba(168,176,187,.12); color: #7F1D2D; }
+    .cb-layer-row.is-selected { background: rgba(168,176,187,.12); color: #1E3A5F; }
     .cb-prop-label { display: block; margin-bottom: 4px; font-weight: 700; color: #64748b; }
     .cb-prop-input { width: 100%; border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; }
     .cb-prop-input:focus { border-color: #A8B0BB; background: #fff; }

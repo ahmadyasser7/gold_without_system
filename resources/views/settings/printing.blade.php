@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="mx-auto max-w-[1300px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -17,7 +17,7 @@
                 <h1 class="text-2xl font-extrabold tracking-tight sm:text-[1.75rem]">تخصيص الطباعة</h1>
                 <p class="mt-1.5 max-w-xl text-sm leading-6 text-white/65">أنشئ تصاميم طباعة مخصصة لكل نوع مستند — فواتير، سندات، تقارير، وكشوفات حساب — وحدد التصميم الافتراضي لكل واحد منها.</p>
             </div>
-            <a href="{{ route('print-templates.create') }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-extrabold text-[#7F1D2D] shadow-sm transition hover:bg-slate-100">
+            <a href="{{ route('print-templates.create') }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-extrabold text-[#1E3A5F] shadow-sm transition hover:bg-slate-100">
                 <i data-lucide="plus" class="h-4 w-4"></i>
                 إنشاء تصميم
             </a>
@@ -30,7 +30,7 @@
             <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm" data-print-card>
                 <button type="button" {{ $meta['active'] ? 'data-card-toggle' : 'disabled' }}
                     class="flex w-full items-center gap-3 px-5 py-4 text-right {{ $meta['active'] ? 'hover:bg-slate-50' : 'cursor-not-allowed opacity-60' }}">
-                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.08] text-[#7F1D2D]">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.08] text-[#1E3A5F]">
                         <i data-lucide="{{ $meta['icon'] }}" class="h-5 w-5"></i>
                     </span>
                     <span class="min-w-0 flex-1">
@@ -68,7 +68,7 @@
                                         </div>
                                         <div class="flex shrink-0 items-center gap-1">
                                             <a href="{{ route('print-templates.edit', $template) }}" title="تعديل"
-                                                class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-[#7F1D2D]">
+                                                class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-[#1E3A5F]">
                                                 <i data-lucide="pencil" class="h-4 w-4"></i>
                                             </a>
                                             <form method="POST" action="{{ route('print-templates.destroy', $template) }}" data-confirm="حذف هذا التصميم؟" data-confirm-tone="danger">
@@ -85,7 +85,7 @@
                                 @endforelse
 
                                 <a href="{{ route('print-templates.create', ['type' => $type]) }}"
-                                    class="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 px-3.5 py-2.5 text-xs font-bold text-slate-500 transition hover:border-[#A8B0BB] hover:text-[#7F1D2D]">
+                                    class="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 px-3.5 py-2.5 text-xs font-bold text-slate-500 transition hover:border-[#A8B0BB] hover:text-[#1E3A5F]">
                                     <i data-lucide="plus" class="h-3.5 w-3.5"></i>
                                     إضافة تصميم
                                 </a>

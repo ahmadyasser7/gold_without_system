@@ -18,7 +18,7 @@
     $statusOptions = collect($statusBadges)->map(fn ($meta, $key) => ['id' => $key, 'label' => $meta['label']])->values()->prepend(['id' => 'all', 'label' => 'الكل']);
 @endphp
 <div class="mx-auto max-w-[1500px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -111,7 +111,7 @@
                                                 <form method="POST" action="{{ route('items.ai-images.apply', [$gen->jewelry_item_id, $gen->id]) }}" class="flex-1">
                                                     @csrf
                                                     <input type="hidden" name="mode" value="add">
-                                                    <button type="submit" class="w-full rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#681825]">إضافة كصورة جديدة</button>
+                                                    <button type="submit" class="w-full rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#19304E]">إضافة كصورة جديدة</button>
                                                 </form>
                                             </div>
                                         </div>

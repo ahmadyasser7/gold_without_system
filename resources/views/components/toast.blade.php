@@ -51,9 +51,9 @@
     $styles = [
         'success' => [
             'icon' => 'circle-check-big',
-            'iconClass' => 'bg-[#7F1D2D] text-[#CDD3DA] ring-[#7F1D2D]/15',
-            'accentClass' => 'bg-[#7F1D2D]',
-            'progressClass' => 'bg-[#7F1D2D]',
+            'iconClass' => 'bg-[#1E3A5F] text-[#CDD3DA] ring-[#1E3A5F]/15',
+            'accentClass' => 'bg-[#1E3A5F]',
+            'progressClass' => 'bg-[#1E3A5F]',
         ],
         'error' => [
             'icon' => 'triangle-alert',

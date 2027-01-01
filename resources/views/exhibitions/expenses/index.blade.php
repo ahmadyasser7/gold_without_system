@@ -37,7 +37,7 @@
                 <p class="text-xs text-slate-400">{{ $exhibition->code }}</p>
             </div>
         </div>
-        <a href="{{ route('exhibitions.expenses.create', $exhibition) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#681825]">
+        <a href="{{ route('exhibitions.expenses.create', $exhibition) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#19304E]">
             <i data-lucide="plus" class="h-3.5 w-3.5"></i>
             مصروف جديد
         </a>
@@ -48,9 +48,9 @@
             <p class="text-xs font-medium text-slate-500">إجمالي المصاريف</p>
             <p class="mt-1 text-lg font-extrabold text-slate-800">{{ number_format($summary['total']) }}</p>
         </div>
-        <div class="rounded-2xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.04] p-4 shadow-sm">
+        <div class="rounded-2xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.04] p-4 shadow-sm">
             <p class="text-xs font-medium text-slate-500">إجمالي المُرحّل</p>
-            <p class="mt-1 text-lg font-extrabold text-[#7F1D2D]">{{ number_format($summary['posted_total'], 2) }}</p>
+            <p class="mt-1 text-lg font-extrabold text-[#1E3A5F]">{{ number_format($summary['posted_total'], 2) }}</p>
         </div>
         <div class="rounded-2xl border border-amber-200 bg-amber-50/40 p-4 shadow-sm">
             <p class="text-xs font-medium text-slate-500">متبقٍ غير مسدد</p>
@@ -68,7 +68,7 @@
                     ['id' => 'canceled', 'label' => 'ملغى'],
                 ]"
                 searchPlaceholder="ابحث..." />
-            <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl bg-[#7F1D2D] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#681825]">
+            <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#19304E]">
                 <i data-lucide="filter" class="h-3.5 w-3.5"></i>
                 تطبيق
             </button>

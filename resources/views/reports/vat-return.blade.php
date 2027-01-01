@@ -12,7 +12,7 @@
     $net = $data['net_vat'];
 @endphp
 <div class="mx-auto max-w-[1300px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="relative flex flex-wrap items-start justify-between gap-4">
             <div>
                 <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2]"><i data-lucide="landmark" class="h-4 w-4"></i> تقارير النظام</div>
@@ -24,7 +24,7 @@
                     <a href="{{ route('reports.vat-return.print', $q) }}" target="_blank" class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-white/15"><i data-lucide="printer" class="h-4 w-4"></i> طباعة</a>
                 @endif
                 @if (current_employee_can_route('reports.vat-return.export'))
-                    <a href="{{ route('reports.vat-return.export', $q) }}" class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#5B1520] transition hover:bg-[#C3C9D1]"><i data-lucide="file-spreadsheet" class="h-4 w-4"></i> تصدير Excel</a>
+                    <a href="{{ route('reports.vat-return.export', $q) }}" class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#162A44] transition hover:bg-[#C3C9D1]"><i data-lucide="file-spreadsheet" class="h-4 w-4"></i> تصدير Excel</a>
                 @endif
             </div>
         </div>
@@ -33,7 +33,7 @@
     <section class="flex flex-wrap items-end gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
         <div class="flex flex-wrap gap-1.5" data-testid="vat-presets">
             @foreach ($presets as $k => $label)
-                <a href="{{ route('reports.vat-return', ['preset' => $k]) }}" class="rounded-xl px-3.5 py-2.5 text-sm font-bold transition {{ $preset === $k ? 'bg-[#7F1D2D] text-white' : 'border border-slate-200 text-slate-600 hover:bg-slate-50' }}">{{ $label }}</a>
+                <a href="{{ route('reports.vat-return', ['preset' => $k]) }}" class="rounded-xl px-3.5 py-2.5 text-sm font-bold transition {{ $preset === $k ? 'bg-[#1E3A5F] text-white' : 'border border-slate-200 text-slate-600 hover:bg-slate-50' }}">{{ $label }}</a>
             @endforeach
         </div>
         <form method="GET" class="flex flex-wrap items-end gap-3">
@@ -45,7 +45,7 @@
                 <label class="mb-1.5 block text-xs font-semibold text-slate-600">إلى تاريخ</label>
                 <input type="date" name="date_to" value="{{ $to }}" class="{{ $inputCls }}">
             </div>
-            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]"><i data-lucide="filter" class="h-4 w-4"></i> عرض</button>
+            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]"><i data-lucide="filter" class="h-4 w-4"></i> عرض</button>
         </form>
     </section>
 
@@ -58,9 +58,9 @@
             <p class="text-xs font-medium text-slate-500">ضريبة المشتريات (المدخلات)</p>
             <p class="mt-1 text-xl font-extrabold tabular-nums text-blue-700">{{ $n($data['purchases_vat']) }} <span class="text-xs text-slate-400">ر.س</span></p>
         </div>
-        <div class="rounded-2xl border p-4 shadow-sm {{ $net >= 0 ? 'border-[#7F1D2D]/20 bg-[#7F1D2D]/[0.04]' : 'border-amber-200 bg-amber-50' }}" data-testid="vat-net">
+        <div class="rounded-2xl border p-4 shadow-sm {{ $net >= 0 ? 'border-[#1E3A5F]/20 bg-[#1E3A5F]/[0.04]' : 'border-amber-200 bg-amber-50' }}" data-testid="vat-net">
             <p class="text-xs font-medium text-slate-500">{{ $net >= 0 ? 'صافي الضريبة المستحقة للسداد' : 'صافي الضريبة المستردة' }}</p>
-            <p class="mt-1 text-xl font-extrabold tabular-nums {{ $net >= 0 ? 'text-[#7F1D2D]' : 'text-amber-700' }}">{{ $n(abs($net)) }} <span class="text-xs text-slate-400">ر.س</span></p>
+            <p class="mt-1 text-xl font-extrabold tabular-nums {{ $net >= 0 ? 'text-[#1E3A5F]' : 'text-amber-700' }}">{{ $n(abs($net)) }} <span class="text-xs text-slate-400">ر.س</span></p>
         </div>
     </div>
 
@@ -78,7 +78,7 @@
                 </thead>
                 @foreach (['sales' => 'المبيعات', 'purchases' => 'المشتريات', 'net' => 'صافي الضريبة'] as $section => $title)
                     <tbody class="divide-y divide-slate-100">
-                        <tr class="bg-[#7F1D2D]/[0.05]"><td colspan="5" class="px-4 py-2.5 text-xs font-extrabold text-[#7F1D2D]">{{ $title }}</td></tr>
+                        <tr class="bg-[#1E3A5F]/[0.05]"><td colspan="5" class="px-4 py-2.5 text-xs font-extrabold text-[#1E3A5F]">{{ $title }}</td></tr>
                         @foreach ($boxes[$section] as $b)
                             @php $isTotal = ! empty($b['total']); $zeroRow = ! $isTotal && (float) ($b['amount'] ?? 0) == 0 && (float) ($b['adjust'] ?? 0) == 0 && (float) $b['vat'] == 0; @endphp
                             <tr class="{{ $isTotal ? 'bg-slate-50 font-extrabold text-slate-800' : ($zeroRow ? 'text-slate-400' : 'text-slate-700') }}">
@@ -86,7 +86,7 @@
                                 <td class="px-4 py-3">{{ $b['label'] }}</td>
                                 <td class="whitespace-nowrap px-4 py-3 text-left tabular-nums">{{ array_key_exists('amount', $b) ? $n($b['amount']) : '' }}</td>
                                 <td class="whitespace-nowrap px-4 py-3 text-left tabular-nums {{ (float) ($b['adjust'] ?? 0) < 0 ? 'text-red-600' : '' }}">{{ array_key_exists('adjust', $b) ? $n($b['adjust']) : '' }}</td>
-                                <td class="whitespace-nowrap px-4 py-3 text-left font-bold tabular-nums {{ $section === 'net' && $isTotal ? ($net >= 0 ? 'text-[#7F1D2D]' : 'text-amber-700') : '' }}">{{ $n($b['vat']) }}</td>
+                                <td class="whitespace-nowrap px-4 py-3 text-left font-bold tabular-nums {{ $section === 'net' && $isTotal ? ($net >= 0 ? 'text-[#1E3A5F]' : 'text-amber-700') : '' }}">{{ $n($b['vat']) }}</td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -97,7 +97,7 @@
 
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm" data-testid="vat-gl-check">
-            <h2 class="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800"><i data-lucide="shield-check" class="h-4 w-4 text-[#7F1D2D]"></i> مطابقة مع حسابات الضريبة</h2>
+            <h2 class="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800"><i data-lucide="shield-check" class="h-4 w-4 text-[#1E3A5F]"></i> مطابقة مع حسابات الضريبة</h2>
             @foreach ([['ضريبة المخرجات (22090001)', $gl['output'], $data['sales_vat'], $gl['output_diff']], ['ضريبة المدخلات (12110001)', $gl['input'], $data['purchases_vat'], $gl['input_diff']]] as [$label, $ledger, $calc, $diff])
                 <div class="flex items-center justify-between gap-3 border-b border-slate-100 py-2.5 text-sm last:border-0">
                     <span class="text-slate-600">{{ $label }}</span>

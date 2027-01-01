@@ -23,7 +23,7 @@
     ])->values()->all())->all();
 @endphp
 <div class="mx-auto max-w-[1600px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7" data-onboarding-id="assets-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7" data-onboarding-id="assets-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -38,8 +38,8 @@
             </div>
 
             <button type="button" data-open-asset-modal
-                class="group inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15 sm:self-auto">
-                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#5B1520]/10 transition group-hover:rotate-90">
+                class="group inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15 sm:self-auto">
+                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#162A44]/10 transition group-hover:rotate-90">
                     <i data-lucide="plus" class="h-4 w-4"></i>
                 </span>
                 إضافة أصل جديد
@@ -58,12 +58,12 @@
             </div>
         </div>
         <div class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#7F1D2D]">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#1E3A5F]">
                 <i data-lucide="wallet" class="h-5 w-5"></i>
             </span>
             <div>
                 <p class="text-xs font-medium text-slate-500">إجمالي تكلفة الأصول</p>
-                <p class="mt-0.5 text-xl font-extrabold text-[#7F1D2D]">{{ number_format($summary['total_cost'], 2) }} ر.س</p>
+                <p class="mt-0.5 text-xl font-extrabold text-[#1E3A5F]">{{ number_format($summary['total_cost'], 2) }} ر.س</p>
             </div>
         </div>
         <div class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
@@ -109,7 +109,7 @@
                         <tr class="group transition hover:bg-[#A8B0BB]/[0.035]">
                             <td class="px-5 py-4">
                                 <div class="flex items-center gap-3">
-                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#7F1D2D] to-[#400F17] text-[#D1D6DD] shadow-sm">
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30] text-[#D1D6DD] shadow-sm">
                                         <i data-lucide="briefcase" class="h-[18px] w-[18px]"></i>
                                     </span>
                                     <p class="font-bold text-slate-800">{{ $asset->name }}</p>
@@ -131,7 +131,7 @@
                                         <i data-lucide="eye" class="h-[17px] w-[17px]"></i>
                                     </a>
                                     <a href="{{ route('assets.index', ['edit' => $asset->id]) }}"
-                                        title="تعديل الأصل" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]">
+                                        title="تعديل الأصل" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]">
                                         <i data-lucide="pencil" class="h-[17px] w-[17px]"></i>
                                     </a>
                                     <form method="POST" action="{{ route('assets.destroy', $asset) }}"
@@ -154,7 +154,7 @@
                                 </span>
                                 <h3 class="mt-4 font-bold text-slate-700">لا توجد أصول مسجّلة بعد</h3>
                                 <p class="mt-1 text-xs text-slate-400">ابدأ بإضافة أول أصل ثابت لتتبع إهلاكه وقيمته المتبقية.</p>
-                                <button type="button" data-open-asset-modal class="mt-4 text-sm font-bold text-[#7F1D2D] hover:underline">إضافة أصل جديد</button>
+                                <button type="button" data-open-asset-modal class="mt-4 text-sm font-bold text-[#1E3A5F] hover:underline">إضافة أصل جديد</button>
                             </td>
                         </tr>
                     @endforelse
@@ -165,9 +165,9 @@
 </div>
 
 <dialog id="assetCreateModal" class="asset-dialog m-auto max-h-[88vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-2xl border-0 bg-white p-0 text-right shadow-2xl" @if($errors->any() && old('_form') === 'asset_create') data-open-on-load @endif>
-    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4 sm:px-6">
+    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#1E3A5F]/[0.055] to-white px-5 py-4 sm:px-6">
         <div class="flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#A8B0BB] shadow-sm">
                 <i data-lucide="briefcase" class="h-5 w-5"></i>
             </span>
             <div>
@@ -199,7 +199,7 @@
                 <div class="flex items-end gap-2">
                     <x-search-select class="min-w-0 flex-1" id="asset-account-field" name="accounting_account_id" label="الحساب المرتبط بشجرة الحسابات" placeholder="اختر حساب أصل..." searchPlaceholder="ابحث بالاسم أو الكود..."
                         :selected="old('accounting_account_id')" :options="$accountOptions" />
-                    <button type="button" data-quick-account="asset" data-target-field="asset-account-field" title="إضافة حساب أصل جديد" class="mb-0 inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.06] text-[#7F1D2D] transition hover:bg-[#7F1D2D] hover:text-white"><i data-lucide="plus" class="h-4 w-4"></i></button>
+                    <button type="button" data-quick-account="asset" data-target-field="asset-account-field" title="إضافة حساب أصل جديد" class="mb-0 inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.06] text-[#1E3A5F] transition hover:bg-[#1E3A5F] hover:text-white"><i data-lucide="plus" class="h-4 w-4"></i></button>
                 </div>
                 @error('accounting_account_id')
                     <p class="mt-1.5 text-xs font-semibold text-red-600">{{ $message }}</p>
@@ -210,7 +210,7 @@
                 <div class="flex items-end gap-2">
                     <x-search-select class="min-w-0 flex-1" id="asset-accumulated-field" name="accumulated_depreciation_account_id" label="حساب مجمع الإهلاك" placeholder="اختر حساب المجمع..." searchPlaceholder="ابحث بالاسم أو الكود..."
                         :selected="old('accumulated_depreciation_account_id')" :options="$accumulatedDepreciationAccountOptions" />
-                    <button type="button" data-quick-account="accumulated" data-target-field="asset-accumulated-field" title="إضافة حساب مجمع إهلاك" class="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.06] text-[#7F1D2D] transition hover:bg-[#7F1D2D] hover:text-white"><i data-lucide="plus" class="h-4 w-4"></i></button>
+                    <button type="button" data-quick-account="accumulated" data-target-field="asset-accumulated-field" title="إضافة حساب مجمع إهلاك" class="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.06] text-[#1E3A5F] transition hover:bg-[#1E3A5F] hover:text-white"><i data-lucide="plus" class="h-4 w-4"></i></button>
                 </div>
                 @error('accumulated_depreciation_account_id')
                     <p class="mt-1.5 text-xs font-semibold text-red-600">{{ $message }}</p>
@@ -221,7 +221,7 @@
                 <div class="flex items-end gap-2">
                     <x-search-select class="min-w-0 flex-1" id="asset-expense-field" name="depreciation_expense_account_id" label="حساب مصروف الإهلاك" placeholder="اختر حساب المصروف..." searchPlaceholder="ابحث بالاسم أو الكود..."
                         :selected="old('depreciation_expense_account_id')" :options="$depreciationExpenseAccountOptions" />
-                    <button type="button" data-quick-account="expense" data-target-field="asset-expense-field" title="إضافة حساب مصروف إهلاك" class="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.06] text-[#7F1D2D] transition hover:bg-[#7F1D2D] hover:text-white"><i data-lucide="plus" class="h-4 w-4"></i></button>
+                    <button type="button" data-quick-account="expense" data-target-field="asset-expense-field" title="إضافة حساب مصروف إهلاك" class="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.06] text-[#1E3A5F] transition hover:bg-[#1E3A5F] hover:text-white"><i data-lucide="plus" class="h-4 w-4"></i></button>
                 </div>
                 @error('depreciation_expense_account_id')
                     <p class="mt-1.5 text-xs font-semibold text-red-600">{{ $message }}</p>
@@ -232,7 +232,7 @@
                 <div class="flex items-end gap-2">
                     <x-search-select class="min-w-0 flex-1" id="asset-cash-field" name="cash_account_id" label="دفع من (الصندوق/البنك)" placeholder="اختر صندوق..." searchPlaceholder="ابحث باسم الصندوق..."
                         :selected="old('cash_account_id')" :options="$cashAccountOptions" />
-                    <button type="button" data-quick-account="cash" data-target-field="asset-cash-field" title="إضافة صندوق أو بنك" class="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.06] text-[#7F1D2D] transition hover:bg-[#7F1D2D] hover:text-white"><i data-lucide="plus" class="h-4 w-4"></i></button>
+                    <button type="button" data-quick-account="cash" data-target-field="asset-cash-field" title="إضافة صندوق أو بنك" class="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.06] text-[#1E3A5F] transition hover:bg-[#1E3A5F] hover:text-white"><i data-lucide="plus" class="h-4 w-4"></i></button>
                 </div>
                 @error('cash_account_id')
                     <p class="mt-1.5 text-xs font-semibold text-red-600">{{ $message }}</p>
@@ -300,7 +300,7 @@
 
         <div class="mt-5 flex items-center gap-2">
             <button type="submit"
-                class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+                class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                 حفظ وترحيل القيد
             </button>
             <button type="button" data-close-asset-modal
@@ -312,9 +312,9 @@
 </dialog>
 
 <dialog id="assetEditModal" class="asset-dialog m-auto max-h-[88vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl border-0 bg-white p-0 text-right shadow-2xl" @if($editingAsset) data-open-on-load @endif>
-    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4 sm:px-6">
+    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#1E3A5F]/[0.055] to-white px-5 py-4 sm:px-6">
         <div class="flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#A8B0BB] shadow-sm">
                 <i data-lucide="pencil" class="h-5 w-5"></i>
             </span>
             <div>
@@ -347,7 +347,7 @@
                 <div class="flex items-end gap-2">
                     <x-search-select class="min-w-0 flex-1" id="edit-asset-account-field" name="accounting_account_id" label="حساب الأصل" placeholder="اختر حساب أصل..." searchPlaceholder="ابحث بالاسم أو الكود..."
                         :selected="old('accounting_account_id', $editingAsset->accounting_account_id ?? '')" :options="$accountOptions" />
-                    <button type="button" data-quick-account="asset" data-target-field="edit-asset-account-field" title="إضافة حساب أصل جديد" class="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.06] text-[#7F1D2D] transition hover:bg-[#7F1D2D] hover:text-white"><i data-lucide="plus" class="h-4 w-4"></i></button>
+                    <button type="button" data-quick-account="asset" data-target-field="edit-asset-account-field" title="إضافة حساب أصل جديد" class="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.06] text-[#1E3A5F] transition hover:bg-[#1E3A5F] hover:text-white"><i data-lucide="plus" class="h-4 w-4"></i></button>
                 </div>
                 @error('accounting_account_id')<p class="mt-1.5 text-xs font-semibold text-red-600">{{ $message }}</p>@enderror
             </div>
@@ -370,7 +370,7 @@
                 <div class="flex items-end gap-2">
                     <x-search-select class="min-w-0 flex-1" id="edit-asset-cash-field" name="cash_account_id" label="دفع من (الصندوق/البنك)" placeholder="اختر صندوق..." searchPlaceholder="ابحث باسم الصندوق..."
                         :selected="old('cash_account_id', $editingAsset->cash_account_id ?? '')" :options="$cashAccountOptions" />
-                    <button type="button" data-quick-account="cash" data-target-field="edit-asset-cash-field" title="إضافة صندوق أو بنك" class="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.06] text-[#7F1D2D] transition hover:bg-[#7F1D2D] hover:text-white"><i data-lucide="plus" class="h-4 w-4"></i></button>
+                    <button type="button" data-quick-account="cash" data-target-field="edit-asset-cash-field" title="إضافة صندوق أو بنك" class="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.06] text-[#1E3A5F] transition hover:bg-[#1E3A5F] hover:text-white"><i data-lucide="plus" class="h-4 w-4"></i></button>
                 </div>
                 @error('cash_account_id')<p class="mt-1.5 text-xs font-semibold text-red-600">{{ $message }}</p>@enderror
             </div>
@@ -379,7 +379,7 @@
                 <div class="flex items-end gap-2">
                     <x-search-select class="min-w-0 flex-1" id="edit-asset-accumulated-field" name="accumulated_depreciation_account_id" label="حساب مجمع الإهلاك" placeholder="اختر حساب المجمع..." searchPlaceholder="ابحث بالاسم أو الكود..."
                         :selected="old('accumulated_depreciation_account_id', $editingAsset->accumulated_depreciation_account_id ?? '')" :options="$accumulatedDepreciationAccountOptions" />
-                    <button type="button" data-quick-account="accumulated" data-target-field="edit-asset-accumulated-field" title="إضافة حساب مجمع إهلاك" class="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.06] text-[#7F1D2D] transition hover:bg-[#7F1D2D] hover:text-white"><i data-lucide="plus" class="h-4 w-4"></i></button>
+                    <button type="button" data-quick-account="accumulated" data-target-field="edit-asset-accumulated-field" title="إضافة حساب مجمع إهلاك" class="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.06] text-[#1E3A5F] transition hover:bg-[#1E3A5F] hover:text-white"><i data-lucide="plus" class="h-4 w-4"></i></button>
                 </div>
                 @error('accumulated_depreciation_account_id')
                     <p class="mt-1.5 text-xs font-semibold text-red-600">{{ $message }}</p>
@@ -390,7 +390,7 @@
                 <div class="flex items-end gap-2">
                     <x-search-select class="min-w-0 flex-1" id="edit-asset-expense-field" name="depreciation_expense_account_id" label="حساب مصروف الإهلاك" placeholder="اختر حساب المصروف..." searchPlaceholder="ابحث بالاسم أو الكود..."
                         :selected="old('depreciation_expense_account_id', $editingAsset->depreciation_expense_account_id ?? '')" :options="$depreciationExpenseAccountOptions" />
-                    <button type="button" data-quick-account="expense" data-target-field="edit-asset-expense-field" title="إضافة حساب مصروف إهلاك" class="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.06] text-[#7F1D2D] transition hover:bg-[#7F1D2D] hover:text-white"><i data-lucide="plus" class="h-4 w-4"></i></button>
+                    <button type="button" data-quick-account="expense" data-target-field="edit-asset-expense-field" title="إضافة حساب مصروف إهلاك" class="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.06] text-[#1E3A5F] transition hover:bg-[#1E3A5F] hover:text-white"><i data-lucide="plus" class="h-4 w-4"></i></button>
                 </div>
                 @error('depreciation_expense_account_id')
                     <p class="mt-1.5 text-xs font-semibold text-red-600">{{ $message }}</p>
@@ -447,7 +447,7 @@
 
         <div class="mt-5 flex items-center gap-2">
             <button type="submit"
-                class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+                class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                 حفظ التعديلات
             </button>
             <button type="button" data-close-asset-edit-modal
@@ -484,7 +484,7 @@
         </div>
         <p data-quick-error class="hidden rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-700"></p>
         <div class="flex gap-2">
-            <button type="submit" class="inline-flex flex-1 items-center justify-center rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-sm font-bold text-white">حفظ واختيار الحساب</button>
+            <button type="submit" class="inline-flex flex-1 items-center justify-center rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-sm font-bold text-white">حفظ واختيار الحساب</button>
             <button type="button" data-close-quick-account class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-600">إلغاء</button>
         </div>
     </form>

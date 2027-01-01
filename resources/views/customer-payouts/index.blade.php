@@ -26,7 +26,7 @@
 @endphp
 
 <div class="mx-auto max-w-[1600px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7" data-onboarding-id="customer-payouts-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7" data-onboarding-id="customer-payouts-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -41,8 +41,8 @@
             </div>
 
             <a href="{{ route('unpaid-items.index') }}"
-                class="group inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15 sm:self-auto">
-                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#5B1520]/10">
+                class="group inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15 sm:self-auto">
+                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#162A44]/10">
                     <i data-lucide="hand-coins" class="h-4 w-4"></i>
                 </span>
                 القطع مستحقة الدفع
@@ -82,14 +82,14 @@
 
     <section class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5" data-onboarding-id="customer-payouts-filters">
         <div class="mb-4 flex items-center gap-2">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                 <i data-lucide="sliders-horizontal" class="h-4 w-4"></i>
             </span>
             <div>
                 <div class="flex flex-wrap items-center gap-2">
                     <h2 class="text-sm font-bold text-slate-800">البحث والفلترة</h2>
                     @if ($hasActiveFilters)
-                        <span class="rounded-full bg-[#7F1D2D]/[0.08] px-2 py-0.5 text-[10px] font-extrabold text-[#7F1D2D]">فلاتر مفعّلة</span>
+                        <span class="rounded-full bg-[#1E3A5F]/[0.08] px-2 py-0.5 text-[10px] font-extrabold text-[#1E3A5F]">فلاتر مفعّلة</span>
                     @endif
                 </div>
                 <p class="text-[11px] text-slate-400">ابحث بالسند أو الطرف أو القطعة، وحدد الفترة والمبلغ والصندوق</p>
@@ -163,7 +163,7 @@
 
             <div class="flex flex-col justify-end gap-2 border-t border-slate-100 pt-4 sm:flex-row">
                 <button type="submit"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                     <i data-lucide="filter" class="h-4 w-4"></i>
                     تطبيق
                 </button>
@@ -213,7 +213,7 @@
                         <tr class="group transition hover:bg-[#A8B0BB]/[0.035]">
                             <td class="px-5 py-4">
                                 <div class="flex items-center gap-2.5">
-                                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                                         <i data-lucide="banknote" class="h-4 w-4"></i>
                                     </span>
                                     <span class="font-mono text-xs font-bold text-slate-700">{{ $p->payout_no }}</span>
@@ -228,8 +228,8 @@
                             </td>
                             <td class="px-5 py-4">
                                 <div class="flex min-w-28 items-center gap-2">
-                                    <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full bg-gradient-to-l from-[#7F1D2D] to-[#A8B0BB]" style="width: {{ $completion }}%"></div></div>
-                                    <span class="text-xs font-extrabold text-[#7F1D2D]">{{ number_format($completion, 0) }}%</span>
+                                    <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full bg-gradient-to-l from-[#1E3A5F] to-[#A8B0BB]" style="width: {{ $completion }}%"></div></div>
+                                    <span class="text-xs font-extrabold text-[#1E3A5F]">{{ number_format($completion, 0) }}%</span>
                                 </div>
                             </td>
                             <td class="px-5 py-4">
@@ -259,7 +259,7 @@
                                 </span>
                                 <h3 class="mt-4 font-bold text-slate-700">لا توجد سندات صرف بعد</h3>
                                 <p class="mt-1 text-xs text-slate-400">سندات الصرف تُنشأ من صفحة "القطع مستحقة الدفع".</p>
-                                <a href="{{ route('unpaid-items.index') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#7F1D2D] hover:underline">
+                                <a href="{{ route('unpaid-items.index') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E3A5F] hover:underline">
                                     <i data-lucide="hand-coins" class="h-4 w-4"></i>
                                     الذهاب لقائمة القطع مستحقة الدفع
                                 </a>

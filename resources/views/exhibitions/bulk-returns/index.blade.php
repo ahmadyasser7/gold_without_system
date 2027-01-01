@@ -22,7 +22,7 @@
                 <p class="text-xs text-slate-400">إرجاع قطع خارجية متوفرة لموردها دفعة واحدة</p>
             </div>
         </div>
-        <a href="{{ route('exhibitions.bulk-returns.create', $exhibition) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#681825]">
+        <a href="{{ route('exhibitions.bulk-returns.create', $exhibition) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#19304E]">
             <i data-lucide="plus" class="h-3.5 w-3.5"></i>
             مرتجع جملة جديد
         </a>

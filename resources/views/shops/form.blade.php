@@ -3,10 +3,10 @@
 @section('title', $shop->exists ? 'تعديل المحل' : 'إنشاء محل')
 
 @section('content')
-@php $field = 'mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-[#7F1D2D] focus:outline-none focus:ring-2 focus:ring-[#7F1D2D]/20'; @endphp
+@php $field = 'mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-[#1E3A5F] focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20'; @endphp
 <div class="mx-auto max-w-3xl space-y-5">
     <div>
-        <a href="{{ $shop->exists ? route('main.shops.show', $shop) : route('main.shops.index') }}" class="text-sm font-bold text-[#7F1D2D]">→ {{ $shop->exists ? $shop->name : 'المحلات والأفرع' }}</a>
+        <a href="{{ $shop->exists ? route('main.shops.show', $shop) : route('main.shops.index') }}" class="text-sm font-bold text-[#1E3A5F]">→ {{ $shop->exists ? $shop->name : 'المحلات والأفرع' }}</a>
         <h1 class="mt-1 text-2xl font-extrabold text-slate-800">{{ $shop->exists ? 'تعديل بيانات المحل' : 'إنشاء محل جديد' }}</h1>
         @unless ($shop->exists)<p class="text-sm text-slate-500">بعد الحفظ تنتقل لرسم المخطط وتحديد الأفرع.</p>@endunless
     </div>
@@ -39,7 +39,7 @@
             <textarea id="notes" name="notes" rows="3" class="{{ $field }}">{{ old('notes', $shop->notes) }}</textarea>
         </div>
         <div class="flex justify-end gap-3">
-            <button class="rounded-xl bg-[#7F1D2D] px-6 py-2.5 text-sm font-extrabold text-white hover:bg-[#5B1520]">{{ $shop->exists ? 'حفظ' : 'التالي: رسم المخطط ←' }}</button>
+            <button class="rounded-xl bg-[#1E3A5F] px-6 py-2.5 text-sm font-extrabold text-white hover:bg-[#162A44]">{{ $shop->exists ? 'حفظ' : 'التالي: رسم المخطط ←' }}</button>
         </div>
     </form>
 

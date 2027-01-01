@@ -26,7 +26,7 @@
     ];
 @endphp
 <div class="mx-auto max-w-[1100px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -76,7 +76,7 @@
     @endunless
 
     <div class="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-4">
-        <i data-lucide="shield-check" class="mt-0.5 h-5 w-5 shrink-0 text-[#7F1D2D]"></i>
+        <i data-lucide="shield-check" class="mt-0.5 h-5 w-5 shrink-0 text-[#1E3A5F]"></i>
         <div class="text-sm leading-6 text-slate-600">
             <p>نسخة تلقائية تؤخذ كل يوم الساعة 3:00 فجرًا، وتشمل قاعدة البيانات والصور والمرفقات المرفوعة. يحتفظ النظام بآخر 14 نسخة ويحذف الأقدم تلقائيًا.</p>
             <p class="mt-1">قبل أي استرجاع تُؤخذ نسخة أمان تلقائية للحالة الحالية — بس ما تحمي من عطل بالسيرفر نفسه، ننصح بتنزيل نسخة بين فترة وفترة لمكان خارجي (جهازك أو Google Drive).</p>
@@ -102,18 +102,18 @@
     </div>
 
     @if ($latest)
-        <div class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.04] px-5 py-4 sm:flex-row sm:items-center">
+        <div class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.04] px-5 py-4 sm:flex-row sm:items-center">
             <div>
-                <h3 class="font-bold text-[#7F1D2D]">أحدث نسخة احتياطية</h3>
-                <p class="mt-0.5 text-xs text-[#7F1D2D]/70">آخر مرة: {{ $latest['created_at']->format('Y-m-d H:i') }} ({{ $latest['created_at']->diffForHumans() }}) — {{ $formatSize($latest['size']) }}</p>
-                <p class="mt-1 text-[11px] text-[#7F1D2D]/60">{{ $latest['includes_files'] ? 'قاعدة البيانات + الملفات المرفوعة' : 'قاعدة البيانات فقط (نسخة قديمة)' }}{{ $latest['files_count'] ? ' — '.$latest['files_count'].' ملف' : '' }}</p>
+                <h3 class="font-bold text-[#1E3A5F]">أحدث نسخة احتياطية</h3>
+                <p class="mt-0.5 text-xs text-[#1E3A5F]/70">آخر مرة: {{ $latest['created_at']->format('Y-m-d H:i') }} ({{ $latest['created_at']->diffForHumans() }}) — {{ $formatSize($latest['size']) }}</p>
+                <p class="mt-1 text-[11px] text-[#1E3A5F]/60">{{ $latest['includes_files'] ? 'قاعدة البيانات + الملفات المرفوعة' : 'قاعدة البيانات فقط (نسخة قديمة)' }}{{ $latest['files_count'] ? ' — '.$latest['files_count'].' ملف' : '' }}</p>
             </div>
             <button type="button" data-open-restore-modal
                 data-filename="{{ $latest['filename'] }}"
                 data-date="{{ $latest['created_at']->format('Y-m-d H:i') }}"
                 data-size="{{ $formatSize($latest['size']) }}"
                 data-action="{{ route('settings.backups.restore', ['filename' => $latest['filename']]) }}"
-                class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-6 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5">
+                class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-6 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(30,58,95,.18)] transition hover:-translate-y-0.5">
                 <i data-lucide="rotate-ccw" class="h-4 w-4"></i>
                 استرجاع لآخر نسخة
             </button>
@@ -160,7 +160,7 @@
                                         data-date="{{ $backup['created_at']->format('Y-m-d H:i') }}"
                                         data-size="{{ $formatSize($backup['size']) }}"
                                         data-action="{{ route('settings.backups.restore', ['filename' => $backup['filename']]) }}"
-                                        class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#7F1D2D] transition hover:bg-[#7F1D2D]/[0.08]" title="استرجاع">
+                                        class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#1E3A5F] transition hover:bg-[#1E3A5F]/[0.08]" title="استرجاع">
                                         <i data-lucide="rotate-ccw" class="h-4 w-4"></i>
                                     </button>
                                     @endif

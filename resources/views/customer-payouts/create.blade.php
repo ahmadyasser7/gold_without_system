@@ -9,7 +9,7 @@
 @endphp
 
 <div class="mx-auto max-w-[1400px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="relative">
             <a href="{{ route('unpaid-items.index') }}" class="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-white/70 transition hover:text-white">
@@ -40,7 +40,7 @@
                     <p class="mt-0.5 text-[11px] text-slate-400">لن تدخل القطعة في سند آخر بعد إنشاء هذه التسوية.</p>
                 </div>
                 <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-600">
-                    <input type="checkbox" id="select-all-items" class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]"> تحديد الكل
+                    <input type="checkbox" id="select-all-items" class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]"> تحديد الكل
                 </label>
             </div>
             <div class="overflow-x-auto">
@@ -52,14 +52,14 @@
                         @foreach ($items as $item)
                             @php $share = $breakdowns->get($item->id); @endphp
                             <tr class="transition hover:bg-[#A8B0BB]/[0.035]">
-                                <td class="px-5 py-3.5"><input type="checkbox" name="item_ids[]" value="{{ $item->id }}" data-payout-item data-due="{{ number_format($share['total_due'], 2, '.', '') }}" @checked($selectedIds->contains($item->id)) class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]"></td>
-                                <td class="px-5 py-3.5 font-mono text-xs font-bold text-[#7F1D2D]">{{ $item->item_code }}</td>
+                                <td class="px-5 py-3.5"><input type="checkbox" name="item_ids[]" value="{{ $item->id }}" data-payout-item data-due="{{ number_format($share['total_due'], 2, '.', '') }}" @checked($selectedIds->contains($item->id)) class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]"></td>
+                                <td class="px-5 py-3.5 font-mono text-xs font-bold text-[#1E3A5F]">{{ $item->item_code }}</td>
                                 <td class="px-5 py-3.5 font-bold text-slate-700">{{ $item->name ?: ($item->category->name ?? '—') }}</td>
                                 <td class="px-5 py-3.5">
                                     <p class="font-semibold {{ $share['cost'] > 0 ? 'text-slate-700' : 'text-slate-400' }}">{{ $share['cost'] > 0 ? 'التكلفة: '.number_format($share['cost'], 2) : 'التكلفة مسددة مسبقًا' }}</p>
                                     @if ($share['percent'] !== null)<p class="mt-1 text-xs font-semibold text-[#16856B]">نصيب الربح ({{ number_format($share['percent'], 2) }}%): {{ number_format($share['share'], 2) }}</p>@endif
                                 </td>
-                                <td class="px-5 py-3.5 font-extrabold text-[#7F1D2D]">{{ number_format($share['total_due'], 2) }} ر.س</td>
+                                <td class="px-5 py-3.5 font-extrabold text-[#1E3A5F]">{{ number_format($share['total_due'], 2) }} ر.س</td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -69,7 +69,7 @@
 
         <div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-3">
             <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm lg:col-span-2">
-                <div class="mb-4 flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="wallet" class="h-4 w-4"></i></span><h2 class="text-sm font-bold text-slate-800">بيانات الدفعة الأولى</h2></div>
+                <div class="mb-4 flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="wallet" class="h-4 w-4"></i></span><h2 class="text-sm font-bold text-slate-800">بيانات الدفعة الأولى</h2></div>
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div><label class="mb-1.5 block text-xs font-semibold text-slate-600">تاريخ الدفعة</label><input type="date" name="payout_date" value="{{ old('payout_date', now()->format('Y-m-d')) }}" required class="{{ $field }}"></div>
                     <div><x-search-select name="cash_account_id" label="الصندوق" :required="true" :selected="old('cash_account_id')" :options="$cashAccounts->map(fn ($ca) => ['id' => $ca->id, 'label' => $ca->name])" placeholder="اختر صندوق..." searchPlaceholder="ابحث..." /></div>
@@ -82,13 +82,13 @@
                 <div class="mt-4"><label class="mb-1.5 block text-xs font-semibold text-slate-600">ملاحظات الدفعة</label><textarea name="notes" rows="2" class="{{ $field }}">{{ old('notes') }}</textarea></div>
             </section>
 
-            <aside class="rounded-2xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.035] p-5 shadow-sm">
+            <aside class="rounded-2xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.035] p-5 shadow-sm">
                 <p class="text-xs font-bold text-slate-500">ملخص السند</p>
                 <div class="mt-4 space-y-3">
                     <div class="flex items-center justify-between text-sm"><span class="text-slate-500">القطع المحددة</span><span id="selected-items-count" class="font-extrabold text-slate-800">0</span></div>
-                    <div class="flex items-center justify-between border-t border-[#7F1D2D]/10 pt-3"><span class="text-sm font-bold text-slate-600">إجمالي المستحق</span><span class="text-lg font-extrabold text-[#7F1D2D]"><span id="selected-items-total">0.00</span> <small class="text-[10px]">ر.س</small></span></div>
+                    <div class="flex items-center justify-between border-t border-[#1E3A5F]/10 pt-3"><span class="text-sm font-bold text-slate-600">إجمالي المستحق</span><span class="text-lg font-extrabold text-[#1E3A5F]"><span id="selected-items-total">0.00</span> <small class="text-[10px]">ر.س</small></span></div>
                 </div>
-                <button type="submit" class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-3 text-sm font-extrabold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15"><i data-lucide="check-circle" class="h-4 w-4"></i> حفظ وترحيل الدفعة</button>
+                <button type="submit" class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-3 text-sm font-extrabold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15"><i data-lucide="check-circle" class="h-4 w-4"></i> حفظ وترحيل الدفعة</button>
                 <a href="{{ route('unpaid-items.index') }}" class="mt-2 inline-flex w-full items-center justify-center rounded-xl px-4 py-2 text-xs font-bold text-slate-500 hover:bg-white">إلغاء</a>
             </aside>
         </div>

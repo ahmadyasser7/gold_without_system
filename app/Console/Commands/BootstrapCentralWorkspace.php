@@ -13,7 +13,7 @@ use Illuminate\Console\Command;
  */
 class BootstrapCentralWorkspace extends Command
 {
-    protected $signature = 'app:bootstrap-central-workspace {--name=شركة الأفق}';
+    protected $signature = 'app:bootstrap-central-workspace {--name=جناء للذهب والمجوهرات}';
 
     protected $description = 'ينشئ أول workspace من قاعدة البيانات الحالية، وحساب مركزي (Account) لكل موظف حالي';
 

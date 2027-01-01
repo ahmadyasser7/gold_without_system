@@ -20,7 +20,7 @@
 @endphp
 
 <div class="mx-auto max-w-[1100px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="relative">
             <a href="{{ route('accounting.journal-entries.show', $journalEntry) }}" class="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-white/70 transition hover:text-white">
@@ -71,7 +71,7 @@
 
         <section class="mb-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="file-pen-line" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="file-pen-line" class="h-4 w-4"></i></span>
                 <h2 class="text-sm font-bold text-slate-800">بيانات القيد</h2>
             </div>
             <div class="grid grid-cols-1 gap-4 p-5 sm:grid-cols-2">
@@ -98,7 +98,7 @@
         <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="flex flex-col gap-2 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex items-center gap-2">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                         <i data-lucide="book-text" class="h-4 w-4"></i>
                     </span>
                     <h2 class="text-sm font-bold text-slate-800">أسطر القيد</h2>
@@ -129,7 +129,7 @@
             </div>
 
             <div class="border-t border-slate-100 px-5 py-3.5">
-                <button type="button" id="je-add-line" class="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:border-[#A8B0BB] hover:text-[#7F1D2D]">
+                <button type="button" id="je-add-line" class="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:border-[#A8B0BB] hover:text-[#1E3A5F]">
                     <i data-lucide="plus" class="h-3.5 w-3.5"></i>
                     إضافة سطر جديد لنفس القيد
                 </button>
@@ -139,7 +139,7 @@
 
         <div class="mt-5 flex items-center justify-end gap-2">
             <a href="{{ route('accounting.journal-entries.show', $journalEntry) }}" class="rounded-xl px-4 py-2.5 text-sm font-bold text-slate-500 transition hover:bg-slate-100">إلغاء</a>
-            <button type="submit" id="je-save" disabled class="inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] disabled:cursor-not-allowed disabled:opacity-40">
+            <button type="submit" id="je-save" disabled class="inline-flex items-center gap-2 rounded-xl bg-[#1E3A5F] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] disabled:cursor-not-allowed disabled:opacity-40">
                 <i data-lucide="save" class="h-4 w-4"></i>
                 حفظ التعديل
             </button>

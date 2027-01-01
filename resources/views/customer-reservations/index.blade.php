@@ -27,7 +27,7 @@
 <div class="mx-auto max-w-[1600px]">
     <div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-3">
         <aside class="space-y-5 lg:col-span-1">
-            <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)]" data-onboarding-id="customer-reservations-hero">
+            <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)]" data-onboarding-id="customer-reservations-hero">
                 <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
                 <div class="pointer-events-none absolute bottom-0 left-10 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -40,8 +40,8 @@
                     <p class="mt-1.5 text-sm leading-6 text-white/65">احجز قطعة للعميل لمدة محددة، ثم اربط العربون بفاتورة البيع أو استرده.</p>
 
                     <a href="{{ route('customer-reservations.create') }}"
-                        class="group mt-4 inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15">
-                        <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#5B1520]/10 transition group-hover:rotate-90">
+                        class="group mt-4 inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15">
+                        <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#162A44]/10 transition group-hover:rotate-90">
                             <i data-lucide="plus" class="h-4 w-4"></i>
                         </span>
                         حجز عربون جديد
@@ -58,8 +58,8 @@
                     <p class="shrink-0 text-xl font-extrabold text-slate-800">{{ number_format($summary['active']) }}</p>
                 </div>
                 <div class="border-t border-slate-100"></div>
-                <div class="group flex items-center gap-3 p-4 transition hover:bg-[#7F1D2D]/[0.03]">
-                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.07] text-[#7F1D2D] transition group-hover:scale-105">
+                <div class="group flex items-center gap-3 p-4 transition hover:bg-[#1E3A5F]/[0.03]">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.07] text-[#1E3A5F] transition group-hover:scale-105">
                         <i data-lucide="hand-coins" class="h-5 w-5"></i>
                     </span>
                     <div class="min-w-0 flex-1"><p class="text-xs font-medium text-slate-500">رصيد العربون المحتفظ به</p></div>
@@ -77,7 +77,7 @@
 
             <section class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5" data-onboarding-id="customer-reservations-filters">
                 <div class="mb-4 flex items-center gap-2">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                         <i data-lucide="sliders-horizontal" class="h-4 w-4"></i>
                     </span>
                     <div>
@@ -92,13 +92,13 @@
                         <span class="relative block">
                             <i data-lucide="search" class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
                             <input name="search" value="{{ $search }}" placeholder="اكتب رقم الحجز أو اسم العميل..."
-                                class="w-full rounded-xl border border-slate-200 py-2.5 pe-3 ps-10 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#7F1D2D] focus:ring-2 focus:ring-[#7F1D2D]/10">
+                                class="w-full rounded-xl border border-slate-200 py-2.5 pe-3 ps-10 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/10">
                         </span>
                     </label>
 
                     <label class="block">
                         <span class="mb-1.5 block text-xs font-semibold text-slate-600">الحالة</span>
-                        <select name="status" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none transition focus:border-[#7F1D2D] focus:ring-2 focus:ring-[#7F1D2D]/10">
+                        <select name="status" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none transition focus:border-[#1E3A5F] focus:ring-2 focus:ring-[#1E3A5F]/10">
                             <option value="all">كل الحالات</option>
                             @foreach (['active', 'partially_refunded', 'purchased', 'refunded'] as $statusKey)
                                 <option value="{{ $statusKey }}" @selected($status === $statusKey)>{{ $statusStyles[$statusKey]['label'] }}</option>
@@ -107,7 +107,7 @@
                     </label>
 
                     <div class="flex gap-2 pt-1">
-                        <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+                        <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                             <i data-lucide="filter" class="h-4 w-4"></i>تطبيق
                         </button>
                         @if ($hasActiveFilters)
@@ -122,7 +122,7 @@
 
         <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm lg:col-span-2" data-onboarding-id="customer-reservations-table">
             <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                     <i data-lucide="list" class="h-4 w-4"></i>
                 </span>
                 <div>
@@ -169,13 +169,13 @@
                             <tr class="group transition hover:bg-[#A8B0BB]/[0.035]">
                                 <td class="px-5 py-4">
                                     <div class="flex items-center gap-2.5">
-                                        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="calendar-check" class="h-4 w-4"></i></span>
+                                        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="calendar-check" class="h-4 w-4"></i></span>
                                         <span class="font-mono text-xs font-bold text-slate-700">{{ $reservation->reservation_no }}</span>
                                     </div>
                                 </td>
                                 <td class="px-5 py-4">
                                     <div class="flex items-center gap-2.5">
-                                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#7F1D2D] to-[#400F17] text-xs font-extrabold text-[#D1D6DD]">{{ mb_substr($reservation->partyName(), 0, 1) }}</span>
+                                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30] text-xs font-extrabold text-[#D1D6DD]">{{ mb_substr($reservation->partyName(), 0, 1) }}</span>
                                         <div><p class="font-bold text-slate-700">{{ $reservation->partyName() }}</p><p class="text-[11px] text-slate-400">{{ $reservation->customer ? 'عميل مسجل' : 'عميل نقدي' }}</p></div>
                                     </div>
                                 </td>
@@ -190,9 +190,9 @@
                                     </div>
                                     <div class="flex min-w-32 items-center gap-2">
                                         <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
-                                            <div class="h-full rounded-full {{ $isExpired ? 'bg-red-500' : 'bg-gradient-to-l from-[#7F1D2D] to-[#A8B0BB]' }}" style="width: {{ $reservationProgress }}%"></div>
+                                            <div class="h-full rounded-full {{ $isExpired ? 'bg-red-500' : 'bg-gradient-to-l from-[#1E3A5F] to-[#A8B0BB]' }}" style="width: {{ $reservationProgress }}%"></div>
                                         </div>
-                                        <span class="text-xs font-extrabold {{ $isExpired ? 'text-red-700' : 'text-[#7F1D2D]' }}">{{ number_format($reservationProgress, 0) }}%</span>
+                                        <span class="text-xs font-extrabold {{ $isExpired ? 'text-red-700' : 'text-[#1E3A5F]' }}">{{ number_format($reservationProgress, 0) }}%</span>
                                     </div>
                                     @if ($isExpired)<p class="mt-1.5 text-[10px] font-bold text-red-600">انتهت مدة الحجز</p>@endif
                                 </td>
@@ -214,9 +214,9 @@
                                     <h3 class="mt-4 font-bold text-slate-700">{{ $hasActiveFilters ? 'لا توجد نتائج مطابقة' : 'لا توجد حجوزات عربون بعد' }}</h3>
                                     <p class="mt-1 text-xs text-slate-400">{{ $hasActiveFilters ? 'جرّب تغيير معايير البحث أو إعادة تعيين الفلاتر.' : 'ابدأ بإنشاء أول حجز عربون.' }}</p>
                                     @if ($hasActiveFilters)
-                                        <a href="{{ route('customer-reservations.index') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#7F1D2D] hover:underline"><i data-lucide="rotate-ccw" class="h-4 w-4"></i>إعادة تعيين الفلاتر</a>
+                                        <a href="{{ route('customer-reservations.index') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E3A5F] hover:underline"><i data-lucide="rotate-ccw" class="h-4 w-4"></i>إعادة تعيين الفلاتر</a>
                                     @else
-                                        <a href="{{ route('customer-reservations.create') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#7F1D2D] hover:underline"><i data-lucide="plus" class="h-4 w-4"></i>إنشاء حجز عربون جديد</a>
+                                        <a href="{{ route('customer-reservations.create') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E3A5F] hover:underline"><i data-lucide="plus" class="h-4 w-4"></i>إنشاء حجز عربون جديد</a>
                                     @endif
                                 </td>
                             </tr>

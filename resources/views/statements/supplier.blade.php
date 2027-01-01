@@ -13,7 +13,7 @@
 </script>
 @endpush
 <div class="mx-auto max-w-[1600px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7" data-onboarding-id="statements-supplier-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7" data-onboarding-id="statements-supplier-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -25,7 +25,7 @@
             <h1 class="text-2xl font-extrabold tracking-tight sm:text-[1.75rem]">كشف حساب مورد</h1>
             <p class="mt-1.5 max-w-xl text-sm leading-6 text-white/65">اختر موردًا أو أكثر لعرض كشف حساب مستقل لكل واحد منهم خلال الفترة المحددة، أو اعرض كشفًا كاملاً لكل الموردين.</p>
             <div class="mt-4 flex flex-wrap gap-2">
-                <span class="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-[#7F1D2D]">
+                <span class="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-[#1E3A5F]">
                     <i data-lucide="receipt" class="h-3.5 w-3.5"></i> الحركات المالية
                 </span>
                 <a href="{{ route('supplier-statement.items') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white/85 transition hover:bg-white/15">
@@ -37,7 +37,7 @@
 
     <section class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5" data-onboarding-id="statements-supplier-filters">
         <div class="mb-4 flex items-center gap-2">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                 <i data-lucide="sliders-horizontal" class="h-4 w-4"></i>
             </span>
             <div>
@@ -52,7 +52,7 @@
                     <label for="supplier_search" class="block text-xs font-semibold text-slate-600">الموردون</label>
                     <label class="flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-slate-500">
                         <input type="checkbox" id="all_suppliers" name="all" value="1" data-all-toggle {{ $all ? 'checked' : '' }}
-                            class="h-3.5 w-3.5 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+                            class="h-3.5 w-3.5 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]">
                         كشف كامل لجميع الموردين
                     </label>
                 </div>
@@ -84,9 +84,9 @@
                         <div class="mt-2 flex flex-wrap gap-1.5">
                             @foreach ($statements as $statement)
                                 <button type="button" data-remove-supplier="{{ $statement['supplier']->id }}"
-                                    class="inline-flex items-center gap-1.5 rounded-lg border border-[#7F1D2D]/10 bg-[#7F1D2D]/[0.06] px-2.5 py-1.5 text-xs font-semibold text-[#7F1D2D] transition hover:bg-red-50">
+                                    class="inline-flex items-center gap-1.5 rounded-lg border border-[#1E3A5F]/10 bg-[#1E3A5F]/[0.06] px-2.5 py-1.5 text-xs font-semibold text-[#1E3A5F] transition hover:bg-red-50">
                                     <span>{{ $statement['supplier']->name }}</span>
-                                    <span class="font-mono text-[10px] text-[#7F1D2D]/55">#{{ $statement['supplier']->number }}</span>
+                                    <span class="font-mono text-[10px] text-[#1E3A5F]/55">#{{ $statement['supplier']->number }}</span>
                                     <i data-lucide="x" class="h-3.5 w-3.5"></i>
                                 </button>
                             @endforeach
@@ -109,7 +109,7 @@
 
             <div class="flex gap-2">
                 <button type="submit"
-                    class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15 md:flex-none">
+                    class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15 md:flex-none">
                     <i data-lucide="filter" class="h-4 w-4"></i>
                     تطبيق
                 </button>
@@ -136,7 +136,7 @@
     </section>
 
     @if ($all)
-        <div class="flex items-center gap-2 rounded-2xl border border-[#7F1D2D]/10 bg-[#7F1D2D]/[0.04] px-4 py-3 text-xs font-bold text-[#7F1D2D]">
+        <div class="flex items-center gap-2 rounded-2xl border border-[#1E3A5F]/10 bg-[#1E3A5F]/[0.04] px-4 py-3 text-xs font-bold text-[#1E3A5F]">
             <i data-lucide="truck" class="h-4 w-4"></i>
             كشف كامل — {{ $statements->count() }} مورد له حركة مسجّلة
         </div>
@@ -155,7 +155,7 @@
         <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="flex flex-col gap-4 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex items-center gap-3">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#7F1D2D] to-[#400F17] text-sm font-extrabold text-[#D1D6DD] shadow-sm">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30] text-sm font-extrabold text-[#D1D6DD] shadow-sm">
                         {{ mb_substr($supplier->name, 0, 1) }}
                     </span>
                     <div>
@@ -176,7 +176,7 @@
 
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-slate-600">#{{ $supplier->number }}</span>
-                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-red-50 px-2.5 py-1 text-xs font-bold text-[#7F1D2D]">مدين {{ number_format($totalDebit, 2) }}</span>
+                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-red-50 px-2.5 py-1 text-xs font-bold text-[#1E3A5F]">مدين {{ number_format($totalDebit, 2) }}</span>
                     <span class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-[#16856B]">دائن {{ number_format($totalCredit, 2) }}</span>
                     <span class="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-extrabold text-white">الرصيد {{ number_format($closingBalance, 2) }}</span>
                 </div>
@@ -207,7 +207,7 @@
                                 <td class="px-5 py-3.5 text-slate-600">{{ $row['date'] }}</td>
                                 <td class="px-5 py-3.5 text-slate-600">{{ $row['ref_no'] }}</td>
                                 <td class="px-5 py-3.5 text-slate-600">{{ $row['type'] }}</td>
-                                <td class="px-5 py-3.5 font-semibold text-[#7F1D2D]">{{ $row['debit'] > 0 ? number_format($row['debit'], 2) : '—' }}</td>
+                                <td class="px-5 py-3.5 font-semibold text-[#1E3A5F]">{{ $row['debit'] > 0 ? number_format($row['debit'], 2) : '—' }}</td>
                                 <td class="px-5 py-3.5 font-semibold text-[#16856B]">{{ $row['credit'] > 0 ? number_format($row['credit'], 2) : '—' }}</td>
                                 <td class="px-5 py-3.5 font-bold text-slate-800">{{ number_format($running, 2) }}</td>
                             </tr>
@@ -227,7 +227,7 @@
                         <tfoot>
                             <tr class="border-t-2 border-slate-100 bg-slate-50/60">
                                 <td class="px-5 py-3.5 font-bold text-slate-700" colspan="3">الإجمالي / الرصيد الختامي</td>
-                                <td class="px-5 py-3.5 font-bold text-[#7F1D2D]">{{ number_format($totalDebit, 2) }}</td>
+                                <td class="px-5 py-3.5 font-bold text-[#1E3A5F]">{{ number_format($totalDebit, 2) }}</td>
                                 <td class="px-5 py-3.5 font-bold text-[#16856B]">{{ number_format($totalCredit, 2) }}</td>
                                 <td class="px-5 py-3.5 font-extrabold text-slate-900">{{ number_format($closingBalance, 2) }}</td>
                             </tr>
@@ -318,7 +318,7 @@
 
             input.value = '';
             input.disabled = true;
-            statusMessage('جارٍ تحديث كشوفات الحساب...', 'px-3 py-4 text-center text-xs font-semibold text-[#7F1D2D]');
+            statusMessage('جارٍ تحديث كشوفات الحساب...', 'px-3 py-4 text-center text-xs font-semibold text-[#1E3A5F]');
             form.requestSubmit();
         }
 
@@ -337,10 +337,10 @@
                 option.role = 'option';
                 option.disabled = isSelected;
                 option.className = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-right transition ' +
-                    (isSelected ? 'cursor-default bg-slate-50 opacity-55' : 'hover:bg-[#7F1D2D]/[0.055]');
+                    (isSelected ? 'cursor-default bg-slate-50 opacity-55' : 'hover:bg-[#1E3A5F]/[0.055]');
 
                 var avatar = document.createElement('span');
-                avatar.className = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D] text-xs font-extrabold text-[#A8B0BB]';
+                avatar.className = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F] text-xs font-extrabold text-[#A8B0BB]';
                 avatar.textContent = supplier.name.charAt(0);
 
                 var details = document.createElement('span');

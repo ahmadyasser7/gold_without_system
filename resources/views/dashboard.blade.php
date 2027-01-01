@@ -18,7 +18,7 @@
         ['allowed' => $can['items'], 'label' => 'المخزون', 'desc' => 'القطع والتصنيفات والمستودعات والجرد', 'icon' => 'boxes', 'route' => 'items.index', 'color' => 'bg-sky-50 text-sky-700'],
         ['allowed' => $can['sales'], 'label' => 'المبيعات', 'desc' => 'فواتير البيع وسندات الأمانة ومرتجعاتها', 'icon' => 'receipt', 'route' => 'sales-invoices.index', 'color' => 'bg-emerald-50 text-[#16856B]'],
         ['allowed' => $can['purchases'], 'label' => 'المشتريات', 'desc' => 'فواتير الشراء وسندات العرض ومرتجعاتها', 'icon' => 'shopping-cart', 'route' => 'purchase-invoices.index', 'color' => 'bg-amber-50 text-amber-700'],
-        ['allowed' => $can['accounting'], 'label' => 'الحسابات', 'desc' => 'شجرة الحسابات والقيود والصناديق والتقارير المالية', 'icon' => 'landmark', 'route' => 'accounting.accounts.index', 'color' => 'bg-[#7F1D2D]/5 text-[#7F1D2D]'],
+        ['allowed' => $can['accounting'], 'label' => 'الحسابات', 'desc' => 'شجرة الحسابات والقيود والصناديق والتقارير المالية', 'icon' => 'landmark', 'route' => 'accounting.accounts.index', 'color' => 'bg-[#1E3A5F]/5 text-[#1E3A5F]'],
         ['allowed' => $can['parties'], 'label' => 'العملاء والموردون', 'desc' => 'إدارة الأطراف وكشوفات الحساب والأرصدة الافتتاحية', 'icon' => 'contact', 'route' => 'customers.index', 'color' => 'bg-purple-50 text-purple-700'],
         ['allowed' => $can['exhibitions'], 'label' => 'المعارض', 'desc' => 'إدارة المعارض ومبيعاتها ومصاريفها وإقفالها', 'icon' => 'building-2', 'route' => 'exhibitions.index', 'color' => 'bg-rose-50 text-rose-700'],
         ['allowed' => $can['ecommerce'], 'label' => 'المتجر الإلكتروني', 'desc' => 'الربط مع المتجر والحجوزات وعملاء الأونلاين', 'icon' => 'store', 'route' => 'ecommerce.index', 'color' => 'bg-teal-50 text-teal-700'],
@@ -48,7 +48,7 @@
 @endphp
 
 <div class="mx-auto max-w-[1600px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
         <div class="relative flex flex-wrap items-center justify-between gap-4">
@@ -213,7 +213,7 @@
                     </div>
                 @endforelse
                 @if ($recentActivity->isNotEmpty())
-                    <a href="{{ route('settings.activity-log') }}" class="flex items-center justify-center gap-1.5 border-t border-slate-100 bg-slate-50/60 px-4 py-2.5 text-xs font-bold text-[#7F1D2D] hover:underline">
+                    <a href="{{ route('settings.activity-log') }}" class="flex items-center justify-center gap-1.5 border-t border-slate-100 bg-slate-50/60 px-4 py-2.5 text-xs font-bold text-[#1E3A5F] hover:underline">
                         عرض سجل العمليات كاملًا
                         <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
                     </a>

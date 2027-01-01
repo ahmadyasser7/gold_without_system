@@ -24,7 +24,7 @@
 @endphp
 
 <div class="mx-auto max-w-[1300px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7" data-onboarding-id="report-aging-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7" data-onboarding-id="report-aging-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -49,7 +49,7 @@
             <div class="flex flex-col items-end gap-2">
                 <span class="text-[11px] font-bold text-white/50">تصدير التقرير</span>
                 <button type="button" data-open-agingPrintModal data-onboarding-id="report-aging-print"
-                    class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
+                    class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
                     <i data-lucide="printer" class="h-4 w-4"></i>
                     طباعة أو تصدير
                 </button>
@@ -64,7 +64,7 @@
                 <input type="date" name="as_of" value="{{ $asOf }}" class="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-700 outline-none transition focus:border-[#A8B0BB] focus:bg-white focus:ring-4 focus:ring-[#A8B0BB]/10">
             </div>
             <div class="flex gap-2">
-                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                     <i data-lucide="filter" class="h-4 w-4"></i>
                     تطبيق
                 </button>
@@ -123,7 +123,7 @@
         @foreach ($agingSections as $section)
             <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                 <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                         <i data-lucide="{{ $section['icon'] }}" class="h-4 w-4"></i>
                     </span>
                     <h2 class="font-bold text-slate-800">{{ $section['title'] }} — {{ $section['rows']->count() }}</h2>
@@ -166,9 +166,9 @@
 </div>
 
 <dialog id="agingPrintModal" class="customer-dialog m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl">
-    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4">
+    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#1E3A5F]/[0.055] to-white px-5 py-4">
         <div class="flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#A8B0BB] shadow-sm">
                 <i data-lucide="printer" class="h-5 w-5"></i>
             </span>
             <div>
@@ -191,13 +191,13 @@
         <div>
             <div class="mb-1.5 flex items-center justify-between">
                 <label class="block text-xs font-semibold text-slate-600">الأقسام المطلوبة</label>
-                <button type="button" data-aging-toggle-all class="text-[11px] font-bold text-[#7F1D2D] transition hover:underline">تحديد الكل</button>
+                <button type="button" data-aging-toggle-all class="text-[11px] font-bold text-[#1E3A5F] transition hover:underline">تحديد الكل</button>
             </div>
             <div class="space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
                 @foreach ($agingPrintSections as [$key, $label, $icon, $count])
                     <label class="flex cursor-pointer items-center gap-2.5 rounded-lg bg-white px-3 py-2.5 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:ring-[#A8B0BB]">
                         <input type="checkbox" name="sections[]" value="{{ $key }}" checked data-aging-section
-                            class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#7F1D2D]/30">
+                            class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#1E3A5F]/30">
                         <i data-lucide="{{ $icon }}" class="h-4 w-4 text-slate-400"></i>
                         <span data-aging-section-label class="flex-1">{{ $label }}</span>
                         <span class="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-bold text-slate-500">{{ $count }}</span>
@@ -209,12 +209,12 @@
 
         <div class="flex gap-2">
             <button type="button" data-aging-preview
-                class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(127,29,45,.23)] transition hover:-translate-y-0.5">
+                class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(30,58,95,.23)] transition hover:-translate-y-0.5">
                 <i data-lucide="eye" class="h-4 w-4"></i>
                 معاينة وطباعة
             </button>
             <button type="submit"
-                class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#A8B0BB] px-5 py-2.5 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
+                class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#A8B0BB] px-5 py-2.5 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
                 <i data-lucide="file-spreadsheet" class="h-4 w-4"></i>
                 تصدير Excel
             </button>
@@ -224,9 +224,9 @@
 
 <dialog id="agingPreviewModal" class="customer-dialog m-auto h-[92vh] w-[calc(100%-2rem)] max-w-[1000px] overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl">
     <div class="flex h-full flex-col">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-gradient-to-l from-[#1E3A5F]/[0.055] to-white px-5 py-3.5">
             <div class="flex items-center gap-3">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#A8B0BB] shadow-sm">
                     <i data-lucide="eye" class="h-5 w-5"></i>
                 </span>
                 <div>
@@ -236,7 +236,7 @@
             </div>
             <div class="flex items-center gap-2">
                 <button type="button" data-aging-print-frame disabled
-                    class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-4 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(127,29,45,.23)] transition hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-60">
+                    class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-4 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(30,58,95,.23)] transition hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-60">
                     <i data-lucide="printer" class="h-4 w-4"></i>
                     طباعة
                 </button>
@@ -259,7 +259,7 @@
             <iframe data-aging-preview-frame class="h-full w-full bg-white" title="معاينة تقرير أعمار الديون"></iframe>
             <div data-aging-preview-loading class="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-100/80 opacity-0 transition-opacity duration-200">
                 <div class="flex flex-col items-center gap-3">
-                    <span class="h-9 w-9 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#7F1D2D]"></span>
+                    <span class="h-9 w-9 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#1E3A5F]"></span>
                     <span class="text-xs font-bold text-slate-500">جارِ تجهيز المعاينة...</span>
                 </div>
             </div>

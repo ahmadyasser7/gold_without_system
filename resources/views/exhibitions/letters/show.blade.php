@@ -36,7 +36,7 @@
             <form method="POST" action="{{ route('exhibitions.letters.issue', $letter) }}" data-confirm="اعتماد الخطاب كصادر يمنع أي تعديل لاحق. متابعة؟">
                 @csrf
                 @method('PATCH')
-                <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-xs font-extrabold text-[#5B1520] shadow-[0_8px_20px_rgba(168,176,187,.25)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
+                <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-xs font-extrabold text-[#162A44] shadow-[0_8px_20px_rgba(168,176,187,.25)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
                     <i data-lucide="check-circle" class="h-3.5 w-3.5"></i> اعتماد كصادر
                 </button>
             </form>

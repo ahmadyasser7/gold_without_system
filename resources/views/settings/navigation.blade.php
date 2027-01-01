@@ -29,7 +29,7 @@
 </style>
 
 <div class="mx-auto max-w-7xl space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="relative flex items-center gap-4">
             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10">
                 <i data-lucide="list" class="h-6 w-6"></i>
@@ -56,7 +56,7 @@
                 <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                     <div class="border-b border-slate-100 px-4 py-4">
                         <div class="flex items-center gap-3">
-                            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7F1D2D]/10 text-[#7F1D2D]">
+                            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1E3A5F]/10 text-[#1E3A5F]">
                                 <i data-lucide="columns-2" class="h-4 w-4"></i>
                             </span>
                             <div>
@@ -76,7 +76,7 @@
                                 </button>
 
                                 <button type="button" class="flex min-w-0 flex-1 items-center gap-2.5 text-right" data-group-select>
-                                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500 transition group-[.is-selected]:bg-[#7F1D2D]/10 group-[.is-selected]:text-[#7F1D2D]">
+                                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500 transition group-[.is-selected]:bg-[#1E3A5F]/10 group-[.is-selected]:text-[#1E3A5F]">
                                         <i data-lucide="{{ $group['icon'] }}" class="h-4 w-4"></i>
                                     </span>
                                     <span class="min-w-0 flex-1">
@@ -94,7 +94,7 @@
                                 <label class="inline-flex shrink-0 cursor-pointer" title="إظهار أو إخفاء القسم">
                                     <input type="hidden" name="navigation[groups][{{ $groupIndex }}][visible]" value="0">
                                     <input type="checkbox" name="navigation[groups][{{ $groupIndex }}][visible]" value="1" @checked($group['visible']) class="peer sr-only" data-group-toggle>
-                                    <span class="relative h-5 w-9 rounded-full bg-slate-200 transition peer-checked:bg-[#7F1D2D] after:absolute after:right-1 after:top-1 after:h-3 after:w-3 after:rounded-full after:bg-white after:transition-all peer-checked:after:-translate-x-4"></span>
+                                    <span class="relative h-5 w-9 rounded-full bg-slate-200 transition peer-checked:bg-[#1E3A5F] after:absolute after:right-1 after:top-1 after:h-3 after:w-3 after:rounded-full after:bg-white after:transition-all peer-checked:after:-translate-x-4"></span>
                                 </label>
                             </div>
                         @endforeach
@@ -108,11 +108,11 @@
                     @foreach ($navigation as $groupIndex => $group)
                         <div class="hidden" data-group-detail="{{ $group['key'] }}">
                             <header class="flex flex-col gap-4 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center">
-                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#7F1D2D]/10 text-[#7F1D2D]">
+                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1E3A5F]/10 text-[#1E3A5F]">
                                     <i data-lucide="{{ $group['icon'] }}" class="h-5 w-5"></i>
                                 </span>
                                 <div class="min-w-0 flex-1">
-                                    <p class="text-[11px] font-bold text-[#7F1D2D]">تفاصيل القسم</p>
+                                    <p class="text-[11px] font-bold text-[#1E3A5F]">تفاصيل القسم</p>
                                     <h2 class="mt-0.5 text-lg font-extrabold text-slate-800">{{ $group['label'] }}</h2>
                                     <p class="mt-1 text-xs text-slate-400">
                                         {{ $group['route'] ? 'هذا القسم صفحة مباشرة في شريط التنقل.' : 'رتّب الصفحات داخل القائمة المنسدلة أو أخفِ الصفحات التي لا تريد عرضها.' }}
@@ -121,7 +121,7 @@
                                 <label class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-3 py-2">
                                     <span class="text-xs font-bold text-slate-600">إظهار القسم</span>
                                     <input type="checkbox" @checked($group['visible']) class="peer sr-only" data-mirror-group-toggle="{{ $group['key'] }}">
-                                    <span class="relative h-6 w-11 rounded-full bg-slate-200 transition peer-checked:bg-[#7F1D2D] after:absolute after:right-1 after:top-1 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all peer-checked:after:-translate-x-5"></span>
+                                    <span class="relative h-6 w-11 rounded-full bg-slate-200 transition peer-checked:bg-[#1E3A5F] after:absolute after:right-1 after:top-1 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all peer-checked:after:-translate-x-5"></span>
                                 </label>
                             </header>
 
@@ -153,7 +153,7 @@
                                                 <label class="inline-flex cursor-pointer items-center gap-2">
                                                     <input type="hidden" name="navigation[groups][{{ $groupIndex }}][items][{{ $itemIndex }}][visible]" value="0">
                                                     <input type="checkbox" name="navigation[groups][{{ $groupIndex }}][items][{{ $itemIndex }}][visible]" value="1" @checked($item['visible']) class="peer sr-only">
-                                                    <span class="relative h-5 w-9 rounded-full bg-slate-200 transition peer-checked:bg-[#7F1D2D] after:absolute after:right-1 after:top-1 after:h-3 after:w-3 after:rounded-full after:bg-white after:transition-all peer-checked:after:-translate-x-4"></span>
+                                                    <span class="relative h-5 w-9 rounded-full bg-slate-200 transition peer-checked:bg-[#1E3A5F] after:absolute after:right-1 after:top-1 after:h-3 after:w-3 after:rounded-full after:bg-white after:transition-all peer-checked:after:-translate-x-4"></span>
                                                     <span class="hidden text-[11px] font-bold text-slate-500 sm:inline">إظهار</span>
                                                 </label>
                                             </div>
@@ -163,7 +163,7 @@
                             @else
                                 <div class="p-5">
                                     <div class="flex items-center gap-4 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-5">
-                                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[#7F1D2D] shadow-sm">
+                                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[#1E3A5F] shadow-sm">
                                             <i data-lucide="link-2" class="h-5 w-5"></i>
                                         </span>
                                         <div>
@@ -180,7 +180,7 @@
         </div>
 
         <div class="sticky bottom-4 z-10 mt-5 flex justify-end">
-            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-green-950/15 transition hover:bg-[#5B1520]">
+            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#1E3A5F] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-green-950/15 transition hover:bg-[#162A44]">
                 <i data-lucide="save" class="h-4 w-4"></i>
                 حفظ ترتيب التنقل
             </button>
@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function selectGroup(key) {
         document.querySelectorAll('[data-sortable-group]').forEach(function (row) {
             row.classList.toggle('is-selected', row.dataset.groupKey === key);
-            row.classList.toggle('border-[#7F1D2D]', row.dataset.groupKey === key);
+            row.classList.toggle('border-[#1E3A5F]', row.dataset.groupKey === key);
             row.classList.toggle('bg-green-50/40', row.dataset.groupKey === key);
         });
         document.querySelectorAll('[data-group-detail]').forEach(function (panel) {

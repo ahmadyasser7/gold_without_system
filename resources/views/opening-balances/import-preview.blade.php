@@ -49,7 +49,7 @@
                 <table class="w-full text-sm">
                     <thead class="bg-slate-50/80 text-right text-xs font-bold text-slate-500">
                         <tr>
-                            <th class="px-4 py-3"><input type="checkbox" data-select-all class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D]"></th>
+                            <th class="px-4 py-3"><input type="checkbox" data-select-all class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F]"></th>
                             <th class="px-4 py-3">{{ $partyColumnLabel }}</th>
                             <th class="px-4 py-3">اتجاه الرصيد</th>
                             <th class="px-4 py-3">المبلغ</th>
@@ -63,7 +63,7 @@
                                 <td class="px-4 py-3">
                                     <input type="checkbox" name="rows[]" value="{{ $i }}" data-row-checkbox
                                         {{ empty($row['errors']) ? 'checked' : 'disabled' }}
-                                        class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D]">
+                                        class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F]">
                                 </td>
                                 <td class="px-4 py-3 text-slate-700">{{ $row['party_display'] ?? ($row['party_text'] ?: '—') }}</td>
                                 <td class="px-4 py-3 text-slate-700">
@@ -97,7 +97,7 @@
 
         <div class="mt-5 flex items-center justify-end gap-3">
             <a href="{{ route('opening-balances.index') }}" class="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">إلغاء</a>
-            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(127,29,45,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(127,29,45,.24)]">
+            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-5 py-2.5 text-sm font-bold text-[#E8EBEF] shadow-[0_8px_20px_rgba(30,58,95,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(30,58,95,.24)]">
                 <i data-lucide="upload" class="h-4 w-4"></i>
                 تأكيد استيراد {{ $validCount }} سطر بمستند واحد
             </button>

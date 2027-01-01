@@ -13,7 +13,7 @@
 </script>
 @endpush
 <div class="mx-auto max-w-[1600px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7" data-onboarding-id="unpaid-items-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7" data-onboarding-id="unpaid-items-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -28,8 +28,8 @@
             </div>
 
             <a href="{{ route('customer-payouts.index') }}"
-                class="group inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15 sm:self-auto">
-                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#5B1520]/10">
+                class="group inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15 sm:self-auto">
+                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#162A44]/10">
                     <i data-lucide="banknote" class="h-4 w-4"></i>
                 </span>
                 سندات الصرف السابقة
@@ -57,12 +57,12 @@
             </div>
         </div>
         <div class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#7F1D2D]">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#1E3A5F]">
                 <i data-lucide="wallet" class="h-5 w-5"></i>
             </span>
             <div>
                 <p class="text-xs font-medium text-slate-500">{{ $hasFilters ? 'إجمالي المستحق (حسب التصفية)' : 'إجمالي المبلغ المستحق' }}</p>
-                <p class="mt-0.5 text-lg font-extrabold text-[#7F1D2D]">{{ number_format($summary['total'], 2) }} <span class="text-[10px] font-semibold">ر.س</span>@if ($hasFilters)<span class="mr-1 text-xs font-semibold text-slate-400">من {{ number_format($summary['all_total'], 2) }}</span>@endif</p>
+                <p class="mt-0.5 text-lg font-extrabold text-[#1E3A5F]">{{ number_format($summary['total'], 2) }} <span class="text-[10px] font-semibold">ر.س</span>@if ($hasFilters)<span class="mr-1 text-xs font-semibold text-slate-400">من {{ number_format($summary['all_total'], 2) }}</span>@endif</p>
             </div>
         </div>
     </section>
@@ -78,7 +78,7 @@
 
     <section class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5" data-onboarding-id="unpaid-items-filters">
         <div class="mb-4 flex items-center gap-2">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="sliders-horizontal" class="h-4 w-4"></i></span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="sliders-horizontal" class="h-4 w-4"></i></span>
             <div>
                 <h2 class="text-sm font-bold text-slate-800">بحث وتصفية</h2>
                 <p class="text-[11px] text-slate-400">ابحث بأي جزء من اسم الطرف أو كود القطعة أو رقم السند أو الفاتورة، أو بالمبلغ: <span class="font-mono" dir="ltr">&gt;5000</span> أعلى من 5000، <span class="font-mono" dir="ltr">&lt;2000</span> أقل من 2000</p>
@@ -164,7 +164,7 @@
                 </select>
             </div>
             <div class="flex gap-2 sm:col-span-2">
-                <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+                <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                     <i data-lucide="filter" class="h-4 w-4"></i> تطبيق
                 </button>
                 @if ($hasFilters)
@@ -219,7 +219,7 @@
                             <tr class="transition hover:bg-slate-50/60 {{ $newParty ? 'border-t-2 border-slate-200' : '' }}" data-row-party="{{ $partyKey }}">
                                 <td class="px-4 py-3">
                                     <div class="flex items-center gap-2.5">
-                                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#7F1D2D] to-[#400F17] text-xs font-extrabold text-[#D1D6DD]">{{ mb_substr($row['party_name'], 0, 1) }}</span>
+                                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30] text-xs font-extrabold text-[#D1D6DD]">{{ mb_substr($row['party_name'], 0, 1) }}</span>
                                         <div class="min-w-0">
                                             <p class="truncate font-bold text-slate-800">{{ $row['party_name'] }}</p>
                                             <p class="text-[11px] text-slate-400">{{ $row['party_type'] === 'customer' ? 'عميل' : 'مورد' }} · إجمالي مستحقاته {{ number_format($partyTotals[$partyKey] ?? 0, 2) }}</p>
@@ -233,7 +233,7 @@
                                 </td>
                                 <td class="px-4 py-3">
                                     @if ($row['voucher'])
-                                        <a href="{{ route('offer-vouchers.show', $row['voucher']) }}" class="font-mono text-xs font-bold text-[#7F1D2D] hover:underline">{{ $row['voucher']->voucher_no }}</a>
+                                        <a href="{{ route('offer-vouchers.show', $row['voucher']) }}" class="font-mono text-xs font-bold text-[#1E3A5F] hover:underline">{{ $row['voucher']->voucher_no }}</a>
                                         <p class="text-[11px] text-slate-400">{{ $row['voucher']->voucher_date?->format('Y-m-d') }}</p>
                                         @if ($row['payout'])<a href="{{ route('customer-payouts.show', $row['payout']) }}" class="font-mono text-[11px] text-slate-400 hover:underline" data-testid="partial-payout-link">{{ $row['payout']->payout_no }}</a>@endif
                                     @else
@@ -256,12 +256,12 @@
                                     <div class="flex items-center justify-center gap-1.5">
                                         @if ($row['payout'])
                                         <a href="{{ route('customer-payouts.show', $row['payout']) }}" title="فتح سند الصرف لإضافة دفعة"
-                                            class="inline-flex items-center gap-1.5 rounded-lg bg-[#7F1D2D] px-3 py-1.5 text-xs font-extrabold text-white transition hover:bg-[#681825]">
+                                            class="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-3 py-1.5 text-xs font-extrabold text-white transition hover:bg-[#19304E]">
                                             <i data-lucide="banknote" class="h-3.5 w-3.5"></i> سند الصرف
                                         </a>
                                         @else
                                         <a href="{{ route('customer-payouts.create', ['party_type' => $row['party_type'], 'party_id' => $row['party_id'], 'item_id' => $item->id]) }}" title="إصدار سند صرف لهذه القطعة"
-                                            class="inline-flex items-center gap-1.5 rounded-lg bg-[#7F1D2D] px-3 py-1.5 text-xs font-extrabold text-white transition hover:bg-[#681825]">
+                                            class="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-3 py-1.5 text-xs font-extrabold text-white transition hover:bg-[#19304E]">
                                             <i data-lucide="banknote" class="h-3.5 w-3.5"></i> صرف القطعة
                                         </a>
                                         <a href="{{ $partyUrl }}" title="إصدار سند صرف لكل قطع هذا الطرف"
@@ -281,7 +281,7 @@
                     <tfoot class="bg-slate-50/80 text-xs font-bold text-slate-600">
                         <tr>
                             <td class="px-4 py-3" colspan="5">إجمالي {{ $hasFilters ? 'نتائج التصفية' : 'المستحقات' }} ({{ number_format($summary['items']) }} قطعة · {{ number_format($summary['parties']) }} طرف)</td>
-                            <td class="px-4 py-3 tabular-nums text-[#7F1D2D]" colspan="3">{{ number_format($summary['total'], 2) }} ر.س</td>
+                            <td class="px-4 py-3 tabular-nums text-[#1E3A5F]" colspan="3">{{ number_format($summary['total'], 2) }} ر.س</td>
                         </tr>
                     </tfoot>
                 </table>

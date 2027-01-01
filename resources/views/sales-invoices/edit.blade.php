@@ -29,7 +29,7 @@
             <div class="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
                 <div class="relative min-w-0 overflow-visible rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                 <div class="flex items-center gap-3 rounded-t-2xl border-b border-slate-100 bg-slate-50/60 px-5 py-4">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.08] text-[#7F1D2D]">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.08] text-[#1E3A5F]">
                         <i data-lucide="gem" class="h-4 w-4"></i>
                     </span>
                     <div class="min-w-0 flex-1">
@@ -58,7 +58,7 @@
 
             <div class="relative overflow-visible rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                 <div class="flex items-center gap-3 rounded-t-2xl border-b border-slate-100 bg-slate-50/60 px-5 py-4">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.08] text-[#7F1D2D]">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.08] text-[#1E3A5F]">
                         <i data-lucide="gem" class="h-4 w-4"></i>
                     </span>
                     <div class="min-w-0 flex-1">

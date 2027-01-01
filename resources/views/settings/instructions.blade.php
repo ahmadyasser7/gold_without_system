@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="mx-auto max-w-[1000px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -21,7 +21,7 @@
     {{-- الخطوة ١ --}}
     <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
         <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D] text-sm font-extrabold text-[#D1D6DD]">١</span>
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F] text-sm font-extrabold text-[#D1D6DD]">١</span>
             <div>
                 <h2 class="font-bold text-slate-800">اضبط مقاس الكرت بالنظام</h2>
                 <p class="mt-0.5 text-xs text-slate-400">مرة وحدة لكل تصميم، أو كل ما تغيّرت اللاصقة الفعلية</p>
@@ -29,7 +29,7 @@
         </div>
         <div class="space-y-3 px-5 py-4 text-sm leading-7 text-slate-600">
             <ol class="list-decimal space-y-1.5 pr-5">
-                <li>اذهب إلى <a href="{{ route('settings.card-designs.index') }}" class="font-bold text-[#7F1D2D] hover:underline">الإعدادات ← تصميم كروت القطع</a>.</li>
+                <li>اذهب إلى <a href="{{ route('settings.card-designs.index') }}" class="font-bold text-[#1E3A5F] hover:underline">الإعدادات ← تصميم كروت القطع</a>.</li>
                 <li>اضغط أيقونة القلم <i data-lucide="pencil" class="inline h-3.5 w-3.5 align-[-2px]"></i> بجانب التصميم اللي تبي تعدّله.</li>
                 <li>غيّر حقلي <b>العرض (مم)</b> و<b>الطول (مم)</b> ليطابقا مقاس اللاصقة الحقيقي المُحمَّل بالطابعة بالضبط (مثال: لاصقة 14×75 مم تحتاج تدخل نفس الرقمين هنا).</li>
                 <li>احفظ. لو التصميم ما فيه عناصر بعد (٠ عنصر بالجدول)، افتح المُصمِّم <i data-lucide="pencil-ruler" class="inline h-3.5 w-3.5 align-[-2px]"></i> وأضف الحقول اللي تبي تظهر بالكرت (كود القطعة، السعر، باركود...).</li>
@@ -41,7 +41,7 @@
     {{-- الخطوة ٢ --}}
     <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
         <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D] text-sm font-extrabold text-[#D1D6DD]">٢</span>
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F] text-sm font-extrabold text-[#D1D6DD]">٢</span>
             <div>
                 <h2 class="font-bold text-slate-800">إعدادات الكمبيوتر (ويندوز)</h2>
                 <p class="mt-0.5 text-xs text-slate-400">مرة وحدة لكل طابعة/جهاز</p>
@@ -52,7 +52,7 @@
                 <p class="mb-1.5 font-bold text-slate-700">أ) تثبيت تعريف الطابعة (Driver) — أول خطوة، لازمة لكل الطابعة</p>
                 <div class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
                     <div class="flex items-center gap-3">
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB]">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#A8B0BB]">
                             <i data-lucide="printer" class="h-5 w-5"></i>
                         </span>
                         <div>
@@ -61,7 +61,7 @@
                         </div>
                     </div>
                     <a href="{{ asset('downloads/ZebraPrinterDriver-Setup.exe') }}" download
-                        class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+                        class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                         <i data-lucide="download" class="h-4 w-4"></i>
                         تنزيل
                     </a>
@@ -99,7 +99,7 @@
     {{-- الخطوة ٣ --}}
     <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
         <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D] text-sm font-extrabold text-[#D1D6DD]">٣</span>
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F] text-sm font-extrabold text-[#D1D6DD]">٣</span>
             <div>
                 <h2 class="font-bold text-slate-800">تفعيل الطباعة المباشرة (Zebra) — اختياري لكن أدق وأسرع</h2>
                 <p class="mt-0.5 text-xs text-slate-400">مرة وحدة لكل جهاز يطبع منه</p>
@@ -111,7 +111,7 @@
             </p>
             <div class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex items-center gap-3">
-                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB]">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#A8B0BB]">
                         <i data-lucide="zap" class="h-5 w-5"></i>
                     </span>
                     <div>
@@ -120,15 +120,15 @@
                     </div>
                 </div>
                 <a href="{{ asset('downloads/ZebraBrowserPrint-Setup.exe') }}" download
-                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                     <i data-lucide="download" class="h-4 w-4"></i>
                     تنزيل
                 </a>
             </div>
             <ol class="list-decimal space-y-1.5 pr-5">
                 <li>شغّل الملف بعد التنزيل وثبّته عادي (Next ← Next ← Finish) على جهاز الويندوز المتصل بالطابعة فعليًا.</li>
-                <li>اذهب إلى <a href="{{ route('settings.printers.index') }}" class="font-bold text-[#7F1D2D] hover:underline">الإعدادات ← الطابعات</a> وأضف طابعتك بالنظام (اسم + دقة DPI — القيمة الافتراضية 203 تناسب أغلب طابعات زيبرا المكتبية زي GK420T).</li>
-                <li>روح لصفحة <a href="{{ route('print-cards.index') }}" class="font-bold text-[#7F1D2D] hover:underline">طباعة باركود</a>، ابحث عن قطعة أو أكثر وأضفها، واضغط زر <b>"طباعة مباشرة (Zebra)"</b>.</li>
+                <li>اذهب إلى <a href="{{ route('settings.printers.index') }}" class="font-bold text-[#1E3A5F] hover:underline">الإعدادات ← الطابعات</a> وأضف طابعتك بالنظام (اسم + دقة DPI — القيمة الافتراضية 203 تناسب أغلب طابعات زيبرا المكتبية زي GK420T).</li>
+                <li>روح لصفحة <a href="{{ route('print-cards.index') }}" class="font-bold text-[#1E3A5F] hover:underline">طباعة باركود</a>، ابحث عن قطعة أو أكثر وأضفها، واضغط زر <b>"طباعة مباشرة (Zebra)"</b>.</li>
             </ol>
             <p class="rounded-xl bg-amber-50 px-3.5 py-2.5 text-xs text-amber-800">
                 <b>ملاحظتان مهمتان:</b> طابعات الليبل الحرارية (زي GK420T) تطبع أبيض/أسود فقط — أي ألوان بالتصميم تُتجاهل. والخط المدمج بالطابعة لاتيني فقط، فحقول عربية (اسم القطعة، الوصف) قد ما تظهر بشكل صحيح بهذا المسار تحديدًا — الحقول الرقمية (الكود، الوزن، السعر) تطبع سليمة دائمًا.

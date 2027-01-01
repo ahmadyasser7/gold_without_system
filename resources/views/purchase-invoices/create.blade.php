@@ -36,7 +36,7 @@
                 <i data-lucide="file-signature" class="h-4 w-4"></i>
                 فاتورة من سند الشراء <span dir="ltr" class="font-mono">{{ $fromVoucher->voucher_no }}</span> — العميل والقطع وصورها معبّأة مسبقًا. راجعها ثم احفظ.
             </p>
-            <a href="{{ route('purchase-vouchers.show', $fromVoucher) }}" class="font-bold text-[#7F1D2D] hover:underline">عرض السند</a>
+            <a href="{{ route('purchase-vouchers.show', $fromVoucher) }}" class="font-bold text-[#1E3A5F] hover:underline">عرض السند</a>
         </div>
     @endisset
 

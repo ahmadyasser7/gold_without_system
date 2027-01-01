@@ -37,7 +37,7 @@
         <tfoot>
             <tr class="border-t border-slate-200">
                 <td colspan="2" class="px-3 py-2 text-left font-semibold text-slate-700">الإجمالي</td>
-                <td class="px-3 py-2 font-bold text-[#7F1D2D]">{{ number_format($customerPayout->total_amount, 2) }}</td>
+                <td class="px-3 py-2 font-bold text-[#1E3A5F]">{{ number_format($customerPayout->total_amount, 2) }}</td>
             </tr>
         </tfoot>
     </table>
@@ -67,7 +67,7 @@
 
         <div class="mt-6 flex items-center gap-3">
             <button type="submit" class="rounded-lg px-4 py-2 text-sm font-semibold text-[#A8B0BB] hover:opacity-90"
-                style="background: linear-gradient(135deg, #7F1D2D, #5B1520);">
+                style="background: linear-gradient(135deg, #1E3A5F, #162A44);">
                 حفظ التعديلات
             </button>
             <a href="{{ route('customer-payouts.show', $customerPayout) }}" class="text-sm text-slate-500 hover:text-slate-700">إلغاء</a>

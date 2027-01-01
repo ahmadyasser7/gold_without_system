@@ -17,13 +17,13 @@
     $inputCls = 'rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-700 outline-none transition focus:border-[#A8B0BB] focus:bg-white focus:ring-4 focus:ring-[#A8B0BB]/10';
 
     $cards = $isPayments
-        ? ['عدد الفواتير' => [number_format($summary['invoices_count']), 'text-slate-800'], 'نقدًا' => [number_format($summary['cash'], 2), 'text-[#7F1D2D]'], 'شبكة' => [number_format($summary['card'], 2), 'text-blue-700'],
+        ? ['عدد الفواتير' => [number_format($summary['invoices_count']), 'text-slate-800'], 'نقدًا' => [number_format($summary['cash'], 2), 'text-[#1E3A5F]'], 'شبكة' => [number_format($summary['card'], 2), 'text-blue-700'],
             'تحويل بنكي' => [number_format($summary['transfer'], 2), 'text-blue-700'], 'آجل' => [number_format($summary['credit'], 2), 'text-amber-700'], 'العربون' => [number_format($summary['deposit'], 2), 'text-slate-700']]
         : ['عدد الفواتير' => [number_format($summary['invoices_count']), 'text-slate-800'], 'الوزن (جم)' => [number_format($summary['weight_g'], 3), 'text-slate-800'], 'قيمة المبيعات' => [number_format($summary['sales_value'], 2), 'text-blue-700'],
-            'الضريبة' => [number_format($summary['vat'], 2), 'text-[#7F1D2D]'], 'المرتجع' => [number_format($summary['returned_value'], 2), 'text-red-600'], 'صافي المبيعات' => [number_format($summary['net_sales'], 2), 'text-[#7F1D2D]']];
+            'الضريبة' => [number_format($summary['vat'], 2), 'text-[#1E3A5F]'], 'المرتجع' => [number_format($summary['returned_value'], 2), 'text-red-600'], 'صافي المبيعات' => [number_format($summary['net_sales'], 2), 'text-[#1E3A5F]']];
 @endphp
 <div class="mx-auto max-w-[1500px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="relative flex flex-wrap items-start justify-between gap-4">
             <div>
                 <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2]">
@@ -44,7 +44,7 @@
                     @endif
                     @if (current_employee_can_route('reports.gold-sales.export'))
                     <a href="{{ route('reports.gold-sales.export', $query) }}"
-                        class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
+                        class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
                         <i data-lucide="file-spreadsheet" class="h-4 w-4"></i> تصدير Excel
                     </a>
                     @endif
@@ -56,7 +56,7 @@
     <nav class="flex flex-wrap gap-1.5 rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-sm" aria-label="تبويبات التقرير" data-testid="gold-sales-tabs">
         @foreach (GS::TABS as $key => $label)
             <a href="{{ route('reports.gold-sales', $query + ['tab' => $key]) }}" @if ($key === $tab) aria-current="page" @endif
-                class="flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition {{ $key === $tab ? 'bg-[#7F1D2D] text-white' : 'text-slate-600 hover:bg-slate-50' }}">
+                class="flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition {{ $key === $tab ? 'bg-[#1E3A5F] text-white' : 'text-slate-600 hover:bg-slate-50' }}">
                 {{ $label }}
                 <span class="rounded-full px-2 py-0.5 text-[11px] {{ $key === $tab ? 'bg-white/20' : 'bg-slate-100 text-slate-500' }}">{{ number_format($data[$key]['summary']['invoices_count']) }}</span>
             </a>
@@ -88,7 +88,7 @@
                 <input type="text" name="search" value="{{ $filters['search'] }}" placeholder="رقم الفاتورة أو الاسم" class="{{ $inputCls }}">
             </div>
             <div class="flex gap-2">
-                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                     <i data-lucide="filter" class="h-4 w-4"></i> تطبيق
                 </button>
                 @if ($hasActiveFilters)
@@ -115,7 +115,7 @@
                 <div class="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-white px-4 py-2 text-sm shadow-sm">
                     <span class="font-bold text-slate-700">{{ $karat ? 'عيار '.$karat : 'بدون عيار' }}</span>
                     <span class="tabular-nums text-slate-500">{{ number_format($v['weight_g'], 3) }} جم</span>
-                    <span class="tabular-nums font-bold text-[#7F1D2D]">{{ number_format($v['value'], 2) }} ر.س</span>
+                    <span class="tabular-nums font-bold text-[#1E3A5F]">{{ number_format($v['value'], 2) }} ر.س</span>
                 </div>
             @endforeach
         </div>
@@ -149,7 +149,7 @@
                     @endforelse
                 </tbody>
                 @if ($part['rows']->isNotEmpty())
-                    <tfoot class="bg-[#7F1D2D]/[0.06] font-extrabold text-[#7F1D2D]">
+                    <tfoot class="bg-[#1E3A5F]/[0.06] font-extrabold text-[#1E3A5F]">
                         <tr>
                             @foreach ($columns as $key => $label)
                                 @if ($key === 'invoice_no')

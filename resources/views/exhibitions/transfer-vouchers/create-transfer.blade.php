@@ -42,7 +42,7 @@
                 @if ($source === 'inventory')
                 <div data-onboarding-id="exhibition-voucher-transfer-inventory" class="relative overflow-visible rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                     <div class="flex items-center gap-3 rounded-t-2xl border-b border-slate-100 bg-slate-50/60 px-5 py-4">
-                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="gem" class="h-4 w-4"></i></span>
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="gem" class="h-4 w-4"></i></span>
                         <div>
                             <h2 class="text-sm font-bold text-slate-800">قطع من المخزون الرئيسي</h2>
                             <p class="text-[11px] text-slate-400">ابحث عن القطع المتوفرة وسعّرها (يدوي، بالوزن، تكلفة + هامش، أو سعر الكرت)</p>
@@ -51,7 +51,7 @@
                     <div class="flex flex-wrap items-center gap-2 border-b border-slate-100 bg-slate-50/40 px-4 py-3">
                         <span class="text-xs font-bold text-slate-600">استيراد من Excel:</span>
                         <a href="{{ route('exhibitions.vouchers.inventory-import.template', $exhibition) }}" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-600 hover:bg-slate-50">تنزيل النموذج</a>
-                        <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#7F1D2D] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#681825]">
+                        <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#19304E]">
                             رفع ملف وإضافة القطع
                             <input type="file" id="inventory-import-file" accept=".xlsx,.xls" class="hidden">
                         </label>
@@ -67,7 +67,7 @@
                 <div data-onboarding-id="exhibition-voucher-transfer-external" class="rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                     <div class="flex items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/60 px-5 py-4">
                         <div class="flex items-center gap-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="package-plus" class="h-4 w-4"></i></span>
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="package-plus" class="h-4 w-4"></i></span>
                             <div>
                                 <h2 class="text-sm font-bold text-slate-800">قطع خارجية</h2>
                                 <p class="text-[11px] text-slate-400">قطع من موردي المعرض غير موجودة بمخزونك</p>
@@ -77,7 +77,7 @@
                         <button type="button" id="open-external-import" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50">
                             <i data-lucide="file-spreadsheet" class="h-3.5 w-3.5"></i> استيراد من Excel
                         </button>
-                        <button type="button" id="add-external" class="inline-flex items-center gap-1.5 rounded-xl bg-[#7F1D2D] px-4 py-2 text-xs font-bold text-white hover:bg-[#681825]">
+                        <button type="button" id="add-external" class="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-4 py-2 text-xs font-bold text-white hover:bg-[#19304E]">
                             <i data-lucide="plus" class="h-3.5 w-3.5"></i> إضافة قطعة خارجية
                         </button>
                     </div>
@@ -135,7 +135,7 @@
                         @endif
                     </div>
 
-                    <h2 class="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800"><i data-lucide="calculator" class="h-4 w-4 text-[#7F1D2D]"></i> ملخص السند</h2>
+                    <h2 class="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800"><i data-lucide="calculator" class="h-4 w-4 text-[#1E3A5F]"></i> ملخص السند</h2>
                     <div class="space-y-2 text-sm" data-onboarding-id="exhibition-voucher-transfer-summary">
                         <div class="flex justify-between"><span class="text-slate-500">عدد القطع</span><b id="s-count">0</b></div>
                         <div class="flex justify-between"><span class="text-slate-500">إجمالي الوزن (جم)</span><b id="s-weight">0.000</b></div>
@@ -145,7 +145,7 @@
                         <p id="s-warn" class="hidden text-[11px] font-bold text-red-600">تنبيه: توجد قطع سعرها أقل من تكلفتها.</p>
                     </div>
                 </div>
-                <button type="submit" data-onboarding-id="exhibition-voucher-transfer-submit" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-3 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(127,29,45,.23)]">
+                <button type="submit" data-onboarding-id="exhibition-voucher-transfer-submit" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-5 py-3 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(30,58,95,.23)]">
                     <i data-lucide="arrow-left-right" class="h-4 w-4"></i>
                     حفظ سند النقل
                 </button>
@@ -186,9 +186,9 @@
 </template>
 
 <dialog id="externalImportModal" class="customer-dialog m-auto w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl">
-    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4">
+    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#1E3A5F]/[0.055] to-white px-5 py-4">
         <div class="flex items-center gap-3">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB]"><i data-lucide="file-spreadsheet" class="h-4 w-4"></i></span>
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#A8B0BB]"><i data-lucide="file-spreadsheet" class="h-4 w-4"></i></span>
             <div>
                 <h2 class="text-sm font-extrabold text-slate-800">استيراد قطع خارجية من Excel</h2>
                 <p class="mt-0.5 text-[11px] text-slate-400">تُضاف القطع لجدول السند وتراجعها قبل الحفظ</p>
@@ -210,7 +210,7 @@
         <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
             <p class="text-xs font-bold text-slate-700">2) ارفع الملف</p>
             <input type="file" id="external-import-file" accept=".xlsx,.xls" class="mt-3 block w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs">
-            <button type="button" id="external-import-submit" class="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#681825]">
+            <button type="button" id="external-import-submit" class="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#19304E]">
                 <i data-lucide="cloud-upload" class="h-3.5 w-3.5"></i>
                 رفع وإضافة القطع
             </button>

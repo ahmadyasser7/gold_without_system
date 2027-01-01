@@ -17,12 +17,12 @@
         'عدد الأصناف' => [number_format($summary['items_count']), 'text-slate-800'],
         'الوزن (جم)' => [number_format($summary['weight_g'], 3), 'text-slate-800'],
         'مكافئ عيار 24 (جم)' => [number_format($summary['pure_g'], 3), 'text-blue-700'],
-        'إجمالي المبلغ' => [number_format($summary['amount'], 2), 'text-[#7F1D2D]'],
+        'إجمالي المبلغ' => [number_format($summary['amount'], 2), 'text-[#1E3A5F]'],
         'متوسط سعر الجرام' => [number_format($summary['price_per_g'], 2), 'text-amber-700'],
     ];
 @endphp
 <div class="mx-auto max-w-[1500px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="relative flex flex-wrap items-start justify-between gap-4">
             <div>
                 <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2]">
@@ -43,7 +43,7 @@
                     @endif
                     @if (current_employee_can_route('reports.scrap.export'))
                     <a href="{{ route('reports.scrap.export', $query) }}"
-                        class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
+                        class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
                         <i data-lucide="file-spreadsheet" class="h-4 w-4"></i> تصدير Excel
                     </a>
                     @endif
@@ -76,7 +76,7 @@
                 <input type="text" name="search" value="{{ $filters['search'] }}" placeholder="رقم السند أو الاسم أو الهوية" class="{{ $inputCls }}">
             </div>
             <div class="flex gap-2">
-                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                     <i data-lucide="filter" class="h-4 w-4"></i> تطبيق
                 </button>
                 @if ($hasActiveFilters)
@@ -103,7 +103,7 @@
                 <div class="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-white px-4 py-2 text-sm shadow-sm">
                     <span class="font-bold text-slate-700">{{ $karat ? 'عيار '.$karat : 'بدون عيار' }}</span>
                     <span class="tabular-nums text-slate-500">{{ number_format($v['weight_g'], 3) }} جم</span>
-                    <span class="tabular-nums font-bold text-[#7F1D2D]">{{ number_format($v['amount'], 2) }} ر.س</span>
+                    <span class="tabular-nums font-bold text-[#1E3A5F]">{{ number_format($v['amount'], 2) }} ر.س</span>
                     <span class="tabular-nums text-xs text-slate-400">{{ number_format($v['price_per_g'], 2) }} / جم</span>
                 </div>
             @endforeach
@@ -138,7 +138,7 @@
                     @endforelse
                 </tbody>
                 @if ($data['rows']->isNotEmpty())
-                    <tfoot class="bg-[#7F1D2D]/[0.06] font-extrabold text-[#7F1D2D]">
+                    <tfoot class="bg-[#1E3A5F]/[0.06] font-extrabold text-[#1E3A5F]">
                         <tr>
                             @foreach (SR::COLUMNS as $key => $label)
                                 @if ($key === 'voucher_no')

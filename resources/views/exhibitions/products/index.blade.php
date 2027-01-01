@@ -80,7 +80,7 @@
             <x-search-select name="status" label="الحالة" :selected="$status"
                 :options="collect(\App\Models\ExhibitionProduct::STATUS_LABELS)->map(fn ($label, $key) => ['id' => $key, 'label' => $label])->prepend(['id' => 'all', 'label' => 'كل الحالات'])"
                 searchPlaceholder="ابحث..." />
-            <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl bg-[#7F1D2D] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#681825]">
+            <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#19304E]">
                 <i data-lucide="filter" class="h-3.5 w-3.5"></i>
                 تطبيق
             </button>
@@ -104,7 +104,7 @@
                     @forelse ($products as $product)
                         <tr class="transition hover:bg-[#A8B0BB]/[0.035]">
                             <td class="px-5 py-3.5">
-                                <span class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-[#7F1D2D]">{{ $product->item_code }}</span>
+                                <span class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-[#1E3A5F]">{{ $product->item_code }}</span>
                             </td>
                             <td class="px-5 py-3.5">
                                 <p class="font-bold text-slate-800">{{ $product->name }}</p>
@@ -119,7 +119,7 @@
                             </td>
                             <td class="px-5 py-3.5 text-[11px] text-slate-600">
                                 @if ($product->transferVoucher)
-                                    <a href="{{ route('exhibitions.vouchers.show', [$exhibition, $product->transferVoucher]) }}" class="block font-mono font-bold text-[#7F1D2D] hover:underline">{{ $product->transferVoucher->voucher_no }}</a>
+                                    <a href="{{ route('exhibitions.vouchers.show', [$exhibition, $product->transferVoucher]) }}" class="block font-mono font-bold text-[#1E3A5F] hover:underline">{{ $product->transferVoucher->voucher_no }}</a>
                                 @else
                                     <span class="text-slate-400">—</span>
                                 @endif

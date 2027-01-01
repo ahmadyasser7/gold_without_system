@@ -9,7 +9,7 @@
     $linked = $zatca?->hasProductionCsid();
 @endphp
 <div class="mx-auto max-w-[1100px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="relative">
             <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-[#D7DCE2]">
@@ -40,8 +40,8 @@
     <nav class="grid grid-cols-1 gap-3 sm:grid-cols-2" data-testid="zatca-phase-tabs">
         @foreach ($phaseTabs as $no => [$tabIcon, $tabTitle, $tabDesc, $tabStatus, $tabOn])
             <a href="{{ route('settings.zatca', ['phase' => $no]) }}" data-zatca-phase-tab="{{ $no }}" @if ($phase === $no) aria-current="page" @endif
-                class="group flex items-center gap-3 rounded-2xl border bg-white p-4 shadow-sm transition {{ $phase === $no ? 'border-[#7F1D2D] ring-4 ring-[#7F1D2D]/10' : 'border-slate-200/80 hover:border-slate-300' }}">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl {{ $phase === $no ? 'bg-[#7F1D2D] text-white' : 'bg-[#7F1D2D]/[0.08] text-[#7F1D2D]' }}"><i data-lucide="{{ $tabIcon }}" class="h-5 w-5"></i></span>
+                class="group flex items-center gap-3 rounded-2xl border bg-white p-4 shadow-sm transition {{ $phase === $no ? 'border-[#1E3A5F] ring-4 ring-[#1E3A5F]/10' : 'border-slate-200/80 hover:border-slate-300' }}">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl {{ $phase === $no ? 'bg-[#1E3A5F] text-white' : 'bg-[#1E3A5F]/[0.08] text-[#1E3A5F]' }}"><i data-lucide="{{ $tabIcon }}" class="h-5 w-5"></i></span>
                 <span class="min-w-0 flex-1">
                     <span class="block text-sm font-extrabold text-slate-800">{{ $tabTitle }}</span>
                     <span class="mt-0.5 block truncate text-xs text-slate-500">{{ $tabDesc }}</span>
@@ -57,7 +57,7 @@
         <div class="flex flex-wrap items-start justify-between gap-4">
             <div class="max-w-2xl">
                 <h2 class="flex items-center gap-2 text-sm font-bold text-slate-800">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="qr-code" class="h-4 w-4"></i></span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="qr-code" class="h-4 w-4"></i></span>
                     المرحلة الأولى — الإصدار والحفظ
                 </h2>
                 <p class="mt-2 text-xs leading-6 text-slate-500">عند التشغيل تُطبع فواتير البيع ومرتجعاتها برمز QR بترميز الهيئة (TLV): اسم البائع، الرقم الضريبي، وقت الإصدار، الإجمالي شامل الضريبة، ومبلغ الضريبة. لا يُرسل أي شيء للهيئة في هذه المرحلة، ولا تحتاج ربطًا ولا OTP.</p>
@@ -91,7 +91,7 @@
     <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <h2 class="flex items-center gap-2 text-sm font-bold text-slate-800">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="shield-check" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="shield-check" class="h-4 w-4"></i></span>
                 حالة الربط
             </h2>
             <div class="flex flex-wrap items-center gap-2">
@@ -140,7 +140,7 @@
         @csrf
         <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
             <h2 class="mb-1 flex items-center gap-2 text-sm font-bold text-slate-800">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.08] text-[#7F1D2D]"><i data-lucide="zap" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.08] text-[#1E3A5F]"><i data-lucide="zap" class="h-4 w-4"></i></span>
                 {{ $linked ? 'إعادة الربط' : 'الربط السريع' }}
             </h2>
             <p class="mb-4 text-xs leading-6 text-slate-500">تُشغَّل الخطوات الست بضغطة واحدة: الرقم التسلسلي ← المفاتيح وطلب الشهادة ← Compliance CSID ← فحص الامتثال (6 فواتير تجريبية) ← Production CSID ← التفعيل. رمز OTP لا يُحفظ.</p>
@@ -201,7 +201,7 @@
             </div>
 
             <div class="mt-5 flex items-center gap-3">
-                <button type="submit" id="zatca-onboard-btn" class="inline-flex items-center gap-2 rounded-xl bg-[#7F1D2D] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] disabled:opacity-60">
+                <button type="submit" id="zatca-onboard-btn" class="inline-flex items-center gap-2 rounded-xl bg-[#1E3A5F] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] disabled:opacity-60">
                     <i data-lucide="link" class="h-4 w-4"></i>
                     <span>{{ $linked ? 'إعادة الربط' : 'ربط الجهاز' }}</span>
                 </button>

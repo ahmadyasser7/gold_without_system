@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="mx-auto max-w-[1400px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -57,7 +57,7 @@
                         <form method="POST" action="{{ route('purchase-vouchers.lock', $voucher) }}" data-confirm="بعد القفل لا يمكن تعديل السند أو حذفه نهائيًا. متابعة؟" data-confirm-tone="warning">
                             @csrf
                             @method('PATCH')
-                            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#5B1520] transition hover:bg-[#C3C9D1]">
+                            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#162A44] transition hover:bg-[#C3C9D1]">
                                 <i data-lucide="lock" class="h-4 w-4"></i> قفل السند
                             </button>
                         </form>
@@ -90,7 +90,7 @@
             {{-- فاتورة الشراء --}}
             <section class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
                 <div class="mb-3 flex items-center gap-2">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="shopping-cart" class="h-4 w-4"></i></span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="shopping-cart" class="h-4 w-4"></i></span>
                     <div>
                         <h2 class="text-sm font-bold text-slate-800">فاتورة الشراء</h2>
                         <p class="text-[11px] text-slate-400">تُدخل القطع للمخزون بالقيد المحاسبي</p>
@@ -111,7 +111,7 @@
                     @if ($canCreateInvoice)
                         {{-- المستودع مرحلة مستقلة: الزر يفتح مودال اختيار المستودع، ثم تُفتح الفاتورة بالمستودع مسنَدًا لكل القطع --}}
                         <button type="button" data-open-invoice-warehouse-modal
-                            class="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+                            class="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                             <i data-lucide="plus" class="h-4 w-4"></i>
                             {{ $voucher->purchaseInvoice ? 'إنشاء فاتورة شراء جديدة' : 'إنشاء فاتورة شراء' }}
                         </button>
@@ -125,7 +125,7 @@
 
             <section class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
                 <div class="mb-4 flex items-center gap-2">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="share-2" class="h-4 w-4"></i></span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="share-2" class="h-4 w-4"></i></span>
                     <div>
                         <h2 class="text-sm font-bold text-slate-800">مشاركة السند مع العميل</h2>
                         <p class="text-[11px] text-slate-400">رابط خاص بهذا السند فقط، بدون مدة انتهاء</p>
@@ -133,7 +133,7 @@
                 </div>
 
                 <button type="button" data-copy="{{ $shareUrl }}" data-copied-label="تم نسخ الرابط"
-                    class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                     <i data-lucide="share-2" class="h-4 w-4"></i>
                     <span data-copy-text>مشاركة (نسخ الرابط)</span>
                 </button>
@@ -166,7 +166,7 @@
                             </span>
                         </span>
                         <input type="checkbox" class="peer sr-only" @checked($voucher->share_blur_id) onchange="this.form.submit()">
-                        <span class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-slate-300 transition peer-checked:bg-[#7F1D2D] after:absolute after:start-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition-all peer-checked:after:translate-x-4 rtl:peer-checked:after:-translate-x-4"></span>
+                        <span class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-slate-300 transition peer-checked:bg-[#1E3A5F] after:absolute after:start-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition-all peer-checked:after:translate-x-4 rtl:peer-checked:after:-translate-x-4"></span>
                     </label>
                     <noscript>
                         <button type="submit" class="mt-2 w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600">
@@ -196,9 +196,9 @@
     @endphp
     {{-- مودال اختيار المستودع قبل إنشاء فاتورة الشراء — نفس نمط excelImportModal بصفحة فواتير الشراء --}}
     <dialog id="invoiceWarehouseModal" class="customer-dialog m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl">
-        <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4">
+        <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#1E3A5F]/[0.055] to-white px-5 py-4">
             <div class="flex items-center gap-3">
-                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#A8B0BB] shadow-sm">
                     <i data-lucide="warehouse" class="h-5 w-5"></i>
                 </span>
                 <div>
@@ -229,7 +229,7 @@
 
             <div class="flex items-center gap-2 pt-1">
                 <button type="submit" @disabled(! $warehouseOptions)
-                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(127,29,45,.23)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0">
+                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(30,58,95,.23)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0">
                     <i data-lucide="shopping-cart" class="h-4 w-4"></i>
                     إنشاء الفاتورة
                 </button>

@@ -31,7 +31,7 @@
                     <label class="mb-1.5 block text-xs font-semibold text-slate-600">ملاحظات</label>
                     <input type="text" name="notes" value="{{ old('notes') }}" maxlength="2000" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-[#A8B0BB] focus:bg-white focus:ring-4 focus:ring-[#A8B0BB]/10">
                 </div>
-                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#5B1520]"><i data-lucide="save" class="h-4 w-4"></i> حفظ المرتجع</button>
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#162A44]"><i data-lucide="save" class="h-4 w-4"></i> حفظ المرتجع</button>
             </div>
         </form>
     @endif

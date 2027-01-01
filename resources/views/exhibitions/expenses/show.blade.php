@@ -27,7 +27,7 @@
 @endphp
 
 <div class="mx-auto max-w-[1100px] space-y-5">
-    <section data-onboarding-id="exhibition-expense-show-hero" class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section data-onboarding-id="exhibition-expense-show-hero" class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -103,9 +103,9 @@
             <p class="text-xs font-medium text-slate-500">الضريبة</p>
             <p class="mt-1 text-lg font-extrabold text-amber-700">{{ number_format($expense->tax_amount, 2) }}</p>
         </div>
-        <div class="rounded-2xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.04] p-4 shadow-sm">
+        <div class="rounded-2xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.04] p-4 shadow-sm">
             <p class="text-xs font-medium text-slate-500">الإجمالي</p>
-            <p class="mt-1 text-lg font-extrabold text-[#7F1D2D]">{{ number_format($expense->total(), 2) }}</p>
+            <p class="mt-1 text-lg font-extrabold text-[#1E3A5F]">{{ number_format($expense->total(), 2) }}</p>
         </div>
         <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
             <p class="text-xs font-medium text-slate-500">المتبقي</p>
@@ -115,7 +115,7 @@
 
     <section data-onboarding-id="exhibition-expense-show-info" class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
         <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="file-text" class="h-4 w-4"></i></span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="file-text" class="h-4 w-4"></i></span>
             <h2 class="text-sm font-bold text-slate-800">معلومات المصروف</h2>
         </div>
         <div class="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -143,7 +143,7 @@
     @if ($expense->status === 'posted' && $expense->remaining() > 0)
         <section data-onboarding-id="exhibition-expense-show-add-payment" class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="banknote" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="banknote" class="h-4 w-4"></i></span>
                 <h2 class="text-sm font-bold text-slate-800">تسديد دفعة إضافية</h2>
             </div>
             <form method="POST" action="{{ route('exhibitions.expenses.add-payment', [$exhibition, $expense]) }}" class="grid grid-cols-1 gap-3 p-5 sm:grid-cols-4">
@@ -163,7 +163,7 @@
                         placeholder="اختر صندوق..." searchPlaceholder="ابحث..." />
                 </div>
                 <div class="flex items-end">
-                    <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+                    <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                         <i data-lucide="save" class="h-4 w-4"></i>
                         تسجيل الدفعة
                     </button>
@@ -175,7 +175,7 @@
     @if ($expense->payments->isNotEmpty())
         <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="history" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="history" class="h-4 w-4"></i></span>
                 <h2 class="text-sm font-bold text-slate-800">سجل الدفعات</h2>
             </div>
             <div class="divide-y divide-slate-100">
@@ -193,7 +193,7 @@
     @if ($expense->journalEntry)
         <section id="journal-entry" class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="book-open" class="h-4 w-4"></i></span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="book-open" class="h-4 w-4"></i></span>
                 <h2 class="text-sm font-bold text-slate-800">القيد المحاسبي {{ $expense->journalEntry->entry_no }}</h2>
             </div>
             <div class="overflow-x-auto">

@@ -15,11 +15,11 @@
     <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex min-w-0 items-center gap-3">
             <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
-                style="background: linear-gradient(135deg, #7F1D2D, #5B1520);">
+                style="background: linear-gradient(135deg, #1E3A5F, #162A44);">
                 <i data-lucide="gem" class="h-5 w-5 text-[#A8B0BB]"></i>
             </span>
             <div class="min-w-0">
-                <h1 class="text-xl font-extrabold leading-relaxed text-[#7F1D2D]">اختر مساحة العمل</h1>
+                <h1 class="text-xl font-extrabold leading-relaxed text-[#1E3A5F]">اختر مساحة العمل</h1>
                 <p class="break-words text-xs text-slate-500">مسجّل دخول كـ {{ auth()->user()->email }}</p>
             </div>
         </div>
@@ -57,7 +57,7 @@
                 @csrf
                 <input type="hidden" name="workspace_id" value="{{ $workspace->id }}">
                 <button type="submit" class="flex w-full flex-wrap items-center gap-4 rounded-2xl px-5 py-4 text-right text-white transition hover:opacity-95"
-                    style="background: linear-gradient(120deg, #7F1D2D, #5B1520);">
+                    style="background: linear-gradient(120deg, #1E3A5F, #162A44);">
                     <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#D1D6DD]">
                         <i data-lucide="layout-grid" class="h-6 w-6"></i>
                     </span>
@@ -82,13 +82,13 @@
             <div class="flex flex-wrap gap-1.5" data-workspace-filters>
                 @foreach (['all' => 'الكل', 'pieces' => 'قطع', 'weight' => 'وزن', 'nostock' => 'وزن بدون مخزون'] as $key => $label)
                     <button type="button" data-filter="{{ $key }}" aria-pressed="{{ $key === 'all' ? 'true' : 'false' }}"
-                        class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-500 transition hover:border-[#7F1D2D] aria-pressed:border-[#7F1D2D] aria-pressed:bg-[#7F1D2D] aria-pressed:text-white">{{ $label }}</button>
+                        class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-500 transition hover:border-[#1E3A5F] aria-pressed:border-[#1E3A5F] aria-pressed:bg-[#1E3A5F] aria-pressed:text-white">{{ $label }}</button>
                 @endforeach
             </div>
             @if ($canAddWorkspace)
                 <button type="button" data-toggle-create
                     class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-extrabold text-[#D1D6DD] transition hover:opacity-90"
-                    style="background: linear-gradient(135deg, #7F1D2D, #5B1520);">
+                    style="background: linear-gradient(135deg, #1E3A5F, #162A44);">
                     <i data-lucide="plus" class="h-4 w-4"></i>
                     مساحة جديدة
                 </button>
@@ -126,7 +126,7 @@
                     </div>
                     <button type="submit"
                         class="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-[#A8B0BB] transition hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
-                        style="background: linear-gradient(135deg, #7F1D2D, #5B1520);">
+                        style="background: linear-gradient(135deg, #1E3A5F, #162A44);">
                         <i data-lucide="plus" class="h-4 w-4"></i>
                         <span>إنشاء</span>
                     </button>
@@ -157,21 +157,21 @@
                     $canClone = $ownedWorkspaces->contains(fn ($target) => $target->id !== $workspace->id);
                     $isOwner = (bool) $workspace->pivot->is_owner;
                 @endphp
-                <div class="relative flex items-center gap-1 rounded-2xl border border-slate-200 bg-white py-3 ps-2 pe-2 transition hover:border-[#7F1D2D]"
+                <div class="relative flex items-center gap-1 rounded-2xl border border-slate-200 bg-white py-3 ps-2 pe-2 transition hover:border-[#1E3A5F]"
                     data-workspace-card data-kind="{{ $kind }}" data-name="{{ $workspace->name }}">
                     <form method="POST" action="{{ route('workspaces.switch') }}" class="min-w-0 flex-1">
                         @csrf
                         <input type="hidden" name="workspace_id" value="{{ $workspace->id }}">
                         <button type="submit" class="flex w-full items-center gap-3 px-1 text-right">
-                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold text-[#D1D6DD] {{ $kind === 'pieces' ? 'bg-gradient-to-br from-[#7F1D2D] to-[#400F17]' : 'bg-gradient-to-br from-[#92400E] to-[#78350F]' }}">
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold text-[#D1D6DD] {{ $kind === 'pieces' ? 'bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30]' : 'bg-gradient-to-br from-[#92400E] to-[#78350F]' }}">
                                 {{ mb_substr($workspace->name, 0, 1) }}
                             </span>
                             <span class="min-w-0 flex-1">
                                 <span class="block break-words text-[13.5px] font-extrabold leading-snug text-slate-800">{{ $workspace->name }}</span>
                                 <span class="mt-1 flex flex-wrap gap-1.5">
-                                    <span class="rounded-md px-1.5 text-[10.5px] font-bold {{ $kind === 'pieces' ? 'bg-emerald-50 text-[#7F1D2D]' : 'bg-amber-50 text-amber-700' }}">{{ $kindLabel }}</span>
+                                    <span class="rounded-md px-1.5 text-[10.5px] font-bold {{ $kind === 'pieces' ? 'bg-emerald-50 text-[#1E3A5F]' : 'bg-amber-50 text-amber-700' }}">{{ $kindLabel }}</span>
                                     @if ($isOwner)
-                                        <span class="rounded-md bg-emerald-50 px-1.5 text-[10.5px] font-bold text-[#7F1D2D]">مالك</span>
+                                        <span class="rounded-md bg-emerald-50 px-1.5 text-[10.5px] font-bold text-[#1E3A5F]">مالك</span>
                                     @endif
                                 </span>
                             </span>
@@ -181,7 +181,7 @@
                     @if ($isOwner || $canClone)
                         <div class="relative shrink-0" data-menu-root>
                             <button type="button" data-menu-toggle aria-label="خيارات {{ $workspace->name }}" aria-haspopup="true" aria-expanded="false"
-                                class="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-100 hover:text-[#7F1D2D]">
+                                class="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-100 hover:text-[#1E3A5F]">
                                 <i data-lucide="ellipsis-vertical" class="h-4 w-4"></i>
                             </button>
                             <div class="absolute left-0 top-full z-20 mt-1 hidden min-w-[11rem] rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl" data-menu>
@@ -246,7 +246,7 @@
         @endif
         <div class="flex justify-end gap-2 border-t border-slate-100 pt-4">
             <button type="button" data-close-workspace-rename class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-500 hover:bg-slate-50">إلغاء</button>
-            <button type="submit" class="rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-extrabold text-[#D1D6DD] hover:bg-[#681825]">حفظ</button>
+            <button type="submit" class="rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-extrabold text-[#D1D6DD] hover:bg-[#19304E]">حفظ</button>
         </div>
     </form>
 </dialog>
@@ -288,7 +288,7 @@
     <dialog id="workspaceCreationChartModal" class="m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl backdrop:bg-slate-950/55">
         <div class="border-b border-[#A8B0BB]/30 bg-[#A8B0BB]/[0.08] px-5 py-4">
             <div class="flex items-start gap-3">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#D1D6DD]">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#D1D6DD]">
                     <i data-lucide="git-branch" class="h-5 w-5"></i>
                 </span>
                 <div>
@@ -308,7 +308,7 @@
                     @endforeach
                 </select>
                 <button type="button" data-create-with-clone
-                    class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#7F1D2D] px-4 py-2.5 text-sm font-extrabold text-[#D1D6DD] hover:bg-[#681825]">
+                    class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#1E3A5F] px-4 py-2.5 text-sm font-extrabold text-[#D1D6DD] hover:bg-[#19304E]">
                     <i data-lucide="copy" class="h-4 w-4"></i>
                     استنساخ الشجرة ثم إنشاء المساحة
                 </button>
@@ -328,7 +328,7 @@
     <dialog id="chartCloneModal" class="m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl backdrop:bg-slate-950/55">
         <div class="border-b border-[#A8B0BB]/30 bg-[#A8B0BB]/[0.08] px-5 py-4">
             <div class="flex items-start gap-3">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#D1D6DD]">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#D1D6DD]">
                     <i data-lucide="copy" class="h-5 w-5"></i>
                 </span>
                 <div>
@@ -363,7 +363,7 @@
             <p class="hidden text-xs font-semibold text-red-600" data-clone-confirmation-error>اسم مساحة الهدف غير مطابق.</p>
             <div class="flex flex-col-reverse gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end">
                 <button type="button" data-close-chart-clone class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-500 hover:bg-slate-50">إلغاء</button>
-                <button type="submit" disabled data-confirm-chart-clone class="rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-sm font-extrabold text-[#D1D6DD] transition hover:bg-[#681825] disabled:cursor-not-allowed disabled:opacity-40">
+                <button type="submit" disabled data-confirm-chart-clone class="rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-sm font-extrabold text-[#D1D6DD] transition hover:bg-[#19304E] disabled:cursor-not-allowed disabled:opacity-40">
                     استنساخ الشجرة
                 </button>
             </div>

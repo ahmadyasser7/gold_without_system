@@ -6,27 +6,27 @@
 <div class="mx-auto max-w-[1500px] space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-            <a href="{{ route('main.shops.index') }}" class="text-sm font-bold text-[#7F1D2D]">→ المحلات والأفرع</a>
+            <a href="{{ route('main.shops.index') }}" class="text-sm font-bold text-[#1E3A5F]">→ المحلات والأفرع</a>
             <h1 class="mt-1 text-2xl font-extrabold text-slate-800">{{ $shop->name }} <span class="text-sm font-medium text-slate-500">{{ $shop->city }}</span></h1>
         </div>
         <div class="flex flex-wrap items-center gap-2">
             <div class="inline-flex rounded-xl border border-slate-300 bg-white p-1 text-sm font-bold" role="tablist">
-                <button type="button" id="tabPlan" role="tab" class="rounded-lg bg-[#7F1D2D] px-4 py-2 text-white">المخطط</button>
+                <button type="button" id="tabPlan" role="tab" class="rounded-lg bg-[#1E3A5F] px-4 py-2 text-white">المخطط</button>
                 <button type="button" id="tab3d" role="tab" class="rounded-lg px-4 py-2 text-slate-600">ثلاثي الأبعاد</button>
             </div>
             <a href="{{ route('main.shops.edit', $shop) }}" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">بيانات المحل</a>
-            <button type="button" id="savePlan" class="rounded-xl bg-[#7F1D2D] px-5 py-2 text-sm font-extrabold text-white hover:bg-[#5B1520]">حفظ المخطط</button>
+            <button type="button" id="savePlan" class="rounded-xl bg-[#1E3A5F] px-5 py-2 text-sm font-extrabold text-white hover:bg-[#162A44]">حفظ المخطط</button>
         </div>
     </div>
 
     <div class="flex flex-col gap-4 lg:flex-row" dir="rtl">
         <div class="min-w-0 flex-1 space-y-3">
             <div id="planTools" class="flex flex-wrap items-center gap-2 text-sm">
-                <button type="button" id="toolDraw" class="rounded-lg border-2 border-[#7F1D2D] bg-emerald-50 px-3 py-2 font-bold">رسم فرع</button>
+                <button type="button" id="toolDraw" class="rounded-lg border-2 border-[#1E3A5F] bg-emerald-50 px-3 py-2 font-bold">رسم فرع</button>
                 <button type="button" id="toolSelect" class="rounded-lg border border-slate-300 bg-white px-3 py-2">تحديد / تحريك</button>
                 <button type="button" id="toolDelete" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-red-700">حذف المحدد</button>
                 <span class="ms-auto flex items-center gap-3 text-xs text-slate-600">
-                    <span class="flex items-center gap-1"><i class="inline-block h-3 w-3 border-2 border-[#7F1D2D] bg-[#CFE6D6]"></i> مملوك</span>
+                    <span class="flex items-center gap-1"><i class="inline-block h-3 w-3 border-2 border-[#1E3A5F] bg-[#CFE6D6]"></i> مملوك</span>
                     <span class="flex items-center gap-1"><i class="inline-block h-3 w-3 border-2 border-[#9A4A00] bg-[#FFE2BF]"></i> مؤجَّر</span>
                 </span>
             </div>
@@ -36,7 +36,7 @@
             </div>
             <p id="planHint" class="text-xs text-slate-500">اسحب على اللوحة لرسم مستطيل فرع. غيّر مكانه وحجمه بالسحب، ثم اضغط «حفظ المخطط».</p>
             <div id="isoControls" class="hidden items-center gap-2 text-sm">
-                <button type="button" id="isoCut" class="rounded-lg border-2 border-[#7F1D2D] bg-emerald-50 px-3 py-2 font-bold">مقطع مفتوح</button>
+                <button type="button" id="isoCut" class="rounded-lg border-2 border-[#1E3A5F] bg-emerald-50 px-3 py-2 font-bold">مقطع مفتوح</button>
                 <button type="button" id="isoFull" class="rounded-lg border border-slate-300 bg-white px-3 py-2">جدران كاملة</button>
             </div>
         </div>
@@ -70,7 +70,7 @@
                         @foreach ($workspaces as $ws)<option value="{{ $ws->id }}">{{ $ws->name }}</option>@endforeach
                     </select>
                 </div>
-                <a id="pLease" href="#" class="hidden items-center text-sm font-bold text-[#7F1D2D]">عقد الإيجار والدفعات ←</a>
+                <a id="pLease" href="#" class="hidden items-center text-sm font-bold text-[#1E3A5F]">عقد الإيجار والدفعات ←</a>
                 <p id="pLeaseNote" class="hidden text-xs text-amber-700">احفظ المخطط أولًا ليتاح عقد هذا الفرع.</p>
             </div>
         </aside>
@@ -88,7 +88,7 @@
     @foreach ($workspaces as $ws) ws[{{ $ws->id }}] = @json($ws->name); @endforeach
 
     var planSvg = document.getElementById('planSvg'), isoSvg = document.getElementById('isoSvg');
-    var COL = { owned: { f: '#CFE6D6', s: '#7F1D2D' }, rented: { f: '#FFE2BF', s: '#9A4A00' } };
+    var COL = { owned: { f: '#CFE6D6', s: '#1E3A5F' }, rented: { f: '#FFE2BF', s: '#9A4A00' } };
 
     function el(name, attrs, parent) {
         var e = document.createElementNS(NS, name);
@@ -230,8 +230,8 @@
     var toolDraw = document.getElementById('toolDraw'), toolSelect = document.getElementById('toolSelect');
     function setTool(t) {
         state.tool = t;
-        toolDraw.className = 'rounded-lg px-3 py-2 ' + (t === 'draw' ? 'border-2 border-[#7F1D2D] bg-emerald-50 font-bold' : 'border border-slate-300 bg-white');
-        toolSelect.className = 'rounded-lg px-3 py-2 ' + (t === 'select' ? 'border-2 border-[#7F1D2D] bg-emerald-50 font-bold' : 'border border-slate-300 bg-white');
+        toolDraw.className = 'rounded-lg px-3 py-2 ' + (t === 'draw' ? 'border-2 border-[#1E3A5F] bg-emerald-50 font-bold' : 'border border-slate-300 bg-white');
+        toolSelect.className = 'rounded-lg px-3 py-2 ' + (t === 'select' ? 'border-2 border-[#1E3A5F] bg-emerald-50 font-bold' : 'border border-slate-300 bg-white');
         drawPlan();
     }
     toolDraw.addEventListener('click', function () { setTool('draw'); });
@@ -279,8 +279,8 @@
         document.getElementById('planTools').classList.toggle('hidden', iso);
         document.getElementById('planHint').classList.toggle('hidden', iso);
         var ic = document.getElementById('isoControls'); ic.classList.toggle('hidden', !iso); ic.classList.toggle('flex', iso);
-        document.getElementById('tabPlan').className = 'rounded-lg px-4 py-2 ' + (iso ? 'text-slate-600' : 'bg-[#7F1D2D] text-white');
-        document.getElementById('tab3d').className = 'rounded-lg px-4 py-2 ' + (iso ? 'bg-[#7F1D2D] text-white' : 'text-slate-600');
+        document.getElementById('tabPlan').className = 'rounded-lg px-4 py-2 ' + (iso ? 'text-slate-600' : 'bg-[#1E3A5F] text-white');
+        document.getElementById('tab3d').className = 'rounded-lg px-4 py-2 ' + (iso ? 'bg-[#1E3A5F] text-white' : 'text-slate-600');
         refresh();
     }
     document.getElementById('tabPlan').addEventListener('click', function () { setView(false); });

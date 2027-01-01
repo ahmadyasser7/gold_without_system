@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="mx-auto max-w-[1200px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -19,8 +19,8 @@
             </div>
 
             <button type="button" data-open-role-modal
-                class="group inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#5B1520] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15 sm:self-auto">
-                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#5B1520]/10 transition group-hover:rotate-90">
+                class="group inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-xl bg-[#A8B0BB] px-5 py-3 text-sm font-extrabold text-[#162A44] shadow-[0_10px_28px_rgba(168,176,187,.23)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1] hover:shadow-[0_14px_32px_rgba(168,176,187,.3)] focus:outline-none focus:ring-4 focus:ring-white/15 sm:self-auto">
+                <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#162A44]/10 transition group-hover:rotate-90">
                     <i data-lucide="plus" class="h-4 w-4"></i>
                 </span>
                 إضافة دور جديد
@@ -54,7 +54,7 @@
                         <tr class="group transition hover:bg-[#A8B0BB]/[0.035]">
                             <td class="px-5 py-4">
                                 <div class="flex items-center gap-3">
-                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#7F1D2D] to-[#400F17] text-[#D1D6DD] shadow-sm">
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30] text-[#D1D6DD] shadow-sm">
                                         <i data-lucide="shield-check" class="h-[18px] w-[18px]"></i>
                                     </span>
                                     <p class="font-bold text-slate-800">{{ $role->name }}</p>
@@ -69,7 +69,7 @@
                             <td class="px-5 py-4">
                                 <div class="flex items-center gap-1">
                                     <a href="{{ route('roles.edit', $role) }}"
-                                        title="تعديل صلاحيات الدور" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]">
+                                        title="تعديل صلاحيات الدور" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]">
                                         <i data-lucide="pencil" class="h-[17px] w-[17px]"></i>
                                     </a>
                                     <form method="POST" action="{{ route('roles.destroy', $role) }}" data-confirm="هل تريد حذف هذا الدور؟ الموظفون المرتبطون به سيصبحون بدون دور." data-confirm-tone="danger">
@@ -91,7 +91,7 @@
                                 </span>
                                 <h3 class="mt-4 font-bold text-slate-700">لا توجد أدوار بعد</h3>
                                 <p class="mt-1 text-xs text-slate-400">ابدأ بإضافة أول دور (مثلاً "محاسب" أو "مستلم") لتوحيد صلاحيات فريقك.</p>
-                                <button type="button" data-open-role-modal class="mt-4 text-sm font-bold text-[#7F1D2D] hover:underline">إضافة دور جديد</button>
+                                <button type="button" data-open-role-modal class="mt-4 text-sm font-bold text-[#1E3A5F] hover:underline">إضافة دور جديد</button>
                             </td>
                         </tr>
                     @endforelse
@@ -102,9 +102,9 @@
 </div>
 
 <dialog id="roleCreateModal" class="warehouse-dialog m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl" @if($errors->any()) data-open-on-load @endif>
-    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#7F1D2D]/[0.055] to-white px-5 py-4 sm:px-6">
+    <div class="flex items-start justify-between border-b border-slate-100 bg-gradient-to-l from-[#1E3A5F]/[0.055] to-white px-5 py-4 sm:px-6">
         <div class="flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB] shadow-sm">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#A8B0BB] shadow-sm">
                 <i data-lucide="shield-check" class="h-5 w-5"></i>
             </span>
             <div>
@@ -129,7 +129,7 @@
 
         <div class="mt-5 flex items-center gap-2">
             <button type="submit"
-                class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+                class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                 إنشاء ومتابعة الصلاحيات
             </button>
             <button type="button" data-close-role-modal

@@ -12,7 +12,7 @@
 @endphp
 
 <div class="mx-auto max-w-[1500px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
         <div class="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -28,7 +28,7 @@
                 <a href="{{ route('assets.index', ['edit' => $asset->id]) }}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-white/15">
                     <i data-lucide="pencil" class="h-4 w-4"></i> تعديل الإعدادات
                 </a>
-                <a href="{{ route('assets.index') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#5B1520] transition hover:bg-[#C3C9D1]">
+                <a href="{{ route('assets.index') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#162A44] transition hover:bg-[#C3C9D1]">
                     <i data-lucide="arrow-right" class="h-4 w-4"></i> قائمة الأصول
                 </a>
             </div>
@@ -39,7 +39,7 @@
         @foreach ([
             ['label' => 'تكلفة الأصل', 'value' => $asset->cost, 'icon' => 'briefcase', 'color' => 'text-slate-600 bg-slate-100'],
             ['label' => 'القيمة المتبقية', 'value' => $asset->residual_value, 'icon' => 'lock', 'color' => 'text-sky-700 bg-sky-50'],
-            ['label' => 'القيمة القابلة للإهلاك', 'value' => $asset->depreciableBase(), 'icon' => 'calculator', 'color' => 'text-[#7F1D2D] bg-red-50'],
+            ['label' => 'القيمة القابلة للإهلاك', 'value' => $asset->depreciableBase(), 'icon' => 'calculator', 'color' => 'text-[#1E3A5F] bg-red-50'],
             ['label' => 'مجمع الإهلاك المرحّل', 'value' => $accumulated, 'icon' => 'trending-down', 'color' => 'text-amber-700 bg-amber-50'],
             ['label' => 'صافي القيمة الدفترية', 'value' => $asset->netBookValue(), 'icon' => 'wallet', 'color' => 'text-[#16856B] bg-emerald-50'],
         ] as $card)
@@ -58,7 +58,7 @@
     <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm lg:col-span-2">
             <div class="mb-4 flex items-center gap-3 border-b border-slate-100 pb-4">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="landmark" class="h-5 w-5"></i></span>
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="landmark" class="h-5 w-5"></i></span>
                 <div>
                     <h2 class="font-extrabold text-slate-800">الحسابات المحاسبية المرتبطة</h2>
                     <p class="mt-0.5 text-xs text-slate-400">تكلفة الأصل تبقى تاريخية، ويُخصم مجمع الإهلاك منها عند حساب صافي القيمة.</p>
@@ -85,7 +85,7 @@
 
         <section class="rounded-2xl border border-[#A8B0BB]/35 bg-gradient-to-bl from-[#A8B0BB]/[0.08] to-white p-5 shadow-sm">
             <div class="mb-4 flex items-center gap-3">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7F1D2D] text-[#A8B0BB]"><i data-lucide="calendar-clock" class="h-5 w-5"></i></span>
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1E3A5F] text-[#A8B0BB]"><i data-lucide="calendar-clock" class="h-5 w-5"></i></span>
                 <div>
                     <h2 class="font-extrabold text-slate-800">إنشاء مسودة إهلاك</h2>
                     <p class="mt-0.5 text-xs text-slate-500">لن يتغير رصيد الأصل إلا بعد الترحيل اليدوي.</p>
@@ -104,7 +104,7 @@
                 <div class="mb-4 rounded-xl border border-[#A8B0BB]/25 bg-white p-3">
                     <div class="flex items-center justify-between gap-3 text-xs">
                         <span class="text-slate-500">الإهلاك السنوي المحسوب</span>
-                        <span class="font-extrabold text-[#7F1D2D]">{{ number_format($annualAmount, 2) }} ر.س</span>
+                        <span class="font-extrabold text-[#1E3A5F]">{{ number_format($annualAmount, 2) }} ر.س</span>
                     </div>
                     @if ($nextAmount < $annualAmount)
                         <div class="mt-2 flex items-center justify-between gap-3 border-t border-slate-100 pt-2 text-xs">
@@ -125,7 +125,7 @@
                         <label class="mb-1.5 block text-xs font-semibold text-slate-600">ملاحظات (اختياري)</label>
                         <textarea name="notes" rows="2" class="w-full resize-none rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 outline-none transition focus:border-[#A8B0BB] focus:ring-4 focus:ring-[#A8B0BB]/10">{{ old('notes') }}</textarea>
                     </div>
-                    <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+                    <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                         <i data-lucide="file-text" class="h-4 w-4"></i> إنشاء المسودة بمبلغ {{ number_format($nextAmount, 2) }} ر.س
                     </button>
                 </form>
@@ -161,7 +161,7 @@
                         <tr class="transition hover:bg-[#A8B0BB]/[0.035]">
                             <td class="px-5 py-4 font-bold text-slate-700">{{ $depreciation->period_year }}</td>
                             <td class="px-5 py-4 text-xs tabular-nums text-slate-500">{{ $depreciation->depreciation_date->format('Y-m-d') }}</td>
-                            <td class="px-5 py-4 font-extrabold text-[#7F1D2D]">{{ number_format((float) $depreciation->amount, 2) }} ر.س</td>
+                            <td class="px-5 py-4 font-extrabold text-[#1E3A5F]">{{ number_format((float) $depreciation->amount, 2) }} ر.س</td>
                             <td class="px-5 py-4">
                                 @if ($depreciation->status === 'posted')
                                     <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-[#16856B] ring-1 ring-emerald-200"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>مُرحّل</span>
@@ -185,7 +185,7 @@
                                     <form method="POST" action="{{ route('assets.depreciations.post', [$asset, $depreciation]) }}" data-confirm="سيتم ترحيل قيد الإهلاك وتحديث صافي قيمة الأصل. متأكد؟">
                                         @csrf
                                         @method('PATCH')
-                                        <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg bg-[#7F1D2D] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#681825]">
+                                        <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#19304E]">
                                             <i data-lucide="check-circle" class="h-3.5 w-3.5"></i> ترحيل
                                         </button>
                                     </form>

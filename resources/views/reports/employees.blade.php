@@ -24,7 +24,7 @@
 @endphp
 
 <div class="mx-auto max-w-[1500px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7" data-onboarding-id="report-employees-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7" data-onboarding-id="report-employees-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -46,7 +46,7 @@
                     <i data-lucide="users" class="h-4 w-4"></i>
                     إدارة الموظفين
                 </a>
-                <a href="{{ route('employee-statement') }}" class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#5B1520] transition hover:bg-[#C3C9D1]">
+                <a href="{{ route('employee-statement') }}" class="inline-flex items-center gap-2 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-sm font-extrabold text-[#162A44] transition hover:bg-[#C3C9D1]">
                     <i data-lucide="receipt" class="h-4 w-4"></i>
                     كشف حساب موظف
                 </a>
@@ -67,7 +67,7 @@
                             <label class="flex items-center justify-between gap-3 rounded-xl bg-white px-3 py-2 text-sm font-bold text-slate-700 ring-1 ring-slate-100">
                                 <span>{{ $branch->name }}</span>
                                 <input type="checkbox" name="branch_ids[]" value="{{ $branch->id }}" @checked(in_array((int) $branch->id, $selectedBranchIds, true))
-                                    class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#7F1D2D]">
+                                    class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#1E3A5F]">
                             </label>
                         @endforeach
                     </div>
@@ -103,7 +103,7 @@
                 </select>
             </div>
             <div class="flex gap-2">
-                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825]">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E]">
                     <i data-lucide="filter" class="h-4 w-4"></i>
                     تطبيق
                 </button>
@@ -121,8 +121,8 @@
             ['label' => 'إجمالي الموظفين', 'value' => number_format($summary['total']), 'icon' => 'users', 'class' => 'text-slate-700 bg-slate-100'],
             ['label' => 'نشط', 'value' => number_format($summary['active']), 'icon' => 'user-check', 'class' => 'text-[#16856B] bg-emerald-50'],
             ['label' => 'غير نشط', 'value' => number_format($summary['inactive']), 'icon' => 'user-x', 'class' => 'text-red-700 bg-red-50'],
-            ['label' => 'ضمن الفلتر', 'value' => number_format($summary['filtered']), 'icon' => 'filter', 'class' => 'text-[#7F1D2D] bg-[#7F1D2D]/10'],
-            ['label' => 'تكلفة الرواتب الشهرية', 'value' => number_format($summary['payroll_total'], 2), 'icon' => 'wallet', 'class' => 'text-[#7F1D2D] bg-[#7F1D2D]/10'],
+            ['label' => 'ضمن الفلتر', 'value' => number_format($summary['filtered']), 'icon' => 'filter', 'class' => 'text-[#1E3A5F] bg-[#1E3A5F]/10'],
+            ['label' => 'تكلفة الرواتب الشهرية', 'value' => number_format($summary['payroll_total'], 2), 'icon' => 'wallet', 'class' => 'text-[#1E3A5F] bg-[#1E3A5F]/10'],
         ];
 
         if ($isMainEmployeeReport) {
@@ -153,7 +153,7 @@
         @foreach ($reportSections as $section)
             <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
                 <div class="mb-3 flex items-center gap-3">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                         <i data-lucide="{{ $section['icon'] }}" class="h-5 w-5"></i>
                     </span>
                     <h2 class="font-extrabold text-slate-800">{{ $section['title'] }}</h2>
@@ -161,7 +161,7 @@
                 <ul class="space-y-2 text-sm text-slate-600">
                     @foreach ($section['items'] as $item)
                         <li class="flex items-center gap-2">
-                            <span class="h-1.5 w-1.5 rounded-full bg-[#7F1D2D]"></span>
+                            <span class="h-1.5 w-1.5 rounded-full bg-[#1E3A5F]"></span>
                             {{ $item }}
                         </li>
                     @endforeach
@@ -169,7 +169,7 @@
                 @if (! empty($section['links']))
                     <div class="mt-4 flex flex-wrap gap-2">
                         @foreach ($section['links'] as $link)
-                            <a href="{{ route($link['route']) }}" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50 hover:text-[#7F1D2D]">
+                            <a href="{{ route($link['route']) }}" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50 hover:text-[#1E3A5F]">
                                 {{ $link['label'] }}
                             </a>
                         @endforeach
@@ -268,14 +268,14 @@
                                 @endif
                                 <td class="px-5 py-4">
                                     <div class="flex items-center gap-3">
-                                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#7F1D2D] to-[#400F17] text-[#D1D6DD] shadow-sm">
+                                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1E3A5F] to-[#0F1D30] text-[#D1D6DD] shadow-sm">
                                             {{ mb_substr($employee->name, 0, 1) }}
                                         </span>
                                         <div>
                                             <p class="font-bold text-slate-800">@if (filled($employee->employee_code))<span class="me-1.5 inline-block rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-bold text-slate-600" dir="ltr">{{ $employee->employee_code }}</span>@endif{{ $employee->name }}</p>
                                             <p class="mt-0.5 text-xs text-slate-400">{{ str_ends_with((string) $employee->email, \App\Models\Employee::PLACEHOLDER_EMAIL_DOMAIN) ? '' : $employee->email }}</p>
                                             <details class="group mt-3 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2">
-                                                <summary class="flex cursor-pointer list-none items-center gap-2 text-xs font-extrabold text-slate-500 transition hover:text-[#7F1D2D]">
+                                                <summary class="flex cursor-pointer list-none items-center gap-2 text-xs font-extrabold text-slate-500 transition hover:text-[#1E3A5F]">
                                                     <i data-lucide="chevron-left" class="h-3.5 w-3.5 transition group-open:-rotate-90"></i>
                                                     عرض البيانات التفصيلية
                                                 </summary>
@@ -349,7 +349,7 @@
 <dialog id="employeePrintOptionsModal" class="m-auto max-h-[calc(100dvh-2rem)] w-[min(640px,calc(100%-2rem))] overflow-hidden rounded-2xl border-0 bg-white p-0 text-right shadow-2xl backdrop:bg-slate-900/45">
     <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
         <div class="flex items-center gap-4">
-            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#7F1D2D] text-white shadow-md">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#1E3A5F] text-white shadow-md">
                 <i data-lucide="printer" class="h-6 w-6"></i>
             </span>
             <div>
@@ -358,7 +358,7 @@
             </div>
         </div>
         <div class="flex items-center gap-2">
-            <button type="submit" form="employeePrintOptionsForm" class="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-4 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#681825]">
+            <button type="submit" form="employeePrintOptionsForm" class="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#19304E]">
                 <i data-lucide="printer" class="h-4 w-4"></i>
                 طباعة
             </button>
@@ -376,7 +376,7 @@
                     @foreach ($branches as $branch)
                         <label class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-bold text-slate-700 transition hover:bg-white">
                             <input type="checkbox" name="branch_ids[]" value="{{ $branch->id }}" @checked(in_array((int) $branch->id, $selectedBranchIds, true))
-                                class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#7F1D2D]">
+                                class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#1E3A5F]">
                             <span>{{ $branch->name }}</span>
                         </label>
                     @endforeach
@@ -420,11 +420,11 @@
 
         <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-white">
             <input type="checkbox" name="include_details" value="1" checked
-                class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#7F1D2D]">
+                class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#1E3A5F]">
             <span>تضمين تفاصيل الراتب والبدلات في الطباعة</span>
         </label>
 
-        <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-4 py-3 text-base font-extrabold text-white transition hover:bg-[#681825]">
+        <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-3 text-base font-extrabold text-white transition hover:bg-[#19304E]">
             <i data-lucide="printer" class="h-5 w-5"></i>
             طباعة
         </button>

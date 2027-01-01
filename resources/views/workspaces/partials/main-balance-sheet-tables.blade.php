@@ -15,7 +15,7 @@
     <section>
         <div class="mb-3 flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-slate-900">الموجودات</h3>
-            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-[#7F1D2D]">
+            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-[#1E3A5F]">
                 {{ number_format($assetRows->sum('balance'), 2) }}
             </span>
         </div>
@@ -45,14 +45,14 @@
                             <tr class="bg-emerald-50/60">
                                 <td class="px-4 py-3"></td>
                                 <td class="px-4 py-3 text-sm font-extrabold text-slate-900">{{ $section['total'] }}</td>
-                                <td class="px-4 py-3 text-left text-sm font-extrabold text-[#7F1D2D]">{{ number_format($section['rows']->sum('balance'), 2) }}</td>
+                                <td class="px-4 py-3 text-left text-sm font-extrabold text-[#1E3A5F]">{{ number_format($section['rows']->sum('balance'), 2) }}</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             @endforeach
         </div>
-        <div class="mt-4 rounded-xl bg-[#7F1D2D] px-4 py-3 text-white">
+        <div class="mt-4 rounded-xl bg-[#1E3A5F] px-4 py-3 text-white">
             <div class="flex items-center justify-between gap-4 text-sm font-extrabold">
                 <span>إجمالي الموجودات</span>
                 <span>{{ number_format($assetRows->sum('balance'), 2) }}</span>
@@ -63,7 +63,7 @@
     <section>
         <div class="mb-3 flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-slate-900">المطلوبات وحقوق الملكية</h3>
-            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-[#7F1D2D]">
+            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-[#1E3A5F]">
                 {{ number_format($liabilityEquityTotal, 2) }}
             </span>
         </div>
@@ -93,14 +93,14 @@
                             <tr class="bg-emerald-50/60">
                                 <td class="px-4 py-3"></td>
                                 <td class="px-4 py-3 text-sm font-extrabold text-slate-900">{{ $section['total'] }}</td>
-                                <td class="px-4 py-3 text-left text-sm font-extrabold text-[#7F1D2D]">{{ number_format($section['rows']->sum('balance'), 2) }}</td>
+                                <td class="px-4 py-3 text-left text-sm font-extrabold text-[#1E3A5F]">{{ number_format($section['rows']->sum('balance'), 2) }}</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             @endforeach
         </div>
-        <div class="mt-4 rounded-xl bg-[#7F1D2D] px-4 py-3 text-white">
+        <div class="mt-4 rounded-xl bg-[#1E3A5F] px-4 py-3 text-white">
             <div class="flex items-center justify-between gap-4 text-sm font-extrabold">
                 <span>إجمالي المطلوبات وحقوق الملكية</span>
                 <span>{{ number_format($liabilityEquityTotal, 2) }}</span>
@@ -118,7 +118,7 @@
 
     <div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 text-center">
         <p class="text-xs font-bold text-slate-500">المبلغ الفارق</p>
-        <p class="mt-1 text-lg font-extrabold {{ abs($balanceDifference) > 0.01 ? 'text-amber-700' : 'text-[#7F1D2D]' }}">
+        <p class="mt-1 text-lg font-extrabold {{ abs($balanceDifference) > 0.01 ? 'text-amber-700' : 'text-[#1E3A5F]' }}">
             {{ number_format($balanceDifference, 2) }}
         </p>
     </div>

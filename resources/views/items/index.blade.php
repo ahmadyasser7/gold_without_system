@@ -27,7 +27,7 @@
     $rangeField = 'w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#A8B0BB] focus:bg-white focus:ring-4 focus:ring-[#A8B0BB]/10';
 @endphp
 <div class="mx-auto max-w-[1600px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7" data-onboarding-id="items-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7" data-onboarding-id="items-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -64,12 +64,12 @@
                     </div>
                 </div>
                 <div class="col-span-2 flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
-                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#7F1D2D]">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#1E3A5F]">
                         <i data-lucide="wallet" class="h-5 w-5"></i>
                     </span>
                     <div>
                         <p class="text-xs font-medium text-slate-500">{{ hide_sell_price() ? 'قيمة المتوفر (التكلفة)' : 'قيمة المتوفر (سعر البيع)' }}</p>
-                        <p class="mt-0.5 text-lg font-extrabold text-[#7F1D2D]">{{ number_format($stats['in_stock_value'], 2) }} <span class="text-[10px] font-semibold">ر.س</span></p>
+                        <p class="mt-0.5 text-lg font-extrabold text-[#1E3A5F]">{{ number_format($stats['in_stock_value'], 2) }} <span class="text-[10px] font-semibold">ر.س</span></p>
                     </div>
                 </div>
             </section>
@@ -77,7 +77,7 @@
             {{-- الفلترة --}}
             <section class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5" data-onboarding-id="items-filters">
                 <div class="mb-4 flex items-center gap-2">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7F1D2D]/[0.07] text-[#7F1D2D]">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A5F]/[0.07] text-[#1E3A5F]">
                         <i data-lucide="sliders-horizontal" class="h-4 w-4"></i>
                     </span>
                     <div>
@@ -173,7 +173,7 @@
 
                     <div class="flex gap-2">
                         <button type="submit"
-                            class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+                            class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
                             <i data-lucide="filter" class="h-4 w-4"></i>
                             تطبيق
                         </button>
@@ -205,7 +205,7 @@
                 <div class="flex flex-wrap items-center gap-2" data-onboarding-id="items-toolbar">
                     <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1" data-items-view-group>
                         <button type="button" data-items-view-btn="table"
-                            class="inline-flex items-center gap-1.5 rounded-lg bg-[#7F1D2D] px-3 py-1.5 text-xs font-bold text-[#CDD3DA] shadow-sm transition">
+                            class="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-3 py-1.5 text-xs font-bold text-[#CDD3DA] shadow-sm transition">
                             <i data-lucide="table-2" class="h-3.5 w-3.5"></i> جدول
                         </button>
                         <button type="button" data-items-view-btn="cards"
@@ -222,15 +222,15 @@
                         <div data-columns-dropdown class="absolute inset-x-0 sm:inset-x-auto sm:left-0 top-[calc(100%+6px)] z-30 hidden w-56 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-[0_16px_38px_rgba(15,23,42,.16)]">
                             <p class="px-2 py-1 text-[11px] font-bold text-slate-400">أعمدة إضافية للجدول</p>
                             <label class="flex items-center gap-2 rounded-lg px-2 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50">
-                                <input type="checkbox" data-col-toggle="image" class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+                                <input type="checkbox" data-col-toggle="image" class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]">
                                 صورة القطعة
                             </label>
                             <label class="flex items-center gap-2 rounded-lg px-2 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50">
-                                <input type="checkbox" data-col-toggle="extra_number" class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+                                <input type="checkbox" data-col-toggle="extra_number" class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]">
                                 الرقم الإضافي
                             </label>
                             <label class="flex items-center gap-2 rounded-lg px-2 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50">
-                                <input type="checkbox" data-col-toggle="model_number" class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+                                <input type="checkbox" data-col-toggle="model_number" class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]">
                                 رقم الموديل
                             </label>
                         </div>
@@ -269,7 +269,7 @@
                             {{ $hasActiveFilters ? 'جرّب تغيير الفلاتر أو إعادة تعيينها.' : 'القطع تُضاف فقط عبر فاتورة شراء أو سند عرض.' }}
                         </p>
                         @if ($hasActiveFilters)
-                            <a href="{{ route('items.index') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#7F1D2D] hover:underline">
+                            <a href="{{ route('items.index') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E3A5F] hover:underline">
                                 <i data-lucide="rotate-ccw" class="h-4 w-4"></i>
                                 إعادة تعيين الفلاتر
                             </a>
@@ -280,7 +280,7 @@
                         @foreach ($items as $item)
                             <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-[#A8B0BB]/50 hover:shadow-md">
                                 <label class="absolute right-2.5 top-2.5 z-10 flex h-6 w-6 items-center justify-center rounded-lg bg-white/90 shadow-sm">
-                                    <input type="checkbox" data-item-select value="{{ $item->id }}" class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+                                    <input type="checkbox" data-item-select value="{{ $item->id }}" class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]">
                                 </label>
                                 <div class="flex h-40 items-center justify-center overflow-hidden bg-slate-50">
                                     @if ($item->images->first())
@@ -301,7 +301,7 @@
                                         <span>{{ $item->weight_g ? number_format($item->weight_g, 3).' جم' : '—' }}</span>
                                     </div>
                                     <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
-                                        <span class="font-extrabold text-[#7F1D2D]">{{ number_format(hide_sell_price() ? $item->cost : $item->sell_price, 2) }}</span>
+                                        <span class="font-extrabold text-[#1E3A5F]">{{ number_format(hide_sell_price() ? $item->cost : $item->sell_price, 2) }}</span>
                                         <div class="flex items-center gap-1">
                                             <a href="{{ route('items.show', $item) }}" title="عرض تفاصيل القطعة"
                                                 class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-sky-50 hover:text-sky-700">
@@ -309,7 +309,7 @@
                                             </a>
                                             @if ($item->status !== 'sold')
                                             <a href="{{ route('items.edit', $item) }}" title="تعديل القطعة"
-                                                class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#7F1D2D]">
+                                                class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#A8B0BB]/10 hover:text-[#1E3A5F]">
                                                 <i data-lucide="pencil" class="h-4 w-4"></i>
                                             </a>
                                             @endif
@@ -327,7 +327,7 @@
                     <thead class="bg-slate-50/80 text-right text-xs font-bold text-slate-500">
                         <tr>
                             <th class="w-10 px-3 py-3.5">
-                                <input type="checkbox" data-items-select-all class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+                                <input type="checkbox" data-items-select-all class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]">
                             </th>
                             <th class="hidden px-5 py-3.5" data-col="image">الصورة</th>
                             <th class="px-5 py-3.5">@include('partials._sort-link', ['col' => 'item_code', 'label' => 'الكود'])</th>
@@ -351,7 +351,7 @@
                             @endphp
                             <tr class="group cursor-pointer transition hover:bg-[#A8B0BB]/[0.035]" data-item-row data-target="item-detail-{{ $item->id }}">
                                 <td class="px-3 py-4" data-no-row-open>
-                                    <input type="checkbox" data-item-select value="{{ $item->id }}" class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]">
+                                    <input type="checkbox" data-item-select value="{{ $item->id }}" class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]">
                                 </td>
                                 <td class="hidden px-5 py-4" data-col="image">
                                     @if ($item->images->first())
@@ -490,7 +490,7 @@
                                         {{ $hasActiveFilters ? 'جرّب تغيير الفلاتر أو إعادة تعيينها.' : 'القطع تُضاف فقط عبر فاتورة شراء أو سند عرض.' }}
                                     </p>
                                     @if ($hasActiveFilters)
-                                        <a href="{{ route('items.index') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#7F1D2D] hover:underline">
+                                        <a href="{{ route('items.index') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E3A5F] hover:underline">
                                             <i data-lucide="rotate-ccw" class="h-4 w-4"></i>
                                             إعادة تعيين الفلاتر
                                         </a>
@@ -512,9 +512,9 @@
 </div>
 
 <div class="fixed inset-x-0 bottom-6 z-[1300] hidden justify-center px-3" data-items-bulk-bar>
-    <div class="flex flex-wrap items-center gap-2 rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] p-2 pe-3 text-sm shadow-[0_14px_35px_rgba(91,21,32,.35)] sm:rounded-full">
+    <div class="flex flex-wrap items-center gap-2 rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] p-2 pe-3 text-sm shadow-[0_14px_35px_rgba(22,42,68,.35)] sm:rounded-full">
         <span class="flex items-center gap-2 whitespace-nowrap rounded-full bg-white/10 px-3 py-2 text-xs font-extrabold text-[#E8EBEF]">
-            <span class="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#A8B0BB] px-1 text-[11px] font-extrabold text-[#5B1520]" data-items-bulk-count>0</span>
+            <span class="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#A8B0BB] px-1 text-[11px] font-extrabold text-[#162A44]" data-items-bulk-count>0</span>
             قطعة محددة
         </span>
 
@@ -532,7 +532,7 @@
                     :options="$categories->map(fn ($cat) => ['id' => $cat->id, 'label' => $cat->name])"
                     placeholder="اختر..." searchPlaceholder="ابحث..." />
                 <button type="button" data-bulk-category-confirm
-                    class="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#7F1D2D] px-3 py-2.5 text-xs font-bold text-white transition hover:bg-[#681825] disabled:cursor-not-allowed disabled:opacity-40" disabled>
+                    class="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#1E3A5F] px-3 py-2.5 text-xs font-bold text-white transition hover:bg-[#19304E] disabled:cursor-not-allowed disabled:opacity-40" disabled>
                     <i data-lucide="check" class="h-3.5 w-3.5"></i> تطبيق
                 </button>
             </div>
@@ -548,7 +548,7 @@
 
                 <div class="mb-2.5 grid grid-cols-2 gap-1.5">
                     <button type="button" data-bulk-price-mode-btn="markup"
-                        class="rounded-lg border border-[#7F1D2D] bg-[#7F1D2D] px-2 py-1.5 text-[11px] font-bold text-white transition">هامش على التكلفة</button>
+                        class="rounded-lg border border-[#1E3A5F] bg-[#1E3A5F] px-2 py-1.5 text-[11px] font-bold text-white transition">هامش على التكلفة</button>
                     <button type="button" data-bulk-price-mode-btn="fixed"
                         class="rounded-lg border border-slate-200 px-2 py-1.5 text-[11px] font-bold text-slate-500 transition hover:bg-slate-50">مبلغ ثابت</button>
                 </div>
@@ -568,14 +568,14 @@
                 </div>
 
                 <button type="button" data-bulk-price-confirm
-                    class="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#7F1D2D] px-3 py-2.5 text-xs font-bold text-white transition hover:bg-[#681825] disabled:cursor-not-allowed disabled:opacity-40" disabled>
+                    class="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#1E3A5F] px-3 py-2.5 text-xs font-bold text-white transition hover:bg-[#19304E] disabled:cursor-not-allowed disabled:opacity-40" disabled>
                     <i data-lucide="check" class="h-3.5 w-3.5"></i> تطبيق
                 </button>
             </div>
         </div>
 
         <button type="button" data-bulk-add-store
-            class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#A8B0BB] px-4 py-2 text-xs font-extrabold text-[#5B1520] shadow-[0_6px_16px_rgba(168,176,187,.35)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
+            class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#A8B0BB] px-4 py-2 text-xs font-extrabold text-[#162A44] shadow-[0_6px_16px_rgba(168,176,187,.35)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
             <i data-lucide="store" class="h-3.5 w-3.5"></i> إضافة للمتجر الإلكتروني
         </button>
 
@@ -640,7 +640,7 @@
             if (index >= buttons.length) index = 0;
             highlightedIndex = index;
             buttons.forEach(function (b, i) {
-                b.classList.toggle('bg-[#7F1D2D]/[0.055]', i === highlightedIndex);
+                b.classList.toggle('bg-[#1E3A5F]/[0.055]', i === highlightedIndex);
             });
             buttons[highlightedIndex].scrollIntoView({ block: 'nearest' });
         }
@@ -668,7 +668,7 @@
             list.forEach(function (item) {
                 var opt = document.createElement('button');
                 opt.type = 'button';
-                opt.className = 'flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-right transition hover:bg-[#7F1D2D]/[0.055]';
+                opt.className = 'flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-right transition hover:bg-[#1E3A5F]/[0.055]';
                 var thumb = item.image
                     ? '<img src="' + item.image + '" class="h-11 w-11 shrink-0 rounded-lg border border-slate-200 object-cover">'
                     : '<span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-300"><i data-lucide="gem" class="h-4 w-4"></i></span>';
@@ -689,7 +689,7 @@
                         '</span>' +
                         '<span class="mt-0.5 block font-mono text-[11px] text-slate-400">' + escapeHtml(item.item_code) + '</span>' +
                         (metaBits.length ? '<span class="mt-0.5 block text-[11px] text-slate-500">' + escapeHtml(metaBits.join(' • ')) + '</span>' : '') +
-                        (variantsLine ? '<span class="mt-0.5 block text-[11px] text-[#7F1D2D]">' + escapeHtml(variantsLine) + '</span>' : '') +
+                        (variantsLine ? '<span class="mt-0.5 block text-[11px] text-[#1E3A5F]">' + escapeHtml(variantsLine) + '</span>' : '') +
                     '</span>';
 
                 opt.addEventListener('mousedown', function (e) {
@@ -786,7 +786,7 @@
     function setView(view) {
         group.querySelectorAll('[data-items-view-btn]').forEach(function (btn) {
             var active = btn.dataset.itemsViewBtn === view;
-            btn.classList.toggle('bg-[#7F1D2D]', active);
+            btn.classList.toggle('bg-[#1E3A5F]', active);
             btn.classList.toggle('text-[#CDD3DA]', active);
             btn.classList.toggle('shadow-sm', active);
             btn.classList.toggle('text-slate-500', !active);
@@ -877,7 +877,7 @@
         <div class="flex flex-wrap items-center gap-2 border-b border-slate-100 px-5 py-3" data-image-viewer-thumbs></div>
         <div class="flex items-center justify-end gap-2 px-5 py-3">
             <button type="button" class="rounded-lg border border-slate-200 px-4 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50" data-image-viewer-close>إلغاء</button>
-            <a href="#" download class="flex items-center gap-1.5 rounded-lg bg-[#7F1D2D] px-4 py-2 text-xs font-bold text-[#CDD3DA] transition hover:bg-[#681825]" data-image-viewer-download>
+            <a href="#" download class="flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-4 py-2 text-xs font-bold text-[#CDD3DA] transition hover:bg-[#19304E]" data-image-viewer-download>
                 <i data-lucide="download" class="h-4 w-4"></i>
                 تنزيل الصورة
             </a>
@@ -1028,7 +1028,7 @@
     <div class="max-h-[85vh] overflow-y-auto">
         <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
             <h3 class="flex items-center gap-2 text-sm font-bold text-slate-800">
-                <i data-lucide="sparkles" class="h-4 w-4 text-[#7F1D2D]"></i>
+                <i data-lucide="sparkles" class="h-4 w-4 text-[#1E3A5F]"></i>
                 توليد صورة جديدة بالذكاء الاصطناعي
             </h3>
             <button type="button" data-ai-close class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100">
@@ -1041,7 +1041,7 @@
             <div data-ai-step="pick">
                 <p class="mb-3 text-xs font-semibold text-slate-500">اختر صورة القطعة اللي تبي الذكاء الاصطناعي يستخدمها كمرجع:</p>
                 <div data-ai-images-grid class="grid grid-cols-3 gap-2 sm:grid-cols-4"></div>
-                <button type="button" data-ai-start class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#7F1D2D] to-[#5B1520] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(127,29,45,.23)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40" disabled>
+                <button type="button" data-ai-start class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#1E3A5F] to-[#162A44] px-5 py-2.5 text-sm font-extrabold text-[#E8EBEF] shadow-[0_10px_28px_rgba(30,58,95,.23)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40" disabled>
                     <i data-lucide="sparkles" class="h-4 w-4"></i>
                     ابدأ التوليد
                 </button>
@@ -1054,7 +1054,7 @@
                         <i data-lucide="image" class="h-12 w-12 text-slate-300"></i>
                     </span>
                     <span class="relative flex h-14 w-14 items-center justify-center rounded-full bg-white/90 shadow-lg">
-                        <span class="h-8 w-8 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#7F1D2D]"></span>
+                        <span class="h-8 w-8 animate-spin rounded-full border-[3px] border-slate-200 border-t-[#1E3A5F]"></span>
                     </span>
                 </div>
 
@@ -1079,7 +1079,7 @@
                     </form>
                     <form method="POST" data-ai-apply-form="add" class="flex-1">
                         @csrf
-                        <button type="submit" class="w-full rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#681825]">إضافة كصورة جديدة</button>
+                        <button type="submit" class="w-full rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#19304E]">إضافة كصورة جديدة</button>
                     </form>
                 </div>
             </div>
@@ -1090,7 +1090,7 @@
                     <p class="mb-1 flex items-center gap-1.5 font-bold"><i data-lucide="triangle-alert" class="h-3.5 w-3.5"></i> رفض مراقب الجودة النتيجة:</p>
                     <p data-ai-rejected-notes></p>
                 </div>
-                <button type="button" data-ai-retry class="w-full rounded-xl bg-[#7F1D2D] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#681825]">إعادة المحاولة</button>
+                <button type="button" data-ai-retry class="w-full rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#19304E]">إعادة المحاولة</button>
             </div>
 
             {{-- خطوة 5: خطأ --}}
@@ -1138,7 +1138,7 @@
         var currentIndex = stageOrder.indexOf(status);
         modal.querySelectorAll('[data-ai-dot]').forEach(function (dot) {
             var dotIndex = stageOrder.indexOf(dot.dataset.aiDot);
-            dot.classList.toggle('bg-[#7F1D2D]', dotIndex <= currentIndex && currentIndex > -1);
+            dot.classList.toggle('bg-[#1E3A5F]', dotIndex <= currentIndex && currentIndex > -1);
             dot.classList.toggle('bg-slate-200', !(dotIndex <= currentIndex && currentIndex > -1));
         });
     }
@@ -1149,7 +1149,7 @@
         stopPolling();
         showStep('pick');
         modal.querySelectorAll('[data-ai-dot]').forEach(function (dot) {
-            dot.classList.remove('bg-[#7F1D2D]');
+            dot.classList.remove('bg-[#1E3A5F]');
             dot.classList.add('bg-slate-200');
         });
 
@@ -1250,7 +1250,7 @@
         btn.addEventListener('click', function () {
             showStep('pick');
             modal.querySelectorAll('[data-ai-dot]').forEach(function (dot) {
-                dot.classList.remove('bg-[#7F1D2D]');
+                dot.classList.remove('bg-[#1E3A5F]');
                 dot.classList.add('bg-slate-200');
             });
         });
@@ -1393,8 +1393,8 @@
             priceMode = btn.dataset.bulkPriceModeBtn;
             priceModeBtns.forEach(function (b) {
                 var active = b === btn;
-                b.classList.toggle('border-[#7F1D2D]', active);
-                b.classList.toggle('bg-[#7F1D2D]', active);
+                b.classList.toggle('border-[#1E3A5F]', active);
+                b.classList.toggle('bg-[#1E3A5F]', active);
                 b.classList.toggle('text-white', active);
                 b.classList.toggle('border-slate-200', !active);
                 b.classList.toggle('text-slate-500', !active);

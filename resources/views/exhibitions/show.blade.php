@@ -23,7 +23,7 @@
 @endphp
 
 <div class="mx-auto max-w-[1400px] space-y-5">
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#7F1D2D] to-[#400F17] px-5 py-6 text-white shadow-[0_14px_35px_rgba(91,21,32,.16)] sm:px-7" data-onboarding-id="exhibition-show-hero">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-[#1E3A5F] to-[#0F1D30] px-5 py-6 text-white shadow-[0_14px_35px_rgba(22,42,68,.16)] sm:px-7" data-onboarding-id="exhibition-show-hero">
         <div class="pointer-events-none absolute -left-10 -top-20 h-52 w-52 rounded-full border-[35px] border-white/[0.035]"></div>
         <div class="pointer-events-none absolute bottom-0 left-32 h-24 w-24 translate-y-1/2 rounded-full bg-[#A8B0BB]/10 blur-2xl"></div>
 
@@ -66,7 +66,7 @@
                         <form method="POST" action="{{ route('exhibitions.activate', $exhibition) }}" data-confirm="تفعيل المعرض يتيح البيع والمصاريف. متابعة؟">
                             @csrf
                             @method('PATCH')
-                            <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-xs font-extrabold text-[#5B1520] shadow-[0_8px_20px_rgba(168,176,187,.25)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
+                            <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl bg-[#A8B0BB] px-4 py-2.5 text-xs font-extrabold text-[#162A44] shadow-[0_8px_20px_rgba(168,176,187,.25)] transition hover:-translate-y-0.5 hover:bg-[#C3C9D1]">
                                 <i data-lucide="zap" class="h-3.5 w-3.5"></i>
                                 تفعيل المعرض
                             </button>
@@ -149,9 +149,9 @@
                         <p class="text-xs font-medium text-slate-500">عدد المبيعات</p>
                         <p class="mt-1 text-lg font-extrabold text-slate-800">{{ number_format($summary['sales_count']) }}</p>
                     </div>
-                    <div class="rounded-2xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.04] p-4 shadow-sm">
+                    <div class="rounded-2xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.04] p-4 shadow-sm">
                         <p class="text-xs font-medium text-slate-500">إجمالي المبيعات</p>
-                        <p class="mt-1 text-lg font-extrabold text-[#7F1D2D]">{{ number_format($summary['sales_total'], 2) }}</p>
+                        <p class="mt-1 text-lg font-extrabold text-[#1E3A5F]">{{ number_format($summary['sales_total'], 2) }}</p>
                     </div>
                     <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
                         <p class="text-xs font-medium text-slate-500">صافي بعد المصاريف</p>
@@ -163,10 +163,10 @@
                     <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                         <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
                             <h2 class="flex items-center gap-2 text-sm font-bold text-slate-800">
-                                <i data-lucide="receipt" class="h-4 w-4 text-[#7F1D2D]"></i>
+                                <i data-lucide="receipt" class="h-4 w-4 text-[#1E3A5F]"></i>
                                 آخر المبيعات
                             </h2>
-                            <a href="{{ route('exhibitions.sales.index', $exhibition) }}" class="text-xs font-bold text-[#7F1D2D] hover:underline">عرض الكل</a>
+                            <a href="{{ route('exhibitions.sales.index', $exhibition) }}" class="text-xs font-bold text-[#1E3A5F] hover:underline">عرض الكل</a>
                         </div>
                         <div class="divide-y divide-slate-100">
                             @forelse ($recentSales as $sale)
@@ -184,10 +184,10 @@
                     <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                         <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
                             <h2 class="flex items-center gap-2 text-sm font-bold text-slate-800">
-                                <i data-lucide="wallet" class="h-4 w-4 text-[#7F1D2D]"></i>
+                                <i data-lucide="wallet" class="h-4 w-4 text-[#1E3A5F]"></i>
                                 آخر المصاريف
                             </h2>
-                            <a href="{{ route('exhibitions.expenses.index', $exhibition) }}" class="text-xs font-bold text-[#7F1D2D] hover:underline">عرض الكل</a>
+                            <a href="{{ route('exhibitions.expenses.index', $exhibition) }}" class="text-xs font-bold text-[#1E3A5F] hover:underline">عرض الكل</a>
                         </div>
                         <div class="divide-y divide-slate-100">
                             @forelse ($recentExpenses as $expense)
@@ -208,7 +208,7 @@
             <section data-report-panel="products" class="hidden space-y-5">
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     <a href="{{ route('exhibitions.vouchers.transfer.create', $exhibition) }}" data-open-voucher-modal class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:border-[#A8B0BB]/40 hover:shadow-md">
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="arrow-left-right" class="h-5 w-5"></i></span>
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="arrow-left-right" class="h-5 w-5"></i></span>
                         <div><p class="text-sm font-bold text-slate-800">سند جديد</p><p class="text-[11px] text-slate-400">نقل قبل المعرض أو جرد بعد المعرض</p></div>
                     </a>
                     <a href="{{ route('exhibitions.vouchers.return.create', $exhibition) }}" data-open-return-modal class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:border-[#A8B0BB]/40 hover:shadow-md">
@@ -216,14 +216,14 @@
                         <div><p class="text-sm font-bold text-slate-800">سند مرتجع جديد</p><p class="text-[11px] text-slate-400">للمخزون أو للمورد</p></div>
                     </a>
                     <a href="{{ route('exhibitions.vouchers.index', $exhibition) }}" class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:border-[#A8B0BB]/40 hover:shadow-md">
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="file-text" class="h-5 w-5"></i></span>
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="file-text" class="h-5 w-5"></i></span>
                         <div><p class="text-sm font-bold text-slate-800">المنتجات والسندات</p><p class="text-[11px] text-slate-400">كل السندات المحفوظة وقطع المعرض</p></div>
                     </a>
                 </div>
 
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <a href="{{ route('exhibitions.products.index', $exhibition) }}" class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:border-[#A8B0BB]/40 hover:shadow-md">
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#A8B0BB]/10 text-[#7F1D2D]"><i data-lucide="list" class="h-5 w-5"></i></span>
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#A8B0BB]/10 text-[#1E3A5F]"><i data-lucide="list" class="h-5 w-5"></i></span>
                         <div><p class="text-sm font-bold text-slate-800">عرض كل قطع المعرض</p><p class="text-[11px] text-slate-400">كل القطع بحالتها</p></div>
                     </a>
                     <a href="{{ route('exhibitions.pricing.index', $exhibition) }}" class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:border-[#A8B0BB]/40 hover:shadow-md">
@@ -237,11 +237,11 @@
             <section data-report-panel="sales" class="hidden space-y-5">
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <a href="{{ route('exhibitions.sales.create', $exhibition) }}" class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:border-[#A8B0BB]/40 hover:shadow-md">
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#A8B0BB]/10 text-[#7F1D2D]"><i data-lucide="shopping-cart" class="h-5 w-5"></i></span>
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#A8B0BB]/10 text-[#1E3A5F]"><i data-lucide="shopping-cart" class="h-5 w-5"></i></span>
                         <div><p class="text-sm font-bold text-slate-800">بيع بالمعرض</p><p class="text-[11px] text-slate-400">ترحيل فوري</p></div>
                     </a>
                     <a href="{{ route('exhibitions.sales.index', $exhibition) }}" class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:border-[#A8B0BB]/40 hover:shadow-md">
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="receipt" class="h-5 w-5"></i></span>
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="receipt" class="h-5 w-5"></i></span>
                         <div><p class="text-sm font-bold text-slate-800">مبيعات المعرض</p><p class="text-[11px] text-slate-400">قائمة الفواتير</p></div>
                     </a>
                 </div>
@@ -249,10 +249,10 @@
                 <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                     <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
                         <h2 class="flex items-center gap-2 text-sm font-bold text-slate-800">
-                            <i data-lucide="receipt" class="h-4 w-4 text-[#7F1D2D]"></i>
+                            <i data-lucide="receipt" class="h-4 w-4 text-[#1E3A5F]"></i>
                             آخر المبيعات
                         </h2>
-                        <a href="{{ route('exhibitions.sales.index', $exhibition) }}" class="text-xs font-bold text-[#7F1D2D] hover:underline">عرض الكل</a>
+                        <a href="{{ route('exhibitions.sales.index', $exhibition) }}" class="text-xs font-bold text-[#1E3A5F] hover:underline">عرض الكل</a>
                     </div>
                     <div class="divide-y divide-slate-100">
                         @forelse ($recentSales as $sale)
@@ -278,10 +278,10 @@
                 <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                     <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
                         <h2 class="flex items-center gap-2 text-sm font-bold text-slate-800">
-                            <i data-lucide="wallet" class="h-4 w-4 text-[#7F1D2D]"></i>
+                            <i data-lucide="wallet" class="h-4 w-4 text-[#1E3A5F]"></i>
                             آخر المصاريف
                         </h2>
-                        <a href="{{ route('exhibitions.expenses.index', $exhibition) }}" class="text-xs font-bold text-[#7F1D2D] hover:underline">عرض الكل</a>
+                        <a href="{{ route('exhibitions.expenses.index', $exhibition) }}" class="text-xs font-bold text-[#1E3A5F] hover:underline">عرض الكل</a>
                     </div>
                     <div class="divide-y divide-slate-100">
                         @forelse ($recentExpenses as $expense)
@@ -305,7 +305,7 @@
                         <p class="text-sm font-bold text-slate-700">ما فيه صندوق نقدية مستقل لهذا المعرض</p>
                         <p class="mt-1 text-xs text-slate-400">فعّله من صفحة تعديل المعرض لتقدر تسجّل مبيعات ومصاريف نقدية بصندوق منفصل عن صناديق الشركة.</p>
                         @if (in_array($exhibition->status, ['draft', 'active'], true))
-                            <a href="{{ route('exhibitions.edit', $exhibition) }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#7F1D2D] hover:underline">
+                            <a href="{{ route('exhibitions.edit', $exhibition) }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E3A5F] hover:underline">
                                 <i data-lucide="pencil" class="h-4 w-4"></i> تفعيل صندوق نقدية
                             </a>
                         @endif
@@ -317,9 +317,9 @@
                     </div>
 
                     <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                        <div class="rounded-2xl border border-[#7F1D2D]/15 bg-[#7F1D2D]/[0.04] p-4 shadow-sm sm:col-span-2">
+                        <div class="rounded-2xl border border-[#1E3A5F]/15 bg-[#1E3A5F]/[0.04] p-4 shadow-sm sm:col-span-2">
                             <p class="text-xs font-medium text-slate-500">الرصيد التشغيلي الحالي — {{ $cashBox->name }}</p>
-                            <p class="mt-1 text-2xl font-extrabold {{ $cashBoxBalance >= 0 ? 'text-[#7F1D2D]' : 'text-red-600' }}">{{ number_format($cashBoxBalance, 2) }}</p>
+                            <p class="mt-1 text-2xl font-extrabold {{ $cashBoxBalance >= 0 ? 'text-[#1E3A5F]' : 'text-red-600' }}">{{ number_format($cashBoxBalance, 2) }}</p>
                             <p class="mt-1 text-[11px] text-slate-400">الرصيد الافتتاحي: {{ number_format($cashBox->opening_balance, 2) }}</p>
                         </div>
                         <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
@@ -335,7 +335,7 @@
                     @if ($cashBox->is_active)
                         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <button type="button" data-open-receipt-voucher-modal class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 text-right shadow-sm transition hover:border-[#A8B0BB]/40 hover:shadow-md">
-                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="arrow-down-to-line" class="h-5 w-5"></i></span>
+                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="arrow-down-to-line" class="h-5 w-5"></i></span>
                                 <div><p class="text-sm font-bold text-slate-800">قبض يدوي</p><p class="text-[11px] text-slate-400">تسجيل مبلغ مُستلم بصندوق المعرض</p></div>
                             </button>
                             <button type="button" data-open-payment-voucher-modal class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 text-right shadow-sm transition hover:border-[#A8B0BB]/40 hover:shadow-md">
@@ -351,11 +351,11 @@
             <section data-report-panel="letters" class="hidden space-y-5">
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <a href="{{ route('exhibitions.letters.create', $exhibition) }}" class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:border-[#A8B0BB]/40 hover:shadow-md">
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#A8B0BB]/10 text-[#7F1D2D]"><i data-lucide="file-plus-2" class="h-5 w-5"></i></span>
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#A8B0BB]/10 text-[#1E3A5F]"><i data-lucide="file-plus-2" class="h-5 w-5"></i></span>
                         <div><p class="text-sm font-bold text-slate-800">إنشاء خطاب جديد</p><p class="text-[11px] text-slate-400">جمارك أو مباحث — خروج أو رجوع</p></div>
                     </a>
                     <a href="{{ route('exhibitions.letters.index', $exhibition) }}" class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:border-[#A8B0BB]/40 hover:shadow-md">
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#7F1D2D]/[0.07] text-[#7F1D2D]"><i data-lucide="file-text" class="h-5 w-5"></i></span>
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1E3A5F]/[0.07] text-[#1E3A5F]"><i data-lucide="file-text" class="h-5 w-5"></i></span>
                         <div><p class="text-sm font-bold text-slate-800">كل الخطابات</p><p class="text-[11px] text-slate-400">عرض وطباعة السابقة</p></div>
                     </a>
                 </div>

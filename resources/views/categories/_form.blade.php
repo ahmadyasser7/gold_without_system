@@ -33,7 +33,7 @@
 
     @if (isset($category))
         <label class="flex items-center gap-2 text-sm font-semibold text-slate-600">
-            <input type="checkbox" name="is_active" value="1" class="h-4 w-4 rounded border-slate-300 text-[#7F1D2D] focus:ring-[#A8B0BB]" {{ old('is_active', $category->is_active) ? 'checked' : '' }}>
+            <input type="checkbox" name="is_active" value="1" class="h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-[#A8B0BB]" {{ old('is_active', $category->is_active) ? 'checked' : '' }}>
             التصنيف مفعّل
         </label>
     @endif
@@ -41,7 +41,7 @@
 
 <div class="mt-6 flex items-center gap-2">
     <button type="submit"
-        class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7F1D2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#681825] focus:outline-none focus:ring-4 focus:ring-[#7F1D2D]/15">
+        class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#19304E] focus:outline-none focus:ring-4 focus:ring-[#1E3A5F]/15">
         حفظ
     </button>
     <a href="{{ route('categories.index') }}"
