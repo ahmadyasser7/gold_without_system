@@ -144,6 +144,11 @@
                             <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300/40 bg-emerald-500/20 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-500/30"><i data-lucide="send" class="h-3.5 w-3.5"></i>إرسال للهيئة</button>
                         </form>
                     @endif
+                    @if ($zs && $zs->canSubmit() && in_array($salesInvoice->zatca_status, ['reported', 'cleared'], true))
+                        <span class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300/40 bg-emerald-500/20 px-4 py-2.5 text-xs font-bold text-white"><i data-lucide="circle-check" class="h-3.5 w-3.5"></i>أُرسلت للهيئة ({{ $salesInvoice->zatca_status === 'cleared' ? 'مُعتمدة' : 'مُبلَّغ عنها' }})</span>
+                    @elseif ($zs && $zs->canSubmit() && $salesInvoice->zatca_status === 'rejected')
+                        <span class="inline-flex items-center gap-1.5 rounded-xl border border-red-300/40 bg-red-500/20 px-4 py-2.5 text-xs font-bold text-white">رفضتها الهيئة — راجع تقرير زاتكا</span>
+                    @endif
                 </div>
             </div>
         </div>
