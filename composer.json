@@ -12,7 +12,8 @@
         "laravel/sanctum": "^4.3",
         "laravel/tinker": "^2.10.1",
         "phpoffice/phpspreadsheet": "^5.9",
-        "picqer/php-barcode-generator": "^3.2"
+        "picqer/php-barcode-generator": "^3.2",
+        "saleh7/php-zatca-xml": "^2.4"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
